@@ -3,7 +3,7 @@
 Subscription fee is monthly a fee to get access to an open source service and shared with the authors of the open source project. The subscription fee consist of two parts:
 
 * Hosting fee is the dev-ops fee that will ensure that the service is setup and always running latest stable version
-* The Open-Source Community Fee is the fee that is handed to the  Creator (i.e., maintainer(s) of the open-source project). 
+* The Open-Source Community Fee is the fee that is handed to the creator (i.e., maintainer(s) of the open-source project). 
 
 Only active months will be billed, with the exception of the first month
 
