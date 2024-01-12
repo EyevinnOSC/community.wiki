@@ -1,10 +1,14 @@
 # Subscription fee
 
-Subscription fee is monthly a fee to get access to an open source service and shared with the authors of the open source project.
+Subscription fee is monthly a fee to get access to an open source service and shared with the authors of the open source project. The subscription fee consist of two parts:
+
+* Hosting fee is the dev-ops fee that will ensure that the service is setup and always running latest stable version
+* The Open-Source Community Fee is the fee that is handed to the  Creator (i.e., maintainer(s) of the open-source project). 
+
 
 # Usage fee
 
-The usage fee is the cost per instance.
+The usage fee is the cost per instance. The Usage Fee is the cloud fee that is associated with the execution of the service (CPU, Storage, traffic, …) 
 
 | Level | Shared | Reserved |
 | ----- | ------ | -------- |
