@@ -14,5 +14,5 @@ The usage fee is the cost per instance. The Usage Fee is the cloud fee that is a
 | Level | Shared | Reserved |
 | ----- | ------ | -------- |
 | Low   | EUR 20 | EUR 100  |
-| Medium | EUR 30 | EUR 100 |
-| High | EUR 40 | EUR 100 |
+| Medium | EUR 30 | EUR 200 |
+| High | EUR 40 | EUR 300 |
