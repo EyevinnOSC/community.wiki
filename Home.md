@@ -11,10 +11,16 @@ Sign up and in only a few minutes you can set up a new linear test-channel (FAST
 
 [Create an OSC account](https://eyevinn.osaas.io)
 
-## User Guide
+# User Guide
 
 This guide provides instructions to create a new OSC account and subscribe to your fist Eyevinn Open Source service.
 
-# Accounts
+## Accounts
 
-Blablabla
+There are two types of accounts in Eyevinn OSaaS: 
+1. Private Accounts
+2. Organizational Accounts
+
+Both account types enable the same functionalities and private accounts can be connected to Organizational accounts. Eyevinn OSaaS is a multi-tenant environment where you can easily manage your own subscriptions and those of the organizations you are a part of. 
+
+Note: Currently there is no payment method available for Private Accounts which disables them from subscribing to any OSaaS component. Until implemented, any subscriptions may be handled from an Organizational Account.
