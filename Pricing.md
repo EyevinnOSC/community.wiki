@@ -1,3 +1,6 @@
+
+The pricing model for Eyevinn OSC consists of two components: Subscription fee, and Usage fee. Each of these are described below.
+
 # Subscription fee
 
 Subscription fee is monthly a fee to get access to an open source service and shared with the authors of the open source project. The subscription fee consist of two parts:
