@@ -7,9 +7,21 @@ All components available on Eyevinn OSC are also ready packaged as Docker contai
 Sign up and in only a few minutes you can set up a new linear test-channel (FAST), test your video client resiliency, or make a 360-validation of your DAI workflow. Leap forward on your journey to automatic regression testing or set up a complete carrier-grade cloud transcoding environment with advanced queue handling.
 
 
-## Getting started with OSC
+# 4 Step Quick Start Guide 
+Quick start guide to set up a hosted OSaaS service includes the following steps:
 
-[Create an OSC account](https://eyevinn.osaas.io)
+1. Create an Eyevinn OSaaS portal account
+
+    a. For an organizational account: contact your Eyevinn representative or email [info@eyevinn.se](mailto:info@eyevinn.se)
+
+    b. For a private account: create an account directly on [Eyevinn OSC](https://eyevinn.osaas.io)
+
+2. Once logged in to the Eyevinn OSaaS portal, browse to the desired component and click the component card to enter the detailed view.
+
+3. Click the subscription button to allocate an application instance in the cloud for that particular OSaaS component. This step also activates the monthly hosting fee for the service.
+
+4. Start the OSaaS component service, whether it is setting up a new FAST channel, starting a test tool, or setting up a transcoding queue. Each component has its own start process.
+
 
 # User Guide
 
@@ -34,7 +46,7 @@ Organizational accounts and payment details are currently created by Eyevinn OSa
 ### Payment
 Organizational accounts currently support only invoicing as a payment method. This is set up by the Eyevinn OSaaS admin at organizational account creation.
 
-[Pricing](https://github.com/Eyevinn/osaas/wiki/Pricing)
+Read more about the pricing here: [Pricing](https://github.com/Eyevinn/osaas/wiki/Pricing)
 
 Note: Currently there is no payment method available for Private Accounts which disables them from subscribing to any OSaaS component. Until implemented, any subscriptions may be handled from an Organizational Account.
 
