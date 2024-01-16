@@ -44,11 +44,9 @@ Organizational accounts and payment details are currently created by Eyevinn OSC
 
 
 ### Payment
-Organizational accounts currently support only invoicing as a payment method. This is set up by the Eyevinn OSC admin at organizational account creation.
-
 Read more about the pricing under the [pricing](https://github.com/Eyevinn/osaas/wiki/Pricing) section.
 
-Note: Currently there is no payment method available for Private Accounts which disables them from subscribing to any OSC component. Until implemented, any subscriptions may be handled from an Organizational Account.
+_Note: Currently there is no payment method available for Private Accounts which disables them from subscribing to any OSC component. Until implemented, any subscriptions may be handled from an Organizational Account._
 
 ## Using Eyevinn OSC
 Using Eyevinn OSC portal is very straightforward. Access Eyevinn OSC components from the left menu bar.  
@@ -58,7 +56,7 @@ Using Eyevinn OSC portal is very straightforward. Access Eyevinn OSC components 
 
 
 PICTURE 
-_Fig x: Eyevinn OSaaS Portal main view. _
+_Fig x: Eyevinn OSaaS Portal main view._
 
 
 Each OSC component is highlighted in a separate card displaying its name, short description and a few genre boxes. Each card also has a heart icon which lets the user bookmark OSC components in the “Saved” list. 
@@ -70,7 +68,7 @@ The subscription button is in the top right corner. Subscribing to a service wil
 
 
 PICTURE
-_Fig x: Eyevinn OSC component detailed view. _
+_Fig x: Eyevinn OSC component detailed view._
 
 ## Subscriptions
 Subscribing to an Eyevinn OSC component activates a hosted application instance in the cloud. This instance is used for running the OSC component, such as setting up FAST channels, starting transcoding jobs, or activating test tools.
