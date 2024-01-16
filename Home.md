@@ -50,4 +50,27 @@ Read more about the pricing here: [Pricing](https://github.com/Eyevinn/osaas/wik
 
 Note: Currently there is no payment method available for Private Accounts which disables them from subscribing to any OSaaS component. Until implemented, any subscriptions may be handled from an Organizational Account.
 
+## Using Eyevinn OSaaS
+Using Eyevinn OSaaS portal is very straightforward. Access Eyevinn OSaaS components from the left menu bar.  
+* “Subscriptions” lists the components you are currently subscribing to. 
+* “Browse” gives access to all OSaaS components available on the Eyevinn OSaaS portal. From here you can search for new components to subscribe to. 
+* “Economy” lists the active subscription payments and payment history.
+
+
+PICTURE 
+_Fig x: Eyevinn OSaaS Portal main view. _
+
+
+Each OSaaS component is highlighted in a separate card displaying its name, short description and a few genre boxes. Each card also has a heart icon which lets the user bookmark OSaaS components in the “Saved” list. 
+The € icons on each OSaaS component card indicates the hosting fee. One € indicates a low fee, €€ indicates a medium fee, and €€€ indicates a high fee. As the hosting fees are close to cost-price, a higher fee indicates a higher resource usage.
+
+For more information about an OSaaS component, or to subscribe to it, the detail view can be accessed by clicking the component card.
+Once in the detailed view, there is more information about the OSaaS component such as the author and price. More information about the component can be found in the About section. 
+The subscription button is in the top right corner. Subscribing to a service will make the component available to run, and a subscription payment will be initiated.
+
+
+PICTURE
+_Fig x: Eyevinn OSaaS component detailed view._
+
+
 
