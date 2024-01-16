@@ -70,7 +70,7 @@ The subscription button is in the top right corner. Subscribing to a service wil
 
 
 PICTURE
-_Fig x: Eyevinn OSC component detailed view._
+_Fig x: Eyevinn OSC component detailed view. _
 
 ## Subscriptions
 Subscribing to an Eyevinn OSC component activates a hosted application instance in the cloud. This instance is used for running the OSC component, such as setting up FAST channels, starting transcoding jobs, or activating test tools.
