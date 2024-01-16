@@ -15,6 +15,6 @@ Sign up and in only a few minutes you can set up a new linear test-channel (FAST
 
 This guide provides instructions to create a new OSC account and subscribe to your fist Eyevinn Open Source service.
 
-## Accounts
+# Accounts
 
 Blablabla
