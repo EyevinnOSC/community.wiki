@@ -24,3 +24,14 @@ There are two types of accounts in Eyevinn OSaaS:
 Both account types enable the same functionalities and private accounts can be connected to Organizational accounts. Eyevinn OSaaS is a multi-tenant environment where you can easily manage your own subscriptions and those of the organizations you are a part of. 
 
 Note: Currently there is no payment method available for Private Accounts which disables them from subscribing to any OSaaS component. Until implemented, any subscriptions may be handled from an Organizational Account.
+
+### Account Creation
+User accounts are created at https://eyevinn.osaas.io/ by signing up with an email address. The log in link is emailed and the signed in session is token based and passwordless. 
+
+Organizational accounts and payment details are currently created by Eyevinn OSaaS admin. Talk to your Eyevinn representative or email [info@eyevinn.se](mailto:info@eyevinn.se) to have your organizational account set up. 
+
+
+### Payment
+Note: Currently there is no payment method available for Private Accounts which disables them from subscribing to any OSaaS component. Until implemented, any subscriptions may be handled from an Organizational Account.
+
+Organizational accounts currently support only invoicing as a payment method. This is set up by the Eyevinn OSaaS admin at organizational account creation.
