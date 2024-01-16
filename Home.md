@@ -32,6 +32,10 @@ Organizational accounts and payment details are currently created by Eyevinn OSa
 
 
 ### Payment
+Organizational accounts currently support only invoicing as a payment method. This is set up by the Eyevinn OSaaS admin at organizational account creation.
+
+
+
 Note: Currently there is no payment method available for Private Accounts which disables them from subscribing to any OSaaS component. Until implemented, any subscriptions may be handled from an Organizational Account.
 
-Organizational accounts currently support only invoicing as a payment method. This is set up by the Eyevinn OSaaS admin at organizational account creation.
+
