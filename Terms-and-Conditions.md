@@ -38,10 +38,8 @@ We may deny any user to create an account and/or get access to the Services.
 ## Our Services
 
 Service License: Subject to the terms hereof, we grant you a limited, time-bound, revocable, non-exclusive, non-transferable, non-assignable access to our Services. This includes the right to: 
-- xx 
-- xx 
-- xx 
-- xx
+- Launch and tear down service instances 
+- Access launched service instances
 
 ### Support
 
