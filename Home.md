@@ -12,7 +12,7 @@ Quick start guide to set up a hosted OSC service includes the following steps:
 
 1. Create an Eyevinn OSC portal account
 
-    a. For an organizational account: contact your Eyevinn representative or email [info@eyevinn.se](mailto:info@eyevinn.se)
+    a. For an organizational account: contact your Eyevinn representative or email [info@eyevinn.se](mailto:sales@eyevinn.se)
 
     b. For a private account: create an account directly on [Eyevinn OSC](https://eyevinn.osaas.io)
 
@@ -40,7 +40,7 @@ _Note: Currently there is no payment method available for Private Accounts which
 ### Account Creation
 User accounts are created at [https://eyevinn.osaas.io/](https://eyevinn.osaas.io/) by signing up with an email address. The log in link is emailed and the signed in session is token based and passwordless. 
 
-Organizational accounts and payment details are currently created by Eyevinn OSC admin. Talk to your Eyevinn representative or email [info@eyevinn.se](mailto:info@eyevinn.se) to have your organizational account set up. 
+Organizational accounts and payment details are currently created by Eyevinn OSC admin. Talk to your Eyevinn representative or email [info@eyevinn.se](mailto:sales@eyevinn.se) to have your organizational account set up. 
 
 
 ### Payment
