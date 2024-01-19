@@ -54,9 +54,14 @@ Using Eyevinn OSC portal is very straightforward. Access Eyevinn OSC components 
 * “Browse” gives access to all OSaaS components available on the Eyevinn OSC portal. From here you can search for new components to subscribe to. 
 * “Economy” lists the active subscription payments and payment history.
 
+ 
 
-PICTURE 
-_Fig x: Eyevinn OSaaS Portal main view._
+
+<img width="1172" alt="OSC Detailed View" src="https://github.com/Eyevinn/osaas/assets/66821532/82bc9c91-3886-4886-b248-e2df49aaa7e1">
+
+_Fig 1: Eyevinn OSaaS Portal main view._
+
+
 
 
 Each OSC component is highlighted in a separate card displaying its name, short description and a few genre boxes. Each card also has a heart icon which lets the user bookmark OSC components in the “Saved” list. 
@@ -66,9 +71,9 @@ For more information about an OSaaS component, or to subscribe to it, the detail
 Once in the detailed view, there is more information about the OSC component such as the author and price. More information about the component can be found in the About section. 
 The subscription button is in the top right corner. Subscribing to a service will make the component available to run, and a subscription payment will be initiated.
 
+<img width="1172" alt="OSC Detailed View" src="https://github.com/Eyevinn/osaas/assets/66821532/38b696f9-dec9-4428-8fbd-fcbec07b70ed">
 
-PICTURE
-_Fig x: Eyevinn OSC component detailed view._
+_Fig 2: Eyevinn OSC component detailed view._
 
 ## Subscriptions
 Subscribing to an Eyevinn OSC component activates a hosted application instance in the cloud. This instance is used for running the OSC component, such as setting up FAST channels, starting transcoding jobs, or activating test tools.
