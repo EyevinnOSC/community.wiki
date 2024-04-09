@@ -96,6 +96,7 @@ The purpose of this Acceptable Use Policy (“Policy”) is to inform you of our
 - Collect personal information about others without their authorization; 
 - Access another’s account except as permitted herein; 
 - Creation of an account after being previously terminated by the Service Provider without our prior written permission;  
+- Creation of one or several accounts for the purpose of excessive use of free periods, free plans etc.;  
 - Disruption or interference of any data system or network, computer or communications system, software application, or network or computing device; 
 - Monitoring data or traffic on any network or system without the express authorization of the owner of the system or network. 
 - Use of any false, misleading, or deceptive header information in an email or a newsgroup posting; 
