@@ -42,9 +42,7 @@ Using Open Source Cloud portal is very straightforward. Access OSC components fr
 * “Tenant Management” for Tenant owners and administrators. Here you enter billing details for invoicing, find the current open bill and manage your subscription plans.
 
  
-
-
-<img width="1172" alt="OSC Detailed View" src="https://github.com/Eyevinn/osaas/assets/66821532/82bc9c91-3886-4886-b248-e2df49aaa7e1">
+<img width="1119" alt="Skärmavbild 2024-04-13 kl  14 42 27" src="https://github.com/Eyevinn/osaas/assets/7220788/0a025140-7db7-42b4-88bd-1d66f3a4274f">
 
 _Fig 1: OSC Portal main view._
 
@@ -56,9 +54,8 @@ The € icons on each OSaaS component card indicates the hosting fee. One € in
 
 For more information about an OSaaS component, or to subscribe to it, the detail view can be accessed by clicking the component card.
 Once in the detailed view, there is more information about the OSC component such as the author and price. More information about the component can be found in the About section. 
-The subscription button is in the top right corner. Subscribing to a service will make the component available to run, and a subscription payment will be initiated.
 
-<img width="1172" alt="OSC Detailed View" src="https://github.com/Eyevinn/osaas/assets/66821532/38b696f9-dec9-4428-8fbd-fcbec07b70ed">
+<img width="1119" alt="Skärmavbild 2024-04-13 kl  15 07 15" src="https://github.com/Eyevinn/osaas/assets/7220788/2a08cc1e-dd88-4828-b856-0e2cfe0b4db7">
 
 _Fig 2: OSC component detailed view._
 
