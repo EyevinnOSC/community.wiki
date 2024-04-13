@@ -12,14 +12,13 @@ Quick start guide to set up a hosted OSC service includes the following steps:
 
 1. Create an Open Source Cloud portal account
 
-2. Create a tenant for you and your organization
+2. Create a tenant for you and your organization. You are now automatically assigned to the Basic plan with is for free.
 
-3. Once logged in to the OSC portal, browse to the desired component and click the component card to enter the detailed view.
+3. You can now browse to the desired component and click the component card to enter the detailed view.
 
-4. Click the subscription button to allocate an application instance in the cloud for that particular OSC component. This step also activates the monthly hosting fee for the service.
+4. Create and start the OSC component service, whether it is setting up a new FAST channel, starting a test tool, or setting up a transcoding queue. Each component has its own start process.
 
-5. Start the OSC component service, whether it is setting up a new FAST channel, starting a test tool, or setting up a transcoding queue. Each component has its own start process.
-
+5. On the Basic plan you are limited to be running only one OSC component service and instance at the time. If you wish to be running more you need to enter the billing details for invoicing and once approved you can upgrade to any of the paid plans.
 
 # User Guide
 
@@ -38,9 +37,9 @@ Read more about the pricing under the [pricing](https://github.com/Eyevinn/osaas
 
 ## Using Open Source Cloud
 Using Open Source Cloud portal is very straightforward. Access OSC components from the left menu bar.  
-* “Subscriptions” lists the components you are currently subscribing to. 
+* “Tenant” lists the components you are currently having active. 
 * “Browse” gives access to all OSaaS components available on the Eyevinn OSC portal. From here you can search for new components to subscribe to. 
-* “Economy” lists the active subscription payments and payment history.
+* “Tenant Management” for Tenant owners and administrators. Here you enter billing details for invoicing, find the current open bill and manage your subscription plans.
 
  
 
@@ -62,11 +61,6 @@ The subscription button is in the top right corner. Subscribing to a service wil
 <img width="1172" alt="OSC Detailed View" src="https://github.com/Eyevinn/osaas/assets/66821532/38b696f9-dec9-4428-8fbd-fcbec07b70ed">
 
 _Fig 2: OSC component detailed view._
-
-## Subscriptions
-Subscribing to an OSC component activates a hosted application instance in the cloud. This instance is used for running the OSC component, such as setting up FAST channels, starting transcoding jobs, or activating test tools.
-
-All subscriptions are monthly and are invoiced to the Organizational Account owner. Any subscription started will therefore run for at least one month. Cancelling a subscription will take effect when the month has ended.
 
 
 
