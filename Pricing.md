@@ -1,21 +1,9 @@
+The pricing model for Eyevinn Open Source Cloud is subscription based. A subscription depending on the plan grants you access to a number of active OSC services. An active OSC service is a service with one or more instances running.
 
-The pricing model for Eyevinn OSC consists of two components: Subscription fee, and Usage fee. Each of these are described below.
+<img width="1119" alt="Skärmavbild 2024-04-13 kl  14 42 27" src="https://github.com/Eyevinn/osaas/assets/7220788/36e4b195-4bf3-4df6-a2bf-466911d5bb7c">
 
-# Subscription fee
+You can activate and deactivate services within the plan as much as you like. For example you can be running Test Adserver-instances and FAST Channel Engine-instances and you can choose to replace the Test Adserver-instances with Chaos Proxy-instances instead.
 
-Subscription fee is monthly a fee to get access to an open source service and shared with the authors of the open source project. The subscription fee consist of two parts:
+If you for example are on the Business plan and already have 10 active services and wants to activate another one you can either contact us to become an Enterprise customer OR purchase an additional service. The price for this service is a monthly fee where you find the price on the service card.
 
-* Hosting fee is the dev-ops fee that will ensure that the service is setup and always running latest stable version
-* The Open-Source Community Fee is the fee that is handed to the creator (i.e., maintainer(s) of the open-source project). 
-
-Only active months will be billed, with the exception of the first month
-
-# Usage fee
-
-The usage fee is the cost per instance. The Usage Fee is the cloud fee that is associated with the execution of the service (CPU, Storage, traffic, …). Usage fee is billed monthly based on usage during that month. 
-
-| Level | Shared | Reserved |
-| ----- | ------ | -------- |
-| Low   | EUR 20 | EUR 100  |
-| Medium | EUR 30 | EUR 200 |
-| High | EUR 40 | EUR 300 |
+All self-service plans are running instances on shared resources. If you wish to have reserved processing nodes contact us at sales@eyevinn.se and we will provide you with a quote for the Enterprise plan that is tailored to your needs.
