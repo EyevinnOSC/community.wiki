@@ -163,7 +163,8 @@ The Service Provider is committed to the principles of user consent and choice a
 - **Changes**. Amendments to this Policy may be made at any time and you should check back frequently for any changes. Linode shall have the right and ability to amend this Policy at Linode's sole and absolute discretion, and any amendments herein shall be effective within fourteen (14) days of being posted by Linode or by your continued use of the Services, whichever later. 
 
 ## License
-For the Term, and subject to the Terms of Service, the Service Provider grants you a limited, time-bound, revocable, non-exclusive, non-transferable, license to use and resell the Services. 
+For the Term, and subject to the Terms of Service, the Service Provider grants you a limited, time-bound, revocable, non-exclusive, non-transferable, license to use and, for some Subscription Plans, resell the Services.
+Re-selling of services to another legal entity (Business to Business) are only allowed in some Subscription Plans as described in the Service homepage.
 The Parties acknowledge and agree that this right is non-exclusive and revocable by the Service Provider at any time, and that the Service Provider shall have discretion to sell, provide, distribute, and/or otherwise make available any of its services or products at any time without limitation or restriction.  
 
 ## Assignment
