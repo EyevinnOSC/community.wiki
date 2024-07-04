@@ -71,4 +71,4 @@ Start the process by running this command in your terminal.
 
 When the process if completed the VOD streaming package is available in the output folder `s3://<s3-output-bucket>/vod/`
 
-# Using S3 presigned URL for source
+# Access to source file on S3 bucket
