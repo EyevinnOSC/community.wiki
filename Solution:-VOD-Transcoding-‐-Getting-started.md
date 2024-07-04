@@ -1,0 +1,65 @@
+# Getting started
+
+This tutorial walks you through using an Open Source Cloud solution for creating VOD files for streaming and distributed through an S3 bucket (or compatible storage solution).
+
+This solution is based on the following open source projects made available as a service:
+
+- [SVT Encore](https://app.osaas.io/dashboard/service/encore)
+- [Valkey](https://app.osaas.io/dashboard/service/valkey-io-valkey)
+- [Encore Callback Listener](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener)
+- [Encore Packager](https://app.osaas.io/dashboard/service/eyevinn-encore-packager)
+
+## Prerequisites
+
+- If you have not already done so, sign up for an OSC account.
+- 4 remaining services on your subscription plan or individually purchased the services included in this solution.
+
+## Step 1: Install CLI
+
+You will be using the CLI to create the service instances for this solution.
+
+1. If not already installed on your machined, download and install [NodeJS](https://nodejs.org/en/download/package-manager)
+2. Install OSC CLI using NodeJS package manager
+```bash
+% npm install -g @osaas/cli
+```
+3. Verify that it is installed
+```bash
+% osc --version
+0.11.2
+```
+
+## Step 2: Setup secrets
+Go to the [web user interface](https://app.osaas.io/) and in the navigation menu on the left choose Settings. 
+Click on the tab API and copy the Personal access token to the clipboard. Store this token in your terminal’s environment. 
+Replace `<personal-access-token>` below with your token in the clipboard.
+
+```bash
+% export OSC_ACCESS_TOKEN=<personal-access-token>
+```
+
+Go back to the web user interface and navigate to the service called [Encore Packager](https://app.osaas.io/dashboard/service/eyevinn-encore-packager). Click on the tab Service Secrets and the button New Secret.
+ 
+<img width="470" alt="Skärmavbild 2024-07-03 kl  14 50 20" src="https://github.com/Eyevinn/osaas/assets/7220788/2bc37381-e758-448f-81b2-f5c04f5a8c27">
+
+Create a token called `osctoken` and here you paste the same token that you stored in your terminal. If the token is still in the clipboard you can just paste it in the Secret Value input field.
+
+For access to AWS S3 where the VOD files will be transferred you also need to store the AWS access key id and AWS secret access key as service secrets. Store the AWS Access Key Id in a service secret called `awsaccesskeyid` and the AWS Secret Access Key in a service secret called `awssecretaccesskey`.
+
+## Step 3: Create VOD processing pipeline
+
+In the terminal run the following command and replace `<s3-output-bucket>` with the name of your S3 bucket where you want to transfer the result. The VOD files will be stored in the subfolder `/vod/` in this example.
+
+```bash
+% osc pipeline create s3://<s3-output-bucket>/vod/
+```
+
+When the pipeline is created you should have the following running. You can verify in the web user interface.
+- Valkey store called packaging.
+- Encore instance called node1.
+- Encore callback listener called node1.
+- Encore packager called packager.
+
+## Step 4: Create a VOD file for streaming
+
+We will use an example video available at https://testcontent.eyevinn.technology/mp4/stswe-tvplus-promo.mp4
