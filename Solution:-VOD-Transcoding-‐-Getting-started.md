@@ -63,3 +63,10 @@ When the pipeline is created you should have the following running. You can veri
 ## Step 4: Create a VOD file for streaming
 
 We will use an example video available at https://testcontent.eyevinn.technology/mp4/stswe-tvplus-promo.mp4
+Start the process by running this command in your terminal.
+
+```bash
+% osc pipeline transcode https://testcontent.eyevinn.technology/mp4/stswe-tvplus-promo.mp4
+```
+
+When the process if completed the VOD streaming package is available in the output folder `s3://<s3-output-bucket>/vod/`
