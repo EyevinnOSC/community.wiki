@@ -72,8 +72,8 @@ Start the process by running this command in your terminal.
 When the process if completed the VOD streaming package is available in the output folder `s3://<s3-output-bucket>/vod/`
 
 # Access to source file on S3 bucket
-As described above, the transcode command points out the source file that Encore will use as the input for the transcode process. This file needs to be accessible via http(s) by Encore and in some cases there may be a challenge to provide public http(s) access to the source files. One reasonably easy way to do this is to share an S3 stored file via a pre-signed url. 
+As described above, the transcode command points out the source file that Encore will use as the input for the transcode process. This file needs to be accessible via http(s) by Encore, and in some cases there may be a challenge to provide public http(s) access to the source files. One reasonably easy way to do this is to share an S3 stored file via a pre-signed url. 
 1. Select the file you wish to share
-2. Click Action->Share with a presigned URL
+2. Click Actions->Share with a presigned URL
 3. Enter a suitably short expiration time (make sure to allow enough access for the transcode process to complete)
 ![image](https://github.com/Eyevinn/osaas/assets/96189992/82635c1e-fee9-4813-aed3-cc4d6293f3f0)
