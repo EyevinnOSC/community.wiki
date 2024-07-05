@@ -9,6 +9,10 @@ This solution is based on the following open source projects made available as a
 - [Encore Callback Listener](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener)
 - [Encore Packager](https://app.osaas.io/dashboard/service/eyevinn-encore-packager)
 
+
+![image](https://github.com/Eyevinn/osaas/assets/96189992/3d0bbc3b-4ce5-4684-9449-72f78dd7d047)
+
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an OSC account.
