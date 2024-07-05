@@ -11,7 +11,7 @@ The open source project [SmoothMQ](https://app.osaas.io/dashboard/service/poundi
 
 You will be using the CLI to create the service instances for this solution.
 
-1. If not already installed on your machined, download and install [NodeJS](https://nodejs.org/en/download/package-manager)
+1. If not already installed on your machine, download and install [NodeJS](https://nodejs.org/en/download/package-manager)
 2. Install OSC CLI using NodeJS package manager
 ```bash
 % npm install -g @osaas/cli
