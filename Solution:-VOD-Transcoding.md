@@ -76,4 +76,11 @@ As described above, the transcode command points out the source file that Encore
 1. Select the file you wish to share
 2. Click Actions->Share with a presigned URL
 3. Enter a suitably short expiration time (make sure to allow enough access for the transcode process to complete)
+
+
 ![image](https://github.com/Eyevinn/osaas/assets/96189992/82635c1e-fee9-4813-aed3-cc4d6293f3f0)
+
+Note: The presigned URL will be a very long string (including some "special" characters) so to make sure the transcode command works properly, please enclose the url with quotes: 
+`
+'https://.....very....long....url....'
+`
