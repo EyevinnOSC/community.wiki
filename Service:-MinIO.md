@@ -27,7 +27,7 @@ You will be using the CLI to create the service instances for this solution.
 Create two service secrets in the MinIO service in the OSC web user interface.
 
 - `user=guide`
-- `password=guide`
+- `password=guidepassword123`
 
 The user and password to just serve as an example.
 
@@ -52,7 +52,7 @@ We will now create a storage bucket in the storage service we created in step 3.
 Create an alias for the storage service you created where `<tenant>` is the id of your tenant.
 
 ```
-% mc alias set guide https://<tenant>-guide.minio-minio.auto.prod.osaas.io guide guide
+% mc alias set guide https://<tenant>-guide.minio-minio.auto.prod.osaas.io guide guidepassword123
 Added `guide` successfully.
 ```
 
