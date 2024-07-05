@@ -80,3 +80,14 @@ And when we list the content on this bucket we should find the file we just uplo
 % aws --endpoint-url https://<tenant>-guide.minio-minio.auto.prod.osaas.io s3 ls s3://tutorial/
 ```
 **Be aware that removing a storage service means that the data will be lost.**
+
+## HTTPS access to bucket
+
+To access an object in a bucket you can use the AWS CLI command `presign` to generate an HTTP url.
+
+```
+% aws --endpoint-url=https://demo-guide.minio-minio.auto.prod.osaas.io \
+  s3 presign s3://tutorial/images.jpeg
+```
+
+See the AWS CLI documentation on how to set the expiration time for the link.
