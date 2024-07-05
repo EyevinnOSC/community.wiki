@@ -18,7 +18,7 @@ This solution is based on the following open source projects made available as a
 
 You will be using the CLI to create the service instances for this solution.
 
-1. If not already installed on your machined, download and install [NodeJS](https://nodejs.org/en/download/package-manager)
+1. If not already installed on your machine, download and install [NodeJS](https://nodejs.org/en/download/package-manager)
 2. Install OSC CLI using NodeJS package manager
 ```bash
 % npm install -g @osaas/cli
