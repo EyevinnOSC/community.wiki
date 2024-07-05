@@ -68,7 +68,7 @@ To upload an image we have on local disk to the bucket we will the AWS command l
 
 ```
 % export AWS_ACCESS_KEY_ID=guide
-% export AWS_SECRET_ACCESS_KEY=guide
+% export AWS_SECRET_ACCESS_KEY=guidepassword123
 % aws --endpoint-url https://<tenant>-guide.minio-minio.auto.prod.osaas.io \
   s3 cp images.jpeg s3://tutorial/
 upload: ./images.jpeg to s3://tutorial/images.jpeg
@@ -76,4 +76,7 @@ upload: ./images.jpeg to s3://tutorial/images.jpeg
 
 And when we list the content on this bucket we should find the file we just uploaded.
 
+```
+% aws --endpoint-url https://<tenant>-guide.minio-minio.auto.prod.osaas.io s3 ls s3://tutorial/
+```
 **Be aware that removing a storage service means that the data will be lost.**
