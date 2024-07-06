@@ -88,3 +88,81 @@ Note: The presigned URL will be a very long string (including some "special" cha
 `
 'https://.....very....long....url....'
 `
+
+# Transcoding files on your computer
+
+To process files that are on your local computer we will need an upload and input storage for the pipeline. For this we will be using MinIO, an open source project that offers an S3 compatible storage service and available as a service in Open Source Cloud.
+
+## Step 1: Setup secrets
+
+Create two service secrets in the MinIO service in the OSC web user interface.
+
+- `user=guide`
+- `password=guidepassword123`
+
+The user and password here just to serve as an example.
+
+## Step 2: Create storage service
+
+Create a storage service with this command in your terminal.
+
+```bash
+% osc create minio-minio transcoding \
+  -o RootUser="{{secrets.user}}" \
+  -o RootPassword="{{secrets.password}}"
+```
+
+We will now create a storage bucket in the storage service we created. First we will download and install the MinIO client using Homebrew.
+
+```bash
+% brew install minio/stable/mc
+```
+
+Create an alias for the storage service you created where `<tenant>` is the id of your tenant.
+
+```bash
+% mc alias set transcoding\
+  https://<tenant>-transcoding.minio-minio.auto.prod.osaas.io \
+  guide \
+  guidepassword123
+Added `transcoding` successfully.
+```
+
+Now we can create a bucket that we call `input`
+
+```bash
+% mc mb transcoding/input
+Bucket created successfully `transcoding/input`.
+```
+
+## Step 3: Upload and Transcode
+
+Now we have everything in place to be able to upload the file and start the video processing (transcode) in the pipeline.
+
+We will be using the AWS command line S3 client to upload the file. You can use any other S3 compatible client (e.g. Cyberduck) if you prefer. Set the username and password for the storage service as AWS S3 credentials in your terminal environment.
+
+```bash
+% export AWS_ACCESS_KEY_ID=guide
+% export AWS_SECRET_ACCESS_KEY=guidepassword123
+```
+
+Upload video file and generate a signed HTTPS URL pointing to it.
+
+```bash
+% aws --endpoint-url=https://demo-transcoding.minio-minio.auto.prod.osaas.io \
+  s3 cp ./stswe-tvplus-promo.mp4 s3://input/
+upload: ./stswe-tvplus-promo.mp4 to s3://input/stswe-tvplus-promo.mp4
+
+% aws --endpoint-url=https://demo-transcoding.minio-minio.auto.prod.osaas.io \
+  s3 presign s3://input/stswe-tvplus-promo.mp4 \
+  --expires-in 86400
+<signed URL>
+```
+
+Initiate the transcoding process by running the following command. Replace the `<signed URL>` with the URL returned by the presign command above.
+
+```bash
+% osc pipeline transcode '<signed URL>'
+```
+
+Note the quotes around the URL. The video processing will now be running in your pipeline in Open Source Cloud and you can start uploading and transcoding the next file in line.
