@@ -30,7 +30,7 @@ You will be using the CLI to create the service instances for this solution.
 3. Verify that it is installed
 ```bash
 % osc --version
-0.11.2
+0.12.0
 ```
 
 ## Step 2: Setup secrets
@@ -166,3 +166,59 @@ Initiate the transcoding process by running the following command. Replace the `
 ```
 
 Note the quotes around the URL. The video processing will now be running in your pipeline in Open Source Cloud and you can start uploading and transcoding the next file in line.
+
+# Pipeline without packaging
+
+If you don't want to create streaming packages and are only interested in transcoding to an ABR bundle you can create an Encore pipeline. In this pipeline the service [Encore Transfer](https://app.osaas.io/dashboard/service/eyevinn-encore-transfer) is used instead of Encore Packager, and for the actual transfer of the files the service [Retransfer](https://app.osaas.io/dashboard/service/eyevinn-docker-retransfer) is used.
+
+![encore_transfer](https://github.com/Eyevinn/osaas/assets/7220788/fe1479aa-b8e8-4f39-8321-e3689b1c1f09)
+
+## Step 1: Setup secrets
+
+### Retransfer
+
+Create two service secrets in the Retransfer service that contains the AWS S3 access credentials for the bucket where to place the transcoded files. You can do this in the OSC web user interface.
+
+- `awsaccesskeyid=<aws-access-key-id>`
+- `awssecretaccesskey=<aws-secret-access-key>`
+
+Replace the `<aws-access-key-id>` and `<aws-secret-access-key>` with the AWS credentials you have.
+
+### Encore Transfer
+
+In the OSC web user interface create a service secret in the Encore Transfer service:
+
+- `osctoken=<your-osc-personal-access-token>`
+
+## Step 2: Create Encore transcode-only pipeline
+
+```bash
+% osc encore create guide s3://<destination-bucket>/<folder>/
+```
+
+This will create instances for the following services:
+
+- Valkey store called transfer.
+- Encore instance called guide.
+- Encore callback listener called guide.
+- Encore Transfer called guide.
+
+You can verify this in the web user interface.
+
+## Step 3: Create ABR bundle from a media file
+
+To process a media file, for example https://testcontent.eyevinn.technology/mp4/stswe-tvplus-promo.mp4, you start the process with the following command.
+
+```bash
+% osc encore transcode guide https://testcontent.eyevinn.technology/mp4/stswe-tvplus-promo.mp4
+```
+
+The result will end up at `s3://<destination-bucket>/<folder>/` which you specified when the pipeline was created. You don't have to wait for this process to be completed before you start the process for a new file.
+
+## Step 4: Remove pipeline
+
+When you are done with the transcoding you can remove the pipeline with this command
+
+```bash
+% osc encore teardown guide
+```
