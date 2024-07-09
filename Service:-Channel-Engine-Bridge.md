@@ -10,11 +10,11 @@ While in most cases it is not a problem to have a CDN pull directly from a FAST 
  - AWS account
  - A FAST Engine channel
 
-# Bridge to an AWS S3 Origin
+## Bridge to an AWS S3 Origin
 
 In this example we will bridge a FAST Engine channel to an AWS S3 bucket as origin.
 
-## Step 1: Setup secrets
+### Step 1: Setup secrets
 
 Create the service secrets for the AWS S3 access.
 
@@ -23,7 +23,7 @@ Create the service secrets for the AWS S3 access.
 
 Replace `<aws-access-key-id>` and `<aws-secret-access-key>` with your credentials.
 
-## Step 2: Create bridge
+### Step 2: Create bridge
 
 Click on the button "Create channel-engine-bridge" in the web user interface.
 
@@ -43,8 +43,6 @@ Enter the following in the create dialog.
 
 Then press Create button.
 
-### Using the OSC CLI
-
 If you rather want to use the OSC command line tool you would run the following command in your terminal to create the bridge.
 
 ```bash
@@ -57,15 +55,15 @@ osc create eyevinn-channel-engine-bridge guide \
   -o AwsRegion=eu-north-1
 ```
 
-## Step 3: Play channel from S3 bucket
+### Step 3: Play channel from S3 bucket
 
 The URL to the HLS from the S3 bucket is then `https://<your-cloudfront-distribution-for-the-bucket>/hls/index.m3u8` and can be played in any HLS capable video player.
 
 ![Skärmavbild 2024-07-09 kl  22 00 23](https://github.com/Eyevinn/osaas/assets/7220788/7bf724dc-bf85-4ac4-94b5-b08eef213571)
 
-# Bridge to an AWS Media Package
+## Bridge to an AWS Media Package
 
-## Step 1: Setup Media Package
+### Step 1: Setup Media Package
 
 Create a Media Package channel in the AWS console.
 
@@ -73,7 +71,7 @@ Create a Media Package channel in the AWS console.
 
 Note down the `URL`, `username` and `password` for one of the HLS ingest endpoints.
 
-## Step 2: Setup secrets
+### Step 2: Setup secrets
 
 Create a secret for the HLS ingest endpoint to push to.
 
@@ -81,7 +79,7 @@ Create a secret for the HLS ingest endpoint to push to.
 
 where `<URL>` is in the format `xxxxx.mediapackage.xxxxxx.amazonaws.com/in/v2/146950c8d69d45c7a20f2995803d622e/146950c8d69d45c7a20f2995803d622e/channel`
 
-## Step 3: Create bridge
+### Step 3: Create bridge
 
 Click on the button "Create channel-engine-bridge" in the web user interface.
 
@@ -101,7 +99,7 @@ osc create eyevinn-channel-engine-bridge guide \
   -o DestUrl="{{secrets.mediapackageingest}}"
 ```
 
-## Step 4: Create origin endpoint in Media Package
+### Step 4: Create origin endpoint in Media Package
 
 In the AWS console we can now create an origin endpoint for this Media Package channel. We have created one endpoint of type Apple HLS.
 
