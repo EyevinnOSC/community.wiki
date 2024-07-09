@@ -78,6 +78,6 @@ If everything checks out you will get a notification that the open source projec
 
 There are a couple of ways for you to provide feedback or ask the community for help.
 
-- Slack: Join the channel #opensourcecloud in the [Streaming Tech Sweden slack](http://slack.streamingtech.se).
-- Forum: [GitHub Discussions](https://github.com/Eyevinn/osaas/discussions)
+ - Slack: Join the channel #opensourcecloud in the [Streaming Tech Sweden slack](http://slack.streamingtech.se).
+ - Forum: [GitHub Discussions](https://github.com/Eyevinn/osaas/discussions)
 
