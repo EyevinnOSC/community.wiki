@@ -33,9 +33,9 @@ Read more about the pricing under the [pricing](https://github.com/Eyevinn/osaas
 
 ## Using Open Source Cloud
 Using Open Source Cloud portal is very straightforward. Access OSC components from the left menu bar.  
- * “Tenant” lists the components you are currently having active. 
- * “Browse” gives access to all OSaaS components available on the Eyevinn OSC portal. From here you can search for new components to subscribe to. 
- * “Tenant Management” for Tenant owners and administrators. Here you enter billing details for invoicing, find the current open bill and manage your subscription plans.
+ - “Tenant” lists the components you are currently having active. 
+ - “Browse” gives access to all OSaaS components available on the Eyevinn OSC portal. From here you can search for new components to subscribe to. 
+ - “Tenant Management” for Tenant owners and administrators. Here you enter billing details for invoicing, find the current open bill and manage your subscription plans.
 
  
 <img width="1119" alt="Skärmavbild 2024-04-13 kl  14 42 27" src="https://github.com/Eyevinn/osaas/assets/7220788/0a025140-7db7-42b4-88bd-1d66f3a4274f">
