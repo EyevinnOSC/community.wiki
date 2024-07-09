@@ -100,3 +100,20 @@ osc create eyevinn-channel-engine-bridge guide \
   -o DestType=mediapackage \
   -o DestUrl="{{secrets.mediapackageingest}}"
 ```
+
+## Step 4: Create origin endpoint in Media Package
+
+In the AWS console we can now create an origin endpoint for this Media Package channel. We have created one endpoint of type Apple HLS.
+
+![Skärmavbild 2024-07-09 kl  22 19 59](https://github.com/Eyevinn/osaas/assets/7220788/c0aaea7c-78bb-4918-b053-bd9530f1ec91)
+
+We can then obtain the origin playback endpoint and use it with an HLS capable video player.
+
+![Skärmavbild 2024-07-09 kl  22 20 38](https://github.com/Eyevinn/osaas/assets/7220788/58da7a1d-6910-418a-a1ef-ab0e432cc973)
+
+Also, we can create an additional origin endpoint for the MPEG-DASH format and use an MPEG-DASH player with this endpoint.
+
+![Skärmavbild 2024-07-09 kl  22 22 49](https://github.com/Eyevinn/osaas/assets/7220788/5feb3f21-b4c0-4309-839a-c2ecf6b145a5)
+
+
+
