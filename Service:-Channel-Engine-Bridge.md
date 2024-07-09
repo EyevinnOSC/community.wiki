@@ -80,3 +80,23 @@ Create a secret for the HLS ingest endpoint to push to.
  - `mediapackageingest=https://<username>:<password>@<URL>`
 
 where `<URL>` is in the format `xxxxx.mediapackage.xxxxxx.amazonaws.com/in/v2/146950c8d69d45c7a20f2995803d622e/146950c8d69d45c7a20f2995803d622e/channel`
+
+## Step 3: Create bridge
+
+Click on the button "Create channel-engine-bridge" in the web user interface.
+
+Enter the following in the create dialog and then press the Create button
+
+ - Name: `guide`
+ - Source: `https://demo.ce.prod.osaas.io/channels/website/master.m3u8`
+ - DestType: `mediapackage`
+ - DestUrl: `{{secrets.mediapackageingest}}`
+
+or with the OSC command line tool.
+
+```bash
+osc create eyevinn-channel-engine-bridge guide \
+  -o Source=https://demo.ce.prod.osaas.io/channels/website/master.m3u8 \
+  -o DestType=mediapackage \
+  -o DestUrl="{{secrets.mediapackageingest}}"
+```
