@@ -22,3 +22,31 @@ Create the service secrets for the AWS S3 access.
  - `awssecretaccesskey=<aws-secret-access-key>`
 
 Replace `<aws-access-key-id>` and `<aws-secret-access-key>` with your credentials.
+
+## Step 2: Create bridge
+
+Click on the button "Create channel-engine-bridge" in the web user interface.
+
+![Skärmavbild 2024-07-09 kl  21 52 03](https://github.com/Eyevinn/osaas/assets/7220788/13ee26b5-8433-4001-ab80-9b5f2a417a65)
+
+Enter the following in the create dialog.
+
+ - Name: `guide`
+ - Source: `https://demo.ce.prod.osaas.io/channels/website/master.m3u8`
+ - DestType: `s3`
+ - DestUrl: `s3://<your-output-bucket>/hls/index.m3u8`
+ - AwsAccessKeyId: `{{secrets.awsaccesskeyid}}`
+ - AwsSecretAccessKey: `{{secrets.awssecretaccesskey}}`
+ - AwsRegion: `<region-where-your-bucket-is-placed>`
+
+![Skärmavbild 2024-07-09 kl  21 55 29](https://github.com/Eyevinn/osaas/assets/7220788/35e9e857-9d53-4189-9a03-ce2fda3086f6)
+
+Then press Create button.
+
+## Step 3: Play channel from S3 bucket
+
+The URL to the HLS from the S3 bucket is then `https://<your-cloudfront-distribution-for-the-bucket>/hls/index.m3u8` and can be played in any HLS capable video player.
+
+![Skärmavbild 2024-07-09 kl  22 00 23](https://github.com/Eyevinn/osaas/assets/7220788/7bf724dc-bf85-4ac4-94b5-b08eef213571)
+
+
