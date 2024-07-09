@@ -43,6 +43,20 @@ Enter the following in the create dialog.
 
 Then press Create button.
 
+### Using the OSC CLI
+
+If you rather want to use the OSC command line tool you would run the following command in your terminal to create the bridge.
+
+```bash
+osc create eyevinn-channel-engine-bridge guide \
+  -o Source=https://demo.ce.prod.osaas.io/channels/website/master.m3u8 \
+  -o DestType=s3 \
+  -o DestUrl=s3://lab-live-output/guide2/index.m3u8 \
+  -o AwsAccessKeyId="{{secrets.awsaccesskeyid}}" \
+  -o AwsSecretAccessKey="{{secrets.awssecretaccesskey}}" \
+  -o AwsRegion=eu-north-1
+```
+
 ## Step 3: Play channel from S3 bucket
 
 The URL to the HLS from the S3 bucket is then `https://<your-cloudfront-distribution-for-the-bucket>/hls/index.m3u8` and can be played in any HLS capable video player.
