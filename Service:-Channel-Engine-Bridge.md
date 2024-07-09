@@ -51,7 +51,7 @@ If you rather want to use the OSC command line tool you would run the following 
 osc create eyevinn-channel-engine-bridge guide \
   -o Source=https://demo.ce.prod.osaas.io/channels/website/master.m3u8 \
   -o DestType=s3 \
-  -o DestUrl=s3://lab-live-output/guide2/index.m3u8 \
+  -o DestUrl=s3://<your-output-bucket>/hls/index.m3u8 \
   -o AwsAccessKeyId="{{secrets.awsaccesskeyid}}" \
   -o AwsSecretAccessKey="{{secrets.awssecretaccesskey}}" \
   -o AwsRegion=eu-north-1
@@ -63,4 +63,20 @@ The URL to the HLS from the S3 bucket is then `https://<your-cloudfront-distribu
 
 ![Skärmavbild 2024-07-09 kl  22 00 23](https://github.com/Eyevinn/osaas/assets/7220788/7bf724dc-bf85-4ac4-94b5-b08eef213571)
 
+# Bridge to an AWS Media Package
 
+## Step 1: Setup Media Package
+
+Create a Media Package channel in the AWS console.
+
+![Skärmavbild 2024-07-09 kl  22 08 02](https://github.com/Eyevinn/osaas/assets/7220788/72088f22-fcf4-4429-8c42-79a668b3933c)
+
+Note down the `URL`, `username` and `password` for one of the HLS ingest endpoints.
+
+## Step 2: Setup secrets
+
+Create a secret for the HLS ingest endpoint to push to.
+
+ - `mediapackageingest=https://<username>:<password>@<URL>`
+
+where `<URL>` is in the format `xxxxx.mediapackage.xxxxxx.amazonaws.com/in/v2/146950c8d69d45c7a20f2995803d622e/146950c8d69d45c7a20f2995803d622e/channel`
