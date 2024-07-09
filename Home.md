@@ -10,15 +10,11 @@ Sign up and in only a few minutes you can set up a new linear test-channel (FAST
 # 4 Step Quick Start Guide 
 Quick start guide to set up a hosted OSC service includes the following steps:
 
-1. Create an Open Source Cloud portal account
-
-2. Create a tenant for you and your organization. You are now automatically assigned to the Basic plan with is for free.
-
-3. You can now browse to the desired component and click the component card to enter the detailed view.
-
-4. Create and start the OSC component service, whether it is setting up a new FAST channel, starting a test tool, or setting up a transcoding queue. Each component has its own start process.
-
-5. On the Basic plan you are limited to be running only one OSC component service and instance at the time. If you wish to be running more you need to enter the billing details for invoicing and once approved you can upgrade to any of the paid plans.
+ 1. Create an Open Source Cloud portal account
+ 2. Create a tenant for you and your organization. You are now automatically assigned to the Basic plan with is for free.
+ 3. You can now browse to the desired component and click the component card to enter the detailed view.
+ 4. Create and start the OSC component service, whether it is setting up a new FAST channel, starting a test tool, or setting up a transcoding queue. Each component has its own start process.
+ 5. On the Basic plan you are limited to be running only one OSC component service and instance at the time. If you wish to be running more you need to enter the billing details for invoicing and once approved you can upgrade to any of the paid plans.
 
 # User Guide
 
@@ -37,9 +33,9 @@ Read more about the pricing under the [pricing](https://github.com/Eyevinn/osaas
 
 ## Using Open Source Cloud
 Using Open Source Cloud portal is very straightforward. Access OSC components from the left menu bar.  
-* “Tenant” lists the components you are currently having active. 
-* “Browse” gives access to all OSaaS components available on the Eyevinn OSC portal. From here you can search for new components to subscribe to. 
-* “Tenant Management” for Tenant owners and administrators. Here you enter billing details for invoicing, find the current open bill and manage your subscription plans.
+ * “Tenant” lists the components you are currently having active. 
+ * “Browse” gives access to all OSaaS components available on the Eyevinn OSC portal. From here you can search for new components to subscribe to. 
+ * “Tenant Management” for Tenant owners and administrators. Here you enter billing details for invoicing, find the current open bill and manage your subscription plans.
 
  
 <img width="1119" alt="Skärmavbild 2024-04-13 kl  14 42 27" src="https://github.com/Eyevinn/osaas/assets/7220788/0a025140-7db7-42b4-88bd-1d66f3a4274f">
@@ -63,16 +59,16 @@ _Fig 2: OSC component detailed view._
 # Claim Ownership
 If you find that one of the open source projects that we have made available as a service is one of the projects you own and maintain you can claim the ownership and get a share of the revenue your service(s) generates. Follow the steps below to claim ownership.
 
-1. Sign up for an [Open Source Cloud account](https://app.osaas.io/) if you don't already have one.
-2. Click on the menu item Settings on the left. Select the tab GitHub and connect your account with GitHub by clicking the button Connect to GitHub.
+ 1. Sign up for an [Open Source Cloud account](https://app.osaas.io/) if you don't already have one.
+ 2. Click on the menu item Settings on the left. Select the tab GitHub and connect your account with GitHub by clicking the button Connect to GitHub.
 
 ![Skärmavbild 2024-07-05 kl  13 33 55](https://github.com/Eyevinn/osaas/assets/7220788/aa4b0d2c-e40c-46da-b910-818af1707ff5)
 
-3. When your account is connected with GitHub you will get a list of GitHub organization that you own. Enable the organization that holds the open source project you want to claim.
+ 3. When your account is connected with GitHub you will get a list of GitHub organization that you own. Enable the organization that holds the open source project you want to claim.
 
 ![Skärmavbild 2024-07-05 kl  13 32 36](https://github.com/Eyevinn/osaas/assets/7220788/ccf90e66-d032-480c-bbc3-5a483dad5085)
 
-4. If everything checks out you will get a notification that the open source project is now claimed by you. To show what projects you own you go to the tab My services on the Tenant page.
+ 4. If everything checks out you will get a notification that the open source project is now claimed by you. To show what projects you own you go to the tab My services on the Tenant page.
 
 ![Skärmavbild 2024-07-05 kl  13 39 30](https://github.com/Eyevinn/osaas/assets/7220788/4390ad2d-8267-4a18-b26a-9b26a67b46bc)
 
