@@ -74,3 +74,52 @@ To stop the stream you can use the OSC command line tool and run the following c
 ### Step 6: Configure CDN
 
 Configure your CDN and CDN origin shield to fetch the stream from the URL that you tested with your video player.
+
+## Live Transcoding and push to WebDAV origin
+
+In this scenario the live encoder push the stream to a WebDAV compatible origin that can receive HLS for example AWS Media Package.
+
+![live_encoding_cdn_push](https://github.com/Eyevinn/osaas/assets/7220788/f1052ce9-af5c-4340-9660-eebdaec810f6)
+
+### Step 1: Setup origin
+
+In this example we will create an AWS Media Package origin. Create a channel in the AWS user interface.
+
+![Skärmavbild 2024-07-09 kl  22 08 02](https://github.com/Eyevinn/osaas/assets/7220788/cad8e4d1-f022-4152-b4c4-f2c97abb59a6)
+
+Note down the URL, username and password for one of the HLS ingest endpoints.
+
+### Step 2: Setup secrets
+
+Create a secret called `streamkeya` containing `mysecretkey`. This will be the stream key the live production software will need to be able to push the stream to the encoder.
+
+Create a secret for the HLS ingest endpoint to push to.
+
+- `mediapackageingest=https://<username>:<password>@<URL>`
+
+where <URL> is in the format xxxxx.mediapackage.xxxxxx.amazonaws.com/in/v2/146950c8d69d45c7a20f2995803d622e/146950c8d69d45c7a20f2995803d622e/channel
+
+### Step 2: Create encoder instance
+
+In the web user interface click on the button "Create encoder +" and enter the following in the instance creation dialog.
+
+![Skärmavbild 2024-07-11 kl  09 37 07](https://github.com/Eyevinn/osaas/assets/7220788/8c2be64d-7420-4669-a483-2431dfe9452e)
+
+ - Name: `guide`
+ - HlsOnly: `true`
+ - StreamKey: `{{secrets.streamkeya}}`
+ - OutputUrl: `{{secrets.mediapackageinget}}`
+
+You will create one encoder instance for each live stream you want to distribute.
+
+### Step 3: Start encoder
+
+Once the instance is up and running you can use the REST API it provides to start and stop the encoder. API documentation is available at `https://<instance-url>/api/docs` for example https://demo-guide.eyevinn-live-encoding.auto.prod.osaas.io/api/docs
+
+You can also use the OSC command line tool to start and stop the encoder.
+
+```bash
+% osc live start-multi guide
+Start streaming to rtmp://172.232.131.169:10500/live/mysecretkey and watch at https://demo-guide.eyevinn-live-encoding.auto.prod.osaas.io/origin/hls/index.m3u8
+```
+
