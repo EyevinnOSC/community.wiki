@@ -59,6 +59,7 @@ In the terminal run the following command and replace `<s3-output-bucket>` with 
 ```
 
 When the pipeline is created you should have the following running. You can verify in the web user interface.
+
 - Valkey store called packaging.
 - Encore instance called node1.
 - Encore callback listener called node1.
@@ -76,7 +77,8 @@ Start the process by running this command in your terminal.
 When the process if completed the VOD streaming package is available in the output folder `s3://<s3-output-bucket>/vod/`
 
 # Access to source file on S3 bucket
-As described above, the transcode command points out the source file that Encore will use as the input for the transcode process. This file needs to be accessible via http(s) by Encore, and in some cases there may be a challenge to provide public http(s) access to the source files. One reasonably easy way to do this is to share an S3 stored file via a pre-signed url. 
+As described above, the transcode command points out the source file that Encore will use as the input for the transcode process. This file needs to be accessible via http(s) by Encore, and in some cases there may be a challenge to provide public http(s) access to the source files. One reasonably easy way to do this is to share an S3 stored file via a pre-signed url.
+ 
 1. Select the file you wish to share
 2. Click Actions->Share with a presigned URL
 3. Enter a suitably short expiration time (make sure to allow enough access for the transcode process to complete)
