@@ -40,4 +40,6 @@ In the web user interface click on the button "Create encoder +" and enter the f
  - HlsOnly: `true`
  - StreamKey: `{{secrets.streamkeya}}`
 
+### Step 3: Start encoder
 
+Once the instance is up and running you can use the REST API it provides to start and stop the encoder. API documentation is available at `https://<instance-url>/api/docs` for example https://demo-guide.eyevinn-live-encoding.auto.prod.osaas.io/api/docs
