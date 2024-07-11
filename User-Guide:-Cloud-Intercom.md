@@ -9,7 +9,7 @@ Instructions how to use Intercom in Open Source Cloud.
 
 ## Login and open Intercom app
 
-Log on to https://app.osaas.io/ and browse for the service called Intercom. When selected, click the three dots next to your running service and click “Open application”. 
+Log on to https://app.osaas.io/ and browse for the service called Intercom. When selected, click the three dots next to your running service and click “Open application” or click on the service-card. 
 
 This step needs to be done each time because the application can’t be saved as a bookmark for safety-reasons.
 
@@ -59,6 +59,7 @@ Add or Remove a line
 
 <img width="700" alt="manage" src="https://github.com/Eyevinn/osaas/assets/109201562/7ccfe711-0a6f-47a9-81b3-c89844c43113"> <br />
 
-<img height="300" alt="add-line" src="https://github.com/Eyevinn/osaas/assets/109201562/ebbfe4c1-d843-42ba-b9b5-7fc567db06ce">
+<img width="800" alt="manage-lines" src="https://github.com/Eyevinn/osaas/assets/109201562/dd26bf61-0eb6-4d69-90f4-a266272fd7c7">
 
-<img height="300" alt="confirm-remove-line" src="https://github.com/Eyevinn/osaas/assets/109201562/1b109dbe-20c8-42ef-90c6-7efce9cc6c1c">
+
+
