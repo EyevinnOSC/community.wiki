@@ -122,4 +122,17 @@ You can also use the OSC command line tool to start and stop the encoder.
 % osc live start-multi guide
 Start streaming to rtmp://172.232.131.169:10500/live/mysecretkey and watch at https://demo-guide.eyevinn-live-encoding.auto.prod.osaas.io/origin/hls/index.m3u8
 ```
+In the above example `guide` is the name of the encoder instance.
+
+Now you can configure your live production software (for example OBS) to send the RTMP stream to, in this example,  `rtmp://172.232.131.169:10500/live/mysecretkey`.
+
+### Step 4: Setup origin endpoints
+
+Create two origin endpoints in AWS Media Package channel. One for HLS and one for MPEG-DASH
+
+![Skärmavbild 2024-07-11 kl  09 56 20](https://github.com/Eyevinn/osaas/assets/7220788/33486df4-d720-463e-b70d-f8e9fde9ce2e)
+
+Copy the playback URLs for HLS and MPEG-DASH and provide it to the video player. In the screenshot below we are using the DASH-IF reference MPEG-DASH player.
+
+![Skärmavbild 2024-07-11 kl  09 55 58](https://github.com/Eyevinn/osaas/assets/7220788/0c55575c-ac92-4df4-9bfd-385e083080fb)
 
