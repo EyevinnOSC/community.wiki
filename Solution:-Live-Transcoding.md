@@ -136,3 +136,4 @@ Copy the playback URLs for HLS and MPEG-DASH and provide it to the video player.
 
 ![Skärmavbild 2024-07-11 kl  09 55 58](https://github.com/Eyevinn/osaas/assets/7220788/0c55575c-ac92-4df4-9bfd-385e083080fb)
 
+With AWS Media Package you have the option to encrypt the stream and apply DRM protection.
