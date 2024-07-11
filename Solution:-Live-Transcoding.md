@@ -16,5 +16,28 @@ In this scenario the CDN pulls the stream from the encoder instance in Open Sour
 
 ![live_encoding_cdn_pull](https://github.com/Eyevinn/osaas/assets/7220788/ed706d5c-452a-4988-a309-275acca62d44)
 
+### Step 1: Setup secrets
+
+Go to the [web user interface](https://app.osaas.io/) and in the navigation menu on the left choose Settings. Click on the tab API and copy the Personal access token to the clipboard. Store this token in your terminal’s environment. Replace <personal-access-token> below with your token in the clipboard.
+
+```bash
+% export OSC_ACCESS_TOKEN=<personal-access-token>
+```
+
+Go back to the web user interface and navigate to the service called [Eyevinn Live Encoding](https://app.osaas.io/dashboard/service/eyevinn-live-encoding). Click on the tab Service Secrets and the button New Secret.
+
+![Skärmavbild 2024-07-11 kl  07 39 00](https://github.com/Eyevinn/osaas/assets/7220788/5e6676fd-5894-46ed-82eb-20aba009e52a)
+
+Create a secret called `streamkeya` containing `mysecretkey`. This will be the stream key the live production software will need to be able to push the stream to the encoder.
+
+### Step 2: Create encoder instance
+
+In the web user interface click on the button "Create encoder +" and enter the following in the instance creation dialog.
+
+![Skärmavbild 2024-07-11 kl  07 41 57](https://github.com/Eyevinn/osaas/assets/7220788/11886ffa-82f8-4f3b-9656-1ff794eecce5)
+
+ - Name: `guide`
+ - HlsOnly: `true`
+ - StreamKey: `{{secrets.streamkeya}}`
 
 
