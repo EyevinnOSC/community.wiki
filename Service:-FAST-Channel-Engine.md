@@ -39,6 +39,26 @@ Now press Create.
 
 ![Skärmavbild 2024-07-12 kl  14 23 23](https://github.com/user-attachments/assets/469d6b69-ada9-40c1-b744-45473c250cd6)
 
+You can also create a channel using the [OSC command line tool](https://docs.osaas.io/osaas-api-docs/docs/cli/usage.html). Run the following command to create the channel.
+
+```bash
+% osc create channel-engine guide \
+  -o type=Loop \
+  -o url=https://lab.cdn.eyevinn.technology/Channel-Engine-Promo-Mar-2023-PnA8E-jw5x.mp4/manifest.m3u8 \
+  -o opts.useDemuxedAudio=false \
+  -o opts.useVttSubtitles=false
+
+Instance created:
+{
+  id: 'demo-guide',
+  name: 'guide',
+  type: 'Loop',
+  url: 'https://lab.cdn.eyevinn.technology/Channel-Engine-Promo-Mar-2023-PnA8E-jw5x.mp4/manifest.m3u8',
+  opts: { useDemuxedAudio: false, useVttSubtitles: false },
+  playback: 'https://demo.ce.prod.osaas.io/channels/guide/master.m3u8'
+}
+```
+
 ### Step 2: Watch channel
 
 Provide the HLS capable video player with the HLS playback URL that you received and available in the instance card.
