@@ -65,7 +65,74 @@ Provide the HLS capable video player with the HLS playback URL that you received
 
 [![Skärmavbild 2024-07-12 kl  14 25 53](https://github.com/user-attachments/assets/677a8129-e2b7-4ad2-8b29-3f3707571f48)](https://hlsjs.video-dev.org/demo/?src=https%3A%2F%2Fdemo.ce.prod.osaas.io%2Fchannels%2Fguide%2Fmaster.m3u8&demoConfig=eyJlbmFibGVTdHJlYW1pbmciOnRydWUsImF1dG9SZWNvdmVyRXJyb3IiOnRydWUsInN0b3BPblN0YWxsIjpmYWxzZSwiZHVtcGZNUDQiOmZhbHNlLCJsZXZlbENhcHBpbmciOi0xLCJsaW1pdE1ldHJpY3MiOi0xfQ==)
 
+## Linear channel from looping a playlist of VODs
 
+In this example we will create a channel from looping a playlist of the following VOD files:
+
+```
+https://lab.cdn.eyevinn.technology/stswetvplus-promo-2023-5GBm231Mkz.mov/manifest.m3u8
+https://lab.cdn.eyevinn.technology/Channel-Engine-Promo-Mar-2023-PnA8E-jw5x.mp4/manifest.m3u8
+https://lab.cdn.eyevinn.technology/eyevinn-reel-feb-2023-_2Y7i4eOAi.mp4/manifest.m3u8
+```
+
+### Step 1: Create playlist
+
+The playlist is a text file with a list of VOD URLs separated with newlines. You provide the engine with a URL to this playlist so it needs to be public accessible. There are many ways but for the purpose of this guide we will be using a Gist on GitHub.
+
+1. Go to https://gist.github.com
+2. Enter a name of the playlist in Filename (e.g. playlist.txt)
+3. Enter a list of URL to a VOD (one per line)
+4. Press Create public gist (green button)
+5. Press "Raw" on your created playlist file
+6. Copy the URL to the created playlist file e.g. `https://gist.githubusercontent.com/birme/bc8854436a2b3cdbc891efdaa960b528/raw/52fcdfba0cf05ca8c13185b27e6767d6ebdd8a7f/gistfile1.txt`
+
+### Step 2: Create channel
+
+Navigate to the [FAST Channel Engine service](https://app.osaas.io/dashboard/service/channel-engine) in OSC web user interface.
+
+Click on button "Create channel +".
+
+Enter the following values in the channel creation dialog.
+
+ - Name: `guide`
+ - Type: `Playlist`
+ - URL: `https://gist.githubusercontent.com/birme/bc8854436a2b3cdbc891efdaa960b528/raw/52fcdfba0cf05ca8c13185b27e6767d6ebdd8a7f/gistfile1.txt`
+ - Demuxed audio: `false`
+ - VTT Subtitles: `false`
+
+Our VOD files does not have demuxed audio (audio separated from video segments) and no VTT subtitles.
+
+![Skärmavbild 2024-07-12 kl  14 46 47](https://github.com/user-attachments/assets/16244d6a-df2d-4ee6-8c25-58fd3c8e93b9)
+
+Now press Create.
+
+You can also create a channel using the [OSC command line tool](https://docs.osaas.io/osaas-api-docs/docs/cli/usage.html). Run the following command to create the channel.
+
+```bash
+% osc create channel-engine guide \
+  -o type=Playlist \
+  -o url=https://gist.githubusercontent.com/birme/bc8854436a2b3cdbc891efdaa960b528/raw/52fcdfba0cf05ca8c13185b27e6767d6ebdd8a7f/gistfile1.txt \
+  -o opts.useDemuxedAudio=false \
+  -o opts.useVttSubtitles=false
+
+Instance created:
+{
+  id: 'demo-guide',
+  name: 'guide',
+  type: 'Playlist',
+  url: 'https://gist.githubusercontent.com/birme/bc8854436a2b3cdbc891efdaa960b528/raw/52fcdfba0cf05ca8c13185b27e6767d6ebdd8a7f/gistfile1.txt',
+  opts: { useDemuxedAudio: false, useVttSubtitles: false },
+  playback: 'https://demo.ce.prod.osaas.io/channels/guide/master.m3u8'
+}
+```
+
+### Step 2: Watch channel
+
+Provide the HLS capable video player with the HLS playback URL that you received and available in the instance card.
+
+## Linear channel using a WebHook
+
+TODO: In this example we will be configure the engine to call a webhook that responds with a VOD URL of what to play next.
 
 
 
