@@ -30,7 +30,7 @@ If you want to share a link to the production you can join the production-lines 
 
 In the fields under “Join Production” fill in your production id and name.
 
-If it is possible change to your desired microphone and speaker. Some devices have this locked and you need to change the device using your main settings. If you feel like the microphone or speaker should appear then try and reload the browser-page. 
+If it is possible change to your desired microphone and speaker. Some devices have this locked and you need to change the device using your main settings. If your microphone or speaker doesn't appear try and reload the browser-page, especially iPhone might need to reload to find the right microphone and speaker. 
 
 Choose which production-line you want to join and press “Join”. 
 
