@@ -55,9 +55,9 @@ Enter a production ID or find your production in the list below.
 
 <img width="1349" alt="manage-prod" src="https://github.com/Eyevinn/osaas/assets/109201562/39131bda-5bcf-47e1-8ee3-33da60dddcbd">
 
-Add or Remove a line
-
 <img width="700" alt="manage" src="https://github.com/Eyevinn/osaas/assets/109201562/7ccfe711-0a6f-47a9-81b3-c89844c43113"> <br />
+
+Add or Remove a line
 
 <img width="800" alt="manage-lines" src="https://github.com/Eyevinn/osaas/assets/109201562/dd26bf61-0eb6-4d69-90f4-a266272fd7c7">
 
