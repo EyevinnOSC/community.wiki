@@ -53,5 +53,22 @@ Then we will create the WHIP gateway by clicking on the button "Create gateway" 
 
 ![Skärmavbild 2024-08-22 kl  00 33 17](https://github.com/user-attachments/assets/228b85de-9a96-4d95-b1e3-eab9a38e699f)
 
+As `WhepEndpointUrl` we enter the address to the WHEP gateway that we copied to the clipboard.
 
+## Step 3: Send media
 
+Now that we have a WHIP gateway up and running we can use a WHIP compatible client to send media to Symphony Media Bridge. An example of a web browser based WHIP client is available at https://web.whip.eyevinn.technology/ that we can use.
+
+Enter the address https://demo-guide.eyevinn-smb-whip-bridge.auto.prod.osaas.io/api/v2/whip/sfu-broadcaster as WHIP URL in the client. Replace `demo` with the name of your tenant. Enter the api-key guide that we chosen in the Authorization field.
+
+![Skärmavbild 2024-08-22 kl  00 37 06](https://github.com/user-attachments/assets/3ed4ed68-699a-4399-9a17-92f1c632e2bd)
+
+Scroll down the page and find the Resources section and you will find the id of the channel. In this case it starts with `26ef7e3...`
+
+![Skärmavbild 2024-08-22 kl  00 37 38](https://github.com/user-attachments/assets/5f0f64bc-7a09-4760-ba4f-75853ada7904)
+
+## Step 4: Playback media
+
+To playback the media we can now go to a WHEP compatible web player. In this example we will use the open source [Eyevinn Web Player](https://web.player.eyevinn.technology/?manifest=https%3A%2F%2Fdemo-guide.eyevinn-wrtc-egress.auto.prod.osaas.io%2Fwhep%2Fchannel%2F26ef7e3f-0540-41f0-bd33-b4939f956ffd) that has inbuilt support for WHEP. In the example from the screenshot we will point the player to the WHEP URL at [https://demo-guide.eyevinn-wrtc-egress.auto.prod.osaas.io/whep/channel/26ef7e3f-0540-41f0-bd33-b4939f956ffd](https://web.player.eyevinn.technology/?manifest=https%3A%2F%2Fdemo-guide.eyevinn-wrtc-egress.auto.prod.osaas.io%2Fwhep%2Fchannel%2F26ef7e3f-0540-41f0-bd33-b4939f956ffd).
+
+![Skärmavbild 2024-08-22 kl  00 39 38](https://github.com/user-attachments/assets/242a03cf-dcec-4a1b-8309-02a25a236a8e)
