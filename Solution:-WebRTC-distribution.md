@@ -59,7 +59,7 @@ As `WhepEndpointUrl` we enter the address to the WHEP gateway that we copied to 
 
 Now that we have a WHIP gateway up and running we can use a WHIP compatible client to send media to Symphony Media Bridge. An example of a web browser based WHIP client is available at https://web.whip.eyevinn.technology/ that we can use.
 
-Enter the address https://demo-guide.eyevinn-smb-whip-bridge.auto.prod.osaas.io/api/v2/whip/sfu-broadcaster as WHIP URL in the client. Replace `demo` with the name of your tenant. Enter the api-key guide that we chosen in the Authorization field.
+Enter the address https://demo-guide.eyevinn-smb-whip-bridge.auto.prod.osaas.io/api/v2/whip/sfu-broadcaster as WHIP URL in the client. Replace `demo` with the name of your tenant. Enter the api-key guide that we chosen in the Authorization field. Then press the button Camera and you will receive a WHIP resource URL if everything is correctly working.
 
 ![Skärmavbild 2024-08-22 kl  00 37 06](https://github.com/user-attachments/assets/3ed4ed68-699a-4399-9a17-92f1c632e2bd)
 
@@ -72,3 +72,5 @@ Scroll down the page and find the Resources section and you will find the id of 
 To playback the media we can now go to a WHEP compatible web player. In this example we will use the open source [Eyevinn Web Player](https://web.player.eyevinn.technology/?manifest=https%3A%2F%2Fdemo-guide.eyevinn-wrtc-egress.auto.prod.osaas.io%2Fwhep%2Fchannel%2F26ef7e3f-0540-41f0-bd33-b4939f956ffd) that has inbuilt support for WHEP. In the example from the screenshot we will point the player to the WHEP URL at [https://demo-guide.eyevinn-wrtc-egress.auto.prod.osaas.io/whep/channel/26ef7e3f-0540-41f0-bd33-b4939f956ffd](https://web.player.eyevinn.technology/?manifest=https%3A%2F%2Fdemo-guide.eyevinn-wrtc-egress.auto.prod.osaas.io%2Fwhep%2Fchannel%2F26ef7e3f-0540-41f0-bd33-b4939f956ffd).
 
 ![Skärmavbild 2024-08-22 kl  00 39 38](https://github.com/user-attachments/assets/242a03cf-dcec-4a1b-8309-02a25a236a8e)
+
+Now you have successfully distributed a WebRTC stream from a web client to a web player over a Symphony Media Bridge powered distribution network.
