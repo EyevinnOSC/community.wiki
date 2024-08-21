@@ -15,3 +15,21 @@ And in this example we will use a [Web WHIP client](https://web.whip.eyevinn.tec
 
 <img width="960" alt="Bild1" src="https://github.com/user-attachments/assets/01e70227-efe7-4ebd-8082-a18ea5d22436">
 
+## Prerequisites
+
+- If you have not already done so, sign up for an OSC account.
+- 2 remaining services on your subscription plan or individually purchased the services included in this solution.
+- Symphony Media Bridge SFU node online
+
+## Step 1: Create WHEP gateway
+
+We will start by creating the WHEP gateway and before launching an instance we will create the secrets we need. Create two service secrets in the Symphony Media Bridge WHEP gateway service in the OSC web user interface.
+
+- `smburl=https://smb-node1.example.org/`
+- `smbapikey=mysecret`
+
+Then we will create the gateway by clicking on the button "Create gateway" in the web user interface.
+
+![Skärmavbild 2024-08-22 kl  00 26 42](https://github.com/user-attachments/assets/7a62009c-2b97-4c27-95ce-6133010fa354)
+
+Then enter the following values in the create instance dialog.
