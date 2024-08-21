@@ -28,8 +28,30 @@ We will start by creating the WHEP gateway and before launching an instance we w
 - `smburl=https://smb-node1.example.org/`
 - `smbapikey=mysecret`
 
-Then we will create the gateway by clicking on the button "Create gateway" in the web user interface.
+Then we will create the WHEP gateway by clicking on the button "Create gateway" in the web user interface.
 
 ![Skärmavbild 2024-08-22 kl  00 26 42](https://github.com/user-attachments/assets/7a62009c-2b97-4c27-95ce-6133010fa354)
 
 Then enter the following values in the create instance dialog.
+
+![Skärmavbild 2024-08-22 kl  00 28 12](https://github.com/user-attachments/assets/fa70dc63-fd74-4ca8-89eb-c4aef43de749)
+
+Press the button Create and wait for the instance to be in status Running.
+
+![Skärmavbild 2024-08-22 kl  00 29 09](https://github.com/user-attachments/assets/e66bf7e7-3f83-448d-9aef-3ed4b6f57be6)
+
+Copy to clipboard the URL to the instance.
+
+## Step 2: Create WHIP gateway
+
+Next step is to create the WHIP gateway and first we need to create two service secrets in the Symphony Media Bridge WHIP gateway service in the OSC web user interface.
+
+- `smburl=https://smb-node1.example.org/`
+- `smbapikey=mysecret`
+
+Then we will create the WHIP gateway by clicking on the button "Create gateway" in the web user interface. Then enter the following values in the create instance dialog.
+
+![Skärmavbild 2024-08-22 kl  00 33 17](https://github.com/user-attachments/assets/228b85de-9a96-4d95-b1e3-eab9a38e699f)
+
+
+
