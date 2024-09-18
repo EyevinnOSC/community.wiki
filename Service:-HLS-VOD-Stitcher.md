@@ -21,7 +21,10 @@ Give the stitcher a name, in this case we name it `guide`
 To insert an ad in the beginning (pre-roll) generate a payload with the following curl command:
 
 ```
-curl -X POST -H 'Content-Type: application/json' \
-  -d '{ "uri": "https://maitv-vod.lab.eyevinn.technology/VINN.mp4/master.m3u8", "breaks": [ { "pos": 0, "duration": 15000, "url": "https://maitv-vod.lab.eyevinn.technology/ads/apotea-15s.mp4/master.m3u8" } ] }' \ 
- https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod.osaas.io/stitch/
+curl -v -X POST -H "Content-Type: application/json" -d '{
+  "uri": "https://maitv-vod.lab.eyevinn.technology/VINN.mp4/master.m3u8",
+  "breaks": [
+    { "pos": 0, "duration": 15000, "url": "https://maitv-vod.lab.eyevinn.technology/ads/apotea-15s.mp4/master.m3u8" }
+  ]
+}' https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod.osaas.io/stitch/
 ```
