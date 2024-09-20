@@ -132,7 +132,68 @@ Provide the HLS capable video player with the HLS playback URL that you received
 
 ## Linear channel using a WebHook
 
-TODO: In this example we will be configure the engine to call a webhook that responds with a VOD URL of what to play next.
+In this example we will configure the engine to call a webhook that responds with a VOD URL of what to play next. This enables a more dynamic channel where decision of what to play can be taken just in time. We will use the [Birme Lambda](https://docs.osaas.io/osaas.wiki/Service%3A-Birme-Lambda.html) service for this example webhook.
 
+### Step 1: Lambda code for the webhook
 
+We will develop a basic webhook in Javascript that picks a random VOD from a list for VODs and inserts a pre-roll house ad in the beginning.
 
+```
+const { randomUUID } = require('crypto');
+
+exports.handler = async (event) => {
+  const channelId = event.query.channelId;
+  console.log(`Requesting next VOD for channel ${channelId}`);
+
+  const vods = [
+    'https://lab.cdn.eyevinn.technology/stswetvplus-promo-2023-5GBm231Mkz.mov/manifest.m3u8',
+    'https://lab.cdn.eyevinn.technology/Channel-Engine-Promo-Mar-2023-PnA8E-jw5x.mp4/manifest.m3u8',
+    'https://lab.cdn.eyevinn.technology/eyevinn-reel-feb-2023-_2Y7i4eOAi.mp4/manifest.m3u8'
+  ];
+  return {
+    body: {
+      id: randomUUID(),
+      title: 'Example',
+      hlsUrl: vods[Math.floor(Math.random() * vods.length)],
+      prerollUrl: 'https://maitv-vod.lab.eyevinn.technology/VINN.mp4/master.m3u8',
+      prerollDurationMs: 105000
+    }
+  };
+};
+```
+
+We save this code to a file we call `index.js`
+
+### Step 2: Bundle the code
+
+We need to bundle this code in a zip file so we can upload it to a Birme Lambda instance.
+
+```
+zip bundle.zip index.js
+```
+
+### Step 3: Create Lambda and upload code
+
+We will create a Lambda instance in the [web user interface](https://app.osaas.io/dashboard/service/birme-lambda) that we call `webhook`.
+
+![Skärmavbild 2024-09-20 kl  23 19 57](https://github.com/user-attachments/assets/00defa0c-baf8-46c5-a7f3-3703e014f709)
+
+The URL to the Lambda is then `https://eyevinn-webhook.birme-lambda.auto.prod.osaas.io` (replace `eyevinn` with your tenant id).
+
+We upload the file using `curl` but other tools can be used as well.
+
+```
+curl -v -H 'Authorization: Bearer <SAT>' -F upload=@bundle.zip https://eyevinn-webhook.birme-lambda.auto.prod.osaas.io/upload
+```
+
+Replace `<SAT>` with the Service Access Token that you have acquired. Example on how to acquire a service access token is found [here](https://docs.osaas.io/osaas-api-docs/docs/index.html#example-acquire-an-sat-for-fast-engine-as-a-service).
+
+### Step 4: Create channel
+
+When we now create the channel we choose the plugin `WebHook` and the URL to the Lambda event request endpoint, which in this case is `https://eyevinn-webhook.birme-lambda.auto.prod.osaas.io/event`
+
+![Skärmavbild 2024-09-20 kl  23 24 40](https://github.com/user-attachments/assets/60a6f152-1f71-4f17-add1-21d6e07ec5d7)
+
+### Step 5: Watch
+
+Provide the HLS capable video player with the HLS playback URL that you received and available in the instance card.
