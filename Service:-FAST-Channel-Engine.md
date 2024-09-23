@@ -197,3 +197,50 @@ When we now create the channel we choose the plugin `WebHook` and the URL to the
 ### Step 5: Watch
 
 Provide the HLS capable video player with the HLS playback URL that you received and available in the instance card.
+
+## Insertion of mid-roll ad opportunities
+
+We are now going to describe how to insert ad opportunities in the stream to enable monetization with in-stream ads. The way this works is that we will insert a "house ad" in the source VOD that is played out by the engine. This house ad gives an opportunity to be replaced using a server-side ad inserter (Yospace, AWS MediaTailor, Nowtilus, to mention a few). The server-side ad inserter is connected to the ad  server who takes decision on what ads to serve for a particular user or session.
+
+![1*H0zjpw60Ya31dEElKBwoaA](https://github.com/user-attachments/assets/32f14ae6-7f5e-4668-a1ae-add29df0002e)
+
+The diagram above illustrates how a setup can look and in this case using the open source [Test Adserver](https://app.osaas.io/dashboard/service/eyevinn-test-adserver) to emulate a real ad server.
+
+To insert house ad in the source VOD we can use the [HLS VOD Stitcher](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-VOD-Stitcher.html) available in Open Source Cloud.
+
+### Step 1: Create stitcher
+
+Launch an HLS VOD Stitcher instance.
+
+<img width="664" alt="Skärmavbild 2024-09-23 kl  23 33 06" src="https://github.com/user-attachments/assets/8029bacd-f76d-421c-89c6-591385585f7c">
+
+This stitcher instance is a proxy between the original source VOD and the engine and will insert another VOD at the instructed position. We instruct the proxy the location of the source VOD, location of the VOD to insert and at what position to insert it by constructing a payload that is passed to the proxy as a query parameter.
+
+### Step 2: Generate payload for stitcher
+
+The payload is a base64 encoded JSON and can look like this.
+
+```json
+{
+  "uri": "https://maitv-vod.lab.eyevinn.technology/UNHINGED_Trailer_2020.mp4/master.m3u8",
+  "breaks": [
+    { "pos": 20000, "duration": 15000, "url": "https://maitv-vod.lab.eyevinn.technology/VINN.mp4/master.m3u8" }
+  ]
+}
+```
+
+When you base64 encode the above JSON you get:
+
+```
+ewogICJ1cmkiOiAiaHR0cHM6Ly9tYWl0di12b2QubGFiLmV5ZXZpbm4udGVjaG5vbG9neS9VTkhJTkdFRF9UcmFpbGVyXzIwMjAubXA0L21hc3Rlci5tM3U4IiwKICAiYnJlYWtzIjogWwogICAgeyAicG9zIjogMjAwMDAsICJkdXJhdGlvbiI6IDE1MDAwLCAidXJsIjogImh0dHBzOi8vbWFpdHYtdm9kLmxhYi5leWV2aW5uLnRlY2hub2xvZ3kvVklOTi5tcDQvbWFzdGVyLm0zdTgiIH0KICBdCn0=
+```
+
+### Step 3: Test the payload
+
+We can test this payload by providing it to the stitcher we created. Open up the following URL in an HLS video player:
+
+```
+https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod.osaas.io/stitch/master.m3u8?payload=ewogICJ1cmkiOiAiaHR0cHM6Ly9tYWl0di12b2QubGFiLmV5ZXZpbm4udGVjaG5vbG9neS9VTkhJTkdFRF9UcmFpbGVyXzIwMjAubXA0L21hc3Rlci5tM3U4IiwKICAiYnJlYWtzIjogWwogICAgeyAicG9zIjogMjAwMDAsICJkdXJhdGlvbiI6IDE1MDAwLCAidXJsIjogImh0dHBzOi8vbWFpdHYtdm9kLmxhYi5leWV2aW5uLnRlY2hub2xvZ3kvYWRzL2Fwb3RlYS0xNXMubXA0L21hc3Rlci5tM3U4IiB9CiAgXQp9Cg==
+```
+
+When playing this you will see that around 20 seconds in the VOD you see the house ad.
