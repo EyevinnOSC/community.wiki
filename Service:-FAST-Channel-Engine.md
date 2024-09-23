@@ -257,12 +257,41 @@ Provide this playlist when creating the channel.
 
 <img width="548" alt="Skärmavbild 2024-09-23 kl  23 50 44" src="https://github.com/user-attachments/assets/f2d3238d-7065-46b7-b90f-80b13a28700f">
 
-If using a WebHook you would provide the stitch VOD as the next VOD to play in the response.
+If using a WebHook you would provide the stitch VOD as the next VOD to play in the response. For example given this webhook:
+
+```
+const { randomUUID } = require('crypto');
+
+exports.handler = async (event) => {
+  const channelId = event.query.channelId;
+  console.log(`Requesting next VOD for channel ${channelId}`);
+
+  const vods = [
+    'https://lab.cdn.eyevinn.technology/stswetvplus-promo-2023-5GBm231Mkz.mov/manifest.m3u8',
+    'https://lab.cdn.eyevinn.technology/Channel-Engine-Promo-Mar-2023-PnA8E-jw5x.mp4/manifest.m3u8',
+    'https://lab.cdn.eyevinn.technology/eyevinn-reel-feb-2023-_2Y7i4eOAi.mp4/manifest.m3u8'
+  ];
+  const vod = vods[Math.floor(Math.random() * vods.length)];
+  const payload = {
+    "uri": vod,
+    "breaks": [
+      { "pos": 20000, "duration": 15000, "url": "https://maitv-vod.lab.eyevinn.technology/VINN.mp4/master.m3u8" }
+    ]
+  };
+  const encodedPayload = Buffer.from(JSON.stringify(payload)).toString('base64');
+  return {
+    body: {
+      id: randomUUID(),
+      title: 'Example',
+      hlsUrl: 'https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod.osaas.io/stitch/master.m3u8?payload=' + encodedPayload
+    }
+  };
+};
+```
 
 ### Step 5: Watch channel
 
 Now when playing the channel we created you will find that 20 seconds into the VOD there will be house ad inserted. When this channel is passed to an server-side ad inserter this house ad will be replaced with ad decided by the ad server. This is outside the scope of this guide.
 
 <img width="416" alt="Skärmavbild 2024-09-23 kl  23 55 57" src="https://github.com/user-attachments/assets/30b9356b-f111-4163-a0d8-8daa5b47c22d">
-
 
