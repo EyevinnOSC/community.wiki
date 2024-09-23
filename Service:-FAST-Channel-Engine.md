@@ -259,4 +259,10 @@ Provide this playlist when creating the channel.
 
 If using a WebHook you would provide the stitch VOD as the next VOD to play in the response.
 
+### Step 5: Watch channel
+
+Now when playing the channel we created you will find that 20 seconds into the VOD there will be house ad inserted. When this channel is passed to an server-side ad inserter this house ad will be replaced with ad decided by the ad server. This is outside the scope of this guide.
+
+<img width="416" alt="Skärmavbild 2024-09-23 kl  23 55 57" src="https://github.com/user-attachments/assets/30b9356b-f111-4163-a0d8-8daa5b47c22d">
+
 
