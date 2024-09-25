@@ -1,6 +1,6 @@
 # Getting started
 
-This tutorial walks you through using an Open Source Cloud solution for creating VOD files for streaming and distributed through an S3 bucket (or compatible storage solution).
+This tutorial walks you through using an Open Source Cloud solution for creating VOD files for streaming and distributed through an S3 compatible object store.
 
 This solution is based on the following open source projects made available as a service:
 
@@ -17,6 +17,7 @@ This solution is based on the following open source projects made available as a
 
 - If you have not already done so, sign up for an OSC account.
 - 4 remaining services on your subscription plan or individually purchased the services included in this solution.
+- S3 compatible object storage solution
 
 ## Step 1: Install CLI
 
@@ -48,14 +49,18 @@ Go back to the web user interface and navigate to the service called [Encore Pac
 
 Create a token called `osctoken` and here you paste the same token that you stored in your terminal. If the token is still in the clipboard you can just paste it in the Secret Value input field.
 
+### AWS S3 Object Storage
+
 For access to AWS S3 where the VOD files will be transferred you also need to store the AWS access key id and AWS secret access key as service secrets. Store the AWS Access Key Id in a service secret called `awsaccesskeyid` and the AWS Secret Access Key in a service secret called `awssecretaccesskey`.
+
+### Akamai Object Storage
 
 ## Step 3: Create VOD processing pipeline
 
-In the terminal run the following command and replace `<s3-output-bucket>` with the name of your S3 bucket where you want to transfer the result. The VOD files will be stored in the subfolder `/vod/` in this example.
+In the terminal run the following command and replace `<s3-output>` with the name of your S3 bucket where you want to transfer the result. The VOD files will be stored in the subfolder `/vod/` in this example.
 
 ```bash
-% osc pipeline create s3://<s3-output-bucket>/vod/
+% osc pipeline create s3://<s3-output>/vod/
 ```
 
 When the pipeline is created you should have the following running. You can verify in the web user interface.
@@ -74,15 +79,16 @@ Start the process by running this command in your terminal.
 % osc pipeline transcode https://testcontent.eyevinn.technology/mp4/stswe-tvplus-promo.mp4
 ```
 
-When the process if completed the VOD streaming package is available in the output folder `s3://<s3-output-bucket>/vod/`
+When the process if completed the VOD streaming package is available in the output folder `s3://<s3-output>/vod/`
 
 # Access to source file on S3 bucket
+
+## AWS S3
 As described above, the transcode command points out the source file that Encore will use as the input for the transcode process. This file needs to be accessible via http(s) by Encore, and in some cases there may be a challenge to provide public http(s) access to the source files. One reasonably easy way to do this is to share an S3 stored file via a pre-signed url.
  
 1. Select the file you wish to share
 2. Click Actions->Share with a presigned URL
 3. Enter a suitably short expiration time (make sure to allow enough access for the transcode process to complete)
-
 
 ![image](https://github.com/Eyevinn/osaas/assets/96189992/82635c1e-fee9-4813-aed3-cc4d6293f3f0)
 
@@ -91,11 +97,15 @@ Note: The presigned URL will be a very long string (including some "special" cha
 'https://.....very....long....url....'
 `
 
+## Akamai Object Storage
+
 # Transcoding files on your computer
+
+## Minio
 
 To process files that are on your local computer we will need an upload and input storage for the pipeline. For this we will be using MinIO, an open source project that offers an S3 compatible storage service and available as a service in Open Source Cloud.
 
-## Step 1: Setup secrets
+### Step 1: Setup secrets
 
 Create two service secrets in the MinIO service in the OSC web user interface.
 
@@ -104,7 +114,7 @@ Create two service secrets in the MinIO service in the OSC web user interface.
 
 The user and password here just to serve as an example.
 
-## Step 2: Create storage service
+### Step 2: Create storage service
 
 Create a storage service with this command in your terminal.
 
@@ -137,7 +147,7 @@ Now we can create a bucket that we call `input`
 Bucket created successfully `transcoding/input`.
 ```
 
-## Step 3: Upload and Transcode
+### Step 3: Upload and Transcode
 
 Now we have everything in place to be able to upload the file and start the video processing (transcode) in the pipeline.
 
@@ -169,6 +179,8 @@ Initiate the transcoding process by running the following command. Replace the `
 
 Note the quotes around the URL. The video processing will now be running in your pipeline in Open Source Cloud and you can start uploading and transcoding the next file in line.
 
+## Akamai Object Storage
+
 # Pipeline without packaging
 
 If you don't want to create streaming packages and are only interested in transcoding to an ABR bundle you can create an Encore pipeline. In this pipeline the service [Encore Transfer](https://app.osaas.io/dashboard/service/eyevinn-encore-transfer) is used instead of Encore Packager, and for the actual transfer of the files the service [Retransfer](https://app.osaas.io/dashboard/service/eyevinn-docker-retransfer) is used.
@@ -177,7 +189,7 @@ If you don't want to create streaming packages and are only interested in transc
 
 ## Step 1: Setup secrets
 
-### Retransfer
+### Retransfer to AWS S3
 
 Create two service secrets in the Retransfer service that contains the AWS S3 access credentials for the bucket where to place the transcoded files. You can do this in the OSC web user interface.
 
