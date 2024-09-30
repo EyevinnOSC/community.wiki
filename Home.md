@@ -1,11 +1,10 @@
 # What is Open Source Cloud?
 
-Open Source Cloud (OSC) by Eyevinn Technology is our cloud offering where you can easily find, activate, and run hosted open-source components from Eyevinn and other sources. The open-source components, hosted at close to cost-price, are easily managed through the portal. 
+Open Source Cloud (OSC) by Eyevinn Technology reduces the barrier to get start with open source by reducing the barrier for an open source creator to offer their software as a service. Generated revenue is shared with the open source creator.
 
-All components available on Open Source Cloud are also ready packaged as Docker containers and accessible for free installation in any cloud for self-hosting. Start quick on Open Source Cloud and move the component over to your own cloud at any time. 
+With Open Source Cloud you can reduce transcoding costs, run ad-supported television channels, build a streaming testbed for QA, run your own Minecraft server to give a few examples of what you can do with the open source components available in the platform today. All services are based on open source which means that you can at any time move the component over to your own infrastructure. You are not locked in to Open Source Cloud.
 
 Sign up and in only a few minutes you can set up a new linear test-channel (FAST), test your video client resiliency, or make a 360-validation of your DAI workflow. Leap forward on your journey to automatic regression testing or set up a complete carrier-grade cloud transcoding environment with advanced queue handling.
-
 
 # 4 Step Quick Start Guide 
 Quick start guide to set up a hosted OSC service includes the following steps:
