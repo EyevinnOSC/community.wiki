@@ -41,4 +41,44 @@ When the instance is up and running you can click on the instance card and a new
 
 And that's it. Now you have a fresh Wordpress site up and running that you can configure and publish.
 
+## Step 4: Configure CDN
+
+It is recommended to configure a CDN for accelerated delivery and possibility to use a custom domain name.
+
+### AWS Cloudfront
+
+In the Cloudfront service on the AWS console, click “Create Distribution”. Set the origin domain as `<tenantId>-guide.wordpress-wordpress.auto.prod.osaas.io`, the one you just created and where `<tenantId>` is the id of your tenant. Set the origin protocol policy to “HTTPS only”, to enforce only https between CloudFront and the origin (your instance in Open Source Cloud).
+
+For the viewer behavior, set “Redirect http to https”. Allow all HTTP methods (GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE). For the Cache settings, leave the defaults. We’ll update these later. Now tap the “Create distribution” button to create your CloudFront distribution.
+
+Create a Origin Request Policy called `WordpressStatic` with the following settings:
+- Headers: None
+- Cookies: None
+- Query strings: None
+
+Create another Origin Request Policy called `WordpressDynamic` with the following settings:
+- Headers: Include [`CloudFront-Is-Tablet-Viewer`, `CloudFront-Forwarded-Proto`, `CloudFront-Is-Mobile-Viewer`, `CloudFront-Is-Desktop-Viewer`]
+- Cookies: Include [`comment_*`, `wordpress_*`, `wp-settings-*`]
+- Query strings: All
+
+And the final Origin Request policy called `WordpressDynamicAdmin` with these settings:
+- Headers: Include [`CloudFront-Is-Tablet-Viewer`, `CloudFront-Forwarded-Proto`, `CloudFront-Is-Mobile-Viewer`, `CloudFront-Is-Desktop-Viewer`]
+- Cookies: All
+- Query strings: All
+
+Then we will create a Cache Policy we call `WordpressDynamicContent` with these settings:
+- Minimum TTL: 60
+- Default TTL: 60
+- Maximum TTL: 60
+- Headers: Include [`CloudFront-Is-Tablet-Viewer`, `CloudFront-Forwarded-Proto`, `CloudFront-Is-Mobile-Viewer`, `CloudFront-Is-Desktop-Viewer`]
+- Cookies: Include [`comment_*`, `wordpress_*`, `wp-settings-*`]
+- Query strings: All
+
+What is important is to not forward `Host` header to the origin.
+
+Then assign these policies according to the screenshot below:
+
+![Skärmavbild 2024-10-07 kl  23 46 54](https://github.com/user-attachments/assets/25efdc7e-6603-4e78-8a45-8468e5b7cc34)
+
+
 
