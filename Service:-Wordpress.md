@@ -70,7 +70,7 @@ Then we will create a Cache Policy we call `WordpressDynamicContent` with these 
 - Minimum TTL: 60
 - Default TTL: 60
 - Maximum TTL: 60
-- Headers: Include [`CloudFront-Is-Tablet-Viewer`, `CloudFront-Forwarded-Proto`, `CloudFront-Is-Mobile-Viewer`, `CloudFront-Is-Desktop-Viewer`]
+- Headers: Include [`CloudFront-Is-Tablet-Viewer`, `CloudFront-Forwarded-Proto`, `CloudFront-Is-Mobile-Viewer`, `CloudFront-Is-Desktop-Viewer`, `Authorization`, `X-WP-Nonce`, `Content-Disposition`, `Content-MD5`, `Content-Type`]
 - Cookies: Include [`comment_*`, `wordpress_*`, `wp-settings-*`]
 - Query strings: All
 
