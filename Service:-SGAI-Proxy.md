@@ -39,7 +39,8 @@ Click on the "Create proxy" button.
 3. And Origin URL from Step 1: https://eyevinnlab-sgai.eyevinn-docker-testsrc-hls-live.auto.prod.osaas.io/loop/master.m3u8
 4. Choose insertion mode: dynamic
 5. Skip the rest and create it
-<img width="448" alt="Screenshot 2024-11-12 at 14 45 33" src="https://github.com/user-attachments/assets/720ff7f2-f43c-428b-89cb-5e77fba662d0">
+
+<img width="448" alt="Screenshot 2024-11-12 at 14 50 59" src="https://github.com/user-attachments/assets/acbdcb8c-ee38-403b-93e4-06c4d9e72a25">
 
 Then the proxied stream will be available at https://${USER_NAME}-${PROXY_NAME}.eyevinn-sgai-ad-proxy.auto.prod.osaas.io/loop/master.m3u8
 
