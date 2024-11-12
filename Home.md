@@ -4,7 +4,7 @@ Eyevinn Open Source Cloud (OSC) reduces the barrier to get start with open sourc
 
 With Eyevinn Open Source Cloud you can reduce transcoding costs, run ad-supported television channels, build a streaming testbed for QA, run your own Minecraft server to give a few examples of what you can do with the open source components available in the platform today. All services are based on open source which means that you can at any time move the component over to your own infrastructure. You are not locked in to Eyevinn Open Source Cloud.
 
-Our goal is to _not be evil_ and to provide the creators with an additional income stream for their projects. Read [Our Pledge to the community](Our-Pledge).
+Our goal is to _not be evil_ and to provide the creators with an additional income stream for their projects. Read [Our Pledge to the community](https://docs.osaas.io/osaas.wiki/Our-Pledge.html).
 
 Sign up and in only a few minutes you can set up a new linear test-channel (FAST), test your video client resiliency, or make a 360-validation of your DAI workflow. Leap forward on your journey to automatic regression testing or set up a complete carrier-grade cloud transcoding environment with advanced queue handling.
 
