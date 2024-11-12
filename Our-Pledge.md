@@ -10,4 +10,4 @@ Our pledge to the community is to:
  - §4. Always provide our customers with the option to self-host the very same code and never lock in to our platform or the underlying infrastructure.
  - §5. Remove the project from our platform if strongly requested by the creator.
 
-To claim ownership and receive a revenue share follow the instructions in the [documentation for creators](Creator).
+To claim ownership and receive a revenue share follow the instructions in the [documentation for creators](https://docs.osaas.io/osaas.wiki/Creator.html).
