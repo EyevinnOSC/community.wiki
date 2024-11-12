@@ -2,7 +2,8 @@
 The [SGAI-Proxy](https://github.com/Eyevinn/sgai-ad-proxy) is a simple HTTP proxy server that inserts ads into a video stream. It is designed to be used together with a video player (e.g., AVPlayer) that supports Server Guided Ad Insertion (SGAI). The proxy server intercepts the video stream from the origin server and inserts ads into the media playlist as interstitials at specified time points.
 
 ## Prerequisites
-If you have not already done so, sign up for an OSC account.
+
+- If you have not already done so, sign up for an OSC account.
 
 ## Step 1: Generate a source stream with [Test Source HLS Live](https://app.osaas.io/dashboard/service/eyevinn-docker-testsrc-hls-live)
 
@@ -10,7 +11,7 @@ Click on the button "Create testsource" in the web user interface. And name the 
 
 <img width="634" alt="Screenshot 2024-11-12 at 14 33 36" src="https://github.com/user-attachments/assets/9d7a15c6-2ccb-4e17-a6ba-02253406571a">
 
-Then the stream will be available at https://${USER_NAME}-${SOURCE_NAME}.eyevinn-docker-testsrc-hls-live.auto.prod.osaas.io/loop/master.m3u8
+Then the stream will be available at https://${TENANT_ID}-${SOURCE_NAME}.eyevinn-docker-testsrc-hls-live.auto.prod.osaas.io/loop/master.m3u8
 
 For example, https://eyevinnlab-sgai.eyevinn-docker-testsrc-hls-live.auto.prod.osaas.io/loop/master.m3u8
 
@@ -21,7 +22,7 @@ Click on the "Create test-adserver" button and name it (e.g., sgai).
 
 <img width="634" alt="Screenshot 2024-11-12 at 14 38 16" src="https://github.com/user-attachments/assets/f5b16b4c-dc33-4d63-990c-53cae54de9da">
 
-Then the VAST endpoint will be https://${USER_NAME}-${AD_SERVER_NAME}.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/vast
+Then the VAST endpoint will be https://${TENANT_ID}-${AD_SERVER_NAME}.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/vast
 
 For example, https://eyevinnlab-sgai.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/vast
 
@@ -42,7 +43,7 @@ Click on the "Create proxy" button.
 
 <img width="448" alt="Screenshot 2024-11-12 at 14 50 59" src="https://github.com/user-attachments/assets/acbdcb8c-ee38-403b-93e4-06c4d9e72a25">
 
-Then the proxied stream will be available at https://${USER_NAME}-${PROXY_NAME}.eyevinn-sgai-ad-proxy.auto.prod.osaas.io/loop/master.m3u8
+Then the proxied stream will be available at https://${TENANT_ID}-${PROXY_NAME}.eyevinn-sgai-ad-proxy.auto.prod.osaas.io/loop/master.m3u8
 
 For example, https://eyevinnlab-demo.eyevinn-sgai-ad-proxy.auto.prod.osaas.io/loop/master.m3u8
 
@@ -51,4 +52,4 @@ For example, https://eyevinnlab-demo.eyevinn-sgai-ad-proxy.auto.prod.osaas.io/lo
 ## Step 6: Insert ad breaks with the `curl` command
 via `/command` endpoint
 
-For example, `curl https://eyevinnlab-tv4demo.eyevinn-sgai-ad-proxy.auto.prod.osaas.io/command?in=0&dur=10&pod=2`
+For example, `curl https://eyevinnlab-demo.eyevinn-sgai-ad-proxy.auto.prod.osaas.io/command?in=0&dur=10&pod=2`
