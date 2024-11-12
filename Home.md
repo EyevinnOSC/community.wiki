@@ -50,7 +50,7 @@ Once in the detailed view, there is more information about the OSC service such 
 ![Skärmavbild 2024-11-12 kl  17 50 22](https://github.com/user-attachments/assets/12a0576e-8202-4996-a381-53349fff19b6)
 
 
-_Fig 2: OSC component detailed view._
+_Fig 2: OSC service detailed view._
 
 # Join the Conversation
 
