@@ -50,7 +50,7 @@ Download the Bluesky social app on your appstore. When registering a new account
 
 ## Advanced: Custom domain and CDN
 
-To use a custom domain name for your service you need to be able to administer a DNS domain and CDN. We will not go through this in detail in this blog post. What you need to setup is the following:
+To use a custom domain name for your service you need to be able to administer a DNS domain and CDN. What you need to setup is the following:
 
 1. Decide and register a root domain name, e.g. my.org
 2. Decide what domain name you will use for the PDS, e.g. pds.my.org
@@ -59,7 +59,48 @@ To use a custom domain name for your service you need to be able to administer a
 5. Setup a CDN property / distribution where origin is the URL to the PDS created above, e.g. demo-blog.bluesky-social-pds.auto.prod.osaas.io and use the SSL cert created in 3. It is important that the CDN uses the origin host in the request to the origin. Consult your CDN provider for how to configure this.
 6. Create DNS records *.pds.my.org and pds.my.org to point to the CDN distribution created in 5.
 
+### AWS Cloudfront CDN
+
+Follow these steps to have a custom domain for you PDS using AWS Cloudfront CDN.
+
+Sign up for an account at AWS and login. Create a hosted zone for your DNS in the Route 53 DNS service.
+
+![Skärmavbild 2024-11-16 kl  15 29 09](https://github.com/user-attachments/assets/ddd35d0c-fcf7-4f6c-a232-89980a5ee4d0)
+
+Go to the Certificate Manager in us-east-1 region. Request one public certificate for your domains `*.your.domain` and `your.domain`.
+
+![Skärmavbild 2024-11-16 kl  15 34 03](https://github.com/user-attachments/assets/1249e5bc-32c0-42a0-8be2-c1bcba2a138e)
+
+Go to CloudFront CDN service and create a distribution. Choose the certificate you just created and add CNAMEs for both `*.your.domain` and `your.domain`.
+
+![Skärmavbild 2024-11-16 kl  15 36 22](https://github.com/user-attachments/assets/3c3eff8d-4d25-4c41-8a4c-ef44644a61e4)
+
+Configure custom origin that points to the instance in Eyevinn Open Source Cloud that you created.
+
+![Skärmavbild 2024-11-16 kl  15 37 16](https://github.com/user-attachments/assets/64775bb7-eb03-43a2-acf0-e03aa554a95f)
+
+Create a cache policy that includes the following headers:
+- Authorization
+- x-forwarded-host
+- Access-Control-Request-Method
+- Access-Control-Request-Headers
+
+and all query strings.
+
+Create an origin request policy that includes all cookies and query strings and the following headers.
+
+- Sec-WebSocket-Key
+- Sec-WebSocket-Version
+- Sec-WebSocket-Protocol
+- Sec-WebSocket-Accept
+- Sec-WebSocket-Extensions
+
+Assign these policies as the default behavior.
+
+Now go to the Route 53 DNS service and create two CNAME records `*.your.domain` and `your.domain` that points to the CDN distribution that you created.
+
 ## Conclusion
 
 Creating your own Bluesky Personal Data Server based on open source is achievable with only a few click of a button and a quick way to get your own self-hosted account to join the conversation in this open social media network.
+
 
