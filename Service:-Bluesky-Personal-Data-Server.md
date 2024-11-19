@@ -99,6 +99,13 @@ Assign these policies as the default behavior.
 
 Now go to the Route 53 DNS service and create two CNAME records `*.your.domain` and `your.domain` that points to the CDN distribution that you created.
 
+## Advanced: Configure SMTP
+
+To enable email verification and two-factor authentication you can enter SMTP URL for a relay-service and sender email address when creating the instance.
+
+<img width="506" alt="Skärmavbild 2024-11-19 kl  15 44 28" src="https://github.com/user-attachments/assets/faffb847-f5ea-4685-a846-7cdb2906ef7f">
+
+
 ## Conclusion
 
 Creating your own Bluesky Personal Data Server based on open source is achievable with only a few click of a button and a quick way to get your own self-hosted account to join the conversation in this open social media network.
