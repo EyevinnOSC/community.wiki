@@ -9,9 +9,7 @@ This solution is based on the following open source projects made available as a
 - [Encore Callback Listener](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener)
 - [Encore Packager](https://app.osaas.io/dashboard/service/eyevinn-encore-packager)
 
-
 ![image](https://github.com/Eyevinn/osaas/assets/96189992/3d0bbc3b-4ce5-4684-9449-72f78dd7d047)
-
 
 ## Prerequisites
 
@@ -19,67 +17,59 @@ This solution is based on the following open source projects made available as a
 - 4 remaining services on your subscription plan or individually purchased the services included in this solution.
 - S3 compatible object storage solution
 
-## Step 1: Install CLI
+## Step 1: Create Valkey queue
+Valkey provides a Redis compatible key / value store and we will create a queue for the packaging jobs. Navigate to the [Valkey service](https://app.osaas.io/dashboard/service/valkey-io-valkey) in Open Source Cloud and press “Create valkey”. Give the instance a name and press Create.
 
-You will be using the CLI to create the service instances for this solution.
+![Skarmavbild-2024-10-31-kl -18 47 05-768x426](https://github.com/user-attachments/assets/a5f0eac0-0853-4fef-b8dd-9fb99ec81532)
 
-1. If not already installed on your machine, download and install [NodeJS](https://nodejs.org/en/download/package-manager)
-2. Install OSC CLI using NodeJS package manager
-```bash
-% npm install -g @osaas/cli
-```
-3. Verify that it is installed
-```bash
-% osc --version
-0.12.0
-```
+Note down the IP and port to the Valkey instance card and this is what will be the Redis URL that we will refer to later in this blog. In this example it would be `redis://172.232.131.169:10511`.
 
-## Step 2: Setup secrets
-Go to the [web user interface](https://app.osaas.io/) and in the navigation menu on the left choose Settings. 
-Click on the tab API and copy the Personal access token to the clipboard. Store this token in your terminal’s environment. 
-Replace `<personal-access-token>` below with your token in the clipboard.
+![Skarmavbild-2024-10-31-kl -18 48 18-768x503](https://github.com/user-attachments/assets/6ebd4ee8-db8b-4024-8ef1-06e3c36645df)
 
-```bash
-% export OSC_ACCESS_TOKEN=<personal-access-token>
-```
+## Step 2: Launch an Encore Callback Listener
 
-Go back to the web user interface and navigate to the service called [Encore Packager](https://app.osaas.io/dashboard/service/eyevinn-encore-packager). Click on the tab Service Secrets and the button New Secret.
- 
-<img width="470" alt="Skärmavbild 2024-07-03 kl  14 50 20" src="https://github.com/Eyevinn/osaas/assets/7220788/2bc37381-e758-448f-81b2-f5c04f5a8c27">
+We will now create a separate service that can be used to monitor a transcoding job in SVT Encore so we know when the file is ready to be packaged. Navigate to the [Encore Callback Listener](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener) in the web user interface. Click on button “Create callback” and enter the name of the instance, Redis URL (above), URL to the SVT Encore instance that we created last time and the name of the queue. We will call this queue for “package” now.
 
-Create a token called `osctoken` and here you paste the same token that you stored in your terminal. If the token is still in the clipboard you can just paste it in the Secret Value input field.
+![Skarmavbild-2024-10-31-kl -18 51 50-768x425](https://github.com/user-attachments/assets/d29e36cf-6f32-4fff-8dda-5187c4baa5a4)
 
-### AWS S3 Object Storage
+**Important the URL to the SVT Encore instance is without the trailing slash.**
 
-For access to AWS S3 where the VOD files will be transferred you also need to store the AWS access key id and AWS secret access key as service secrets. Store the AWS Access Key Id in a service secret called `awsaccesskeyid` and the AWS Secret Access Key in a service secret called `awssecretaccesskey`.
+## Step 3: Create Encore Packager service
 
-### Akamai Object Storage
+We can now move on with creating the [Encore Packager service](https://app.osaas.io/dashboard/service/eyevinn-encore-packager). Enter the name of the instance, Redis URL, name of queue in Redis (Valkey), output S3 URL, OSC token and the credentials for the output S3 bucket. In this example we will have the following values:
 
-## Step 3: Create VOD processing pipeline
+<img width="470" alt="Skärmavbild 2024-11-20 kl  13 43 39" src="https://github.com/user-attachments/assets/3e215c50-bce6-4d6f-a15d-a838a133de52">
 
-In the terminal run the following command and replace `<s3-output>` with the name of your S3 bucket where you want to transfer the result. The VOD files will be stored in the subfolder `/vod/` in this example.
+Then press Create and wait for the instance to be ready.
 
-```bash
-% osc pipeline create s3://<s3-output>/vod/
-```
-
-When the pipeline is created you should have the following running. You can verify in the web user interface.
-
-- Valkey store called packaging.
-- Encore instance called node1.
-- Encore callback listener called node1.
-- Encore packager called packager.
-
-## Step 4: Create a VOD file for streaming
+## Step 4: Submit a job
 
 We will use an example video available at https://testcontent.eyevinn.technology/mp4/stswe-tvplus-promo.mp4
 Start the process by running this command in your terminal.
 
-```bash
-% osc pipeline transcode https://testcontent.eyevinn.technology/mp4/stswe-tvplus-promo.mp4
+Navigate back to the SVT Encore service and press the menu item to open API docs again. Click on the POST /encoreJobs bar and button “Try it out” and enter the following JSON. The progressCallbackUri must point to our Encore Callback Listener for VOD packaging that we created.
+
+```json
+{
+  "externalId": "tutorial1",
+  "profile": "program",
+  "outputFolder": "/usercontent/",
+  "baseName": "tutorial1",
+  "progressCallbackUri": "https://eyevinnlab-vod.eyevinn-encore-callback-listener.auto.prod.osaas.io/encoreCallback",
+  "inputs": [
+    {
+      "uri": "https://testcontent.eyevinn.technology/mp4/stswe-tvplus-promo.mp4",
+      "seekTo": 0,
+      "copyTs": true,
+      "type": "AudioVideo"
+    }
+  ]
+}
 ```
 
-When the process if completed the VOD streaming package is available in the output folder `s3://<s3-output>/vod/`
+And then press button Execute. Now a job is submitted and if you want to see the progress you can go to the Encore Callback Listener service and open the instance logs to check that it is receiving the callbacks.
+
+When the transcoding process is completed it will place a job on the packaging queue that will be picked up by the Encore Packager service. When the packaging job is completed you will in this example find a VOD package ready for streaming on the bucket specified for the Encore Packager instance.
 
 # Access to source file on S3 bucket
 
@@ -98,6 +88,8 @@ Note: The presigned URL will be a very long string (including some "special" cha
 `
 
 ## Akamai Object Storage
+
+To be added how to create a signed URL to an object on Akamai Object Storage.
 
 # Transcoding files on your computer
 
@@ -170,14 +162,6 @@ upload: ./stswe-tvplus-promo.mp4 to s3://input/stswe-tvplus-promo.mp4
   --expires-in 86400
 <signed URL>
 ```
-
-Initiate the transcoding process by running the following command. Replace the `<signed URL>` with the URL returned by the presign command above.
-
-```bash
-% osc pipeline transcode '<signed URL>'
-```
-
-Note the quotes around the URL. The video processing will now be running in your pipeline in Open Source Cloud and you can start uploading and transcoding the next file in line.
 
 ## Akamai Object Storage
 
