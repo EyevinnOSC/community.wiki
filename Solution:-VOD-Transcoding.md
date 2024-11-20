@@ -11,7 +11,7 @@ This solution is based on the following open source projects made available as a
 
 ![image](https://github.com/Eyevinn/osaas/assets/96189992/3d0bbc3b-4ce5-4684-9449-72f78dd7d047)
 
-## Prerequisites
+### Prerequisites
 
 - If you have not already done so, sign up for an OSC account.
 - 4 remaining services on your subscription plan or individually purchased the services included in this solution.
