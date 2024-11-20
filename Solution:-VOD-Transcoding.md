@@ -31,6 +31,8 @@ You can leave the Profiles URL empty for now and then press Create.
 
 Now you have an instance of SVT Encore running with one single queue and ready to receive transcoding jobs for processing. You can try this out by clicking on the menu item Open API docs to access the online REST API documentation and submit a job.
 
+The URL to the instance is `https://demo-blog.encore.prod.osaas.io`, and save this for later.
+
 ![Skarmavbild-2024-10-21-kl -17 21 17-1024x382](https://github.com/user-attachments/assets/bd509052-1b5e-4a90-bb8f-d8f0d2e921c2)
 
 ### Step 2: Create Valkey queue
@@ -38,17 +40,22 @@ Valkey provides a Redis compatible key / value store and we will create a queue 
 
 ![Skarmavbild-2024-10-31-kl -18 47 05-768x426](https://github.com/user-attachments/assets/a5f0eac0-0853-4fef-b8dd-9fb99ec81532)
 
-Note down the IP and port to the Valkey instance card and this is what will be the Redis URL that we will refer to later in this blog. In this example it would be `redis://172.232.131.169:10511`.
+Note down the IP and port to the Valkey instance card and this is what will be the Redis URL that we will refer to later in this blog. In this example it would be `redis://172.232.131.169:10511`. Save this for later.
 
 ![Skarmavbild-2024-10-31-kl -18 48 18-768x503](https://github.com/user-attachments/assets/6ebd4ee8-db8b-4024-8ef1-06e3c36645df)
 
 ### Step 3: Launch an Encore Callback Listener
 
-We will now create a separate service that can be used to monitor a transcoding job in SVT Encore so we know when the file is ready to be packaged. Navigate to the [Encore Callback Listener](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener) in the web user interface. Click on button “Create callback” and enter the name of the instance, Redis URL (above), URL to the SVT Encore instance that we created last time and the name of the queue. We will call this queue for “package” now.
+We will now create a separate service that can be used to monitor a transcoding job in SVT Encore so we know when the file is ready to be packaged. Navigate to the [Encore Callback Listener](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener) in the web user interface. Click on button “Create callback” and enter the name of the instance, Redis URL (above), URL to the SVT Encore instance that we created last time and the name of the queue. We will call this queue for “package” now. In this example:
+
+ - Redis URL: `redis://172.232.131.169:10511`
+ - SVT Encore URL. `https://demo-blog.encore.prod.osaas.io`
 
 ![Skarmavbild-2024-10-31-kl -18 51 50-768x425](https://github.com/user-attachments/assets/d29e36cf-6f32-4fff-8dda-5187c4baa5a4)
 
 **Important the URL to the SVT Encore instance is without the trailing slash.**
+
+The URL to the callback listener in this case is `https://eyevinn-vod.eyevinn-encore-callback-listener.auto.prod.osaas.io/encoreCallback`. Save that for later.
 
 ### Step 4: Create Encore Packager service
 
@@ -71,7 +78,7 @@ Navigate back to the SVT Encore service and press the menu item to open API docs
   "profile": "program",
   "outputFolder": "/usercontent/",
   "baseName": "tutorial1",
-  "progressCallbackUri": "https://eyevinnlab-vod.eyevinn-encore-callback-listener.auto.prod.osaas.io/encoreCallback",
+  "progressCallbackUri": "https://eyevinn-vod.eyevinn-encore-callback-listener.auto.prod.osaas.io/encoreCallback",
   "inputs": [
     {
       "uri": "https://testcontent.eyevinn.technology/mp4/stswe-tvplus-promo.mp4",
