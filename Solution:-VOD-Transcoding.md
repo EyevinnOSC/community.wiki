@@ -271,7 +271,7 @@ And then press button Execute. Now a job is submitted and if you want to see the
 
 When the transcoding process is completed it will place a job on the transfer queue that will be picked up by the Encore Transfer service. And when all the transfer jobs are completed you will in this example find a set of files in your output bucket where you have set of different variants with different resolutions and bitrates.
 
-## Further reading:
+## Further reading
 
 - [How to get started with Terraform for cloud automation with Eyevinn Open Source Cloud](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Terraform.html)
 - [Blog: Create VOD package from a video file on an S3 bucket with Open Source Cloud](https://medium.com/@eyevinntechnology/create-vod-package-from-a-video-file-on-an-s3-bucket-with-open-source-cloud-9b5149af9d01)
