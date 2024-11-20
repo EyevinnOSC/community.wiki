@@ -17,7 +17,9 @@ This solution is based on the following open source projects made available as a
 - 4 remaining services on your subscription plan or individually purchased the services included in this solution.
 - S3 compatible object storage solution
 
-## Step 1: Create Encore Queue
+## VOD Transcoding and Packaging
+
+### Step 1: Create Encore Queue
 
 Go to the web user interface and navigate to the service called [SVT Encore](https://app.osaas.io/dashboard/service/encore). Click on the button “Create queue” and give the queue a name.
 
@@ -31,7 +33,7 @@ Now you have an instance of SVT Encore running with one single queue and ready t
 
 ![Skarmavbild-2024-10-21-kl -17 21 17-1024x382](https://github.com/user-attachments/assets/bd509052-1b5e-4a90-bb8f-d8f0d2e921c2)
 
-## Step 2: Create Valkey queue
+### Step 2: Create Valkey queue
 Valkey provides a Redis compatible key / value store and we will create a queue for the packaging jobs. Navigate to the [Valkey service](https://app.osaas.io/dashboard/service/valkey-io-valkey) in Open Source Cloud and press “Create valkey”. Give the instance a name and press Create.
 
 ![Skarmavbild-2024-10-31-kl -18 47 05-768x426](https://github.com/user-attachments/assets/a5f0eac0-0853-4fef-b8dd-9fb99ec81532)
@@ -40,7 +42,7 @@ Note down the IP and port to the Valkey instance card and this is what will be t
 
 ![Skarmavbild-2024-10-31-kl -18 48 18-768x503](https://github.com/user-attachments/assets/6ebd4ee8-db8b-4024-8ef1-06e3c36645df)
 
-## Step 3: Launch an Encore Callback Listener
+### Step 3: Launch an Encore Callback Listener
 
 We will now create a separate service that can be used to monitor a transcoding job in SVT Encore so we know when the file is ready to be packaged. Navigate to the [Encore Callback Listener](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener) in the web user interface. Click on button “Create callback” and enter the name of the instance, Redis URL (above), URL to the SVT Encore instance that we created last time and the name of the queue. We will call this queue for “package” now.
 
@@ -48,7 +50,7 @@ We will now create a separate service that can be used to monitor a transcoding 
 
 **Important the URL to the SVT Encore instance is without the trailing slash.**
 
-## Step 4: Create Encore Packager service
+### Step 4: Create Encore Packager service
 
 We can now move on with creating the [Encore Packager service](https://app.osaas.io/dashboard/service/eyevinn-encore-packager). Enter the name of the instance, Redis URL, name of queue in Redis (Valkey), output S3 URL, OSC token and the credentials for the output S3 bucket. In this example we will have the following values:
 
@@ -56,7 +58,7 @@ We can now move on with creating the [Encore Packager service](https://app.osaas
 
 Then press Create and wait for the instance to be ready.
 
-## Step 5: Submit a job
+### Step 5: Submit a job
 
 We will use an example video available at https://testcontent.eyevinn.technology/mp4/stswe-tvplus-promo.mp4
 Start the process by running this command in your terminal.
@@ -85,9 +87,9 @@ And then press button Execute. Now a job is submitted and if you want to see the
 
 When the transcoding process is completed it will place a job on the packaging queue that will be picked up by the Encore Packager service. When the packaging job is completed you will in this example find a VOD package ready for streaming on the bucket specified for the Encore Packager instance.
 
-# Access to source file on S3 bucket
+## Access to source file on S3 bucket
 
-## AWS S3
+### AWS S3
 As described above, the transcode command points out the source file that Encore will use as the input for the transcode process. This file needs to be accessible via http(s) by Encore, and in some cases there may be a challenge to provide public http(s) access to the source files. One reasonably easy way to do this is to share an S3 stored file via a pre-signed url.
  
 1. Select the file you wish to share
@@ -101,17 +103,17 @@ Note: The presigned URL will be a very long string (including some "special" cha
 'https://.....very....long....url....'
 `
 
-## Akamai Object Storage
+### Akamai Object Storage
 
 To be added how to create a signed URL to an object on Akamai Object Storage.
 
-# Transcoding files on your computer
+## Transcoding files on your computer
 
-## Minio
+### Minio
 
 To process files that are on your local computer we will need an upload and input storage for the pipeline. For this we will be using MinIO, an open source project that offers an S3 compatible storage service and available as a service in Open Source Cloud.
 
-### Step 1: Setup secrets
+#### Step 1: Setup secrets
 
 Create two service secrets in the MinIO service in the OSC web user interface.
 
@@ -120,7 +122,7 @@ Create two service secrets in the MinIO service in the OSC web user interface.
 
 The user and password here just to serve as an example.
 
-### Step 2: Create storage service
+#### Step 2: Create storage service
 
 Create a storage service with this command in your terminal.
 
@@ -153,7 +155,7 @@ Now we can create a bucket that we call `input`
 Bucket created successfully `transcoding/input`.
 ```
 
-### Step 3: Upload and Transcode
+#### Step 3: Upload and Transcode
 
 Now we have everything in place to be able to upload the file and start the video processing (transcode) in the pipeline.
 
@@ -177,13 +179,13 @@ upload: ./stswe-tvplus-promo.mp4 to s3://input/stswe-tvplus-promo.mp4
 <signed URL>
 ```
 
-# Pipeline without packaging
+## Pipeline without packaging
 
 If you don't want to create streaming packages and are only interested in transcoding to an ABR bundle you can create an Encore pipeline. In this pipeline the service [Encore Transfer](https://app.osaas.io/dashboard/service/eyevinn-encore-transfer) is used instead of Encore Packager, and for the actual transfer of the files the service [Retransfer](https://app.osaas.io/dashboard/service/eyevinn-docker-retransfer) is used.
 
 ![encore_transfer](https://github.com/Eyevinn/osaas/assets/7220788/fe1479aa-b8e8-4f39-8321-e3689b1c1f09)
 
-## Prerequisites
+### Prerequisites
 
 This solution is based on the following open source projects made available as a service:
 
@@ -195,11 +197,11 @@ This solution is based on the following open source projects made available as a
 
 After completed this tutorial you will be able to transcode a video file on an S3 compatible storage and the output is placed on another S3 compatible storage when the processing is completed.
 
-## Step 1: Create Encore Queue
+### Step 1: Create Encore Queue
 
 Create an Encore Queue as described before.
 
-## Step 2: Create Valkey queue
+### Step 2: Create Valkey queue
 
 Valkey provides a Redis compatible key / value store and this i what we will use to manage the queue for transferring files out from Encore and to out output bucket.
 
@@ -211,7 +213,7 @@ Note down the IP and port to the Valkey instance card and this is what will be t
 
 <img width="418" alt="Skarmavbild-2024-10-21-kl -17 29 31" src="https://github.com/user-attachments/assets/68ed4ecb-1b81-490b-837a-3002987af841">
 
-## Step 3: Launch Encore Callback Listener
+### Step 3: Launch Encore Callback Listener
 
 Now we need something that monitors a transcoding job in SVT Encore so we know when the file is ready to be transferred. For that you navigate to the [Encore Callback Listener in the web user interface](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener). Click on button “Create callback” and enter the name of the instance, Redis URL (above), URL to the SVT Encore instance and the name of the transfer queue. We call it “transfer” in this example.
 
@@ -219,7 +221,7 @@ Now we need something that monitors a transcoding job in SVT Encore so we know w
 
 Press Create and you are done with this step for now.
 
-## Step 4: Setup secrets
+### Step 4: Setup secrets
 
 Now we have the Callback Listener service running that will monitor transcoding job and place completed jobs in the transfer queue. Now we need a service that picks up a job from the transfer queue and actually transfers the file out from SVT Encore and to our destination bucket.
 
@@ -233,7 +235,7 @@ Now navigate to the [Encore Transfer service in the web user interface](https://
 
 ![Skarmavbild-2024-10-21-kl -17 46 23-1024x611](https://github.com/user-attachments/assets/3065d622-540f-446d-8400-aebdfc1b4fa4)
 
-## Step 5: Create Encore Transfer service
+### Step 5: Create Encore Transfer service
 
 When the service is created and saved we can now move on with creating the Encore Transfer service. Enter the name of the instance, Redis URL, name of queue in Redis (Valkey), output URL, OSC token and the name of the access key secrets in the Retransfer service. In this example we will have the following values:
 
@@ -269,7 +271,7 @@ And then press button Execute. Now a job is submitted and if you want to see the
 
 When the transcoding process is completed it will place a job on the transfer queue that will be picked up by the Encore Transfer service. And when all the transfer jobs are completed you will in this example find a set of files in your output bucket where you have set of different variants with different resolutions and bitrates.
 
-# Further reading:
+## Further reading:
 
 - [How to get started with Terraform for cloud automation with Eyevinn Open Source Cloud](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Terraform.html)
 - [Blog: Create VOD package from a video file on an S3 bucket with Open Source Cloud](https://medium.com/@eyevinntechnology/create-vod-package-from-a-video-file-on-an-s3-bucket-with-open-source-cloud-9b5149af9d01)
