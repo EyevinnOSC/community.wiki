@@ -1,4 +1,6 @@
-# About SVT Encore
+# Getting started
+
+## About SVT Encore
 SVT Encore is a scalable video transcoding tool, built on Open Source giants like FFmpeg and Redisson.
 
 Encore was created to scale, and abstract the transcoding power of FFmpeg, and to offer a simple solution for Transcoding - Transcoding-as-a-Service.
@@ -7,7 +9,7 @@ Encore is aimed at the advanced technical user that needs a scalable video trans
 
 The version of SVT Encore run in Eyevinn OSC is compiled from sources available at https://github.com/Eyevinn/encore. This version may contain features that have not yet been incorporated in the upstream repository at https://github.com/svt/encore.
 
-# Getting started
+## VOD Transcoding and Packaging
 
 This tutorial walks you through using an Open Source Cloud solution for creating VOD files for streaming and distributed through an S3 compatible object store.
 
@@ -19,8 +21,6 @@ This solution is based on the following open source projects made available as a
 - [Encore Packager](https://app.osaas.io/dashboard/service/eyevinn-encore-packager)
 
 ![image](https://github.com/Eyevinn/osaas/assets/96189992/3d0bbc3b-4ce5-4684-9449-72f78dd7d047)
-
-## VOD Transcoding and Packaging
 
 ### Prerequisites
 
