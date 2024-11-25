@@ -24,6 +24,7 @@ This tutorial describes how you with the open source FAST Channel Engine and the
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](www.osaas.io).
 - This requires the use of two services which means you need to be on at least the Startup plan.
+- If using the sample webhook as a service you can purchase it separately or upgrade the plan to Business where more services are included.
 
 ### Step 1: Create a HLS VOD Stitcher
 
