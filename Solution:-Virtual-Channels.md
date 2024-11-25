@@ -69,7 +69,7 @@ This webhook will basically generate a channel with one VOD on a loop. You can t
 {"id":"bc15d513-b258-42bd-9514-25b839ce3702","title":"Example","hlsUrl":"https://lab.cdn.eyevinn.technology/osc/VINN-10/339bd6f7-5db1-4faf-9b95-eb5c90f017f5/index.m3u8"}
 ```
 
-Now we will extend this webhook with another endpoint
+Now we will extend this webhook with another endpoint. This endpoint will return a VOD that uses the HLS VOD Stitcher to insert an ad in the beginning of the program and 20 seconds into the program.
 
 ```javascript
 ...
