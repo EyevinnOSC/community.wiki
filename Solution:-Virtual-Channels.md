@@ -11,3 +11,58 @@ A live transcoder converts a video signal into downloadable media chunks and a p
 Video on-demand (VOD) also consists of a playlist of downloadable media chunks with the difference that these are created once and not in real time.
 
 A virtual channels engine also produces a playlist that it continuously updates with new media chunks but the difference is that does not produce any new media chunks and reuses the media chunks from the VOD. The video player interprets this as a live playlist and handles it as a live stream. This is an efficient approach for providing a linear TV channels that mainly consists of pre-produced and non-live content, and as no real-time transcoding needs to take place you can scale this out and provide a great number of channels with a very low CPU consumption.
+
+The FAST Channel Engine in Eyevinn Open Source Cloud is an open source virtual channels engine.
+
+## Virtual channels with ads inserted between and inside a program
+
+This tutorial describes how you with the open source FAST Channel Engine and the HLS VOD Stitcher, made available as a service in Eyevinn Open Source Cloud, can produce virtual channels with ads inserted between and inside a program.
+
+### Prerequisites
+
+- If you have not already done so, sign up for an [Eyevinn OSC account](www.osaas.io).
+- This requires the use of two services which means you need to be on at least the Startup plan.
+
+### Step 1: Create a HLS VOD Stitcher
+
+Navigate to the [HLS VOD Stitcher service](https://app.osaas.io/dashboard/service/eyevinn-lambda-stitch) in the web console. Click on the button "Create stitcher".
+
+![Skärmavbild 2024-11-25 kl  23 11 49](https://github.com/user-attachments/assets/21c52987-4b37-46df-ad7e-951b92e75a65)
+
+Give the stitcher a name, in this case we name it `guide`.
+
+<img width="458" alt="image" src="https://github.com/user-attachments/assets/0ce115eb-bd7b-4ad3-8820-df8563e92785">
+
+Note down the URL to this instance, in our case it is `https://eyevinnlab-guide.eyevinn-lambda-stitch.auto.prod.osaas.io`.
+
+### Step 2: Provide a webhook
+
+The webhook is an endpoint that the engine will send an HTTP request to whenever it is time to switch to next program. This is where you build the logic on what the engine should play next. It provides the `channelId` as a query parameter which can be used as a basis for decision. Below is an example of a webhook in NodeJS that we will use as a base.
+
+```javascript
+const fastify = require('fastify');
+const { randomUUID } = require('node:crypto');
+
+const app = fastify();
+app.get('/loop/nextVod', (request, reply) => {
+  const channelId = request.query.channelId;
+  console.log(`Requesting next VOD for channel ${channelId}`);
+
+  const vodResponse = {
+    id: randomUUID(),
+    title: 'Example',
+    hlsUrl: 'https://lab.cdn.eyevinn.technology/osc/VINN-10/339bd6f7-5db1-4faf-9b95-eb5c90f017f5/index.m3u8'
+  };
+  reply.send(vodResponse);
+});
+
+app.listen({ port: 3000, host: '0.0.0.0' }, (err, address) => {
+  if (err) console.error(err);
+  console.log(`Server listening at ${address}`);
+});
+```
+
+This webhook will basically generate a channel with one VOD on a loop.
+
+
+
