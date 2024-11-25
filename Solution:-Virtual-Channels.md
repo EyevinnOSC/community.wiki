@@ -18,6 +18,8 @@ The FAST Channel Engine in Eyevinn Open Source Cloud is an open source virtual c
 
 This tutorial describes how you with the open source FAST Channel Engine and the HLS VOD Stitcher, made available as a service in Eyevinn Open Source Cloud, can produce virtual channels with ads inserted between and inside a program.
 
+![docs_vc_with_ads](https://github.com/user-attachments/assets/cc46f3a8-4763-487a-84e5-fbc70b262cc6)
+
 ### Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](www.osaas.io).
