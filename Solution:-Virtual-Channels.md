@@ -121,4 +121,10 @@ app.get('/ads/nextVod', async (request, reply) => {
 ...
 ```
 
+Full source code for above is available on [GitHub](https://github.com/Eyevinn/ce-sample-webhook)
+
+### Step 3: Launch sample webhook
+
+This sample webhook is also available as a service in Eyevinn Open Source Cloud and what we will use to complete this tutorial.
+
 
