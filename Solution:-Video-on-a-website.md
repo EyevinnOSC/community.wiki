@@ -45,7 +45,7 @@ mc alias set ALIAS HOSTNAME ACCESS_KEY SECRET_KEY
 - ACCESS_KEY: the user name you gave the instance (Service Secret)
 - SECRET_KEY: the password you gave the instance (Service Secret)
 
-If we succeeded to create our alias we can get some info on our server:
+To check if we succeeded to create our alias we can get some info on our server:
 ```bash
 mc admin info ALIAS
 ````
@@ -53,15 +53,21 @@ mc admin info ALIAS
 You should get something like this:
 
 <img width="837" alt="image" src="https://github.com/user-attachments/assets/d9dde1dd-2025-4aa3-805f-5140348417ef">
-
+<br />
+<br />
 Now we need to setup two buckets, one where we store our video files and one where we store our transcoded videos.
-Go ahead and create your buckets with the following command:
+You can name your buckets as you wish, we are going to create one that we call "videos" and one called "transcode".
+
+<br />
+<br />
+
+Go ahead and create your buckets with the following command(You need to run it once for each bucket you want to create):
 
 ```bash
 mc mb ALIAS/BUCKET_NAME
 ```
 
-You can name your buckets as you wish, we are going to create one that we call "videos" and one called "transcode". We can now watch our buckets(make sure you type the alias you gave your server and do not type "alias"):
+We can now watch our buckets(make sure you type the alias you gave your server and do not type "alias"):
 
 ```bash
 mc ls ALIAS
@@ -73,37 +79,111 @@ Now we have two buckets on our minio server, "videos" and "transcode". Later we 
 mc anonymous set download ALIAS/BUCKET_NAME
 ``` 
 
-Now we are soon ready to start transcoding our video file but first we need to upload the file to our video bucket. To do this we have prepared a script that does this for us. You can find the script and how to use it here: [https://github.com/EyevinnOSC/minio-share-script](https://github.com/EyevinnOSC/minio-share-script).
+## Step 3: Upload your video file to minio
+
+Now we are soon ready to start transcoding our video file but first we need to upload the file to our video bucket. To do this we have prepared a script that does this for us. Follow the instructions found in the repository README, you find everything here: [https://github.com/EyevinnOSC/minio-share-script](https://github.com/EyevinnOSC/minio-share-script) (save the share URL the script returns, we will use it later).
+
+**NOTE!:**
+There are other options to upload your video
 
 ### Filestash Option
-You have the option to use Filestash either as a service on OSC or in the browser. We won't go through how to set it up in this tutorial but if you visit [https://www.filestash.app/s3-browser.html](https://www.filestash.app/s3-browser.html) you can quickly get a visual of your storage:
+You have the option to use Filestash either as a service on OSC or in the browser. We won't go through how to set it up with OSC in this tutorial but if you visit [https://www.filestash.app/s3-browser.html](https://www.filestash.app/s3-browser.html) you can quickly get a visualisation of your storage and handle upload in the GUI:
 
 <img width="837" alt="image" src="https://github.com/user-attachments/assets/652f72f8-5a06-45b3-9af2-7898db64c1b2">
 
-## Step 3: Setup transcoding pipeline and create job
+### CLI Option
+Since we installed the minio CLI we can use it directly in our terminal to upload the video to our bucket. We use the `cp` option to copy our video and upload it. We need to specify the path to our video and the target i.e our bucket. Here is a example:
 
-Now, when we have setup our storage bucket and have our video file in the cloud, it's time to start transcoding and make the file ready to be streamed. 
+```bash
+mc cp ~/data/myVideo.mp4 ALIAS/MY_BUCKET/
+```
 
-To do this we will turn to the [VOD Transcoding](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html#) solution docs. **Before you head over to the VOD Transcoding docs** we are going to clarify some things in those docs:
+**NOTE!:** 
+Specify [--recursive](https://min.io/docs/minio/linux/reference/minio-mc/mc-cp.html#mc.cp.-recursive) to recursively copy the contents of that directory or bucket. If you omit the --recursive argument, [cp](https://min.io/docs/minio/linux/reference/minio-mc/mc-cp.html#command-mc.cp) only copies objects in the top level of the specified directory or bucket (If you only have one video file that you like to upload this does not matter, but if you have a folder with several videos please consider checking the minio docs).
+
+### Presigned URL 
+(If you used the share-minio-script to upload your video this step is not required since you already got the url in return from the script)
+
+To be able to transcode our video we need to reach it in some way. We can do this by creating a presigned URL that we later will use when we create the transcode job. 
+
+To create the presigned url we need to use the CLI, in your terminal use the following command:
+
+```bash
+mc share download --recursive ALIAS/MY_BUCKET/MY_VIDEO.mp4
+```
+
+This will return a presigned URL, save this for the transcoding job. 
+
+## Step 4: Setup transcoding pipeline and create job
+
+Now, when we have setup our storage bucket and have our video file in the cloud, it's time to start transcoding and make the file ready to be streamed. For a more in depth tutorial and explanation of what each service does see the [VOD Transcoding](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html#) solution docs.
+
+We are now going to use 4 services to setup our transcoding pipeline, SVT Encore > Valkey > Encore Callback Listener > Encore Packager
 
 ### Setting up SVT Encore:
 The SVT Encore service has multiple options that could be added, we only need to give it a name in our case and you can skip the other options (they are optional regardless).
 
-### Encore Packager service:
-- Make sure the OutputFolder is the one you created for your transcoded files, if you follow the syntax in this tutorial it should be `transcode`.
+<img width="458" alt="image" src="https://github.com/user-attachments/assets/2efbce8b-d8cc-43be-95a9-f6c2f4cc66df"> 
+
+Copy and save the URL, you find it as usual on the instance card:
+
+<img width="406" alt="image" src="https://github.com/user-attachments/assets/88683c2f-9e3a-402b-8001-498979f728f8">
+
+### Creating a Valkey queue
+Navigate to the Valkey service and create your Valkey queue, you only need to provide a name for your queue, and this can be any name you like. The Valkey will provide you with a TCP that we refer to as our Redis URL.
+
+<img width="406" alt="image" src="https://github.com/user-attachments/assets/35fed08e-8be6-4c52-a27c-7d8e92efb03d">
+
+
+The URL will in our case be `redis://172.232.131.169:10513`, save our URL for later.
+
+### Setup Encore Callback Listener
+
+Now we need a callback listener! This service will use the Encore URL that we saved and our redis URL. We will also give a name to our queue, I'm going to call it `package`. 
+
+**IMPORTANT** The URL to the SVT Encore instance is without the trailing slash when setting up the Callback Listener!
+In this case it will be: `https://eyevinnlab-webvideosolution.encore.prod.osaas.io` - So don't forget to remove the trailing slash when pasting the URL!
+
+It should look like this(enter your specific Encore url and redis url):
+
+<img width="456" alt="image" src="https://github.com/user-attachments/assets/ea4c1df8-8f46-4de8-acc6-d649f6eefb1b">
+
+
+### Creating Encore Packager instance:
+- Make sure the OutputFolder is the one you created for your transcoded files, if you follow the syntax in this tutorial it should be `s3://transcode/`.
 - It says AwsAccessKeyId and AwsSecretAccessKey, ignore the naming, this is the username and password you gave your minio server.
 - AwsRegion can be skipped in our case.
 - S3EndpointUrl, this is the url that you copy from the minio instance card.
+- The Personal Access Token can be found in the GUI under settings > API.
 
-### Copying JSON for creating Job
-- Don't change the outputFolder, this is the Encore output folder and not the folder where we upload the transcoded files.
-- You can use the example JSON code provided but make sure that you provide the correct `progressCallbackUri`. Make sure that you have the endpoint specified at the end, witch is `/encoreCallback`.
-- The input array objects property `uri`, here you provide the url that was returned when running the minio share script. 
+It's recommended that you at least create a secret for your PAT (Personal access token), I'm creating one for PAT, minio username and password. 
+
+With the syntax used to setup buckets etc it should look like this:
+
+<img width="458" alt="image" src="https://github.com/user-attachments/assets/d0c7d4fd-f0b9-4a7d-a503-2e2234470423">
 
 
-Now we can move on and setup the pipeline and start transcoding our video.
+### Creating transcode Job
+Now we are ready to start transcoding!! 
 
-## Step 4: Access our transcoded files
+Go back to the SVT Encore service and find your instance. In the upper right corner of the card you find the menu (three vertical dots). Click on it and in the menu click on `Open API docs`.
+
+<img width="860" alt="image" src="https://github.com/user-attachments/assets/0a65f244-4df4-44d9-9951-ea6adeaddc43">
+
+This opens up the swagger for your instance, here we can trigger our transcoding job.
+
+You will se several endpoints with different CURL operations (GET, POST etc). We want to create a job so we will use the POST/encoreJobs endpoint. Go ahead and click on that row to open it up. To activate it, click on `try it out`. Now we can edit the JSON data that we send to the endpoint, our job.
+
+For this use case the JSON should look like this:
+
+<img width="1008" alt="image" src="https://github.com/user-attachments/assets/b179a27f-b4f2-4c88-bfe0-9a009e5f7a48">
+
+The input URI is the URL to our video on our bucket, it's the presigned URL pointing to the video that we created earlier.
+
+Click on `Execute` to start the job/transcoding. This will take a moment and you can follow the process if you navigate to the Callback Listener service and click on the logs-button (bottom right corner) on the instance card. When the transcoding is done we can move on to the next step.
+
+
+## Step 5: Access our transcoded files
 
 Now we should have our transcoded files in our bucket `transcode`. The path should look something like this:
 
@@ -117,7 +197,7 @@ Earlier we updated the permissions in our transcoded folder, that means we now c
 URL_TO_YOUR_MINIO_SERVER/transcode/FOLDER_WITH_SAME_NAME_AS_ORIGINAL_FILE/FOLDER_NAMED_AFTER_JOB_ID/index.m3u8
 ```
 
-## Step 5: Streaming video and usage suggestion 
+## Step 6: Streaming video and usage suggestion 
 
 Let's try stream our video, we will use the Eyevinn web player for this. 
 <a href="https://web.player.eyevinn.technology" target="_blank" rel="noopener noreferrer">Go to player</a> 
