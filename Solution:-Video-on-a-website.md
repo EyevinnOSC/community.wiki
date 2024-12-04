@@ -37,29 +37,30 @@ When installed the first thing we want to do is to copy the URL to our minio ser
 <img width="403" alt="image" src="https://github.com/user-attachments/assets/4a55044b-e9ae-4e83-92b9-d9b43a2e9531">
 
 Next, open a terminal of your choice and create a alias for your server:
+
 ```bash
 mc alias set ALIAS HOSTNAME ACCESS_KEY SECRET_KEY
 ```
+
 - ALIAS: The name that your server will get
 - HOSTNAME: the url that we copied from our instance card on OSC
 - ACCESS_KEY: the user name you gave the instance (Service Secret)
 - SECRET_KEY: the password you gave the instance (Service Secret)
 
 To check if we succeeded to create our alias we can get some info on our server:
+
 ```bash
 mc admin info ALIAS
-````
+```
 
 You should get something like this:
 
 <img width="837" alt="image" src="https://github.com/user-attachments/assets/d9dde1dd-2025-4aa3-805f-5140348417ef">
-<br />
-<br />
+
+
 Now we need to setup two buckets, one where we store our video files and one where we store our transcoded videos.
 You can name your buckets as you wish, we are going to create one that we call "videos" and one called "transcode".
 
-<br />
-<br />
 
 Go ahead and create your buckets with the following command(You need to run it once for each bucket you want to create):
 
