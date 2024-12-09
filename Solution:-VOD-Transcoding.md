@@ -287,6 +287,15 @@ And then press button Execute. Now a job is submitted and if you want to see the
 
 When the transcoding process is completed it will place a job on the transfer queue that will be picked up by the Encore Transfer service. And when all the transfer jobs are completed you will in this example find a set of files in your output bucket where you have set of different variants with different resolutions and bitrates.
 
+## Using the CLI
+
+You can also use the OSC Command Line Interface to create a VOD file for streaming from using a pipeline named `demo`. Given that you have node and `npx` installed you can then run below command.
+
+```
+% export OSC_ACCESS_TOKEN=<personal-access-token>
+% npx @osaas/cli vod create demo https://testcontent.eyevinn.technology/mp4/VINN.mp4
+```
+
 ## Further reading
 
 - [How to get started with Terraform for cloud automation with Eyevinn Open Source Cloud](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Terraform.html)
