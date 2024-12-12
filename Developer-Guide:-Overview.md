@@ -132,4 +132,4 @@ async function readConfigVariable(service: EyevinnAppConfigSvc, key: string) {
 }
 ```
 
-This example show you how you can integrate open web services easily in your applications and services.
+This example shows you how you can integrate open web services easily in your applications and services. More examples are available in [this GitHub repository](https://github.com/EyevinnOSC/client-ts-examples).
