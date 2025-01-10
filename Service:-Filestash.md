@@ -29,7 +29,7 @@ In Eyevinn Open Source Cloud web console navigate to the service called [Filesta
 
 <img width="456" alt="Skärmavbild 2025-01-10 kl  11 00 38" src="https://github.com/user-attachments/assets/c02317db-cde3-4369-afa8-76d2dd389083" />
 
-Give the service a name for example “blog” in this case. Click on the instance card once it is in state running. A new page will open in a new tab or browser window. Then enter an administrator password for this Filestash storage manager instance.
+Give the service a name for example “guide” in this case. Click on the instance card once it is in state running. A new page will open in a new tab or browser window. Then enter an administrator password for this Filestash storage manager instance.
 
 ![Skarmavbild-2024-11-11-kl -13 20 53-1024x560](https://github.com/user-attachments/assets/a3a766db-4d14-43d0-8ff2-cbd73df7ec5d)
 
