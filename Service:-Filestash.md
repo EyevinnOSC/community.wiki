@@ -27,7 +27,7 @@ Obtain the access keys and endpoint URLs from the cloud storage provider:
 
 In Eyevinn Open Source Cloud web console navigate to the service called [Filestash](https://app.osaas.io/dashboard/service/mickael-kerjean-filestash) and press “Create filestash”.
 
-![Skarmavbild-2024-11-11-kl -13 19 39-1024x852](https://github.com/user-attachments/assets/d84a3004-a87f-4b95-bcee-30ae332cdc0f)
+<img width="456" alt="Skärmavbild 2025-01-10 kl  11 00 38" src="https://github.com/user-attachments/assets/c02317db-cde3-4369-afa8-76d2dd389083" />
 
 Give the service a name for example “blog” in this case. Click on the instance card once it is in state running. A new page will open in a new tab or browser window. Then enter an administrator password for this Filestash storage manager instance.
 
