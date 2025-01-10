@@ -36,7 +36,7 @@ We will now create a storage bucket in the storage service we created in step 1.
 Create an alias for the storage service you created where `<tenant>` is the id of your tenant. Provide the admin username and password that you used when created the server instance.
 
 ```
-% mc alias set guide https://<tenant>-guide.minio-minio.auto.prod.osaas.io guide guidepassword123
+% mc alias set guide https://<tenant>-guide.minio-minio.auto.prod.osaas.io root abC12345678
 Added `guide` successfully.
 ```
 
@@ -51,8 +51,8 @@ Now we can create a bucket that we call `tutorial`
 To upload an image we have on local disk to the bucket we will the AWS command line tool as the storage service provides an S3 compatible interface.
 
 ```
-% export AWS_ACCESS_KEY_ID=guide
-% export AWS_SECRET_ACCESS_KEY=guidepassword123
+% export AWS_ACCESS_KEY_ID=root
+% export AWS_SECRET_ACCESS_KEY=abC12345678
 % aws --endpoint-url https://<tenant>-guide.minio-minio.auto.prod.osaas.io \
   s3 cp images.jpeg s3://tutorial/
 upload: ./images.jpeg to s3://tutorial/images.jpeg
