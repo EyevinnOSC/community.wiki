@@ -7,49 +7,33 @@ The open source project [MinIO](https://app.osaas.io/dashboard/service/minio-min
 - If you have not already done so, sign up for an OSC account.
 - AWS CLI or S3 compatible client
 
-## Step 1: Install CLI
+## Step 1: Create a MinIO server instance
 
-You will be using the CLI to create the service instances for this solution.
+Click on the button "Create objstorage" and a dialog will be shown.
 
-1. If not already installed on your machine, download and install [NodeJS](https://nodejs.org/en/download/package-manager)
-2. Install OSC CLI using NodeJS package manager
-```bash
-% npm install -g @osaas/cli
-```
-3. Verify that it is installed
-```bash
-% osc --version
-0.11.2
-```
+<img width="452" alt="Skärmavbild 2025-01-10 kl  09 39 24" src="https://github.com/user-attachments/assets/25a4f820-36a3-4d5e-b2d4-01c8040317fa" />
 
-## Step 2: Setup secrets
+- Name: The name of the server instance
+- RootUser: The admin user name
+- RootPassword: The admin password
 
-Create two service secrets in the MinIO service in the OSC web user interface.
+Wait for the server instance to be created. Once created a new card will be shown that contains the URL to the server.
 
-- `user=guide`
-- `password=guidepassword123`
+<img width="406" alt="Skärmavbild 2025-01-10 kl  09 42 17" src="https://github.com/user-attachments/assets/d5a5a4a5-e0e9-45d5-a52e-6aa80784d2d3" />
 
-The user and password to just serve as an example.
+For example https://demo-guide.minio-minio.auto.prod.osaas.io
 
-## Step 3: Create storage service
+This URL is the S3 endpoint that you will use. Now you are ready to create a storage bucket on this server.
 
-Create a storage service with this command in your terminal. We will refer to the service secrets created in step 2.
+## Step 2: Create a bucket
 
-```
-% osc create minio-minio guide \
-  -o RootUser="{{secrets.user}}" \
-  -o RootPassword="{{secrets.password}}"
-```
-
-## Step 4: Create a bucket
-
-We will now create a storage bucket in the storage service we created in step 3. First we will download and install the MinIO client using Homebrew.
+We will now create a storage bucket in the storage service we created in step 1. First we will download and install the MinIO client using Homebrew.
 
 ```
 % brew install minio/stable/mc
 ```
 
-Create an alias for the storage service you created where `<tenant>` is the id of your tenant.
+Create an alias for the storage service you created where `<tenant>` is the id of your tenant. Provide the admin username and password that you used when created the server instance.
 
 ```
 % mc alias set guide https://<tenant>-guide.minio-minio.auto.prod.osaas.io guide guidepassword123
@@ -62,7 +46,7 @@ Now we can create a bucket that we call `tutorial`
 % mc mb guide/tutorial
 ```
 
-## Step 5: Access bucket using AWS S3 client
+## Step 3: Access bucket using AWS S3 client
 
 To upload an image we have on local disk to the bucket we will the AWS command line tool as the storage service provides an S3 compatible interface.
 
