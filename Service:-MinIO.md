@@ -76,7 +76,6 @@ To access an object in a bucket you can use the AWS CLI command `presign` to gen
 
 See the AWS CLI documentation on how to set the expiration time for the link.
 
-
-## Additional resources
+# Additional documentation
 
 - [Guide to setup a Web user interface for your storage](https://docs.osaas.io/osaas.wiki/Service%3A-Filestash.html)
