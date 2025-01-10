@@ -11,7 +11,7 @@ The open source project [MinIO](https://app.osaas.io/dashboard/service/minio-min
 
 Click on the button "Create objstorage" and a dialog will be shown.
 
-<img width="452" alt="Skärmavbild 2025-01-10 kl  09 39 24" src="https://github.com/user-attachments/assets/25a4f820-36a3-4d5e-b2d4-01c8040317fa" />
+<img width="455" alt="Skärmavbild 2025-01-10 kl  10 57 28" src="https://github.com/user-attachments/assets/e12222c8-f868-40f1-9de1-34b98934845c" />
 
 - Name: The name of the server instance
 - RootUser: The admin user name
