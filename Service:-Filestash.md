@@ -45,7 +45,7 @@ For simplicity we will be using the ADMIN authentication middleware. This means 
 
 ### MinIO instance
 
-<img width="452" alt="Skärmavbild 2025-01-10 kl  09 39 24" src="https://github.com/user-attachments/assets/652ddd65-1a38-4dae-927d-a10f769a4f53" />
+<img width="455" alt="Skärmavbild 2025-01-10 kl  10 57 28" src="https://github.com/user-attachments/assets/536e70c0-d491-4357-a8e1-851da50c9a57" />
 
 <img width="406" alt="Skärmavbild 2025-01-10 kl  09 42 17" src="https://github.com/user-attachments/assets/1b9a6fa6-0044-4e33-bac5-16882fb58170" />
 
