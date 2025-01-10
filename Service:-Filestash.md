@@ -61,5 +61,7 @@ Now go back to the start page by clicking on the instance card and login with th
 
 Now you can upload a file by using drag-and-drop.
 
-![Skarmavbild-2024-11-11-kl -13 45 24-1024x703](https://github.com/user-attachments/assets/5068feb3-6b8b-48e6-b5c4-f7a30043cd55)
+<img width="926" alt="Skärmavbild 2025-01-10 kl  11 02 43" src="https://github.com/user-attachments/assets/a5c1dc71-8ab3-494e-b6fa-bc31d6d44f41" />
+
+<img width="979" alt="Skärmavbild 2025-01-10 kl  11 03 34" src="https://github.com/user-attachments/assets/4fce1ec7-8514-497f-b465-b7fa94852c4c" />
 
