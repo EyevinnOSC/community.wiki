@@ -5,12 +5,13 @@ There are several options on how to store files in the cloud today and in this b
 ## Prerequisites
 
 - If you have not already done so, sign up for an OSC account.
-- An account at a storage cloud provider (Akamai, AWS, etc)
+- A MinIO server instance in Eyevinn Open Source Cloud or an account at a storage cloud provider (Akamai, AWS, etc)
 
 ## Step 1: Create storage bucket
 
 Create a storage bucket at your storage provider by following their instructions on how to create a bucket.
 
+- MinIO in Eyevinn OSC: https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html
 - Akamai: https://techdocs.akamai.com/cloud-computing/docs/create-and-manage-buckets
 - AWS: https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html
 
@@ -18,10 +19,11 @@ Create a storage bucket at your storage provider by following their instructions
 
 Obtain the access keys and endpoint URLs from the cloud storage provider:
 
+- MinIO in Eyevinn OSC: https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html
 - Akamai: https://techdocs.akamai.com/cloud-computing/docs/manage-access-keys
 - AWS: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-iam.html
 
-## Step 3: Setup Cloud Storage Manager
+## Step 3: Create a Filestash instance
 
 In Eyevinn Open Source Cloud web console navigate to the service called [Filestash](https://app.osaas.io/dashboard/service/mickael-kerjean-filestash) and press “Create filestash”.
 
@@ -41,11 +43,15 @@ For simplicity we will be using the ADMIN authentication middleware. This means 
 
 ![Skarmavbild-2024-11-11-kl -13 28 25-1024x401](https://github.com/user-attachments/assets/cb4fb7f5-031c-4e89-93f1-45b4aba36425)
 
-Enter the access key id and secret key.
+### MinIO instance
 
-![Skarmavbild-2024-11-11-kl -13 41 19-1024x564](https://github.com/user-attachments/assets/54da0070-78e3-41ec-baff-6aa3fdb21e27)
+<img width="452" alt="Skärmavbild 2025-01-10 kl  09 39 24" src="https://github.com/user-attachments/assets/652ddd65-1a38-4dae-927d-a10f769a4f53" />
 
-The endpoint in this case is https://se-sto-1.linodeobjects.com as the bucket is located in region se-sto-1 on Akamai.
+<img width="406" alt="Skärmavbild 2025-01-10 kl  09 42 17" src="https://github.com/user-attachments/assets/1b9a6fa6-0044-4e33-bac5-16882fb58170" />
+
+Enter the access key id and secret key. This is the `RootUser` and `RootPassword`. The endpoint is the URL to the MinIO server instance that you created.
+
+<img width="1057" alt="Skärmavbild 2025-01-10 kl  10 52 08" src="https://github.com/user-attachments/assets/ce9a610f-3e51-47c3-a11a-74d7e21f4832" />
 
 ## Step 4: Upload a file
 
