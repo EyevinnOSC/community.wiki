@@ -12,7 +12,7 @@ There are several options on how to store files in the cloud today and in this b
 Create a storage bucket at your storage provider by following their instructions on how to create a bucket.
 
 - [MinIO in Eyevinn Open Source Cloud](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
-- [Akamai)(https://techdocs.akamai.com/cloud-computing/docs/create-and-manage-buckets)
+- [Akamai](https://techdocs.akamai.com/cloud-computing/docs/create-and-manage-buckets)
 - [AWS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html)
 
 ## Step 2: Obtain access keys
