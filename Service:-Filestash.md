@@ -65,3 +65,6 @@ Now you can upload a file by using drag-and-drop.
 
 <img width="979" alt="Skärmavbild 2025-01-10 kl  11 03 34" src="https://github.com/user-attachments/assets/4fce1ec7-8514-497f-b465-b7fa94852c4c" />
 
+# Additional Documentation
+
+- [Guide to setup a MinIO server instance](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
