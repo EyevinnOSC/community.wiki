@@ -91,7 +91,7 @@ Now you can access the images.jpeg you uploaded directly in your browser https:/
 When using the MinIO storage for public distribution over the Internet you want to use a Content Distribution Network (CDN) for the delivery. When you setup your distribution property at your CDN provider you will use the following:
 
 - Origin: Your MinIO instance hostname, e.g. `demo-guide.minio-minio.auto.prod.osaas.io`
-- Protocol: HTTP
+- Protocol: HTTPS
 - Port: 443
 - Origin Host Header: demo-guide.minio-minio.auto.prod.osaas.io
 
