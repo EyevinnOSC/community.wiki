@@ -76,6 +76,16 @@ To access an object in a bucket you can use the AWS CLI command `presign` to gen
 
 See the AWS CLI documentation on how to set the expiration time for the link.
 
+## Public access to bucket
+
+To enable public (anonymous) read-only access to the contents of a bucket we can enable that using the `mc` command line tool.
+
+```
+% mc anonymous set download guide/tutorial
+```
+
+Now you can access the images.jpeg you uploaded directly in your browser https://demo-guide.minio-minio.auto.prod.osaas.io/tutorial/images.jpeg
+
 # Additional documentation
 
 - [Guide to setup a Web user interface for your storage](https://docs.osaas.io/osaas.wiki/Service%3A-Filestash.html)
