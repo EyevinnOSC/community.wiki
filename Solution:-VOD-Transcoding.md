@@ -11,7 +11,7 @@ The version of SVT Encore run in Eyevinn OSC is compiled from sources available 
 
 ## VOD Transcoding and Packaging
 
-This tutorial walks you through using an Open Source Cloud solution for creating VOD files for streaming and distributed through an S3 compatible object store.
+This tutorial walks you through using an Open Source Cloud solution for creating VOD files for streaming and distributed through a MinIO storage service in Eyevinn Open Source Cloud.
 
 This solution is based on the following open source projects made available as a service:
 
@@ -19,6 +19,7 @@ This solution is based on the following open source projects made available as a
 - [Valkey](https://app.osaas.io/dashboard/service/valkey-io-valkey)
 - [Encore Callback Listener](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener)
 - [Encore Packager](https://app.osaas.io/dashboard/service/eyevinn-encore-packager)
+- [MinIO](https://app.osaas.io/dashboard/service/minio-minio)
 
 ![image](https://github.com/Eyevinn/osaas/assets/96189992/3d0bbc3b-4ce5-4684-9449-72f78dd7d047)
 
@@ -26,7 +27,11 @@ This solution is based on the following open source projects made available as a
 
 - If you have not already done so, sign up for an OSC account.
 - 4 remaining services on your subscription plan or individually purchased the services included in this solution.
-- S3 compatible object storage solution
+- MinIO storage service in OSC or S3 compatible object storage solution
+
+### Step 0: Setup storage
+
+Setup your storage where the Video On-Demand files will be placed. To setup a storage bucket in Eyevinn Open Source Cloud follow the steps in the [MinIO getting started guide](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html). Enable public read-access to the storage bucket.
 
 ### Step 1: Create Encore Queue
 
@@ -72,6 +77,8 @@ We can now move on with creating the [Encore Packager service](https://app.osaas
 
 <img width="470" alt="Skärmavbild 2024-11-20 kl  13 43 39" src="https://github.com/user-attachments/assets/3e215c50-bce6-4d6f-a15d-a838a133de52">
 
+When using MinIO in Eyevinn Open Source Cloud you don't need to specify an AWS Region and the S3 Endpoint Url is the URL to your MinIO service instance. The AwsAccessKeyId is the RootUser and AwsSecretAccessKey is the RootPassword that you specified when creating the service instance.
+ 
 Then press Create and wait for the instance to be ready.
 
 ### Step 5: Submit a job
