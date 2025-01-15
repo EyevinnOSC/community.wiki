@@ -86,6 +86,19 @@ To enable public (anonymous) read-only access to the contents of a bucket we can
 
 Now you can access the images.jpeg you uploaded directly in your browser https://demo-guide.minio-minio.auto.prod.osaas.io/tutorial/images.jpeg
 
+## Web acceleration with a CDN
+
+When using the MinIO storage for public distribution over the Internet you want to use a Content Distribution Network (CDN) for the delivery. When you setup your distribution property at your CDN provider you will use the following:
+
+- Origin: Your MinIO instance hostname, e.g. `demo-guide.minio-minio.auto.prod.osaas.io`
+- Protocol: HTTP
+- Port: 443
+- Origin Host Header: demo-guide.minio-minio.auto.prod.osaas.io
+
+Important here is that the `Host` header in the HTTPS request to the origin is the hostname of the MinIO storage instance and not the hostname in the viewer request.
+
+Consult your CDN provider documentation on how to configure this.
+
 # Additional documentation
 
 - [Guide to setup a Web user interface for your storage](https://docs.osaas.io/osaas.wiki/Service%3A-Filestash.html)
