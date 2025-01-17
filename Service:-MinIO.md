@@ -99,6 +99,16 @@ Important here is that the `Host` header in the HTTPS request to the origin is t
 
 Consult your CDN provider documentation on how to configure this.
 
+### Using OSC Command Line tool to setup CDN property
+
+You can also use the OSC Command Line tool to setup a default CDN property for a MinIO storage bucket in Eyevinn OSC. Currently support setup of CDN property in AWS CloudFront but we are happy for contribution from other CDN providers. The [OSC Command Line Tool is open source](https://github.com/EyevinnOSC/client-ts). 
+
+To create a CDN distribution in AWS CloudFront for the bucket `tutorial` that we created in this guide:
+
+```
+% npx @osaas/cli web cdn-create --origin-path=/tutorial minio-minio guide
+```
+
 # Additional documentation
 
 - [Guide to setup a Web user interface for your storage](https://docs.osaas.io/osaas.wiki/Service%3A-Filestash.html)
