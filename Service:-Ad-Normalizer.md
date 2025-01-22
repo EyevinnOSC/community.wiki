@@ -29,7 +29,7 @@ Click on the "Create normalizer" button.
 
 ## Step 3: Verify that your deployment works.
 Once your deployment is up and running, you can verify that it works as intended by making a request to the endpoint `/api/v1/vast`.
-Start by generating a service access token for the service `eyevinn-ad-normalizer` (INSERT DOCS LINK)
+Start by generating a service access token for the service `eyevinn-ad-normalizer`. You can find instructions for generating a token [here](https://docs.osaas.io/osaas-api-docs/docs/index.html).
 ```
 curl -H 'x-jwt: Bearer {(serviceAccessToken}}' https://{your-instance-url}/api/vast/v1
 ```
