@@ -23,7 +23,8 @@ Click on the "Create normalizer" button.
 7. If you would like to use a specific redis instance, insert the url. If not specified, a local redis instance will be used for the deployment.
 8. If your encore instance is running in OSC, insert your personal access token (PAT)
 
-<img width="457" alt="Skärmavbild 2025-01-22 kl  13 54 53" src="https://github.com/user-attachments/assets/2dca8166-cfa7-4af2-b8db-892854c590cf" />
+<img width="458" alt="Skärmavbild 2025-01-22 kl  14 48 14" src="https://github.com/user-attachments/assets/dca5f225-be41-41c0-804e-6794080e0448" />
+
 
 
 ## Step 3: Verify that your deployment works.
