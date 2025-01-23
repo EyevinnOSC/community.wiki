@@ -11,7 +11,13 @@ The open web service [Ad Normalizer](https://app.osaas.io/dashboard/service/eyev
 If you do not have an ad server, you can use the [test ad server](https://app.osaas.io/dashboard/service/eyevinn-test-adserver) available in OSC. Click on the "create test-adserver" button and name your instance (f.ex. adnormalizer).
 ![image](https://github.com/user-attachments/assets/28230792-c501-439d-8e77-fcf141707eda)
 
-## Step 1: Create an ad-normalizer instance
+## Step 1: Setup transcoding and packaging pipeline
+
+Follow the instructions to [setup a transcoding and packaging pipeline](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html#vod-transcoding-and-packaging). When creating the packager instance you need to set the OutputSubfolderTemplate to `$EXTERNALID$/$JOBID$`
+
+<img width="529" alt="Skärmavbild 2025-01-23 kl  10 27 22" src="https://github.com/user-attachments/assets/d988cdf2-fba7-485d-83d5-8762339ac927" />
+
+## Step 2: Create an ad-normalizer instance
 Click on the "Create normalizer" button.
 
 <img width="575" alt="Skärmavbild 2025-01-22 kl  13 41 27" src="https://github.com/user-attachments/assets/1a6494cd-8391-4f5b-ab47-251ac1b33dfc" />
