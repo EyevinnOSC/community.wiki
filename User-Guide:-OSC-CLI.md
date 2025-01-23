@@ -88,6 +88,39 @@ Instance removed
 
 ## Command Reference
 
+### `create`
+
+Create a new instance of an open web service.
+
+```
+% osc create eyevinn-test-adserver myadserver
+```
+
+### `describe`
+
+Get details for an instance of an open web service.
+
+```
+% osc describe encore demo
+name: demo
+url: https://eyevinnlab-demo.encore.prod.osaas.io/
+profilesUrl: 
+s3AccessKeyId: 
+s3SecretAccessKey: 
+s3SessionToken: 
+s3Region: 
+s3Endpoint: 
+```
+
+### `list`
+
+List all running instances of an open web service
+
+```
+% osc list encore
+demo
+```
+
 ### `logs`
 
 Obtain the logs for an open web service instance.
@@ -98,6 +131,16 @@ Obtain the logs for an open web service instance.
 2025-01-23T14:49:56.653Z [info] : Service access token provided. You should be able to access the API. 
 2025-01-23T14:49:56.654Z [info] : Connecting to Redis {"url":"redis://172.232.131.169:10513"}
 2025-01-23T14:49:56.807Z [info] : Server listening on http://0.0.0.0:8080
+```
+
+### `remove`
+
+Remove an instance of an open web service
+
+```
+% osc remove eyevinn-test-adserver myadserver
+Are you sure you want to remove myadserver? (yes/no) yes
+Instance removed
 ```
 
 ### `service-access-token`
