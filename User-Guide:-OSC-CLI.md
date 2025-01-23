@@ -7,6 +7,8 @@ The OSC Command Line Interface (OSC CLI) is an [open source tool](https://www.np
 
 ## Getting Started
 
+A prerequisite is that you have an account at Eyevinn Open Source Cloud. If not you can [create an account here](https://app.osaas.io) by only entering your email.
+
 ### Step 1: Install OSC CLI
 
 The OSC CLI is a NodeJS script so you need to first download and install NodeJS unless you already have it installed. Follow the instructions described on the [download and installation page for NodeJS](https://nodejs.org/en/download).
@@ -47,3 +49,29 @@ Linux or MacOS:
 % export OSC_ACCESS_TOKEN=<PAT>
 ```
 
+### Step 3: Create an open web service instance
+
+We can now for example create a new open web service instance of a MariaDB database using the `create` command.
+
+```
+% osc create linuxserver-docker-mariadb mydb -o RootPassword=demo
+```
+
+You can then verify that the instance has been created with the `list` command
+
+```
+% osc list linuxserver-docker-mariadb
+mydb
+```
+
+To describe the details of an instance you use the `describe` command
+
+```
+% osc describe linuxserver-docker-mariadb mydb
+name: mydb
+url: https://eyevinnlab-mydb.linuxserver-docker-mariadb.auto.prod.osaas.io
+RootPassword: demo
+Database: undefined
+User: undefined
+Password: undefined
+```
