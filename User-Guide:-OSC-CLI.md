@@ -99,3 +99,18 @@ Obtain the logs for an open web service instance.
 2025-01-23T14:49:56.654Z [info] : Connecting to Redis {"url":"redis://172.232.131.169:10513"}
 2025-01-23T14:49:56.807Z [info] : Server listening on http://0.0.0.0:8080
 ```
+
+### `service-access-token`
+
+Get a service access token for a service for accessing a service instance via HTTP API.
+
+```
+% osc service-access-token encore
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXV...
+```
+
+For example listing all Encore jobs through the API:
+
+```
+curl -v -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXV...' https://eyevinnlab-demo.encore.prod.osaas.io/encoreJobs
+```
