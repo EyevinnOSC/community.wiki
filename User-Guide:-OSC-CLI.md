@@ -85,3 +85,17 @@ To remove the instance we just created you use the `remove` command
 Are you sure you want to remove mydb? (yes/no) yes
 Instance removed
 ```
+
+## Command Reference
+
+### `logs`
+
+Obtain the logs for an open web service instance.
+
+```
+% osc logs eyevinn-ad-normalizer demo
+2025-01-23T14:49:56.640Z [info] : starting server 
+2025-01-23T14:49:56.653Z [info] : Service access token provided. You should be able to access the API. 
+2025-01-23T14:49:56.654Z [info] : Connecting to Redis {"url":"redis://172.232.131.169:10513"}
+2025-01-23T14:49:56.807Z [info] : Server listening on http://0.0.0.0:8080
+```
