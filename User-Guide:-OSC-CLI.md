@@ -51,7 +51,7 @@ Linux or MacOS:
 
 ### Step 3: Create an open web service instance
 
-We can now for example create a new open web service instance of a MariaDB database using the `create` command.
+We can now for example create a new open web service instance of a MariaDB database using the `create` command. The `linuxserver-docker-mariadb` is the service id for the MariaDB open web service.
 
 ```
 % osc create linuxserver-docker-mariadb mydb -o RootPassword=demo
@@ -74,4 +74,14 @@ RootPassword: demo
 Database: undefined
 User: undefined
 Password: undefined
+```
+
+### Step 4: Remove an open web service instance
+
+To remove the instance we just created you use the `remove` command
+
+```
+% osc remove linuxserver-docker-mariadb mydb
+Are you sure you want to remove mydb? (yes/no) yes
+Instance removed
 ```
