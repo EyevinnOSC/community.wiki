@@ -23,8 +23,9 @@ Click on the "Create normalizer" button.
 <img width="575" alt="Skärmavbild 2025-01-22 kl  13 41 27" src="https://github.com/user-attachments/assets/1a6494cd-8391-4f5b-ab47-251ac1b33dfc" />
 
 1. Give your instance a name (f.ex. "demo").
-2. Insert the URLs of the encore instance running in your pipeline, as well as the callback listener instance.
-3. Insert the url of your ad server
+2. Insert the URLs of the encore instance running in your pipeline, e.g. `https://eyevinnlab-demo.encore.prod.osaas.io`
+3. Insert the URL to the callback listener instance endpoint, e.g `https://eyevinnlab-demo.eyevinn-encore-callback-listener.auto.prod.osaas.io/encoreCallback`
+3. Insert the url of your ad server endpoint, e.g. `https://eyevinnlab-demo.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/vast`
 4. For OutputBucketUrl, insert an S3 URL (other formats may be supported later), f.ex. `s3://demoassets`.
 5. Fill in the AccessKey and SecretKey to access the storage instance
 6. Insert the endpoint used to reach your s3 compatible storage instance
