@@ -38,7 +38,6 @@ Click on the "Create normalizer" button.
 
 ## Step 3: Verify that your deployment works.
 Once your deployment is up and running, you can verify that it works as intended by making a request to the endpoint `/api/v1/vast`.
-Start by generating a service access token for the service `eyevinn-ad-normalizer`. You can find instructions for generating a token [here](https://docs.osaas.io/osaas-api-docs/docs/index.html).
 
 For example
 ```
@@ -51,3 +50,9 @@ If the instance is brand new, and your redis instance is unpopulated, you should
 ```
 You can also verify that transcoding jobs were created by checking the logs:
 <img width="823" alt="Skärmavbild 2025-01-22 kl  14 20 12" src="https://github.com/user-attachments/assets/166e09cd-8f4f-407b-b4da-75af16ff6294" />
+
+To get a VAST XML instead of an asset-list json you provide this content-type in the `accept` HTTP header.
+
+```
+% curl -v -H 'accept: application/xml' "https://eyevinnlab-demo.eyevinn-ad-normalizer.auto.prod.osaas.io/api/v1/vast?dur=30"
+```
