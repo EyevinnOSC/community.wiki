@@ -1,11 +1,13 @@
 # Getting Started
 The open web service [Ad Normalizer](https://app.osaas.io/dashboard/service/eyevinn-ad-normalizer) acts as middleware between an ad server and a client that needs processed assets for stitching or playback. The ad normalizer accepts VAST requests and returns a list containing the relevant creatives that are immediately available to stream. Creatives that have not been processed are sent to [SVT Encore](https://app.osaas.io/dashboard/service/encore) for transcoding. Once a creative has been processed, the ad normalizer will update its cache with the manifest URLs.
 
+![ad_normalizer_setup](https://github.com/user-attachments/assets/0d9bf8fe-6d37-4962-8335-be2d6f0c8c48)
+
 ## Prerequisites 
 - A media processing pipeline, including transcoding, packaging, and storage. To create a pipeline, see this [article](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html).
 - A running ad server
 
-## Step 0 (Optional): Create a test ad server instance
+## Step 0: Create a test ad server instance (Optional)
 If you do not have an ad server, you can use the [test ad server](https://app.osaas.io/dashboard/service/eyevinn-test-adserver) available in OSC. Click on the "create test-adserver" button and name your instance (f.ex. adnormalizer).
 ![image](https://github.com/user-attachments/assets/28230792-c501-439d-8e77-fcf141707eda)
 
