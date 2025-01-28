@@ -93,6 +93,58 @@ When the job is completed you should now have the resulting files in the output 
 [2025-01-28 12:12:26 CET]  12MiB STANDARD tutorial_x264_806.mp4
 ```
 
+## Code Example
+
+The following code example show we can implement a function that transcodes a file using SVT Encore using the [Eyevinn Open Source Cloud Javascript SDK](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Overview.html).
+
+```
+async function transcode(
+  encoreInstanceName: string,
+  profile: string,
+  outputId: string,
+  inputUrl: URL
+) {
+  const ctx = new Context();
+  const token = await ctx.getServiceAccessToken('encore');
+
+  const encore = await getEncoreInstance(ctx, encoreInstanceName);
+  if (!encore) {
+    throw new Error(`Encore instance ${encoreInstanceName} not found`);
+  }
+  const response = await fetch(new URL('/encoreJobs', encore.url), {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      externalId: outputId,
+      profile,
+      outputFolder: 's3://output/tutorial/',
+      baseName: outputId,
+      inputs: [
+        {
+          type: 'AudioVideo',
+          copyTs: true,
+          uri: inputUrl.toString()
+        }
+      ]
+    })
+  });
+  if (!response.ok) {
+    throw new Error(`Failed to create Encore job: ${response.statusText}`);
+  }
+  const job = await response.json();
+  console.log(job);
+}
+```
+
+And we can now invoke this function to perform the same task as in step 4.
+
+```
+transcode('tutorial', 'program', 'tutorial', new URL('s3://input/VINN.mp4'));
+```
+
 # Additional Documentation
 
 - [Solution VOD Transcoding](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html)
