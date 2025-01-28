@@ -145,6 +145,8 @@ And we can now invoke this function to perform the same task as in step 4.
 transcode('tutorial', 'program', 'tutorial', new URL('s3://input/VINN.mp4'));
 ```
 
+More Eyevinn OSC code examples available on [GitHub](https://github.com/EyevinnOSC/client-ts-examples).
+
 # Additional Documentation
 
 - [Solution VOD Transcoding](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html)
