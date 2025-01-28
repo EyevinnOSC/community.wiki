@@ -41,3 +41,34 @@ Obtain the access keys and endpoint URLs from the cloud storage provider:
 
 ## Step 3: Create an SVT Encore queue
 
+Navigate to [SVT Encore service](https://app.osaas.io/dashboard/service/encore) in Eyevinn Open Source Cloud web console. Press button "Create queue".
+
+<img width="474" alt="Skärmavbild 2025-01-28 kl  11 59 12" src="https://github.com/user-attachments/assets/3e9c10ea-3d97-46b3-a259-4b63d0dedbeb" />
+
+Give the queue a name and enter the credentials for the MinIO storage.
+
+## Step 4: Submit a job
+
+Click on the three dots next to the instance card and menu item "Open API Docs".
+
+<img width="628" alt="Skärmavbild 2025-01-28 kl  12 02 13" src="https://github.com/user-attachments/assets/f595c34a-6720-4d97-bb94-b88784c12ed8" />
+
+Create a job by posting the following JSON.
+
+```
+{
+  "externalId": "tutorial",
+  "profile": "program",
+  "outputFolder": "s3://output/tutorial/",
+  "baseName": "tutorial",
+  "inputs": [
+    {
+      "type": "AudioVideo",
+      "copyTs": true,
+      "uri": "s3://input/VINN.mp4"
+    }
+  ]
+}
+```
+
+<img width="1391" alt="Skärmavbild 2025-01-28 kl  12 05 28" src="https://github.com/user-attachments/assets/324f8c71-8880-4244-934f-33df104b3e6f" />
