@@ -6,7 +6,7 @@ Encore was created to scale, and abstract the transcoding power of FFmpeg, and t
 
 Encore is aimed at the advanced technical user that needs a scalable video transcoding tool - for example, as a part of their VOD (Video On Demand) transcoding pipeline.
 
-The version of SVT Encore run in Eyevinn OSC is compiled from sources available at https://github.com/Eyevinn/encore. This version may contain features that have not yet been incorporated in the upstream repository at https://github.com/svt/encore.
+The version of SVT Encore run in Eyevinn OSC is compiled from sources available at [https://github.com/Eyevinn/encore](https://github.com/Eyevinn/encore). This version may contain features that have not yet been incorporated in the upstream repository at [https://github.com/svt/encore](https://github.com/svt/encore).
 
 This tutorial walks you through how to get started with transcoding using SVT Encore in Eyevinn Open Source Cloud.
 
@@ -73,6 +73,8 @@ Create a job by posting the following JSON.
 
 <img width="1391" alt="Skärmavbild 2025-01-28 kl  12 05 28" src="https://github.com/user-attachments/assets/324f8c71-8880-4244-934f-33df104b3e6f" />
 
+Profile `program` is an example x264 ladder with five rungs, stereo and surround audio, thumbnails and thumbnail map. A set of example profiles you can directly use is available in a [GitHub repository](https://github.com/Eyevinn/encore-test-profiles).
+
 ## Step 5: Verify result
 
 When the job is completed you should now have the resulting files in the output bucket.
@@ -90,3 +92,8 @@ When the job is completed you should now have the resulting files in the output 
 [2025-01-28 12:12:27 CET] 5.4MiB STANDARD tutorial_x264_324.mp4
 [2025-01-28 12:12:26 CET]  12MiB STANDARD tutorial_x264_806.mp4
 ```
+
+# Additional Documentation
+
+- [Solution VOD Transcoding](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html)
+- [Getting started with MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
