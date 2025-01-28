@@ -72,3 +72,21 @@ Create a job by posting the following JSON.
 ```
 
 <img width="1391" alt="Skärmavbild 2025-01-28 kl  12 05 28" src="https://github.com/user-attachments/assets/324f8c71-8880-4244-934f-33df104b3e6f" />
+
+## Step 5: Verify result
+
+When the job is completed you should now have the resulting files in the output bucket.
+
+```
+% mc ls encore/output/tutorial/
+[2025-01-28 12:12:26 CET] 519KiB STANDARD tutorial_12x20_160x90_thumbnail_map.jpg
+[2025-01-28 12:12:28 CET] 1.7MiB STANDARD tutorial_STEREO.mp4
+[2025-01-28 12:12:26 CET]  70KiB STANDARD tutorial_thumb01.jpg
+[2025-01-28 12:12:26 CET]  45KiB STANDARD tutorial_thumb02.jpg
+[2025-01-28 12:12:27 CET]  47KiB STANDARD tutorial_thumb03.jpg
+[2025-01-28 12:12:28 CET]  18MiB STANDARD tutorial_x264_1312.mp4
+[2025-01-28 12:12:27 CET]  28MiB STANDARD tutorial_x264_2069.mp4
+[2025-01-28 12:12:27 CET]  41MiB STANDARD tutorial_x264_3100.mp4
+[2025-01-28 12:12:27 CET] 5.4MiB STANDARD tutorial_x264_324.mp4
+[2025-01-28 12:12:26 CET]  12MiB STANDARD tutorial_x264_806.mp4
+```
