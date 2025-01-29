@@ -147,6 +147,12 @@ transcode('tutorial', 'program', 'tutorial', new URL('s3://input/VINN.mp4'));
 
 More Eyevinn OSC code examples available on [GitHub](https://github.com/EyevinnOSC/client-ts-examples).
 
+## Using Custom Profiles
+
+You can provide a URL to a YAML file containing a list of available profiles to choose from. Provide this URL when you create the SVT Encore queue / instance. If this field is left blank it will use a default set of profiles available on GitHub [https://raw.githubusercontent.com/Eyevinn/encore-test-profiles/main/profiles.yml](https://raw.githubusercontent.com/Eyevinn/encore-test-profiles/main/profiles.yml).
+
+<img width="473" alt="Skärmavbild 2025-01-29 kl  08 25 48" src="https://github.com/user-attachments/assets/ac56becc-9f30-40d3-97ac-a9fba3fa190d" />
+
 # Additional Documentation
 
 - [Solution VOD Transcoding](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html)
