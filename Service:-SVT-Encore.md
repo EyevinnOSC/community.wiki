@@ -98,6 +98,9 @@ When the job is completed you should now have the resulting files in the output 
 The following code example show we can implement a function that transcodes a file using SVT Encore using the [Eyevinn Open Source Cloud Javascript SDK](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Overview.html).
 
 ```
+import { Context } from '@osaas/client-core';
+import { getEncoreInstance } from '@osaas/client-services';
+
 async function transcode(
   encoreInstanceName: string,
   profile: string,
