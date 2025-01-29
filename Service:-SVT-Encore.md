@@ -99,54 +99,26 @@ The following code example show we can implement a function that transcodes a fi
 
 ```
 import { Context } from '@osaas/client-core';
-import { getEncoreInstance } from '@osaas/client-services';
+import { transcode } from '@osaas/client-transcode';
 
-async function transcode(
-  encoreInstanceName: string,
-  profile: string,
-  outputId: string,
-  inputUrl: URL
-) {
+async function main() {
   const ctx = new Context();
-  const token = await ctx.getServiceAccessToken('encore');
 
-  const encore = await getEncoreInstance(ctx, encoreInstanceName);
-  if (!encore) {
-    throw new Error(`Encore instance ${encoreInstanceName} not found`);
+  try {
+    const job = await transcode(ctx, {
+      encoreInstanceName: 'tutorial',
+      profile: 'program',
+      externalId: 'tutorial',
+      outputUrl: new URL('s3://output/tutorial/'),
+      inputUrl: new URL('s3://input/VINN.mp4')
+    });
+    console.log(job);
+  } catch (err) {
+    console.error(err);
   }
-  const response = await fetch(new URL('/encoreJobs', encore.url), {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`
-    },
-    body: JSON.stringify({
-      externalId: outputId,
-      profile,
-      outputFolder: 's3://output/tutorial/',
-      baseName: outputId,
-      inputs: [
-        {
-          type: 'AudioVideo',
-          copyTs: true,
-          uri: inputUrl.toString()
-        }
-      ]
-    })
-  });
-  if (!response.ok) {
-    throw new Error(`Failed to create Encore job: ${response.statusText}`);
-  }
-  const job = await response.json();
-  console.log(job);
 }
 ```
 
-And we can now invoke this function to perform the same task as in step 4.
-
-```
-transcode('tutorial', 'program', 'tutorial', new URL('s3://input/VINN.mp4'));
-```
 
 More Eyevinn OSC code examples available on [GitHub](https://github.com/EyevinnOSC/client-ts-examples).
 
