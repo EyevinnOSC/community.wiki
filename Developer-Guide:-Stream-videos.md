@@ -98,3 +98,5 @@ Now when we run the script it will return the following.
 
 When the video processing has completed we can now paste the `vodURL` in a video player.
 
+![Skärmavbild 2025-01-31 kl  00 21 56](https://github.com/user-attachments/assets/78b6b4f7-5417-4026-b93c-e6bdd3167dcd)
+
