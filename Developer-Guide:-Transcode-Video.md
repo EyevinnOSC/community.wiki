@@ -168,3 +168,11 @@ await transcode(ctx, {
     callBackUrl: 'https://example.com/webhook'
   });
 ```
+
+We can verify that the transcoded files are available in the output bucket with an S3 client. For example:
+
+```
+% AWS_ACCESS_KEY_ID=admin AWS_SECRET_ACCESS_KEY=abC12345678 \
+  aws --endpoint https://eyevinnlab-devguide.minio-minio.auto.prod.osaas.io \
+  s3 ls s3://output/
+```
