@@ -133,3 +133,38 @@ async function setup(context) {
   }
 }
 ```
+
+## Transcode a video file
+
+The last step is to transcode a video file and here is a demo video you can use:
+
+- [https://testcontent.eyevinn.technology/mp4/VINN.mp4](https://testcontent.eyevinn.technology/mp4/VINN.mp4)
+
+Add to the main function after setup the following code
+
+```javascript
+const { transcode } = require('@osaas/client-transcode');
+...
+async function main() {
+  const ctx = new Context();
+  await setup(ctx);
+  await transcode(ctx, {
+    encoreInstanceName: 'devguide',
+    inputUrl: new URL('https://testcontent.eyevinn.technology/mp4/VINN.mp4'),
+    externalId: 'vinn',
+    outputUrl: new URL('s3://output/')
+  });
+}
+```
+
+And then we wait for the transcoding process to complete. To be notified of the progress of the transcoding process you can provide a webhook URL, for example:
+
+```javascript
+await transcode(ctx, {
+    encoreInstanceName: 'devguide',
+    inputUrl: new URL('https://testcontent.eyevinn.technology/mp4/VINN.mp4'),
+    externalId: 'vinn',
+    outputUrl: new URL('s3://output/')
+    callBackUrl: 'https://example.com/webhook'
+  });
+```
