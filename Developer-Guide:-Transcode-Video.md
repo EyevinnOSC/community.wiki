@@ -1,0 +1,102 @@
+# Transcode Video
+
+Video file transcoding in your media supply chain using open web services in five minutes or less. 
+
+## In this guide
+
+1. Get an API Access Token and setup project.
+2. Setup a storage for storing the transcoded video files.
+3. Setup a video transcoder.
+4. Transcode a video file
+
+## Prerequisites
+
+- An [Eyevinn Open Source Cloud](https://app.osaas.io) account. Sign up for free if you don't already have an account. No credit card required for free plan.
+
+***Access to 1 open web service is included in the free plan. If you choose to use an open web service for storing the transcoded video files you need startup plan that includes access to 2 open web services. See [pricing](https://www.osaas.io/pricing) for more details.***
+
+## Get an API Access Token and setup project
+
+Navigate to [Settings / API](https://app.osaas.io/dashboard/settings/api) in the Eyevinn Open Source Cloud web console.
+
+![Skärmavbild 2025-01-30 kl  22 54 07](https://github.com/user-attachments/assets/e72f85e4-c740-4183-9f16-14c8c8b95b31)
+
+Copy this token and store in your shell's environment in the environment variable `OSC_ACCESS_TOKEN`.
+
+```
+% export OSC_ACCESS_TOKEN=<access-token-copied-above>
+```
+
+Setup a NodeJS project.
+
+```
+% mkdir transcode
+% cd transcode
+% npm init
+```
+
+Install the Javascript client SDK.
+
+```
+% npm install --save @osaas/client-core @osaas/client-services @osaas/client-transcode
+```
+
+Create a file called `transcode.js` and open it in your favorite editor.
+
+Add the following code in the file.
+
+```javascript
+const { Context } = require('@osaas/client-core');
+
+const ctx = new Context();
+```
+
+You can now test running this script.
+
+```
+% node transcode.js
+```
+
+## Setup a storage for storing transcoded files
+
+You can skip this step if you already have an S3 compatible storage that you want to use.
+
+Install MinIO client library
+
+```
+% npm install --save minio
+```
+
+Add a new function called `setup()` that takes the `Context` as argument.
+
+```javascript
+const { Context } = require('@osaas/client-core');
+const { getMinioMinioInstance, createMinioMinioInstance } = require('@osaas/client-services');
+const Minio = require('minio');
+
+const ctx = new Context();
+
+async function setup(context) {
+  console.log('Setting up storage');
+
+  // Check if we already have a storage service running
+  let storage = await getMinioMinioInstance(context, 'devguide');
+  if (!storage) {
+    storage = await createMinioMinioInstance(context, {
+      name: 'devguide',
+      RootUser: 'admin',
+      RootPassword: 'abC12345678'
+    });
+
+    // Create a bucket on the storage service
+    const client = new Minio.Client({
+      endPoint: new URL(storage.url).hostname,
+      accessKey: 'admin',
+      secretKey: 'abC12345678',
+    });
+    await client.makeBucket('output');
+  }
+}
+
+await setup(cox);
+```
