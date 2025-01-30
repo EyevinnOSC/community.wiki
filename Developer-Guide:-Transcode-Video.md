@@ -175,4 +175,14 @@ We can verify that the transcoded files are available in the output bucket with 
 % AWS_ACCESS_KEY_ID=admin AWS_SECRET_ACCESS_KEY=abC12345678 \
   aws --endpoint https://eyevinnlab-devguide.minio-minio.auto.prod.osaas.io \
   s3 ls s3://output/
+2025-01-30 23:46:23     531182 vinn_12x20_160x90_thumbnail_map.jpg
+2025-01-30 23:46:24    1755553 vinn_STEREO.mp4
+2025-01-30 23:46:24      71512 vinn_thumb01.jpg
+2025-01-30 23:46:23      45780 vinn_thumb02.jpg
+2025-01-30 23:46:24      48038 vinn_thumb03.jpg
+2025-01-30 23:46:25   18736955 vinn_x264_1312.mp4
+2025-01-30 23:46:24   29213093 vinn_x264_2069.mp4
+2025-01-30 23:46:25   42571864 vinn_x264_3100.mp4
+2025-01-30 23:46:23    5627650 vinn_x264_324.mp4
+2025-01-30 23:46:24   12033920 vinn_x264_806.mp4
 ```
