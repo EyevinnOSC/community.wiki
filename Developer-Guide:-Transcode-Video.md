@@ -70,11 +70,11 @@ Install MinIO client library
 Add a new function called `setup()` that takes the `Context` as argument.
 
 ```javascript
-const { Context } = require('@osaas/client-core');
+const { Context, waitForInstanceReady } = require('@osaas/client-core');
 const { getMinioMinioInstance, createMinioMinioInstance } = require('@osaas/client-services');
 const Minio = require('minio');
 
-const ctx = new Context();
+const delay = (ms) => new Promise((res) => setTimeout(res, ms));
 
 async function setup(context) {
   console.log('Setting up storage');
@@ -87,16 +87,49 @@ async function setup(context) {
       RootUser: 'admin',
       RootPassword: 'abC12345678'
     });
-
-    // Create a bucket on the storage service
-    const client = new Minio.Client({
-      endPoint: new URL(storage.url).hostname,
-      accessKey: 'admin',
-      secretKey: 'abC12345678',
-    });
+    await waitForInstanceReady('minio-minio', 'devguide', context);
+    await delay(2000);
+  }
+  // Create a bucket on the storage service if it does not exists
+  const client = new Minio.Client({
+    endPoint: new URL(storage.url).hostname,
+    accessKey: 'admin',
+    secretKey: 'abC12345678',
+  });
+  const buckets = await client.listBuckets();
+  if (!buckets.find((bucket) => bucket.name === 'output')) {
     await client.makeBucket('output');
   }
 }
 
-await setup(cox);
+async function main() {
+  const ctx = new Context();
+  await setup(ctx);
+}
+
+main();
+```
+
+When we now run the script again it will create a storage service and a bucket.
+
+## Setup video transcoder
+
+Next step is to add to the setup function to create a video transcoder instance. If you already have an existing S3 bucket you replace the S3 credentials below with the access credentials to your bucket.
+
+```javascript
+const { getEncoreInstance } = require('@osaas/client-services');
+...
+
+async function setup(context) {
+  ...
+  let transcoder = await getEncoreInstance(context, 'devguide');
+  if (!transcoder) {
+    transcoder = await createEncoreInstance(context, {
+      name: 'devguide',
+      s3AccessKeyId: 'admin',
+      s3SecretAccessKey: 'abC12345678',
+      s3Endpoint: storage.url
+    });
+  }
+}
 ```
