@@ -40,3 +40,61 @@ Install the Javascript client SDK.
 ```
 
 Create a file called `vod.js` and open it in your favorite editor.
+
+## Setup video processing pipeline
+
+Add the following code to your file to setup the video processing pipeline.
+
+```javascript
+const { Context } = require('@osaas/client-core');
+const { createVodPipeline, createVod } = require('@osaas/client-transcode');
+
+async function setup(context) {
+  const pipeline = await createVodPipeline('devguide', context);
+  return pipeline;
+}
+
+async function main() {
+  const ctx = new Context();
+  const pipeline = await setup(ctx);
+}
+
+main();
+```
+
+Run the script.
+
+```
+% node vod.js
+```
+
+After a few minutes it will have created a video processing pipeline.
+
+## Upload and process video
+
+Now we can use the pipeline we created to upload and process a video. Here is a demo video you can use:
+
+- [https://testcontent.eyevinn.technology/mp4/VINN.mp4](https://testcontent.eyevinn.technology/mp4/VINN.mp4)
+
+We will add the following to the main function.
+
+```javascript
+  const vod = await createVod(pipeline,
+    'https://testcontent.eyevinn.technology/mp4/VINN.mp4',
+    ctx
+  );
+  console.log(vod);
+```
+
+Now when we run the script it will return the following.
+
+```
+% node vod.js
+{
+  id: '52e124b8-ebe8-4dfe-9b59-8d33abb359ca',
+  vodUrl: 'https://eyevinnlab-devguide.minio-minio.auto.prod.osaas.io/devguide/VINN/52e124b8-ebe8-4dfe-9b59-8d33abb359ca/index.m3u8'
+}
+```
+
+When the video processing has completed we can now paste the `vodURL` in a video player.
+
