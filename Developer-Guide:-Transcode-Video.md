@@ -186,3 +186,7 @@ We can verify that the transcoded files are available in the output bucket with 
 2025-01-30 23:46:23    5627650 vinn_x264_324.mp4
 2025-01-30 23:46:24   12033920 vinn_x264_806.mp4
 ```
+
+## References
+
+- [Javascript SDK reference](https://js.docs.osaas.io)
