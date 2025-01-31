@@ -7,24 +7,24 @@ And can be used as an Ad server for testing server-side ad-insertion (SSAI) stit
 
 Providing this service is the open source project [Test Ad Server](https://app.osaas.io/dashboard/service/eyevinn-test-adserver) and it is available as a service in Open Source Cloud.
 
-# Prerequisites
+## Prerequisites
 
 - If you have not already done so, sign up for an [OSC account](https://app.osaas.io/).
 
-# Step 1: Access the Service Page
+## Step 1: Access the Service Page
 
 Log on to Open Source Cloud and navigate to the "Test Adserver" page. Take help of the service search bar at the top if needed.
 
 ![image](https://github.com/user-attachments/assets/09fa196e-7471-42a9-9e81-c320a392a82d)
 
-# Step 2: Create your Test Adserver Service
+## Step 2: Create your Test Adserver Service
 
 Enter the name of the Test Adserver, for example `demo`. When created, the Test Adserver is available at `https://<tenant>-demo.eyevinn-test-adserver.auto.prod.osaas.io` where `<tenant>` is the id of your tenant.
 
 ![image](https://github.com/user-attachments/assets/98cf912f-4d55-49cd-8422-ac4dd5eef166)
 
 
-## Step 2.1: (Optional) Set Custom Ads videos
+### Step 2.1: (Optional) Set Custom Ads videos
 You also have the option to configure an `MRSS_ORIGIN`, this is used for deciding what ad creatives (mp4-files) the Test Adserver should select from when generating a VAST/VMAP response.
 ![image](https://github.com/user-attachments/assets/cf6fc0cd-b048-4d70-b00d-867f8dddef00)
 
@@ -61,7 +61,7 @@ Once you have an MRSS file, you'll need to store it somewhere where it is access
 Once stored and accessible, then you can create a Test AdServer and input the origin URL to your very own MRSS file. 
 OK, so the origin URL goes in `MRSS_ORIGIN`, but what about the rest? The actual path to the MRSS file? The answer to those questions are found in the next step
 
-# Step 3: Making a VAST Request
+## Step 3: Making a VAST Request
 
 Once you have created your Test Adserver, the interactive Swagger documentation of the Test Adserver API will be available at 
 `https://<tenant>-demo.eyevinn-test-adserver.auto.prod.osaas.io/api/docs/static/index.html`. Useful for trying out API calls on the Test Adserver.
