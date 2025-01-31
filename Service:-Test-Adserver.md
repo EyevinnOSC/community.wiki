@@ -11,9 +11,6 @@ Providing this service is the open source project [Test Ad Server](https://app.o
 
 - If you have not already done so, sign up for an [OSC account](https://app.osaas.io/).
 
-# Limitations
- - VAST
-
 # Step 1: Access the Service Page
 
 Log on to Open Source Cloud and navigate to the "Test Adserver" page. Take help of the service search bar at the top if needed.
@@ -67,7 +64,7 @@ OK, so the origin URL goes in `MRSS_ORIGIN`, but what about the rest? The actual
 # Step 3: Making a VAST Request
 
 Once you have created your Test Adserver, the interactive Swagger documentation of the Test Adserver API will be available at 
-`https://<tenant>-demo.eyevinn-test-adserver.auto.prod.osaas.io/api/docs/static/index.html`. Useful for learning how to make correct API calls to the Test Adserver.
+`https://<tenant>-demo.eyevinn-test-adserver.auto.prod.osaas.io/api/docs/static/index.html`. Useful for trying out API calls on the Test Adserver.
 
 Try out making a VAST request on the `/vast` endpoint. The required parameters are:
 - dur
@@ -81,4 +78,70 @@ I.e. If your MRSS file is located at `https://developer99.github.io/mrssstore/my
 then you'd set `MRSS_ORIGIN=https://developer99.github.io/mrssstore/` and `&coll=myads.mrss`
 
 ![image](https://github.com/user-attachments/assets/a8c308ec-269c-4bf8-bf99-18846fa6cae7)
- 
+
+Execute the API call and you should receive something like this:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+  <VAST version="4.0">
+    <Ad id="POD_AD-ID_001" sequence="1">
+      <InLine>
+        <Impression id="IMPRESSION-ID_001"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=vast]]></Impression>
+        <AdSystem><![CDATA[Test Adserver]]></AdSystem>
+        <AdTitle><![CDATA[Ad That Test-Adserver Wants Player To See #1]]></AdTitle>
+        <Creatives>
+          <Creative id="CRETIVE-ID_001" adId="alvedon-10s" sequence="1">
+            <UniversalAdId idRegistry="test-ad-id.eyevinn" idValue="AAA%2FBBBB123%2F1"><![CDATA[AAA%2FBBBB123%2F1]]></UniversalAdId>
+            <Linear>
+              <TrackingEvents>
+                <Tracking event="start"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=0]]></Tracking>
+                <Tracking event="firstQuartile"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=25]]></Tracking>
+                <Tracking event="midpoint"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=50]]></Tracking>
+                <Tracking event="thirdQuartile"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=75]]></Tracking>
+                <Tracking event="complete"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=100]]></Tracking>
+              </TrackingEvents>
+              <VideoClicks>
+                <ClickThrough id="Eyevinn Test AdServer"><![CDATA[https://github.com/Eyevinn/test-adserver]]></ClickThrough>
+              </VideoClicks>
+              <Duration><![CDATA[00:00:10]]></Duration>
+              <MediaFiles>
+                <MediaFile width="718" height="404" codec="H.264" delivery="progressive" type="video/mp4" bitrate="1300"><![CDATA[https://testcontent.eyevinn.technology/ads/alvedon-10s.mp4]]></MediaFile>
+              </MediaFiles>
+            </Linear>
+          </Creative>
+        </Creatives>
+      </InLine>
+    </Ad>
+    <Ad id="POD_AD-ID_002" sequence="2">
+      <InLine>
+        <Impression id="IMPRESSION-ID_002"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=vast]]></Impression>
+        <AdSystem><![CDATA[Test Adserver]]></AdSystem>
+        <AdTitle><![CDATA[Ad That Test-Adserver Wants Player To See #2]]></AdTitle>
+        <Creatives>
+          <Creative id="CRETIVE-ID_002" adId="bromwel-15s" sequence="2">
+            <UniversalAdId idRegistry="test-ad-id.eyevinn" idValue="AAA%2FDDDD123%2F2"><![CDATA[AAA%2FDDDD123%2F2]]></UniversalAdId>
+            <Linear>
+              <TrackingEvents>
+                <Tracking event="start"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=0]]></Tracking>
+                <Tracking event="firstQuartile"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=25]]></Tracking>
+                <Tracking event="midpoint"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=50]]></Tracking>
+                <Tracking event="thirdQuartile"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=75]]></Tracking>
+                <Tracking event="complete"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=100]]></Tracking>
+              </TrackingEvents>
+              <VideoClicks>
+                <ClickThrough id="Eyevinn Test AdServer"><![CDATA[https://github.com/Eyevinn/test-adserver]]></ClickThrough>
+              </VideoClicks>
+              <Duration><![CDATA[00:00:15]]></Duration>
+              <MediaFiles>
+                <MediaFile width="718" height="404" codec="H.264" delivery="progressive" type="video/mp4" bitrate="1000"><![CDATA[https://testcontent.eyevinn.technology/ads/bromwel-15s.mp4]]></MediaFile>
+              </MediaFiles>
+            </Linear>
+          </Creative>
+        </Creatives>
+      </InLine>
+    </Ad>
+  </VAST>
+```
+The VAST will include test creatives with mp4 files and customized tracking links, whose tracking is stored on the Test Adserver itself. Simply use the `/sessions/{sessionId}/events` endpoint to see what events from that VAST was fired.
+
+To learn more about the capabilities of the Test Adserver try out more endpoints on the Swagger page, or take a moment and read the [documentation on Github](https://github.com/Eyevinn/test-adserver) 
