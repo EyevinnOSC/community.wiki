@@ -60,3 +60,12 @@ Instance created:
 }
 ```
 
+To obtain the IP and port we use the command `describe` to get details for an instance.
+
+```
+% npx @osaas/cli describe valkey-io-valkey guide
+name: guide
+url: https://eyevinnlab-guide.valkey-io-valkey.auto.prod.osaas.io
+Password: '{{secrets.mypwd}}'
+172.232.131.169:10523 => 6379
+```
