@@ -30,7 +30,7 @@ Click on the ClickHouse server instance card.
 
 Create the following `trips` table by pasting below in to the input field above. Enter the user and password that you set when creating the instance.
 
-```
+```sql
 CREATE TABLE trips
 (
     `trip_id` UInt32,
@@ -88,7 +88,7 @@ Press button Run.
 
 Now insert the dataset by copying and pasting this.
 
-```
+```sql
 INSERT INTO trips
 SELECT * FROM s3(
     'https://datasets-documentation.s3.eu-west-3.amazonaws.com/nyc-taxi/trips_{1..2}.gz',
@@ -145,7 +145,7 @@ SELECT * FROM s3(
 
 Verify it works with this command.
 
-```
+```sql
 SELECT count() FROM trips
 ```
 
@@ -153,7 +153,7 @@ SELECT count() FROM trips
 
 You should have about 2 million rows in your table. Now let us try with this query.
 
-```
+```sql
 SELECT DISTINCT(pickup_ntaname) FROM trips
 ```
 
@@ -167,13 +167,13 @@ Let's run some queries to analyze the 2M rows of data...
 
 We will start with some simple calculations, like computing the average tip amount:
 
-```
+```sql
 SELECT round(avg(tip_amount), 2) FROM trips
 ```
 
 This query computes the average cost based on the number of passengers:
 
-```
+```sql
 SELECT
     passenger_count,
     ceil(avg(total_amount),2) AS average_total_amount
