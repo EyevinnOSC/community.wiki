@@ -12,7 +12,7 @@ Create a service secret for the database admin password.
 
 <img width="480" alt="Skärmavbild 2025-02-12 kl  09 40 59" src="https://github.com/user-attachments/assets/bb2a5475-b25f-4701-81ee-c5b6a2c0c5b7" />
 
-- `adminpassword=guide`
+- `adminpassword=secret`
 
 The admin password to just serve as an example.
 
