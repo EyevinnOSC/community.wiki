@@ -1,0 +1,74 @@
+# Getting Started
+
+[Open Source Intercom Solution](https://app.osaas.io/dashboard/service/eyevinn-intercom-manager) providing production-grade audio quality and real-time latency. This tutorial gives you a walk-through how to quickly get started with intercom as an open web service in Eyevinn Open Source Cloud.
+
+## Prerequisites
+
+- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io)
+- Requires 2 available services in your plan. If you have no available services in your plan you can purchase each service individually or upgrade your plan.
+
+## Step 1: Create a database for the Intercom system
+
+Create a NoSQL database for the Intercom system by navigating to the [CouchDB open web service](https://app.osaas.io/dashboard/service/apache-couchdb). Click on the button "Create couchdb".
+
+<img width="458" alt="Skärmavbild 2025-02-16 kl  23 08 18" src="https://github.com/user-attachments/assets/240ddb63-fea2-4b3f-916e-b88844d3d86f" />
+
+Give the database instance the name `intercom` and enter a secret admin password.
+
+When the database is up and running click on the instance card. Take a note of the URL to the database server instance.
+
+<img width="425" alt="Skärmavbild 2025-02-16 kl  23 09 18" src="https://github.com/user-attachments/assets/3fc9450a-997d-4600-b0f0-851bce340420" />
+
+Login with the admin password that you set.
+
+<img width="728" alt="Skärmavbild 2025-02-16 kl  23 09 43" src="https://github.com/user-attachments/assets/04953521-294f-43af-9145-e01058d41e61" />
+
+Click on the button Create Database in the top right corner.
+
+<img width="614" alt="Skärmavbild 2025-02-16 kl  23 10 40" src="https://github.com/user-attachments/assets/bf9d2499-9a1a-4882-aa63-8ab17a5d6c3f" />
+
+Give the database the name `intercom` and press create.
+
+## Step 2: Create Intercom system
+
+Now go back to the Eyevinn Open Source Cloud web console and navigate to the [open web service called Intercom](https://app.osaas.io/dashboard/service/eyevinn-intercom-manager). Create a new system by clicking on the button Create system.
+
+<img width="485" alt="Skärmavbild 2025-02-16 kl  23 13 06" src="https://github.com/user-attachments/assets/180cb91c-203b-4348-be65-4ec326813694" />
+
+Entering the values:
+
+- Name: `tutorial`
+- SmbUrl: `https://sfu02-se-sto.node.osaas.io` - this is a demo/test Symphony Media Bridge. For production use you need to run your own dedicated instance. Contact osc@eyevinn.se if you want assistance with setting this up or that we will host it for you.
+- SmbApiKey: `ZRTdTVS3rJ`
+- MongoDbUrl: Enter the URL to the CouchDB instance you created, in our example `https://admin:secret@eyevinnlab-intercom.apache-couchdb.auto.prod.osaas.io/intercom` where `intercom` is the name of the database you created.
+
+When the instance is up and running click on the card.
+
+You will be asked to give permissions to the audio devices. Accept for this website or once.
+
+<img width="639" alt="Skärmavbild 2025-02-16 kl  23 18 04" src="https://github.com/user-attachments/assets/68b98beb-3b07-408e-8fab-57155c9ca2e4" />
+
+Enter your username and press Next.
+
+## Step 3: Create a production
+
+Create a new production with one line. You can add more lines later.
+
+<img width="605" alt="Skärmavbild 2025-02-16 kl  23 19 10" src="https://github.com/user-attachments/assets/9c9cffd3-2374-4445-a2a4-e4a1e3d4c49d" />
+
+Click on the back arrow when the production has been created.
+
+Join the line `testing` in your production by clicking on the button Join.
+
+<img width="473" alt="Skärmavbild 2025-02-16 kl  23 20 20" src="https://github.com/user-attachments/assets/215a379e-295d-46bb-856f-daa27146af6c" />
+
+Now you have joined the line and can invite others.
+
+<img width="512" alt="Skärmavbild 2025-02-16 kl  23 20 55" src="https://github.com/user-attachments/assets/2bfdb757-3422-4d5b-9060-564f45d497db" />
+
+## Step 4: Invite others to the production
+
+Invite users to your tenant (team) in Eyevinn Open Source Cloud and ask them to navigate to the Intercom open web service. Then they will click on the instance card that you created and will get access to the intercom system you created. Only users logged in and part of your team will have access to your system.
+
+<img width="517" alt="Skärmavbild 2025-02-16 kl  23 24 55" src="https://github.com/user-attachments/assets/7cad7a68-bc48-4ef4-b867-723668e5cc2e" />
+
