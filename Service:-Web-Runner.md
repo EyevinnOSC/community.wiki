@@ -1,7 +1,6 @@
 # Getting Started
 
-The open web service [Web Runner](https://app.osaas.io/dashboard/service/eyevinn-web-runner) takes you from localhost to https in seconds. Deploy your Node application from your public or private GitHub repository and make it instantly available. This tutorial walks you through how to get started deploying your web application with Eyevinn Open Source Cloud.
-
+The open web service [Web Runner](https://app.osaas.io/dashboard/service/eyevinn-web-runner) enables you to run custom code in Eyevinn Open Source Cloud and a way to glue other open web services together. Orchestrate media workflows, provide custom webhooks or deploy a custom web application online, and much more. Deploy your Node application from your public or private GitHub repository and make it instantly available. This tutorial walks you through how to get started deploying your web application with Eyevinn Open Source Cloud.
 
 ## Prerequisites
 
@@ -29,17 +28,37 @@ Now navigate to the [Web Runner service](https://app.osaas.io/dashboard/service/
 
 ## Step 3: Create web runner
 
-It is now time to launch an instance of your web application. Click on the tab "My web-runners" and then on the button "Create web-runner". Enter the GitHub URL for your web application code and enter a reference to the secret you created in step 2.
+It is now time to launch an instance of your web application. Click on the tab "My web-runners" and then on the button "Create web-runner". Enter the GitHub URL for your application code and enter a reference to the secret you created in step 2.
 
-![Skärmavbild 2025-01-20 kl  17 15 00](https://github.com/user-attachments/assets/563fe0b3-31d6-467b-8145-b420229a059a)
+<img width="472" alt="orchestrator" src="https://github.com/user-attachments/assets/8affb453-ab43-4f14-8dcf-201caf8f1984" />
 
-Press create and you should now after a few minutes have an instance of your web application ready.
+Press create and you should now after a few minutes have an instance of your application ready.
 
-![Skärmavbild 2025-01-20 kl  17 16 56](https://github.com/user-attachments/assets/08572ce1-c9be-4f15-bb94-7cffd82a9dab)
+Now you have deployed an instance of your application that is running. This example will listen on file events on a MinIO bucket and create a VOD transcoding job when a new file is created.
 
-To go to your web application just click on the instance card.
+## Configuring your application
 
-![Skärmavbild 2025-01-20 kl  17 17 56](https://github.com/user-attachments/assets/9e39a3ca-6fcb-4b0c-bbed-985db1ae375e)
+To provide configuration to your application you can use the [Application Config](https://app.osaas.io/dashboard/service/eyevinn-app-config-svc) open web service. With this service you can manage configuration values and get the configuration values through the API it provides. Example code below to obtain the URL to a stream that is stored in the config value `channelurl` provided by the Application Config instance called `tvappconfig`.
 
-Now you have deployed an instance of your web application that is available online and accessible with HTTPS.
+```javascript
+mport { Context } from "@osaas/client-core";
+import { getEyevinnAppConfigSvcInstance } from "@osaas/client-services";
 
+let configUrl: string | undefined = undefined;
+
+export async function getChannelUrl() {
+  const ctx = new Context();
+  if (!configUrl) {
+    const configService = await getEyevinnAppConfigSvcInstance(ctx, 'tvappconfig');
+    configUrl = configService.url;
+  }
+  const response = await fetch(new URL('/api/v1/config/channelurl', configUrl), {
+    cache: 'no-store'
+  });
+  if (response.ok) {
+    const data = await response.json();
+    return data.value;
+  }
+  return undefined;
+}
+```
