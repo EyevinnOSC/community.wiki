@@ -44,7 +44,7 @@ To provide configuration to your application you can use the [Application Config
 
 ### Provided as Environment Variables
 
-When the Web Runner starts it will lookup an Application Config Service instance with the same name as the web runner instance. If it is found it will load the configuration values as environment variables. In the example above it will add the following environment variables:
+When the Web Runner starts it will lookup an Application Config Service instance with the config service name provided when creating the web runner instance. If it is found it will load the configuration values as environment variables. In the example above it will add the following environment variables:
 
 ```
 AWS_ACCESS_KEY_ID=admin
