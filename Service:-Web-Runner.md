@@ -44,6 +44,8 @@ To provide configuration to your application you can use the [Application Config
 
 ### Provided as Environment Variables
 
+![appconfig_webrunner](https://github.com/user-attachments/assets/f6a3f893-3c32-4ec9-98f7-6360834d72c9)
+
 When the Web Runner starts it will lookup an Application Config Service instance with the config service name provided when creating the web runner instance. If it is found it will load the configuration values as environment variables. In the example above it will add the following environment variables:
 
 ```
