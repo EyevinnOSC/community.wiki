@@ -38,7 +38,25 @@ Now you have deployed an instance of your application that is running. This exam
 
 ## Configuring your application
 
-To provide configuration to your application you can use the [Application Config](https://app.osaas.io/dashboard/service/eyevinn-app-config-svc) open web service. With this service you can manage configuration values and get the configuration values through the API it provides. Example code below to obtain the URL to a stream that is stored in the config value `channelurl` provided by the Application Config instance called `tvappconfig`.
+To provide configuration to your application you can use the [Application Config](https://app.osaas.io/dashboard/service/eyevinn-app-config-svc) open web service. With this service you can manage configuration values and get the configuration values through the API it provides. 
+
+<img width="1407" alt="Skärmavbild 2025-02-19 kl  10 52 35" src="https://github.com/user-attachments/assets/84a26113-2f68-4bf6-a93e-9ca0d2a24bb1" />
+
+### Provided as Environment Variables
+
+When the Web Runner starts it will lookup an Application Config Service instance with the same name as the web runner instance. If it is found it will load the configuration values as environment variables. In the example above it will add the following environment variables:
+
+```
+AWS_ACCESS_KEY_ID=admin
+CHANNELURL=https://eyevinnlab.ce.prod.osaas.io/channels/mychannel/master.m3u8
+```
+
+These are now available in your application code `process.env.CHANNELURL`.
+
+### Manually fetch config value
+
+To manually fetch a configuration during run time it can be done by access the config service API. Example code below to obtain the URL to a stream that is stored in the config value `channelurl` provided by the Application Config instance called `tvappconfig`.
+
 
 ```javascript
 mport { Context } from "@osaas/client-core";
