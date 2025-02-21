@@ -156,4 +156,4 @@ Your dashboard should now be loaded and showing metrics from your HLS monitor. Y
 - Stream health metrics
 - Various other monitoring panels
 
-![Skärmavbild 2025-02-21 kl  22 29 16](https://github.com/user-attachments/assets/0bbb97a3-56b1-442b-9fc6-acee9f94426a)
+![Skärmavbild 2025-02-21 kl  22 08 55](https://github.com/user-attachments/assets/022bf486-09d2-4953-90ed-22c63020bcc1)
