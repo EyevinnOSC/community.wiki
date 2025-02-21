@@ -26,8 +26,6 @@ When the instance is in state running you can click on the instance menu and the
 
 Now let us create a monitor that will monitor a live stream (actually a stream from a FAST Channel Engine).
 
-![Skärmavbild 2025-02-21 kl  22 29 16](https://github.com/user-attachments/assets/76ac4077-5594-44c1-b05e-729c8390480a)
-
 The URL to the live stream to monitor is `https://eyevinn.ce.prod.osaas.io/channels/www/master.m3u8`. Select the `POST /monitor` accordion and press "Try it out". Enter the following in the body.
 
 ```json
