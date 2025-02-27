@@ -37,4 +37,16 @@ In response you get an HTML code including a link to the image and the alt descr
 
 ## Using the API
 
-To use the API in your application you need to provide a service access token. To generate a service access token
+To use the API in your application you need to provide a service access token. To generate a service access token we can use the OSC command line tool.
+
+Go to the Eyevinn OSC web console to obtain the personal access token. To obtain it go to the Settings/API and copy the token to your clipboard. Store it in your terminal's environment in the variable `OSC_ACCESS_TOKEN`.
+
+```bash
+% export OSC_ACCESS_TOKEN=<personal-access-token>
+```
+
+Now you can generate the service access token using the OSC command line tool.
+
+```bash
+% npx @osaas/cli service-access-token eyevinn-img-alt-gen 
+```
