@@ -18,9 +18,10 @@ Navigate to the [SRT WHEP Bridge service](https://app.osaas.io/dashboard/service
 <img width="494" alt="Skärmavbild 2025-02-26 kl  16 45 04" src="https://github.com/user-attachments/assets/178ebfd7-cc54-4f88-8cc1-aee227c360f0" />
 
 Enter the following details:
-- `Name`: the name of the bridge
-- `SourceIp`: the IP address to your SRT stream. The SRT stream needs to be in listener mode.
-- `SourcePort`: the port to your SRT stream.
+
+ - `Name`: the name of the bridge
+ - `SourceIp`: the IP address to your SRT stream. The SRT stream needs to be in listener mode.
+ - `SourcePort`: the port to your SRT stream.
 
 ## Step 2: Play SRT stream in browser
 
