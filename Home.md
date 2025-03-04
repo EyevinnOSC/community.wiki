@@ -56,6 +56,6 @@ _Fig 2: OSC service detailed view._
 
 There are a couple of ways for you to provide feedback or ask the community for help.
 
- - Slack: Join the channel #opensourcecloud in the [Streaming Tech Sweden slack](http://slack.streamingtech.se).
- - Forum: [GitHub Discussions](https://github.com/Eyevinn/osaas/discussions)
+ - [GitHub Community Forum](https://github.com/EyevinnOSC/community/discussions): Connect with other users, share experiences, and find useful tips.
+ - [Slack Channel](https://slack.osaas.io): Get real-time support and join discussions with our team and community members.
 
