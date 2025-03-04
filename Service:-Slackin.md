@@ -30,11 +30,12 @@ Now navigate to the [Slackin open web service](https://app.osaas.io/dashboard/se
 
 Now it is time to create the Slackin instance. Go to the tab "My slackins" and click the button "Create slackin".
 
-![Skärmavbild 2025-03-03 kl  23 01 54](https://github.com/user-attachments/assets/1353525b-d824-48a2-b8f5-ebfadb4b78bb)
+<img width="456" alt="Skärmavbild 2025-03-04 kl  13 04 09" src="https://github.com/user-attachments/assets/9b3eb1f5-ecd4-4e98-b8fc-a9b4a15cb247" />
 
 - `Name`: the name of your instance
 - `SlackWorkspaceId`: the id of your workspace, e.g. <workspace>.slack.com
 - `SlackApiToken`: a reference to the secret you created in step 2.
+- `SlackInviteUrl`: if your Slack app does not have authority to send invitations you can provide a [Slack invitation URL](https://slack.com/help/articles/201330256-Invite-new-members-to-your-workspace) as a fallback.
 
 When the instance is up and running you can click on the instance card and the Slackin application for your Slack workspace is now online.
 
