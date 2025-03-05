@@ -47,3 +47,8 @@ When the job is marked as completed you can go to OpenAI and check that all file
 You can now add this vector store as a file search tool with your assistant.
 
 <img width="491" alt="Skärmavbild 2025-03-05 kl  13 47 51" src="https://github.com/user-attachments/assets/6d4e9a24-339c-4cce-a327-4c2b12d4ddec" />
+
+## Additional Documentation
+
+ - [Guide to setup a MinIO server instance](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
+ - [Guide to setup a Web user interface for your storage](https://docs.osaas.io/osaas.wiki/Service%3A-Filestash.html)
