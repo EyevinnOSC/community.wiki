@@ -48,6 +48,20 @@ You can now add this vector store as a file search tool with your assistant.
 
 <img width="491" alt="Skärmavbild 2025-03-05 kl  13 47 51" src="https://github.com/user-attachments/assets/6d4e9a24-339c-4cce-a327-4c2b12d4ddec" />
 
+## Using the Command Line tool
+
+For automating this process you can use the OSC Command line tool to create a job.
+
+```bash
+% export OSC_ACCESS_TOKEN=<your-osc-pat>
+% npx @osaas/cli@latest create eyevinn-s3-sync-vectorstore guide2 \
+  -o cmdLineArgs="s3://origin-osaas-client-jsdocs/ vs_67c7f18585d481918824cd12b135870c" \
+  -o OpenaiApiKey="{{secrets.openaidevkey}}" \
+  -o AwsRegion="eu-north-1" \
+  -o AwsAccessKeyId="{{secrets.accesskeyid}}" \
+  -o AwsSecretAccessKey="{{secrets.secretaccesskey}}"
+```
+
 ## Additional Documentation
 
  - [Guide to setup a MinIO server instance](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
