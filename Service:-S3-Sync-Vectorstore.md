@@ -62,6 +62,33 @@ For automating this process you can use the OSC Command line tool to create a jo
   -o AwsSecretAccessKey="{{secrets.secretaccesskey}}"
 ```
 
+## GitHub action
+
+You can also trigger this in a GitHub action workflow for example to update the vector store when new documentation has been generated.
+
+```yaml
+  rag:
+    needs: build_docs
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18.x'
+          registry-url: https://registry.npmjs.org/
+      - name: Create OSC job to sync vector store
+        run: |
+          npx -y @osaas/cli@latest remove eyevinn-s3-sync-vectorstore ghsync
+          npx -y @osaas/cli@latest create eyevinn-s3-sync-vectorstore ghsync \
+            -o cmdLineArgs="s3://origin-osaas-client-jsdocs/ vs_67c84ced60c48191affdb63969dd5494" \
+            -o OpenaiApiKey="{{secrets.openaikey}}" \
+            -o AwsRegion="eu-north-1" \
+            -o AwsAccessKeyId="{{secrets.accesskeyid}}" \
+            -o AwsSecretAccessKey="{{secrets.secretaccesskey}}"
+        env:
+          OSC_ACCESS_TOKEN: ${{ secrets.OSC_ACCESS_TOKEN }}
+```
+
 ## Additional Documentation
 
  - [Guide to setup a MinIO server instance](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
