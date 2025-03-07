@@ -81,9 +81,9 @@ In our example the URI is `postgres://authenticator:mysecretpassword@172.232.131
 
 Now we can create the PostgREST instance by going to the tab "My Postgrests" and click on "Create postgrest".
 
-![Skärmavbild 2025-03-07 kl  17 13 06](https://github.com/user-attachments/assets/df35e899-24f6-418f-9224-1710f4be320c)
+![Skärmavbild 2025-03-07 kl  17 30 54](https://github.com/user-attachments/assets/43392f68-f021-4672-951a-64e91990f6c6)
 
-We give it the name `guide` and reference the secret we created in step 2 as the URI to the database.
+We give it the name `guide` and reference the secret we created in step 2 as the URI to the database. Provide the `web_anon` role and schema `api` that we created.
 
 When the instance is up and running it is ready to serve web requests at the address shown on the instance card, in our case it is `https://eyevinnlab-guide.postgrest-postgrest.auto.prod.osaas.io`, 
 
