@@ -68,3 +68,30 @@ It’s a good practice to create a dedicated role for connecting to the database
 create role authenticator noinherit login password 'mysecretpassword';
 grant web_anon to authenticator;
 ```
+
+## Step 2: Create secret for database credentials
+
+It is a good practice to store the database credentials as a secret and refer to it when creating an instance. Before we setup a PostgREST instance we will create a secret where we will store the URI with credentials to the database. Navigate to the [PostgREST service in Eyevinn Open Source Cloud web console](https://app.osaas.io/dashboard/service/postgrest-postgrest). Go to the tab "Service Secrets" and click on "New Secret".
+
+![Skärmavbild 2025-03-07 kl  17 11 16](https://github.com/user-attachments/assets/a8cfdd4d-8982-4639-b1b0-756e8d125ee1)
+
+In our example the URI is `postgres://authenticator:mysecretpassword@172.232.131.169:10538/postgres` and this is what we will store in the a secret named `dburl`.
+
+## Step 3: Create PostgREST instance
+
+Now we can create the PostgREST instance by going to the tab "My Postgrests" and click on "Create postgrest".
+
+![Skärmavbild 2025-03-07 kl  17 13 06](https://github.com/user-attachments/assets/df35e899-24f6-418f-9224-1710f4be320c)
+
+We give it the name `guide` and reference the secret we created in step 2 as the URI to the database.
+
+When the instance is up and running it is ready to serve web requests at the address shown on the instance card, in our case it is `https://eyevinnlab-guide.postgrest-postgrest.auto.prod.osaas.io`, 
+
+![Skärmavbild 2025-03-07 kl  17 14 42](https://github.com/user-attachments/assets/122595aa-6bc9-4da3-8f5f-9b2be24fca2d)
+
+There are many nice graphical API exploration tools you can use, but for this tutorial we’ll use curl because it’s likely to be installed on your system already. Open a new terminal (leaving the one open that PostgREST is running inside). Try doing an HTTP request for the todos.
+
+```bash
+% curl https://eyevinnlab-guide.postgrest-postgrest.auto.prod.osaas.io/todos
+```
+
