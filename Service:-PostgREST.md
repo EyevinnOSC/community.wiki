@@ -93,5 +93,17 @@ There are many nice graphical API exploration tools you can use, but for this tu
 
 ```bash
 % curl https://eyevinnlab-guide.postgrest-postgrest.auto.prod.osaas.io/todos
+[{"id":1,"done":false,"task":"finish tutorial 0","due":null}, 
+ {"id":2,"done":false,"task":"pat self on back","due":null}]
 ```
 
+With the current role permissions, anonymous requests have read-only access to the todos table. If we try to add a new todo we are not able.
+
+```bash
+% curl -X POST -H 'Content-Type: application/json' \
+  -d '{"task": "do bad thing"}' \
+  https://eyevinnlab-guide.postgrest-postgrest.auto.prod.osaas.io/todos
+{"code":"42501","details":null,"hint":null,"message":"permission denied for table todos"}
+```
+
+There we have it, a basic API on top of the database deployed and ready to serve your applications with data.
