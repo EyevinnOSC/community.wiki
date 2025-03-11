@@ -15,7 +15,13 @@ We give the instance the name `eventsink` and Db `event_db` and User `event_db_u
 
 <img width="467" alt="Screenshot 2025-03-11 at 15 34 11" src="https://github.com/user-attachments/assets/d038735d-7b7a-48bf-8e43-08e885e2bc93" />
 
-When the ClickHouse Server instance is up and running we can create the table that will be used by the Player Analytics Worker, in order to familiar ourselves with the data.
+When the ClickHouse Server instance is up and running we can create the table that will be used by the Player Analytics Worker.
+
+The ClickHouser Server allows you to easily query the data and also create tables. Navigate to the [ClickHouse Server in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) web console. Press the button with three dots on the card of your ClickHouse Server instance, and then click Open appliation.
+
+<img width="289" alt="Screenshot 2025-03-11 at 16 10 21" src="https://github.com/user-attachments/assets/bc151530-de9c-4333-982a-8150db04e102" />
+
+You have to fill in the `User` and `Password` that you have created in the previous step. Then you can copy and paste the following into the upper editor.
 
 ```
         CREATE TABLE IF NOT EXISTS epas_default (
@@ -40,7 +46,14 @@ When the ClickHouse Server instance is up and running we can create the table th
         ORDER BY (sessionId, timestamp)
 ```
 
-## Step 3: Setting up the Player Analytics Worker
+We are now ready to create the worker so it can store the data from the queue into the database.
+
+ You will then be able to query the data that the worker has stored in the ClickHouse Server.
+
+<img width="777" alt="Screenshot 2025-03-11 at 16 17 39" src="https://github.com/user-attachments/assets/de7b59b3-0a38-43cf-8e8d-8977eff92872" />
+
+
+## Step 4: Setting up the Player Analytics Worker
 
 Click the Create worker button.
 `Name of player-analytics-worker` set to TestingPlayerAnalyticsWorker
@@ -49,12 +62,3 @@ Click the Create worker button.
 `AwsAccessKeyId` this is the 
 `AwsSecretAccessKey`this is the 
 `SqsEndpoint`this is the 
-
-## Step 4: Glance the collected data.
-The ClickHouser Server allows you to easily query the data and give you a glance of the data. Navigate to the [ClickHouse Server in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) web console. Press the button with three dots on the card of your ClickHouse Server instance, and then click Open appliation.
-
-<img width="289" alt="Screenshot 2025-03-11 at 16 10 21" src="https://github.com/user-attachments/assets/bc151530-de9c-4333-982a-8150db04e102" />
-
-You have to fill in the `User` and `Password` that you have created in the previous step. You will then be able to query the data that the worker has stored in the ClickHouse Server.
-
-<img width="777" alt="Screenshot 2025-03-11 at 16 17 39" src="https://github.com/user-attachments/assets/de7b59b3-0a38-43cf-8e8d-8977eff92872" />
