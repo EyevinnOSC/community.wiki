@@ -15,10 +15,10 @@ We give the instance the name `eventsink` and Db `event_db` and User `event_db_u
 
 <img width="467" alt="Screenshot 2025-03-11 at 15 34 11" src="https://github.com/user-attachments/assets/d038735d-7b7a-48bf-8e43-08e885e2bc93" />
 
-When the ClickHouse Server instance is up and running we can create the table that will be used by the Player Analytics Worker, in order to familiar ourselves with the data. If the database is missing when the Worker starts executing, it will create it by itself.
+When the ClickHouse Server instance is up and running we can create the table that will be used by the Player Analytics Worker, in order to familiar ourselves with the data.
 
 ```
-        CREATE TABLE IF NOT EXISTS event_db (
+        CREATE TABLE IF NOT EXISTS epas_default (
           event String,
           sessionId String,
           timestamp DateTime64(3),
