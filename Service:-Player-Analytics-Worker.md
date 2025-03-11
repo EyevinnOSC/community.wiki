@@ -40,7 +40,17 @@ When the ClickHouse Server instance is up and running we can create the table th
         ORDER BY (sessionId, timestamp)
 ```
 
-## Step 3: Glance the collected data.
+## Step 3: Setting up the Player Analytics Worker
+
+Click the Create worker button.
+`Name of player-analytics-worker` set to TestingPlayerAnalyticsWorker
+`ClickHouseUrl` this is the URL
+`SqsQueueUrl` this is the URL
+`AwsAccessKeyId` this is the 
+`AwsSecretAccessKey`this is the 
+`SqsEndpoint`this is the 
+
+## Step 4: Glance the collected data.
 The ClickHouser Server allows you to easily query the data and give you a glance of the data. Navigate to the [ClickHouse Server in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) web console. Press the button with three dots on the card of your ClickHouse Server instance, and then click Open appliation.
 
 <img width="289" alt="Screenshot 2025-03-11 at 16 10 21" src="https://github.com/user-attachments/assets/bc151530-de9c-4333-982a-8150db04e102" />
