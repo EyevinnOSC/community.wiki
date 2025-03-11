@@ -1,1 +1,45 @@
 # Getting Started
+
+The Eyevinn Player Analytics Specification (EPAS) is an open source and open standard for video player analytics. The Player Analytics Worker picks up events written to an SQS queue by the Player Analytics Eventsink and writes them to a ClickHouse Server for further processing according to EPAS. This worker is available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) and this guide will walk you through how to get started.
+
+## Prerequisites
+- An Eyevinn Open Source Cloud account. [Sign up here for free](https://app.osaas.io/). 
+
+## Step 1: Setup a Player Analytics Eventsink
+the eventsink pushes events it receives on to an SQS queue ready for the worker to pick up. [This guide will walk you through](https://app.osaas.io/dashboard/service/eyevinn-analytics-eventsink) how to setup the Eventsink and the SQS queue.
+
+## Step 2: Setup a ClickHouse Server
+The worker writes the events to a database for further processing. We will use the open web service [ClickHouse Server](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) in Eyevinn Open Source Cloud that provides lightning-fast, open-source columnar database. Navigate to the [ClickHouse Server in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) web console. Press the button "Create clickhouse-server".
+
+We give the instance the name `eventsink` and Db `event_db` and User `event_db_user` and Password `event_db_secret`. We recommend to use stronger credentials stored as service secrets that are referenced instead.
+
+<img width="467" alt="Screenshot 2025-03-11 at 15 34 11" src="https://github.com/user-attachments/assets/d038735d-7b7a-48bf-8e43-08e885e2bc93" />
+
+When the ClickHouse Server instance is up and running we can create the table that will be used by the Player Analytics Worker, in order to familiar ourselves with the data. If the database is missing when the Worker starts executing, it will create it by itself.
+
+```
+        CREATE TABLE IF NOT EXISTS event_db (
+          event String,
+          sessionId String,
+          timestamp DateTime64(3),
+          playhead Float64,
+          duration Float64,
+          live Boolean,
+          contentId String,
+          userId String,
+          deviceId String,
+          deviceModel String,
+          deviceType String,
+          payload String, /* Stored as JSON string */
+          
+          event_date Date DEFAULT toDate(timestamp),
+          event_hour DateTime DEFAULT toStartOfHour(timestamp)
+        )
+        ENGINE = MergeTree()
+        PARTITION BY toYYYYMM(timestamp)
+        ORDER BY (sessionId, timestamp)
+```
+
+## Step 3: Glance the collected data.
+The ClickHouser Server allows you to easily query the data and give you a glance of the data. Navigate to the [ClickHouse Server in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) web console. Press the button with three dots on the card of your ClickHouse Server instance, and then click Open appliation.
+<img width="289" alt="Screenshot 2025-03-11 at 16 10 21" src="https://github.com/user-attachments/assets/bc151530-de9c-4333-982a-8150db04e102" />
