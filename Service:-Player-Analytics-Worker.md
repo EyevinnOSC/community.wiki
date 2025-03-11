@@ -6,7 +6,7 @@ The Eyevinn Player Analytics Specification (EPAS) is an open source and open sta
 - An Eyevinn Open Source Cloud account. [Sign up here for free](https://app.osaas.io/). 
 
 ## Step 1: Setup a Player Analytics Eventsink
-the eventsink pushes events it receives on to an SQS queue ready for the worker to pick up. [This guide will walk you through](https://app.osaas.io/dashboard/service/eyevinn-analytics-eventsink) how to setup the Eventsink and the SQS queue.
+The eventsink pushes events it receives on to an SQS queue ready for the worker to pick up. [This guide will walk you through](https://app.osaas.io/dashboard/service/eyevinn-analytics-eventsink) how to setup the Eventsink and the SQS queue.
 
 ## Step 2: Setup a ClickHouse Server
 The worker writes the events to a database for further processing. We will use the open web service [ClickHouse Server](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) in Eyevinn Open Source Cloud that provides lightning-fast, open-source columnar database. Navigate to the [ClickHouse Server in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) web console. Press the button "Create clickhouse-server".
@@ -17,11 +17,11 @@ We give the instance the name `eventsink` and Db `event_db` and User `event_db_u
 
 When the ClickHouse Server instance is up and running we can create the table that will be used by the Player Analytics Worker.
 
-The ClickHouser Server allows you to easily query the data and also create tables. Navigate to the [ClickHouse Server in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) web console. Press the button with three dots on the card of your ClickHouse Server instance, and then click Open appliation.
+The ClickHouser Server allows you to easily query the data and also create tables. Navigate to the [ClickHouse Server in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) web console. Press the button with three dots on the card of your ClickHouse Server instance, and then click Open application.
 
 <img width="289" alt="Screenshot 2025-03-11 at 16 10 21" src="https://github.com/user-attachments/assets/bc151530-de9c-4333-982a-8150db04e102" />
 
-You have to fill in the `User` and `Password` that you have created in the previous step. Then you can copy and paste the following into the upper editor.
+In the upper right corner you have to fill in the `User` and `Password` that you have created in the previous step. Then you can copy and paste the following SQL-query into the editor and press `Run`.
 
 ```
         CREATE TABLE IF NOT EXISTS epas_default (
@@ -46,7 +46,7 @@ You have to fill in the `User` and `Password` that you have created in the previ
         ORDER BY (sessionId, timestamp)
 ```
 
-We are now ready to create the worker so it can store the data from the queue into the database.
+We are now ready to create the worker so it can store data from the queue into the database.
 
  You will then be able to query the data that the worker has stored in the ClickHouse Server.
 
@@ -55,10 +55,32 @@ We are now ready to create the worker so it can store the data from the queue in
 
 ## Step 4: Setting up the Player Analytics Worker
 
-Click the Create worker button.
-`Name of player-analytics-worker` set to TestingPlayerAnalyticsWorker
-`ClickHouseUrl` this is the URL
-`SqsQueueUrl` this is the URL
-`AwsAccessKeyId` this is the 
-`AwsSecretAccessKey`this is the 
-`SqsEndpoint`this is the 
+The Worker fetches events from the eventsink and stores them in the database for further processing. This means that it both has to communicate with the SQS as well as the ClickHouse Server.
+Click the Create worker button to configure the Worker. 
+
+
+
+`Name` is your name for the worker, her set to TestingPlayerAnalyticsWorker.
+To get the `ClickHouseUrl` you have to click the three dots on the card of your ClickHouse Server Instance, and then click Copy URL. You will then get the url to your ClickHouse Server Instance:
+```
+https://eyevinnlab-eventsinker.clickhouse-clickhouse.auto.prod.osaas.io
+```
+However we have to modify this in order to use it. We need to enter the User and Password according to this formula: `https://User:Password@<rest of url>` so it will look like this:
+```
+https://event_db_user:event_db_secret@eyevinnlab-eventsinker.clickhouse-clickhouse.auto.prod.osaas.io
+```
+
+`SqsQueueUrl` this is the AWS url that identifies the queue. 
+You can get hold of this by sending this query:
+```
+AWS_ACCESS_KEY_ID=wiki1test_user AWS_SECRET_ACCESS_KEY=wiki1test_secret AWS_REGION=osc \
+aws sqs create-queue --queue-name=events --endpoint-url=https://eyevinnlab-wiki1test.poundifdef-smoothmq.auto.prod.osaas.io
+Result:
+https://sqs.us-east-1.amazonaws.com/1/events
+``` 
+NOTE: in the sample above the queue has the name wiki1test, the AccessKey is wiki1test_user, and the SecretKey is wiki1test_secret.
+
+`AwsAccessKeyId` this is the AccessKey used above and when setting up the SmoothMQ, wiki1test_user.
+`AwsSecretAccessKey`this is the SecretKey used above and when setting up the SmoothMQ, wiki1test_secret.
+Finally `SqsEndpoint`this is the URL to the SmoothMQ. To get this you have to click the three dots on the card of your SmoothMQ instance, and then click Copy URL.
+
