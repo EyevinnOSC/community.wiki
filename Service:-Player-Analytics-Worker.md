@@ -60,7 +60,7 @@ Click the Create worker button to configure the Worker.
 
 
 
-`Name` is your name for the worker, her set to TestingPlayerAnalyticsWorker.
+`Name` is your name for the worker, her set to testingplayeranalyticsworker.
 To get the `ClickHouseUrl` you have to click the three dots on the card of your ClickHouse Server Instance, and then click Copy URL. You will then get the url to your ClickHouse Server Instance:
 ```
 https://eyevinnlab-eventsinker.clickhouse-clickhouse.auto.prod.osaas.io
