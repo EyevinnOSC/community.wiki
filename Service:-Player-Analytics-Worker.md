@@ -52,7 +52,7 @@ We are now ready to create the worker so it can store data from the queue into t
 ## Step 4: Setting up the Player Analytics Worker
 
 The Worker fetches events from the eventsink and stores them in the database for further processing. This means that it both has to communicate with the SQS as well as the ClickHouse Server.
-Click the Create worker button to configure the Worker. 
+Click the Create worker button to configure the Worker. (Note: in order of displaying the data as clear as possible, below we display the Instance parameters when we already have entered all the data.) 
 
 ![Screenshot 2025-03-12 at 01 05 54](https://github.com/user-attachments/assets/1258f691-748b-44d6-8be2-ecc6218379d1)
 
