@@ -48,16 +48,13 @@ In the upper right corner you have to fill in the `User` and `Password` that you
 
 We are now ready to create the worker so it can store data from the queue into the database.
 
- You will then be able to query the data that the worker has stored in the ClickHouse Server.
-
-<img width="777" alt="Screenshot 2025-03-11 at 16 17 39" src="https://github.com/user-attachments/assets/de7b59b3-0a38-43cf-8e8d-8977eff92872" />
-
 
 ## Step 4: Setting up the Player Analytics Worker
 
 The Worker fetches events from the eventsink and stores them in the database for further processing. This means that it both has to communicate with the SQS as well as the ClickHouse Server.
 Click the Create worker button to configure the Worker. 
 
+![Screenshot 2025-03-12 at 01 05 54](https://github.com/user-attachments/assets/1258f691-748b-44d6-8be2-ecc6218379d1)
 
 
 `Name` is your name for the worker, her set to testingplayeranalyticsworker.
@@ -78,9 +75,14 @@ aws sqs create-queue --queue-name=events --endpoint-url=https://eyevinnlab-wiki1
 Result:
 https://sqs.us-east-1.amazonaws.com/1/events
 ``` 
-NOTE: in the sample above the queue has the name wiki1test, the AccessKey is wiki1test_user, and the SecretKey is wiki1test_secret.
+NOTE: in the sample above the queue has the name wiki1test, the AccessKey is wiki1test_user, and the SecretKey is wiki1test_secret. 
 
 `AwsAccessKeyId` this is the AccessKey used above and when setting up the SmoothMQ, wiki1test_user.
 `AwsSecretAccessKey`this is the SecretKey used above and when setting up the SmoothMQ, wiki1test_secret.
 Finally `SqsEndpoint`this is the URL to the SmoothMQ. To get this you have to click the three dots on the card of your SmoothMQ instance, and then click Copy URL.
+
+
+ You will then be able to query the data that the worker has stored in the ClickHouse Server.
+
+<img width="777" alt="Screenshot 2025-03-11 at 16 17 39" src="https://github.com/user-attachments/assets/de7b59b3-0a38-43cf-8e8d-8977eff92872" />
 
