@@ -81,8 +81,9 @@ NOTE: in the sample above the queue has the name wiki1test, the AccessKey is wik
 `AwsSecretAccessKey`this is the SecretKey used above and when setting up the SmoothMQ, wiki1test_secret.
 Finally `SqsEndpoint`this is the URL to the SmoothMQ. To get this you have to click the three dots on the card of your SmoothMQ instance, and then click Copy URL.
 
+## Step 5: Reviewing the data
 
- You will then be able to query the data that the worker has stored in the ClickHouse Server.
+By clicking the three dots and Open Application on the ClickHouse Server instance you will be able to query the data that the worker has fetched.
 
-<img width="777" alt="Screenshot 2025-03-11 at 16 17 39" src="https://github.com/user-attachments/assets/de7b59b3-0a38-43cf-8e8d-8977eff92872" />
+![Screenshot 2025-03-12 at 01 20 38](https://github.com/user-attachments/assets/f4d6da04-d54b-4126-9695-2f53a839e05a)
 
