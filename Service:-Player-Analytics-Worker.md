@@ -15,13 +15,7 @@ We give the instance the name `eventsink` and Db `event_db` and User `event_db_u
 
 <img width="467" alt="Screenshot 2025-03-11 at 15 34 11" src="https://github.com/user-attachments/assets/d038735d-7b7a-48bf-8e43-08e885e2bc93" />
 
-When the ClickHouse Server instance is up and running we can create the table that will be used by the Player Analytics Worker.
-
-The ClickHouser Server allows you to easily query the data and also create tables. Navigate to the [ClickHouse Server in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) web console. Press the button with three dots on the card of your ClickHouse Server instance, and then click Open application.
-
-<img width="289" alt="Screenshot 2025-03-11 at 16 10 21" src="https://github.com/user-attachments/assets/bc151530-de9c-4333-982a-8150db04e102" />
-
-We are now ready to create the worker so it can store data from the queue into the database.
+We are now ready to create the Player Analytics Worker so it can store data from the queue into the database. It will create the database if it is missing.
 
 
 ## Step 4: Setting up the Player Analytics Worker
@@ -38,9 +32,10 @@ To get the `ClickHouseUrl` you have to click the three dots on the card of your 
 https://eyevinnlab-eventsinker.clickhouse-clickhouse.auto.prod.osaas.io
 ```
 However we have to modify this in order to use it. We need to enter the User and Password according to this formula: `https://User:Password@<rest of url>` so it will look like this:
-```
-https://event_db_user:event_db_secret@eyevinnlab-eventsinker.clickhouse-clickhouse.auto.prod.osaas.io
-```
+
+
+https://`event_db_user`:`event_db_secret`@eyevinnlab-eventsinker.clickhouse-clickhouse.auto.prod.osaas.io
+
 
 `SqsQueueUrl` this is the AWS url that identifies the queue. 
 You can get hold of this by sending this query:
