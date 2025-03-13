@@ -53,10 +53,12 @@ Finally `SqsEndpoint`this is the URL to the SmoothMQ. To get this you have to cl
 
 ## Step 5: Reviewing the data
 
-By clicking the three dots and Open Application on the ClickHouse Server instance you will be able to query the data that the worker has fetched. In the upper right corner you have to fill in the `User` and `Password` that you created in the previous step.
-
-![Screenshot 2025-03-12 at 01 20 38](https://github.com/user-attachments/assets/f4d6da04-d54b-4126-9695-2f53a839e05a)
-
 The ClickHouser Server allows you to easily query the data and also create tables. Navigate to the [ClickHouse Server in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) web console. Press the button with three dots on the card of your ClickHouse Server instance, and then click Open application.
 
 <img width="289" alt="Screenshot 2025-03-11 at 16 10 21" src="https://github.com/user-attachments/assets/bc151530-de9c-4333-982a-8150db04e102" />
+
+
+In the upper right corner of the query pane you have to fill in the `User` and `Password` that you created in Step 2.
+
+![Screenshot 2025-03-12 at 01 20 38](https://github.com/user-attachments/assets/f4d6da04-d54b-4126-9695-2f53a839e05a)
+
