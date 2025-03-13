@@ -21,31 +21,6 @@ The ClickHouser Server allows you to easily query the data and also create table
 
 <img width="289" alt="Screenshot 2025-03-11 at 16 10 21" src="https://github.com/user-attachments/assets/bc151530-de9c-4333-982a-8150db04e102" />
 
-In the upper right corner you have to fill in the `User` and `Password` that you have created in the previous step. Then you can copy and paste the following SQL-query into the editor and press `Run`.
-
-```
-        CREATE TABLE IF NOT EXISTS epas_default (
-          event String,
-          sessionId String,
-          timestamp DateTime64(3),
-          playhead Float64,
-          duration Float64,
-          live Boolean,
-          contentId String,
-          userId String,
-          deviceId String,
-          deviceModel String,
-          deviceType String,
-          payload String, /* Stored as JSON string */
-          
-          event_date Date DEFAULT toDate(timestamp),
-          event_hour DateTime DEFAULT toStartOfHour(timestamp)
-        )
-        ENGINE = MergeTree()
-        PARTITION BY toYYYYMM(timestamp)
-        ORDER BY (sessionId, timestamp)
-```
-
 We are now ready to create the worker so it can store data from the queue into the database.
 
 
