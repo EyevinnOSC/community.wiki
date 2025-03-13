@@ -31,7 +31,7 @@ To get the `ClickHouseUrl` you have to click the three dots on the card of your 
 ```
 https://eyevinnlab-eventsinker.clickhouse-clickhouse.auto.prod.osaas.io
 ```
-However we have to modify this in order to use it. We need to enter the User and Password according to this formula: `https://==User==:==Password==@<rest of url>` so it will look like this:
+However we have to modify this in order to use it. We need to enter the User and Password according to this formula: `https://User:Password@<rest of url>` so it will look like this:
 
 
 https://`event_db_user`:`event_db_secret`@eyevinnlab-eventsinker.clickhouse-clickhouse.auto.prod.osaas.io
@@ -45,9 +45,9 @@ aws sqs create-queue --queue-name=events --endpoint-url=https://eyevinnlab-wiki1
 Result:
 https://sqs.us-east-1.amazonaws.com/1/events
 ``` 
-NOTE: in the sample above the queue has the name wiki1test, the AccessKey is wiki1test_user, and the SecretKey is wiki1test_secret. 
+NOTE: in the sample above the queue has the name wiki1test, the AccessKey is wiki1test_user, and the SecretKey is wiki1test_secret. These are the values that you setup for the SQS queue in the previous Step 1.
 
-`AwsAccessKeyId` this is the AccessKey used above and when setting up the SmoothMQ, wiki1test_user.
+==AwsAccessKeyId== this is the AccessKey used above and when setting up the SmoothMQ, `wiki1test_user`.
 `AwsSecretAccessKey`this is the SecretKey used above and when setting up the SmoothMQ, wiki1test_secret.
 Finally `SqsEndpoint`this is the URL to the SmoothMQ. To get this you have to click the three dots on the card of your SmoothMQ instance, and then click Copy URL.
 
