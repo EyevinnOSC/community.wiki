@@ -26,12 +26,12 @@ Click the Create worker button to configure the Worker. (Note: in order of displ
 ![Screenshot 2025-03-12 at 01 05 54](https://github.com/user-attachments/assets/1258f691-748b-44d6-8be2-ecc6218379d1)
 
 
-`Name` is your name for the worker, her set to testingplayeranalyticsworker.
+`Name` is your name for the worker, here set to testingplayeranalyticsworker.
 To get the `ClickHouseUrl` you have to click the three dots on the card of your ClickHouse Server Instance, and then click Copy URL. You will then get the url to your ClickHouse Server Instance:
 ```
 https://eyevinnlab-eventsinker.clickhouse-clickhouse.auto.prod.osaas.io
 ```
-However we have to modify this in order to use it. We need to enter the User and Password according to this formula: `https://User:Password@<rest of url>` so it will look like this:
+However we have to modify this in order to use it. We need to enter the User and Password according to this formula: `https://==User==:==Password==@<rest of url>` so it will look like this:
 
 
 https://`event_db_user`:`event_db_secret`@eyevinnlab-eventsinker.clickhouse-clickhouse.auto.prod.osaas.io
