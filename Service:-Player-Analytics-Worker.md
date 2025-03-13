@@ -58,6 +58,7 @@ The ClickHouser Server allows you to easily query the data and also create table
 <img width="289" alt="Screenshot 2025-03-11 at 16 10 21" src="https://github.com/user-attachments/assets/bc151530-de9c-4333-982a-8150db04e102" />
 
 
+
 In the upper right corner of the query pane you have to fill in the `User` and `Password` that you created in Step 2.
 
 ![Screenshot 2025-03-12 at 01 20 38](https://github.com/user-attachments/assets/f4d6da04-d54b-4126-9695-2f53a839e05a)
