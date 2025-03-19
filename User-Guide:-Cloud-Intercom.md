@@ -1,65 +1,175 @@
 # User Guide
 
-Instructions how to use Intercom in Open Source Cloud.
+Instructions on how to use Intercom in Open Source Cloud.
 
 ## Prerequisites
 
  - An Open Source Cloud account
  - An Intercom service instance created by your Tenant administrator
 
-## Login and open Intercom app
+## Login and Open Intercom app
 
-Log on to https://app.osaas.io/ and browse for the service called Intercom. When selected, click the three dots next to your running service and click “Open application” or click on the service-card. 
+Log on to https://app.osaas.io/ and browse for the service called Intercom. When selected, click the three dots next to your running service and click “Open application” or click on the service card. 
 
-This step needs to be done each time because the application can’t be saved as a bookmark for safety-reasons.
-
-<img width="1774" alt="launch-application" src="https://github.com/Eyevinn/osaas/assets/109201562/2a5a0f48-0e85-4548-a9eb-2fc525e8604a">
-
+This step needs to be done each time because the application can’t be saved as a bookmark for safety reasons.
+<p align="center">
+<img width="1700" alt="launch-application" src="https://github.com/Eyevinn/osaas/assets/109201562/2a5a0f48-0e85-4548-a9eb-2fc525e8604a">
+</p>
  
-## Setup a production
+## Enter your Settings
 
-In the field called “Create Production” write a production-name and a line-name, these are mandatory, and if wanted click on “Add Line” to add additional lines. 
-Then click “Create Production” and a confirmation with your production ID should be visible as well as it being added to the list of latest 10 productions listed at the bottom of the page.
+When entering the Intercom application for the first time, you will be prompted to enter a username and your input and output device. These can be changed later. If your device does not show in the list, try to refresh the devices by clicking the ‘Refresh Devices’ button. Once you have entered your information, press 'Next' to continue.
 
-If you want to share a link to the production you can join the production-lines and copy the url from the browsers url-field.
+**Note:** On some devices, you are not able to change the input device or output device and instead the device’s main settings will be used. 
+<p align="center">
+<img src="https://github.com/user-attachments/assets/2e27830e-c7be-40c2-9ee7-abc237929e5e" width="600" alt="enter-user-settings">
+</p>
 
-<img width="1350" alt="create-production" src="https://github.com/Eyevinn/osaas/assets/109201562/f49e234f-cd08-47d6-9207-792fc261d5d9">
+## Overview
+
+You will then be redirected to the landing page. On this page, you will be able to view all productions you have access to and also manage or create new productions. If you wish to change your user settings, you can click on the settings icon in the top right corner.
+<p align="center">
+<img src="https://github.com/user-attachments/assets/2906dc15-b836-4e6e-b0c5-8490a8a63d09" width="1700" alt="landing-page">
+</p>
+
+## Creating a Production
+
+To create a new production, on the landing page press the ‘Create’ button in the top right corner. Then, enter a name for your production, and a name for a production line. It is mandatory to have both a production name and one line in your production. You can add more lines to your production by pressing the ‘Add Line’ button. 
+
+If you wish to use the line you are creating for an audio feed, for example, if you wish to use program audio as the input for that line, you can check the ‘This line will be used for an audio feed checkbox.
+
+Press ‘Create Production’ when you have created all the lines you want. You can add more lines to the production later. 
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/b7b2061b-9c0c-41c3-9b67-7e0f2f0947cc" width="700" alt="create-production">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/5a5035ce-0699-4f9c-992a-3a524e9156a0" width="700" alt="add-line">
+    </td>
+  </tr>
+</table>
+
+When you have created your production you should have received a confirmation message and can return to the landing page by pressing the blue back arrow.
+
+If you wish to copy the links to the production’s lines, you can press the ‘Copy Links’ button to do so.
+<p align="center">
+<img src="https://github.com/user-attachments/assets/2d32e46d-d135-43a7-aa58-128c0fa3fcee" width="500" alt="copy-production-links">
+</p>
+
+## Joining a Production Line
+
+To join a production, click on a production on the landing page to expand it. From there you can choose what line to join. You will be able to join more lines in the production later.
+<p align="center">
+<img src="https://github.com/user-attachments/assets/011141fc-1eba-46dd-989e-6f8e60454316" width="600" alt="join-line">
+</p>
+
+### Joining a Line with an Audio Feed
+
+If you wish to join a line marked for an audio feed, you will have two options when joining the line. You can choose to join the line either as a listener or as the audio feed. By default, the option to join the line as a listener is selected. By joining the line as a listener, you will be able to listen on the line but not speak. By joining as the audio feed, you will only be able to have an input, but not listen. For example, you might want to have a program audio as the input on an audio feed line. 
+
+On the landing page, a line for a program feed has a blue color and a TV icon.
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/165d70a6-3598-4da0-8761-82c02dc47359" width="300" alt="join-audio-feed-line">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/a9a3ec51-e096-4632-b27e-1de2279485fa" width="400" alt="audio-feed-join-options">
+    </td>
+  </tr>
+</table>
 
 
-## Join a production 
+## View and Manage Calls
 
-In the fields under “Join Production” fill in your production id and name.
+After joining a line, you will be directed to a page where you can manage your calls. From there, you can mute both your speaker and microphone. By default, your microphone is muted. When muted, you can press and hold the ‘Push To Talk’ button to talk.
 
-If it is possible change to your desired microphone and speaker. Some devices have this locked and you need to change the device using your main settings. If your microphone or speaker doesn't appear try and reload the browser-page, especially iPhone might need to reload to find the right microphone and speaker. 
+If you have joined a line for an audio feed, your control buttons will look different. If you have joined the audio feed line as a listener, you will only be able to listen to the call and if you have joined the audio feed line as the audio feed, you will only be able to mute/unmute the audio you use as input.
 
-Choose which production-line you want to join and press “Join”. 
+**Note:** Managing volume on individual calls is not available as a feature on iOS devices including iPhones and iPads. This is due to constraints on these devices.
 
-<img width="1350" alt="join-production-line" src="https://github.com/Eyevinn/osaas/assets/109201562/42993e4b-1ba2-4f87-a37c-8bd88decc952">
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/85cbd23b-0c50-4241-acb8-9857344e70de" width="300" alt="call">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/63416eab-98e2-4fdd-951e-75a62fe7efa4" width="300" alt="audio-feed-listener">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/9aee79d3-bb4b-43d4-bae3-d99ec95234a2" width="300" alt="audio-feed-input">
+    </td>
+  </tr>
+</table>
 
-You then have controls to mute/unmute the audio and mute/unmute the microphone, also a button that unmutes the microphone as long as the button is pressed called “Press to Talk”. 
+You can view and change your input and output device in this view. You also have shortcuts to the keyboard that you can connect to an external device like a StreamDeck, these are listed under “Hotkeys”. You can change what hotkeys are used by pressing the settings icon at the bottom right in the hotkey list.
 
-You also have shortcuts to the keyboard that you can connect to a external device like a StreamDeck, these are listed under “Hotkeys”.
+You can also view the participants of the call.
 
-![connection](https://github.com/Eyevinn/osaas/assets/109201562/9d4fbada-1e35-4573-bc5b-388867d0c04b)
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/5538751e-056b-4549-89f3-91ed60928041" width="300" alt="call-devices">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/979671fa-0483-451b-a391-13c9e2da6ad3" width="300" alt="call-hotkeys">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/ed0d3b45-e31c-4de6-bf1c-86ec3ddad61b" width="300" alt="call-participants">
+    </td>
+  </tr>
+</table>
 
 
-## How to manage a production and view all available productions
+### Adding Several Calls
+If you wish to join another call, press the ‘Add Call’ button in the top right corner and enter the needed information.
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/155bd622-ae52-4999-8376-fab45b0f19aa" width="700" alt="add-another-call">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/b7f1cd7d-5a71-4de7-b59e-b6c6cf13e65c" width="500" alt="join-a-second-call">
+    </td>
+  </tr>
+</table>
 
-At the bottom of the starting-page there is a “Manage Productions”-button
+You can also mute and unmute yourself on all calls by pressing the ‘Unmute/Mute all’ button in the top right corner.
 
-<img width="1317" alt="manage-prod-btn" src="https://github.com/Eyevinn/osaas/assets/109201562/71709df1-e2ef-4687-a299-58ba27847076">
+### IFB Functionality
+If you have joined several calls and at least one of them is a line with an audio feed that you have joined as a listener, you will experience an IFB functionality. If you, or someone else, on another line is speaking, the volume will decrease on the line with the audio feed.
 
-There you can add and remove lines from a production as well as remove entire productions. You also see all available productions listed.
+**Note:** The IFB functionality is not available on iOS devices (iPhones and iPads) due to constraints on those devices.
 
-Enter a production ID or find your production in the list below.
+### Leaving a Call
+You can choose to leave one call by pressing the ‘Leave Call’ button or to leave all calls by either pressing the blue back arrow or the Intercom logo in the top left corner of the page.
+<p align="center">
+<img src="https://github.com/user-attachments/assets/2011dad5-38e2-4b97-a534-266d54b0d615" width="800" alt="leave-call">
+</p>
 
-<img width="1349" alt="manage-prod" src="https://github.com/Eyevinn/osaas/assets/109201562/39131bda-5bcf-47e1-8ee3-33da60dddcbd">
+## Managing Productions
+To manage your production, press the ‘Manage’ button to be redirected to the ‘Manage Productions’ page.
+<p align="center">
+<img src="https://github.com/user-attachments/assets/894e7dba-3c7e-4b2d-9be7-623250c42ae7" width="1400" alt="manage-productions">
+</p>
+On this page, you can add new lines to a production, delete lines from the production, and also delete the production.
 
-<img width="700" alt="manage" src="https://github.com/Eyevinn/osaas/assets/109201562/7ccfe711-0a6f-47a9-81b3-c89844c43113"> <br />
+**Note:** You are only able to delete a line if there are no participants on that line, and you are only able to delete a production if there are no participants on any of its lines.
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/a0f3e5d9-34da-44b3-b065-a12b77f632de" width="600" alt="manage-production">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/884450b2-04cc-4139-bcc6-0ddc11ba8863" width="400" alt="delete-production">
+    </td>
+  </tr>
+</table>
 
-Add or Remove a line
 
-<img width="800" alt="manage-lines" src="https://github.com/Eyevinn/osaas/assets/109201562/dd26bf61-0eb6-4d69-90f4-a266272fd7c7">
 
 
 
