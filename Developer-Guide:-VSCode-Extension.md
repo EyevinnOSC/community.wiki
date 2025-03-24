@@ -26,6 +26,8 @@ Type in "OSC Architect" in the search field.
 
 Here you will enter the [personal access token](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Overview.html) that you obtain from the Eyevinn Open Source Cloud web user interface.
 
+***Current limitation is that only supported Claude model is Sonnet 3.5***
+
 ## Ask the OSC architect for help
 
 Now open the GitHub copilot chat window.
