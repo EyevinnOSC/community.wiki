@@ -24,7 +24,7 @@ Type in "OSC Architect" in the search field.
 
 <img width="760" alt="Skärmavbild 2025-03-24 kl  16 16 31" src="https://github.com/user-attachments/assets/85bebee4-c3a6-42ff-b7bd-4b92623c47bf" />
 
-Here you will enter the personal access token that you obtain from the Eyevinn Open Source Cloud web user interface.
+Here you will enter the [personal access token](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Overview.html) that you obtain from the Eyevinn Open Source Cloud web user interface.
 
 ## Ask the OSC architect for help
 
