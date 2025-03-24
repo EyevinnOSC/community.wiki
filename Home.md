@@ -52,6 +52,12 @@ Once in the detailed view, there is more information about the OSC service such 
 
 _Fig 2: OSC service detailed view._
 
+## Requesting a service
+Users with the "member" role now have the ability to request activation for services that have not yet been enabled. To submit a request, navigate to a service that has not been activated and click the "Request Activation" button located in the top right corner. A popup will appear prompting you to provide a reason for the request. Once a request is submitted, the tenant owner or an administrator will review the request and determine whether to approve or deny it. You will be notified of the decision. 
+
+
+<img width="1443" alt="Screenshot 2025-03-24 at 16 58 52" src="https://github.com/user-attachments/assets/f91746d1-079d-4cf1-9dc6-fe76f14e71e7" />
+
 # Join the Conversation
 
 There are a couple of ways for you to provide feedback or ask the community for help.
