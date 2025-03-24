@@ -1,6 +1,6 @@
 # OSC Architect in Visual Studio Code
 
-Add your OSC architect as a participant in your GitHub copilot chat in Visual Studio Code with a VS Code extension.
+Add your OSC architect as a participant in your GitHub copilot chat in Visual Studio Code with this [VS Code extension](https://marketplace.visualstudio.com/items?itemName=eyevinnosc.osc-architect).
 
 ![Skärmavbild 2025-03-23 kl  00 16 05](https://github.com/user-attachments/assets/1edb0219-6ff9-4f09-9cbf-248f2d971895)
 
