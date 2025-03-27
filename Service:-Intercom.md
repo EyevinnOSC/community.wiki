@@ -64,11 +64,30 @@ Join the line `testing` in your production by clicking on the button Join.
 
 Now you have joined the line and can invite others.
 
-<img width="512" alt="Skärmavbild 2025-02-16 kl  23 20 55" src="https://github.com/user-attachments/assets/2bfdb757-3422-4d5b-9060-564f45d497db" />
+<img width="512" alt="Skärmavbild 2025-02-16 kl  23 20 55" src="https://github.com/user-attachments/assets/93fac5ba-3d77-45a1-92ee-ef311721d123" />
 
 ## Step 4: Invite others to the production
 
 Invite users to your tenant (team) in Eyevinn Open Source Cloud and ask them to navigate to the Intercom open web service. Then they will click on the instance card that you created and will get access to the intercom system you created. Only users logged in and part of your team will have access to your system.
 
 <img width="517" alt="Skärmavbild 2025-02-16 kl  23 24 55" src="https://github.com/user-attachments/assets/7cad7a68-bc48-4ef4-b867-723668e5cc2e" />
+
+### Invite external users to your production line
+
+If you want to share a line with someone who is not logged into Eyevinn Open Source Cloud, click the 'Share Line' button to generate a unique URL to send to that person.
+
+**Note:** Each URL can only be used once. If you want to invite multiple people who are not logged in, you’ll need to refresh the URL for each recipient.
+
+<table align="start">
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/2883568f-40dc-4b99-a319-d0f8623268ce" width="500">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/221991ed-8cba-4ef2-90d4-1ca6648bc2d2" width="300">
+    </td>
+  </tr>
+</table>
+
+
 
