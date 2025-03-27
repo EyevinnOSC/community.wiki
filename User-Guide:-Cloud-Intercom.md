@@ -94,13 +94,13 @@ If you have joined a line for an audio feed, your control buttons will look diff
 <table align="center">
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/85cbd23b-0c50-4241-acb8-9857344e70de" width="300" alt="call">
+      <img src="https://github.com/user-attachments/assets/b69da53d-21d3-4e96-a9e5-7b8fb4188686" width="300" alt="call">
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/63416eab-98e2-4fdd-951e-75a62fe7efa4" width="300" alt="audio-feed-listener">
+      <img src="https://github.com/user-attachments/assets/ff5c0b78-2b3b-4eee-8cb9-d71dd9b68918" width="300" alt="audio-feed-listener">
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/9aee79d3-bb4b-43d4-bae3-d99ec95234a2" width="300" alt="audio-feed-input">
+      <img src="https://github.com/user-attachments/assets/5681e75d-1db6-4ea2-8a22-aff835787c16" width="300" alt="audio-feed-input">
     </td>
   </tr>
 </table>
@@ -112,27 +112,42 @@ You can also view the participants of the call.
 <table align="center">
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/5538751e-056b-4549-89f3-91ed60928041" width="300" alt="call-devices">
+      <img src="https://github.com/user-attachments/assets/13c9e4d5-28b5-4055-8c42-3ad918194205" width="300" alt="call-devices">
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/979671fa-0483-451b-a391-13c9e2da6ad3" width="300" alt="call-hotkeys">
+      <img src="https://github.com/user-attachments/assets/63588bf7-2e54-47f8-a1fb-149c5db45d69" width="300" alt="call-hotkeys">
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/ed0d3b45-e31c-4de6-bf1c-86ec3ddad61b" width="300" alt="call-participants">
+      <img src="https://github.com/user-attachments/assets/2ccad259-81fb-4a8b-9201-3fbaa69b8ecb" width="300" alt="call-participants">
     </td>
   </tr>
 </table>
 
+### Sharing a line with someone who is not logged into Open Source Cloud
+If you want to share a line with someone who is not logged into Eyevinn Open Source Cloud, click the 'Share Line' button to generate a unique URL to send to that person.
+
+**Note:** Each URL can only be used once. If you want to invite multiple people who are not logged in, you’ll need to refresh the URL for each recipient.
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/2883568f-40dc-4b99-a319-d0f8623268ce" width="500" alt="call-hotkeys">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/221991ed-8cba-4ef2-90d4-1ca6648bc2d2" width="300" alt="call-participants">
+    </td>
+  </tr>
+</table>
 
 ### Adding Several Calls
 If you wish to join another call, press the ‘Add Call’ button in the top right corner and enter the needed information.
 <table align="center">
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/155bd622-ae52-4999-8376-fab45b0f19aa" width="700" alt="add-another-call">
+      <img src="https://github.com/user-attachments/assets/43bce257-ede5-4488-b4f0-efdee46c3e78" width="900" alt="add-another-call">
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/b7f1cd7d-5a71-4de7-b59e-b6c6cf13e65c" width="500" alt="join-a-second-call">
+      <img src="https://github.com/user-attachments/assets/b7f1cd7d-5a71-4de7-b59e-b6c6cf13e65c" width="300" alt="join-a-second-call">
     </td>
   </tr>
 </table>
@@ -147,7 +162,7 @@ If you have joined several calls and at least one of them is a line with an audi
 ### Leaving a Call
 You can choose to leave one call by pressing the ‘Leave Call’ button or to leave all calls by either pressing the blue back arrow or the Intercom logo in the top left corner of the page.
 <p align="center">
-<img src="https://github.com/user-attachments/assets/2011dad5-38e2-4b97-a534-266d54b0d615" width="800" alt="leave-call">
+<img src="https://github.com/user-attachments/assets/56527569-b777-424a-bd5d-b3c980188287" width="800" alt="leave-call">
 </p>
 
 ## Managing Productions
