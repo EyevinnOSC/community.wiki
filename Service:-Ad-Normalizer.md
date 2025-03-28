@@ -17,11 +17,12 @@ If you do not have an ad server, you can use the [test ad server](https://app.os
 
 Follow the instructions to [setup a transcoding and packaging pipeline](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html#vod-transcoding-and-packaging). When creating the packager instance you need to set the OutputSubfolderTemplate to `$EXTERNALID$/$JOBID$`
 
+<img width="529" alt="Skärmavbild 2025-01-23 kl  10 27 22" src="https://github.com/user-attachments/assets/d988cdf2-fba7-485d-83d5-8762339ac927" />
+
+
 Note: a callback listener is *not* needed when using a normalizer to orchestrate ad processing, since the normalizer handles callbacks by itself.
 
 Note: when setting up your packager, you should provide the URL of your normalizer instance as the callback URL.
-
-<img width="529" alt="Skärmavbild 2025-01-23 kl  10 27 22" src="https://github.com/user-attachments/assets/d988cdf2-fba7-485d-83d5-8762339ac927" />
 
 ## Step 2: Create an ad-normalizer instance
 Click on the "Create normalizer" button.
