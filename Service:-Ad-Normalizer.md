@@ -15,14 +15,10 @@ If you do not have an ad server, you can use the [test ad server](https://app.os
 
 ## Step 1: Setup transcoding and packaging pipeline
 
-Follow the instructions to [setup a transcoding and packaging pipeline](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html#vod-transcoding-and-packaging). When creating the packager instance you need to set the OutputSubfolderTemplate to `$EXTERNALID$/$JOBID$`
+Follow the instructions to [setup a transcoding and packaging pipeline](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html#vod-transcoding-and-packaging). 
+A callback listener is *not* needed when using a normalizer to orchestrate ad processing, since the normalizer handles callbacks by itself.
 
-<img width="529" alt="Skärmavbild 2025-01-23 kl  10 27 22" src="https://github.com/user-attachments/assets/d988cdf2-fba7-485d-83d5-8762339ac927" />
-
-
-Note: a callback listener is *not* needed when using a normalizer to orchestrate ad processing, since the normalizer handles callbacks by itself.
-
-Note: when setting up your packager, you should provide the URL of your normalizer instance as the callback URL.
+Note: when setting up your packager, you should provide the URL of your normalizer instance as the callback URL; hold off on creating your packager instance until your normalizer is up and running.
 
 ## Step 2: Create an ad-normalizer instance
 Click on the "Create normalizer" button.
@@ -30,16 +26,22 @@ Click on the "Create normalizer" button.
 <img width="575" alt="Skärmavbild 2025-01-22 kl  13 41 27" src="https://github.com/user-attachments/assets/1a6494cd-8391-4f5b-ab47-251ac1b33dfc" />
 
 1. Give your instance a name (f.ex. "demo").
-2. Insert the URLs of the encore instance running in your pipeline, e.g. `https://eyevinnlab-demo.encore.prod.osaas.io`
-3. Insert the URL to the callback listener instance endpoint, e.g `https://eyevinnlab-demo.eyevinn-encore-callback-listener.auto.prod.osaas.io/encoreCallback`
+2. Insert the URL of the encore instance running in your pipeline, e.g. `https://eyevinnlab-demo.encore.prod.osaas.io`
 3. Insert the url of your ad server endpoint, e.g. `https://eyevinnlab-demo.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/vast`
-4. For OutputBucketUrl, insert an S3 URL (other formats may be supported later), f.ex. `s3://demoassets`.
-5. Fill in the AccessKey and SecretKey to access the storage instance
-6. Insert the endpoint used to reach your s3 compatible storage instance
-7. If you would like to use a specific redis instance, insert the url. If not specified, a local redis instance will be used for the deployment.
-8. If your encore instance is running in OSC, insert your personal access token (PAT)
+4. If you use a JIT packaging solution, toggle `JitPackaging` to on.
+5. Enter the name of the redis queue used for packaging jobs.
+6. For OutputBucketUrl, insert an S3 URL (other formats may be supported later), f.ex. `s3://demoassets`. Note that this is the output for *transcoded* files, and not necessarily where the final packages will end up; that is controlled by the packager.
+7. Fill in the AccessKey and SecretKey to access the storage instance; if you've added them as secrets, you can add them by clicking on the key icon and selecting the the value you want to use.
+8. Skip `EncoreCallbackListenerUrl`. This is not required except for advanced pipelines.
+9. Insert the transcoding profile that encore will use for your ad assets under `EncoreProfile`.
+10. Skip `KeyRegex`. This option is only needed in advanced use cases, and controls which characters will be allowed in the redis keys.
+11. If you want to use a different VAST field than `UniversalAdId` for keying, fill in the `KeyField` setting; allowed values are `url`, `resolution`, and `universalAdId`.
+12. Insert the URL for your redis instance; your packager will be using the same database for its job queue.
+13. Insert the root URL that will be used for serving the packaged ads; most of the time this will be a CDN URL, such as CloudFront. Be aware that the normalizer will construct asset URLs from this url combined with the output path returned by the packager. 
+14. If your encore instance is running in OSC, insert your personal access token (PAT)
 
-<img width="458" alt="Skärmavbild 2025-01-22 kl  14 48 14" src="https://github.com/user-attachments/assets/dca5f225-be41-41c0-804e-6794080e0448" />
+![Skärmavbild 2025-03-28 kl  13 23 13](https://github.com/user-attachments/assets/4f96f61e-0204-49d3-ab39-f4d7b5389a07)
+
 
 
 
@@ -55,6 +57,7 @@ If the instance is brand new, and your redis instance is unpopulated, you should
 ```json
 {"ASSETS": []}
 ```
+Provided that the processing was successful, the `ASSETS` array will be populated with asset-description objects compatible with the HLS interstitial standard. 
 You can also verify that transcoding jobs were created by checking the logs:
 <img width="823" alt="Skärmavbild 2025-01-22 kl  14 20 12" src="https://github.com/user-attachments/assets/166e09cd-8f4f-407b-b4da-75af16ff6294" />
 
