@@ -1,5 +1,7 @@
 # Getting Started
-The open web service [Ad Normalizer](https://app.osaas.io/dashboard/service/eyevinn-ad-normalizer) acts as middleware between an ad server and a client that needs processed assets for stitching or playback. The ad normalizer accepts VAST requests and returns a list containing the relevant creatives that are immediately available to stream. Creatives that have not been processed are sent to [SVT Encore](https://app.osaas.io/dashboard/service/encore) for transcoding. Once a creative has been processed, the ad normalizer will update its cache with the manifest URLs.
+The open web service [Ad Normalizer](https://app.osaas.io/dashboard/service/eyevinn-ad-normalizer) acts as middleware between an ad server and a client that needs processed assets for stitching or playback. The ad normalizer accepts VAST requests and returns a list containing the relevant creatives that are immediately available to stream. Creatives that have not been processed are sent to [SVT Encore](https://app.osaas.io/dashboard/service/encore) for transcoding. 
+
+The normalizer also works as an orchestrator for ad asset processing; it handles encore callbacks, and queues them for packaging when the transcoding is done. An [encore packager](https://github.com/Eyevinn/encore-packager) with callbacks configured will then pick up the job and notify the normalizer when the ad is packaged and ready for streaming.
 
 ![ad_normalizer_setup](https://github.com/user-attachments/assets/0d9bf8fe-6d37-4962-8335-be2d6f0c8c48)
 
@@ -14,6 +16,10 @@ If you do not have an ad server, you can use the [test ad server](https://app.os
 ## Step 1: Setup transcoding and packaging pipeline
 
 Follow the instructions to [setup a transcoding and packaging pipeline](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html#vod-transcoding-and-packaging). When creating the packager instance you need to set the OutputSubfolderTemplate to `$EXTERNALID$/$JOBID$`
+
+Note: a callback listener is *not* needed when using a normalizer to orchestrate ad processing, since the normalizer handles callbacks by itself.
+
+Note: when setting up your packager, you should provide the URL of your normalizer instance as the callback URL.
 
 <img width="529" alt="Skärmavbild 2025-01-23 kl  10 27 22" src="https://github.com/user-attachments/assets/d988cdf2-fba7-485d-83d5-8762339ac927" />
 
