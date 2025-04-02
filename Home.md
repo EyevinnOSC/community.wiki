@@ -58,6 +58,32 @@ Users with the "member" role now have the ability to request activation for serv
 
 <img width="1443" alt="Screenshot 2025-03-24 at 16 58 52" src="https://github.com/user-attachments/assets/f91746d1-079d-4cf1-9dc6-fe76f14e71e7" />
 
+## Model Context Protocol
+
+We support Model Context Protocol (MCP) for integrating with AI assistants and agents that supports MCP. This enables your AI agent to administrate your web services in Eyevinn Open Source Cloud for you. For example creating an S3 bucket for storing files in OSC.
+
+![Skärmavbild 2025-04-01 kl  21 14 59](https://github.com/user-attachments/assets/97b1c892-617e-475d-9bc7-1b43a1c90218)
+
+Add this to the Claude settings file (claude_desktop_config.json).
+
+![claude_settings](https://github.com/user-attachments/assets/37d03ca3-4578-4a1f-9c6f-be28ffe204aa)
+
+```json
+{
+  "mcpServers": {
+    "remote-mcp-osc": {
+      "command": "npx",
+      "args": ["-y", "@osaas/client-mcp"],
+      "env": {
+        "OSC_ACCESS_TOKEN": "<osc-access-token>"
+      }
+    }
+  }
+}
+```
+
+Obtain the `<osc-access-token>` under Settings in the Eyevinn Open Source Cloud web user interface. Restart Claude for the changes to take effect.
+
 # Join the Conversation
 
 There are a couple of ways for you to provide feedback or ask the community for help.
