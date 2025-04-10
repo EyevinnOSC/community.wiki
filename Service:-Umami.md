@@ -85,6 +85,7 @@ const umamiSiteId = process.env.UMAMI_SITE_ID;
   </head> 
 </html> ```
 
+
 Once your code is up and running, you're ready to start exploring the full power of Umami.
 
 ![Skärmavbild 2025-04-10 kl  15 49 59](https://github.com/user-attachments/assets/81753941-fe8c-45f8-a1d5-84aee9300539)
