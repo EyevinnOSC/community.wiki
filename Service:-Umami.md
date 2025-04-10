@@ -83,7 +83,8 @@ const umamiSiteId = process.env.UMAMI_SITE_ID;
   <head> 
     <script defer src={`${umamiUrl}`} data-website-id={`${umamiSiteId}`} /> 
   </head> 
-</html> ```
+</html> 
+```
 
 
 Once your code is up and running, you're ready to start exploring the full power of Umami.
