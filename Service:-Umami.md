@@ -1,10 +1,10 @@
 # Getting Started
 Umami is a privacy-focused web analytics tool that tracks pageviews, events, and user behavior without using cookies or collecting personal data. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/umami-software-umami), Umami gives you clear insights into how users interact with your app — all in a lightweight, self-hosted solution. This tutorial walks you through the steps to get started.
 
-# Prerequisites
+## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 
-# Step 1: Create a PostgreSQL database
+## Step 1: Create a PostgreSQL database
 To store the analytics data we will first create a PostgreSQL database. To create a PostgreSQL database navigate to the [PostgreSQL service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql). Click on the button "Create psql-db" and enter a name of the instance and a password.
 
 ![Skärmavbild 2025-04-10 kl  14 48 07](https://github.com/user-attachments/assets/a1442146-af4c-452c-a297-9033273766de)
@@ -25,7 +25,7 @@ It is a good practice to store the database credentials as a secret and refer to
 
 In our example it was `postgres://postgres:umami@172.232.131.169:10505/postgres` and we will store it in the a secret named `dburl`.
 
-# Step 3: Create Umami instance
+## Step 3: Create Umami instance
 Now we can create the Umami instance by going to the tab "My umamis" and click on "Create umamis".
 
 ![Skärmavbild 2025-04-10 kl  15 02 12](https://github.com/user-attachments/assets/696edcb9-e85c-45e6-82ae-c31a56808f48)
@@ -46,7 +46,7 @@ Once you are logged in, navigate to settings and users to edit username and pass
 
 ![Skärmavbild 2025-04-10 kl  15 12 55](https://github.com/user-attachments/assets/39f8fb55-df05-4e0c-b748-a26b01c6ee69)
 
-# Step 4: Set up your website with Umami
+## Step 4: Set up your website with Umami
 Under settings, navigate to websites to set up tracking for your site. 
 
 ![Skärmavbild 2025-04-10 kl  15 21 48](https://github.com/user-attachments/assets/6a750296-af33-403f-800d-c9cbf5dce278)
