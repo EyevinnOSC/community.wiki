@@ -18,8 +18,29 @@ To set all this in context, we will aim for creating an accompanying assistant f
 ## Overview
 We have to setup a project in [OpenAI](https://platform.openai.com), connect it with a [S3 Sync Vectorstore](https://app.osaas.io/dashboard/service/eyevinn-s3-sync-vectorstore), that in turn is connected to an [S3 bucket](https://app.osaas.io/dashboard/service/minio-minio).
 
-### Step 1: Setup the S3 bucket
+### Step 1: Create a MinIO server instance
 We will setup an S3 compatible storage device through [MinIO](https://ap.osaas.io/dashboard/service/minio-minio), on Open Source Cloud. First we will setup the username and password you will use for this service, in a secure manner. Go to [MinIO](https://app.osaas.io/dashboard/service/minio-minio) and click on the "Service Secrets"-tab, then click on the "New Secret"-button and a dialog will be shown.
+
 <img width="453" alt="Screenshot 2025-04-14 at 11 27 09" src="https://github.com/user-attachments/assets/04038f5b-8d92-4f8f-8f09-8fbc831b8bab" />
 
-there
+We will create secrets for both the username and password as well as for the storage.
+
+**Note:** Throughout this guide it is important that you keep track of your secrets and the values that you assign to them. 
+
+In this guide we will use:
+- `myessthreestore`for the name of the MinIO-instance. Meaning we will create a New Secret with Service Secret Name = `myessthreestore`and some Secret Value that is the actual MinIO-instance name.
+- `mysecretusername` for the username. Meaning we will create a New Secret with Service Secret Name = `mysecretusername` and some Secret Value that is the actual username.
+- `mysecretpassword` for the password. Meaning we will create a New Secret with Service Secret Name = `mysecretpassword` and some Secret Value that is the actual password.
+
+So go ahead and fill out the Service Secret Name and Secret Value of your choice and click the button "Create Secret" for each secret you want to create.
+
+After you have created your secrets, click on the "My objstorages"-tab and then click on the button "Create objstorage +" and this dialog will be shown.
+
+<img width="453" alt="Screenshot 2025-04-14 at 13 51 54" src="https://github.com/user-attachments/assets/5e966260-1323-42a3-8748-d3f77f72ff7f" />
+
+
+Click on the key to the right of each field and choose the secrets you just created. When you have filled in all the fields click the "Create" button and then find your instance in the list of MinIO-instances running. 
+
+<img width="250" alt="Screenshot 2025-04-14 at 14 28 45" src="https://github.com/user-attachments/assets/8ec531ba-f21a-44cd-bd6b-a6ab95d5fd36" />
+
+Click on the copy symbol to copy the URL to your running instance.
