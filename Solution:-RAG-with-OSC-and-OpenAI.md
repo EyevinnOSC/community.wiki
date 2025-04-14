@@ -50,10 +50,20 @@ We will now create a storage bucket in the storage service we created in step 1.
 ```
 % brew install minio/stable/mc
 ```
-Let's start with creating an alias for the MinIO instance we created before. We will need the URL to the instance and the username and password we created in step 1. *NOTED: It is the Secret Value we need to use, not the Service Secret Name*
+Let's start with creating an alias for the MinIO instance we created before. We will need the URL to the instance and the username and password we created in step 1. *NOTE: It is the Secret Value we need to use, not the Service Secret Name.* To make the samples easier to follow let's set secret values to the keys we have used so far, exchange this with your values:
++-|-|-|-+
+| Service Secret Key | Secret value in the samples | Your service secret key | your secret value |
++-|-|-|-+
+| myessthreestore | mystore | | |
+| mysecretusername | mnuser | | |
+| mysecretpassword | mnpwd | | |
+| minio alias | mnalias | | |
+
 
 ```
 % mc alias set <the-alias-you-want> https://eyevinnlab-<secret-value-for-myessthreestore>.minio-minio.auto.prod.osaas.io <secret-value-for-mysecretusername> <secret-value-for-mysecretpassword>
 Added '<the-alias-you-want>' successfully.
 ```
-Now we 
+Now we setup a folder on the S3 bucket.
+```
+% mc mb <the-alias-you-want>/
