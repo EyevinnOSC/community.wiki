@@ -43,4 +43,17 @@ Click on the key to the right of each field and choose the secrets you just crea
 
 <img width="250" alt="Screenshot 2025-04-14 at 14 28 45" src="https://github.com/user-attachments/assets/8ec531ba-f21a-44cd-bd6b-a6ab95d5fd36" />
 
-Click on the copy symbol to copy the URL to your running instance.
+Click on the copy symbol to copy the URL for your running instance because we are going to need it later.
+
+### Step 2: Create a bucket
+We will now create a storage bucket in the storage service we created in step 1. We begin with downloading and installing the MinIO client using Homebrew.
+```
+% brew install minio/stable/mc
+```
+Let's start with creating an alias for the MinIO instance we created before. We will need the URL to the instance and the username and password we created in step 1. *NOTED: It is the Secret Value we need to use, not the Service Secret Name*
+
+```
+% mc alias set <the-alias-you-want> https://eyevinnlab-<secret-value-for-myessthreestore>.minio-minio.auto.prod.osaas.io <secret-value-for-mysecretusername> <secret-value-for-mysecretpassword>
+Added '<the-alias-you-want>' successfully.
+```
+Now we 
