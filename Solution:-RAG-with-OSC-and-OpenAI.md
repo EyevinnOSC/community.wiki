@@ -76,15 +76,29 @@ You can also list the content of your S3 storage with the command: mc ls _mnalia
 > [!NOTE]
 > This is done on OpenAI
 > 
-> For this step we need an OpenAI API key. If you login to OpenAI and navigate to your Playground you can click on the cogwheel to get to your settings. On the left-hand side you choose API keys and then you choose to "Create new secret key" . When you press the Create Secret Key a dialog comes up that lets you copy the secret key to store it somewhere safe. 
+> For this step we need an OpenAI API key and a Vector Store. If you login to OpenAI and navigate to your Playground you can click on the cogwheel to get to your settings. On the left-hand side you choose API keys and then you choose to "Create new secret key" . When you press the "Create Secret" Key a dialog comes up that lets you copy the secret key to store it somewhere safe. 
+>
+> You should also create a Vector Store. Click Assistants on the left hand side and then choose your assistant in the combo-box at the top.
+Under TOOLS click on the "+Files" button beside the cogwheel.
+>
+> ![Screenshot 2025-04-15 at 14 35 35](https://github.com/user-attachments/assets/d50563d5-4311-4167-9b84-1cdc8306234f)
+> Then click the "Select vectore store" button in the lower left corner. Followed by the `Vector stores ->` link in the middle. Now you can create a Vector Store by clicking on the "+Create" button. Enter a unique and descriptive name for your vector store. And also copy and save the ID, we need this for later. 
 
-In OSC navigate to [S3 Sync Vectorstore](https://app.osaas.io/dashboard/service/eyevinn-s3-sync-vectorstore) and choose the Service Secrets tab.
+In OSC navigate to [S3 Sync Vectorstore](https://app.osaas.io/dashboard/service/eyevinn-s3-sync-vectorstore) and choose the Service Secrets tab. There are many parameters for the S3 Sync Vectorstore, and to use Service Secrets for all of them is the most secure way. But as a minimum you should create Service Secrets for OpenaiApiKey, AwsAccessKeyId and AwsSecretAccessKey.
 
-name of the s3 sync vectorstore
-CmdLineArgs
-OpenaiApiKey
-Purpose
-AwsRegion
-S3Endpoint
-AwsAccessKeyId
-AwsSecretAccessKey
+| Name of var | value | key |
+| - | - | - |
+| Name | aisync | - |
+| CmdLineArgs | S3://documents/ vs_676c... | `S3://<the folder you created in your S3 bucket> <VectorStore Id>` |
+| OpenaiApiKey | {{secrets.OpenaiApiKey}} | - |
+| Purpose | | You can leave this blank. Default is `assistants`|
+| AwsRegion | | You can leave this blank. Our S3 is not on AWS |
+| S3Endpoint | https://eyevinnlab-shortname.minio-minio.auto.prod.osaas.io | The url to the S3 endpoint |
+| AwsAccessKeyId | {{secrets.AwsAccessKeyId}} | AwsAccessKeyId |
+| AwsSecretAccessKey | {{secrets.AwsSecretAccessKey}} | AwsSecretAccessKey |
+
+Press Create
+
+
+go to openai - choose assistant - press +files - enter your vector store id. - press select - enable file search - 
+
