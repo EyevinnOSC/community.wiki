@@ -51,19 +51,40 @@ We will now create a storage bucket in the storage service we created in step 1.
 % brew install minio/stable/mc
 ```
 Let's start with creating an alias for the MinIO instance we created before. We will need the URL to the instance and the username and password we created in step 1. *NOTE: It is the Secret Value we need to use, not the Service Secret Name.* To make the samples easier to follow let's set secret values to the keys we have used so far, exchange this with your values:
-+-|-|-|-+
+
 | Service Secret Key | Secret value in the samples | Your service secret key | your secret value |
-+-|-|-|-+
-| myessthreestore | mystore | | |
-| mysecretusername | mnuser | | |
-| mysecretpassword | mnpwd | | |
-| minio alias | mnalias | | |
+|-|-|-|-|
+| myessthreestore | _mystore_ | | |
+| mysecretusername | _mnuser_ | | |
+| mysecretpassword | _mnpwd_ | | |
+| minio alias | _mnalias_ | | |
 
 
 ```
-% mc alias set <the-alias-you-want> https://eyevinnlab-<secret-value-for-myessthreestore>.minio-minio.auto.prod.osaas.io <secret-value-for-mysecretusername> <secret-value-for-mysecretpassword>
-Added '<the-alias-you-want>' successfully.
+% mc alias set mnalias https://eyevinnlab-mystore.minio-minio.auto.prod.osaas.io mnuser mnpwd
+Added 'mnalias' successfully.
 ```
-Now we setup a folder on the S3 bucket.
+Now we setup a folder called documents on the S3 bucket.
 ```
-% mc mb <the-alias-you-want>/
+% mc mb mnalias/documents
+Bucket created successfully 'mnalias/documents'
+```
+You can also list the content of your S3 storage with the command: mc ls _mnalias_/documents
+
+### Step 3: Setup a S3 Sync Vectorstore
+
+> [!NOTE]
+> This is done on OpenAI
+> 
+> For this step we need an OpenAI API key. If you login to OpenAI and navigate to your Playground you can click on the cogwheel to get to your settings. On the left-hand side you choose API keys and then you choose to "Create new secret key" . When you press the Create Secret Key a dialog comes up that lets you copy the secret key to store it somewhere safe. 
+
+In OSC navigate to [S3 Sync Vectorstore](https://app.osaas.io/dashboard/service/eyevinn-s3-sync-vectorstore) and choose the Service Secrets tab.
+
+name of the s3 sync vectorstore
+CmdLineArgs
+OpenaiApiKey
+Purpose
+AwsRegion
+S3Endpoint
+AwsAccessKeyId
+AwsSecretAccessKey
