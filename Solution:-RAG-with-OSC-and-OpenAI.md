@@ -99,6 +99,4 @@ In OSC navigate to [S3 Sync Vectorstore](https://app.osaas.io/dashboard/service/
 
 Press Create
 
-
-go to openai - choose assistant - press +files - enter your vector store id. - press select - enable file search - 
-
+Now turn your attention to OpenAI and go to your playground and choose your assistant. Press the "+Files" button and enter your Vector Store Id and press select. When you come back to your assistant, do enable File Search.
