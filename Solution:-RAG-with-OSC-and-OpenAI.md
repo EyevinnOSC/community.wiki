@@ -55,7 +55,7 @@ When you have filled in all the fields click the "Create" button to create your 
 
 <img width="250" alt="Screenshot 2025-04-14 at 14 28 45" src="https://github.com/user-attachments/assets/8ec531ba-f21a-44cd-bd6b-a6ab95d5fd36" />
 
-_Figure 4: Copy the URL
+_Figure 4: Copy the URL_
 
 Click on the copy symbol to copy the URL for your running instance because we are going to need it later.
 
