@@ -21,7 +21,7 @@ We have to setup a project in [OpenAI](https://platform.openai.com), connect it 
 > [!NOTE]
 > Throughout this guide it is important that you keep track of your secrets and the values assigned to them. In this guide we will use the following Secret Names and Secret Values as can be seen in the table below. 
 > 
-> | Service Secret Key | Secret value in the samples | Description | Your secret key | Your secret value |
+> | Service Secret Name | Secret Value | Description | Your secret name | Your secret value |
 > | - | - | - | - | - |
 > | `myessthreestore`| _myminio_ | The name of the MinIO-instance | | |
 > | `mysecretusername` | _myuser_ | The user name | | |
@@ -29,26 +29,29 @@ We have to setup a project in [OpenAI](https://platform.openai.com), connect it 
 > | `minioalias` | _mnalias_ | The MinIO alias for our bucket | | |
 > | `openaiapikey` | _openaiapi_ | The OpenAI API key for our account | | |
 > 
-> **Table 1:** Secrets used in this guide.
+> _Table 1: Secrets used in this guide_
 > 
 > Feel free to fill out the name of your keys and the secret values in the table for easy access throughout this guide.
 
 ### Step 1: Create a MinIO server instance
-We will setup an S3 compatible storage device through [MinIO](https://ap.osaas.io/dashboard/service/minio-minio), on Open Source Cloud. We will need username, password, and a MinIO-instance name for this. Go to [MinIO](https://app.osaas.io/dashboard/service/minio-minio) and click on the "Service Secrets"-tab, then click on the "New Secret"-button and a dialog will be shown where you can create your secrets.
+We will setup an S3 compatible storage device through [MinIO](https://ap.osaas.io/dashboard/service/minio-minio), on Open Source Cloud. We will need username, password, and a MinIO-instance name for this. Go to [MinIO](https://app.osaas.io/dashboard/service/minio-minio) and click on the "Service Secrets"-tab, then click on the "New Secret"-button and a dialog will be shown where you can create a secret.
 
-We will create secrets for both the username and password as well as for the MinIO-instance.
+We create three secrets: `myessthreestore`, `mysecretusername`, and `mysecretpassword`.
 
 <img width="453" alt="Screenshot 2025-04-14 at 11 27 09" src="https://github.com/user-attachments/assets/04038f5b-8d92-4f8f-8f09-8fbc831b8bab" />
- 
-We have filled out the dialog with the values from **Table 1** above.
-So go ahead and fill out the Service Secret Name and Secret Value of your choice and click the button "Create Secret" for each secret you want to create.
 
-After you have created your secrets, click on the "My objstorages"-tab and then click on the button "Create objstorage +" and this dialog will be shown.
+_Figure 2: Create New Secret dialog_
+
+After you have created your secrets, click on the "My objstorages"-tab and then click on the button "Create objstorage +" and a
+new dialog called "Create minio" will be shown, _Figure 3_.
+
+Click on the key-icon to the right of each field and choose the correct secret for each field, according to _Table 1_.
 
 <img width="453" alt="Screenshot 2025-04-14 at 13 51 54" src="https://github.com/user-attachments/assets/5e966260-1323-42a3-8748-d3f77f72ff7f" />
 
+_Figure 3: Create minio dialog
 
-Click on the key to the right of each field and choose the secrets you just created. When you have filled in all the fields click the "Create" button and then find your instance in the list of MinIO-instances running. 
+When you have filled in all the fields click the "Create" button to create your MinIO-instance and then find this instance in the list of MinIO-instances running. 
 
 <img width="250" alt="Screenshot 2025-04-14 at 14 28 45" src="https://github.com/user-attachments/assets/8ec531ba-f21a-44cd-bd6b-a6ab95d5fd36" />
 
