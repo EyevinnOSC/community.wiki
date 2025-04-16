@@ -86,7 +86,7 @@ You can also list the content of your S3 storage with the command: mc ls <mnalia
 > 
 > For this step we need an OpenAI API key and a Vector Store. If you login to OpenAI and navigate to your Playground you can click on the cogwheel to get to your settings. On the left-hand side you choose API keys and then you choose to "Create new secret key" . When you press the "Create Secret" Key a dialog comes up that lets you copy the secret key to store it somewhere safe. 
 >
-> You should also create a Vector Store. Click Assistants on the left hand side and then choose your assistant in the combo-box at the top.
+> You should also create a Vector Store. Click on the playground menu in the upper right hand corner and then click Assistants on the left hand side and then choose your assistant in the combo-box at the top.
 Under TOOLS click on the "+Files" button beside the cogwheel.
 >
 > ![Screenshot 2025-04-15 at 14 35 35](https://github.com/user-attachments/assets/d50563d5-4311-4167-9b84-1cdc8306234f)
