@@ -33,17 +33,17 @@ This solution is based on the following open source projects made available as s
 The SDK:s comes with an informative ReadMe that describes how to incorporate them in your app. Both Android-, Swift- and web-SDK:s all try to be so easy to implement that you only initialize them and then the SDK:s do the rest and you don't have to do anything more.
 
 You will also find good information concerning the different events and the SEPA specification regarding the event-flow in [Player Analytics Specification](https://github.com/Eyevinn/player-analytics-specification/tree/main) that is useful for all clients. 
-
+<br/><br/>
 ### Step 2: Smooth MQ setup
 [SmoothMQ](https://app.osaas.io/dashboard/service/poundifdef-smoothmq) is a drop-in-replacement for SQS and it is used by the Player Analytics Eventsink as a messageing queue. Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-SmoothMQ.html#) that walks you through configuring SmoothMQ in Open Source Cloud.
-
+<br/><br/>
 ### Step 3: Player Analytics Eventsink setup
 This is the eventsink module that receives the data from the players and pushes the data on to a processing queue. 
 Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-Player-Analytics-Eventsink.html) that walks you through configuring a Player Analytics Eventsink in Open Source Cloud.
-
+<br/><br/>
 ### Step 4: ClickHouse setup
 [ClickHouse](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) is a fast, open-source columnar database. Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-ClickHouse.html) for setting up a database instance for your Player Analytics.
-
+<br/><br/>
 ### Step 5: Player Analytics Worker setup
 [Player analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) is the worker module that process the data from the eventsink and processing queue and stores it in a database.
 
@@ -51,7 +51,7 @@ Go to [Player analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-p
 
 <img width="448" alt="Screenshot 2025-04-17 at 13 43 11" src="https://github.com/user-attachments/assets/c239d92a-914b-424a-b413-039621ce1faf" />
 
-_Figure 2: Player Analytics Worker setup dialog
+_Figure 2: Player Analytics Worker setup dialog_
 
 
 | Field name | Description | 
@@ -64,7 +64,7 @@ _Figure 2: Player Analytics Worker setup dialog
 | `SqsEndpoint` | _URL to your SmoothMQ instance_ |
 
 _Table 1: Explanation of fields_
-
+<br/><br/>
 ### Step 6: Test the full flow
 One easy way to test the full flow is to make a small sample app on either of the platforms and play and pause a movie, then you will see your events appearing in the Click House database.
 
