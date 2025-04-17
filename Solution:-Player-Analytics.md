@@ -21,3 +21,22 @@ This solution is based on the following open source projects made available as s
 * [SmoothMQ Service](https://app.osaas.io/dashboard/service/poundifdef-smoothmq) - an open source drop-in-replacement for SQS.
 * [Player Analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) - describes the worker that picks up events written to the processing queue and writes them to a database.
 * [ClickHouse Service](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) -  a fast and resource efficient real-time data warehouse and open-source database.
+
+### Step 1: Client setup
+Describe broadly how to setup the three different clients.
+
+### Step 2: Smooth MQ setup
+Short description of purpose and how to configure a service
+
+### Step 3: Player Analytics Eventsink setup
+Short description of purpose and how to configure the service
+
+### Step 4: ClickHouse setup
+Short description of how to configure this service
+
+### Step 5: Player Analytics Worker setup
+Short description of purpose and how to configure the service
+
+### Step 6: Test the full flow
+Describe how to validate the setup
+
