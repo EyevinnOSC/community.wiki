@@ -5,7 +5,7 @@ This tutorial is based on the use case where you have video files on your machin
 We will use Open Source Cloud solutions for the entire process, from storage to transcoding and then we will use the Eyevinn web player to play our video. We will also quickly see how we can use the player embedded on our website.
 
 ## Prerequisites
-1. If you have not already done so, sign up for an OSC account, you can create one on [osaas.io](www.osaas.io).
+1. If you have not already done so, sign up for an OSC account, you can create one on [osaas.io](https://www.osaas.io/).
 2. 5 remaining services on your subscription plan or individually purchased the services included in this solution.
 3. Minio CLI installed on your system, you can find how to install it on your system on [https://min.io/docs/minio/kubernetes/upstream/index.html](https://min.io/docs/minio/kubernetes/upstream/index.html) (choose your system in the menu, k8s by default).
 
