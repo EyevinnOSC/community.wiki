@@ -14,6 +14,7 @@ This tutorial is based on the use case where you have a streaming solution up, a
 
 _Figure 1: Eyevinn Player Analytics Solution_
 
+
 This solution is based on the following open source projects made available as services or components:
 * [Player Analytics Specification](https://github.com/Eyevinn/player-analytics-specification) - describes EPAS (Eyevinn Player Analytics Specification) an open specification that defins a standard for implementing analytics in any video/audio player.
 * [Player Analytics Client SDK Web](https://github.com/Eyevinn/player-analytics-client-sdk-web) - describes the client component available for web development
@@ -23,6 +24,10 @@ This solution is based on the following open source projects made available as s
 * [SmoothMQ Service](https://app.osaas.io/dashboard/service/poundifdef-smoothmq) - an open source drop-in-replacement for SQS.
 * [Player Analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) - describes the worker-service that picks up events written to the processing queue and writes them to a database.
 * [ClickHouse Service](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) -  a fast and resource efficient real-time data warehouse and open-source database.
+
+> [!NOTE]
+> There are `service instance names`, `user names` and `passwords` required for almost all services. And sometimes you want to create `secret values` for these, thus having to create both a `secret name` and a `secret value` for each. A suggestion is to document thoroughly whilst you are setting up the services below.
+
 
 ### Step 1: Client setup
 The SDK:s comes with an informative ReadMe that describes how to incorporate them in your app. Both Android-, Swift- and web-SDK:s all try to be so easy to implement that you only initialize them and then the SDK:s do the rest and you don't have to do anything more.
@@ -37,11 +42,31 @@ This is the eventsink module that receives the data from the players and pushes 
 Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-Player-Analytics-Eventsink.html) that walks you through configuring a Player Analytics Eventsink in Open Source Cloud.
 
 ### Step 4: ClickHouse setup
-Short description of how to configure this service
+[ClickHouse](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) is a fast, open-source columnar database. Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-ClickHouse.html) for setting up a database instance for your Player Analytics.
 
 ### Step 5: Player Analytics Worker setup
-Short description of purpose and how to configure the service
+[Player analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) is the worker module that process the data from the eventsink and processing queue and stores it in a database.
+
+Go to [Player analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) and click on the "Create worker +" button. This dialog will become visible:
+
+<img width="448" alt="Screenshot 2025-04-17 at 13 43 11" src="https://github.com/user-attachments/assets/c239d92a-914b-424a-b413-039621ce1faf" />
+
+_Figure 2: Player Analytics Worker setup dialog
+
+
+| Field name | Description | 
+| - | - |
+| `Name` | _The name you want for your instance_ |
+| `ClickHouseUrl` | _URL to your ClickHouse instance._ **NOTE: ClickHouseUser@ClickHousePassword in the address** |
+| `SqsQueueUrl` | _Not used by SQS but mandatory so fill out with:_  `https://sqs.us-east-1.amazonaws.com/1/events` |
+| `AwsAccessKeyId` | _User name of the SmoothMQ instance_ (AccessKey) |
+| `AwsSecretAccessKey` | _User password of the SmoothMQ instance_ (SecretKey) |
+| `SqsEndpoint` | _URL to your SmoothMQ instance_ |
+
+_Table 1: Explanation of fields_
 
 ### Step 6: Test the full flow
-Describe how to validate the setup
+One easy way to test the full flow is to make a small sample app on either of the platforms and play and pause a movie, then you will see your events appearing in the Click House database.
+
+
 
