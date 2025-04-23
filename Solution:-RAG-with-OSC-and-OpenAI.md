@@ -111,3 +111,36 @@ _Table 2: parameters for setting up the S3 Sync Vectorstore_
 Press Create
 
 Now turn your attention to OpenAI and go to your playground and choose your assistant. Press the "+Files" button and enter your Vector Store Id and press select. When you come back to your assistant, do enable File Search.
+
+### Step 4: Trigger the Sync
+The last step is to trigger the actual syncing of data. And to do this we will use the terminal and issue a command.
+
+For this step we need to install the OSC command line tool. There is guide [here](https://docs.osaas.io/osaas-api-docs/docs/cli/usage.html) that covers the installation of this tool.
+
+You will also need you OSC Personal Access Token. This you can find by clicking on the Settings link, down on your left side. This will display your Account-page. To the right of the Account-tab is a tab called `{ } API`, and when you click there you will see your Personal Access Token. Click the copy-symbol.
+
+In the terminal type this:
+```
+% export OSC_ACCESS_TOKEN=<OSC Personal Access Token>
+```
+
+Now your OSC Personal Access Token is saved for this terminal-session.
+
+Now we are going to create the event that triggers the sync.
+
+```
+%  npx @osaas/cli@latest create eyevinn-s3-sync-vectorstore <name of your sync job> \
+    -o cmdLineArgs="<CmdLineArgs from Table 2>" \
+    -o OpenaiApiKey=<OpenaiApiKey from Table 2> \
+    -o S3Endpoint=<S3Endpoint from Table 2> \
+    -o AwsAccessKeyId=<AwsAccessKeyId from Table 2> \
+    -o AwsSecretAccessKey=<AwsSecretAccessKey from Table 2>
+
+```
+
+The job can only run once. So before you re-use the command above you have to delete the old job named <name of your sync job> and this is done with:
+```
+% npx @osaas/cli@latest remove eyevinn-s3-sync-vectorstore <name of your sync job>
+```
+
+Now you have setup a RAG with OSC and OpenAI.
