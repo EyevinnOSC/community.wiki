@@ -115,7 +115,7 @@ Now turn your attention to OpenAI and go to your playground and choose your assi
 ### Step 4: Trigger the Sync
 The last step is to trigger the actual syncing of data. And to do this we will use the terminal and issue a command.
 
-For this step we need to install the OSC command line tool. There is guide [here](https://docs.osaas.io/osaas-api-docs/docs/cli/usage.html) that covers the installation of this tool.
+For this step we need the OSC command line tool.
 
 You will also need you OSC Personal Access Token. This you can find by clicking on the Settings link, down on your left side. This will display your Account-page. To the right of the Account-tab is a tab called `{ } API`, and when you click there you will see your Personal Access Token. Click the copy-symbol.
 
