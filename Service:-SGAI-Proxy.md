@@ -32,8 +32,8 @@ To request ad breaks, one could use URL: https://eyevinnlab-sgai.eyevinn-test-ad
 
 Here the _dur_ and _ps_ specify the duration and ad number of the break while _uid_ stands for the user ID. Query parameter values like [template.*] will be handled by the proxy server later.
 
-## Step 4: (Optional) Create an [Ad Normalizer](https://app.osaas.io/dashboard/service/eyevinn-ad-normalizer) instance
-Optionally, you can use the Ad Normalizer service to proxy the test ad server. This service acts as middleware between an ad server and our SGAI proxy which needs processed assets for stitching or playback. The ad normalizer accepts VAST requests and returns a list containing the relevant creatives that are immediately available to stream. Creatives that have not been processed are sent to [SVT Encore](https://app.osaas.io/dashboard/service/encore) for transcoding.
+## Step 4: (Optional) Create an Ad Normalizer instance
+Optionally, you can use the [Ad Normalizer service] (https://github.com/EyevinnOSC/community/wiki/Service:-Ad-Normalizer) to proxy the test ad server. This service acts as middleware between an ad server and our SGAI proxy which needs processed assets for stitching or playback. The ad normalizer accepts VAST requests and returns a list containing the relevant creatives that are immediately available to stream. Creatives that have not been processed are sent to SVT Encore for transcoding.
 
 ## Step 5: Create a [SGAI proxy](https://app.osaas.io/dashboard/service/eyevinn-sgai-ad-proxy) instance
 Click on the "Create proxy" button.
@@ -42,7 +42,7 @@ Click on the "Create proxy" button.
 
 1. Fill in a name (e.g., demo)
 2. Parse Test Ad Server VAST endpoint from Step 3: https://eyevinnlab-sgai.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/vast?dur=[template.duration]&uid=[template.sessionId]&ps=[template.pod]
-3. (Optional) Or Ad normalizer VAST endpoint from Step 4: https://demo-sgai.eyevinn-ad-normalizer.auto.prod.osaas.io/api/v1/vast?dur=[template.duration]&uid=[template.sessionId]&ps=[template.pod]
+3. (Optional) Or Ad normalizer VAST endpoint from Step 4: https://eyevinnlab-sgai.eyevinn-ad-normalizer.auto.prod.osaas.io/api/v1/vast?dur=[template.duration]&uid=[template.sessionId]&ps=[template.pod]
 4. And Origin URL from Step 1: https://eyevinnlab-sgai.eyevinn-docker-testsrc-hls-live.auto.prod.osaas.io/loop/master.m3u8
 5. Choose insertion mode: dynamic
 6. Skip the rest and create it
@@ -53,8 +53,10 @@ Then the proxied stream will be available at https://${TENANT_ID}-${PROXY_NAME}.
 
 For example, https://eyevinnlab-demo.eyevinn-sgai-ad-proxy.auto.prod.osaas.io/loop/master.m3u8
 
+Alternatively, if the origin stream is VoD e.g., https://lab.cdn.eyevinn.technology/osc/osc-reel/a4e1156e-f872-455f-9f1f-be73b5effba8/index.m3u8, the proxied stream will be available at https://eyevinnlab-demo.eyevinn-sgai-ad-proxy.auto.prod.osaas.io/osc/osc-reel/a4e1156e-f872-455f-9f1f-be73b5effba8/index.m3u8
+
 ## Step 6: View the stream in QuickTime Player
-Open the stream URL in QuickTime Player so to view the proxied stream.
+Open the stream URL in QuickTime Player to view the proxied stream.
 
 ## Step 7: Insert ad breaks with the `curl` command
 via `/command` endpoint
