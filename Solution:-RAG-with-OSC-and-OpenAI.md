@@ -23,7 +23,7 @@ We have to setup a project in [OpenAI](https://platform.openai.com), connect it 
 > 
 > | Service Secret Name | Secret Value | Description | Your secret name | Your secret value |
 > | - | - | - | - | - |
-> | | _myminio_ | The name of the MinIO-instance. Note that this can't be a secret. | | |
+> | ------------ | _myminio_ | The name of the MinIO-instance. _Note that this can't be a secret._ | | |
 > | `mysecretusername` | _myuser_ | The user name | | |
 > | `mysecretpassword`| _mypwd_ | The password | | |
 > | `minioalias` | _mnalias_ | The MinIO alias for our bucket | | |
