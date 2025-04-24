@@ -21,12 +21,8 @@ A typical flow looks like this:
 2. **Client requests ads**: The client asks the SSAI stitcher (e.g., Yospace or AWS MediaTailor) for the ads to be played.
 3. **VAST request**: The stitcher sends a VAST request to the Test Adserver, including relevant client data.
 4. **Ad server decision**: The Test Adserver uses the client data to select which ads should be played.
-5. **VAST response**: The Test Adserver sends a VAST response, which contains:
-   - A list of ads to play (creatives) and their sequence.
-   - Impression URL(s), to confirm that the ad has been delivered. These serve as the first step, providing proof of delivery.
-   - Tracking URLs that report how much of the ad the user has viewed (start, firstQuartile, midpoint, thirdQuartile, complete).
-   - Metadata like ad durations (e.g., 15s, 30s), media files (e.g., MP4 format, H.264 codec), and click-through URLs (e.g., linking to a webpage).
-6. **Stitcher inserts ads**: The stitcher inserts the ads into the stream and sends tracking pixels to the client.
+5. **VAST response**: The Test Adserver sends a VAST response. This response includes a list of creatives (ads) and their sequence, impression URL(s) to confirm ad delivery, tracking URLs to monitor how much of the ad the user viewed (e.g., start, firstQuartile, midpoint, thirdQuartile, complete), and metadata such as ad duration, media file type (e.g., MP4/H.264), and click-through URLs.
+6. **Stitcher inserts ads**: The stitcher inserts the ads into the stream and sends tracking data to the client.
 7. **Tracking events**: As the user watches the stream, the client triggers the tracking URLs at key moments (e.g., start, 25%, 50%, 75%, and complete).
 8. **Test Adserver logs events**: The Test Adserver logs all tracking events and exposes them via its API.
 
@@ -234,7 +230,7 @@ This is the primary entry point for triggering a test ad response in the standar
 ---
 
 ### `GET /api/v1/pause-ad`
-Initiates a session by requesting a VAST response for pause ads, which are static image ads shown when content is paused and use a slightly different VAST structure than standard video ads.
+Initiates a session by requesting a VAST response for pause ads, which are static image ads shown when content is paused. Unlike standard video ads, the pause ads from our test ad server use the <NonLinearAds> sub-element instead of the <Linear> sub-element in the VAST response.
 
 ---
 
@@ -251,7 +247,7 @@ You can specify the format using a query parameter, making it easy to mock diffe
 
 ---
 
-### `GET /*`
+### `OPTIONS /*`
 Endpoint that shows which HTTP requests the client is allowed to make.  
 Useful for testing and debugging the client’s ability to interact with the ad server.
 
