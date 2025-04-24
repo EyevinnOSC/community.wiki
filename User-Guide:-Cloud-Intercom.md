@@ -126,27 +126,27 @@ You can also view the participants of the call.
 When there is activity on a call you are in, that call will have a red pulsation for a few seconds so you can easily see which call someone is speaking on. You will not see the pulsation if you are the one speaking.
 
 <p align="center">
- <img src="https://github.com/user-attachments/assets/af19cd7f-98f9-4ecf-8af2-9f15d2c1bb68" width="300" height="500" alt="call-feedback">
+ <img src="https://github.com/user-attachments/assets/738e4142-785d-402a-8b7f-283e2b8ca9bc" width="300" height="500" alt="call-feedback">
 </p>
 
 ### Changing input and output device for your calls
 If you are using Firefox as your browser you will be able to have different devices for each call in the same browser window.
 
 <p align="center">
-<img src="https://github.com/user-attachments/assets/63d06c35-df02-42b9-b213-1c6d1f6e9bf3" width="700" alt="firefox-devices">
+<img src="https://github.com/user-attachments/assets/10038f1e-c7be-411c-b876-e99924dd42bc" width="700" alt="firefox-devices">
  <p align="center">Image shows page with calls and device settings in Firefox.</p>
 </p>
 
 For users of Google Chrome, Microsoft Edge or Safari, you are not able to use different devices on each call, the device you have chosen in your settings will be the device used for all your calls, in the same browser window. If you wish to change what device is used while you are in one or more calls, press the settings icon. If you want to have different devices for your calls, you can work around this by having each call in a separate browser window.
 
-<img src="https://github.com/user-attachments/assets/52671e37-5481-4806-b467-a39f4be20129" align="center">
+<img src="https://github.com/user-attachments/assets/b7059a51-2045-496d-8ad5-17a07bbbc22f" align="center">
 <table align="center">
  <tr>
   <td align="center">
-   <img src="https://github.com/user-attachments/assets/8d86b528-3b2e-4015-b78e-1e7b952b68dc" width="300">
+   <img src="https://github.com/user-attachments/assets/a3782df4-a968-4c7b-920b-621a37e6d8d6" width="300">
   </td>
   <td align="center">
-   <img src="https://github.com/user-attachments/assets/0816ca35-99dc-4b7e-a583-789c6647140b" width="300">
+   <img src="https://github.com/user-attachments/assets/39efe8ce-88a0-465c-81cc-be8edafe537b" width="300">
   </td>
  </tr>
 </table>
@@ -157,7 +157,7 @@ For users of Google Chrome, Microsoft Edge or Safari, you are not able to use di
 **Note:** If you are using Safari, you will only be able to change your input device. Your output device will be the same as the system's output device.
 
 <p align="center">
-<img src="https://github.com/user-attachments/assets/0229ba22-e977-403e-b45c-52ccc1c6feaa" width="300">
+<img src="https://github.com/user-attachments/assets/ec4292d7-92dc-457e-bdb4-3e42070bbab2" width="300">
  <p align="center">Image shows device settings in Safari.</p>
 </p>
 
@@ -179,13 +179,13 @@ If you want to share a line with someone who is not logged into Eyevinn Open Sou
 
 ### Adding Several Calls
 If you wish to join another call, press the ‘Add Call’ button in the top right corner and enter the needed information.
-<table align="center">
+
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/ca026824-887c-45c5-861f-3fa7e76339b6" width="900" alt="add-call">
+      <img src="https://github.com/user-attachments/assets/8313e3d0-991a-495e-989f-cf8243aa9bab" width="900" alt="add-call">
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/5c65ad57-6500-46b1-80d0-4b9c92921cec" width="300" alt="join-call">
+      <img src="https://github.com/user-attachments/assets/560633e3-dd31-44d1-b33b-aa16b27d52ae" width="300" alt="join-call">
     </td>
   </tr>
 </table>
@@ -206,19 +206,19 @@ You will then need to download the Bitfocus Companion GUI, and launch it.
 Under the 'Connections' tab, you have the option to add connections. Search for Eyevinn Intercom, and it should show in the list of possible modules to connect. Then press the 'Add' button.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/4e176744-0ebc-4061-869f-3e39276043cb" width="700">
+  <img src="https://github.com/user-attachments/assets/c7f92720-ca1f-41d4-8b25-89df69f99e45" width="700">
 </p>
 
 What the Eyevinn Intercom Companion module does is that it hosts a WebSocket server, and via the WebSocket, any actions you do on your stream deck will reflect in the Intercom UI. Therefore, you will at this step be able to specify what port to run the WebSocket server.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/ab42cede-986c-44a8-83e7-a58aae64ecec" width="700">
+  <img src="https://github.com/user-attachments/assets/879aa731-af51-4d83-ba40-bdea250aa8d3" width="700">
 </p>
 
 Once you have added the Eyevinn Intercom module to your Companion GUI, go to the 'Surfaces' tab and make sure you can see your Stream Deck device in the list.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/0ab49e1f-5662-4e7a-a46e-9d20564e08ce" width="700">
+  <img src="https://github.com/user-attachments/assets/7ca40d88-1943-445f-96e4-d822cf20afa2" width="700">
 </p>
 
 Thereafter, go to the 'Buttons' tab. From here you have two options.
@@ -230,36 +230,36 @@ If you want to achieve the functionality where you can press and then hold 'Chan
 3. When you have found the buttons you want, you can drag-and-drop them to the place you want on your stream deck device.
 
 <p align="center">
-   <img src="https://github.com/user-attachments/assets/9e14b724-6a56-4aa3-8564-53372098967f" width="700">
+   <img src="https://github.com/user-attachments/assets/7c7fb811-4243-44fe-9a77-7b80f1764d53" width="700">
 </p>
 
 <table align="center">
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/fc32858f-3be7-434a-bafb-eec70bfde308" width="400">
+      <img src="https://github.com/user-attachments/assets/3a9bb229-2f57-451e-89e8-7be9fab38737" width="400">
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/3ce08104-aef3-4668-baa2-ad4f88a051e6" width="400">
+      <img src="https://github.com/user-attachments/assets/397bd3a6-447f-4ea5-8c88-f56d87ddbe4f" width="400">
     </td>
   </tr>
 </table>
 
 ### Option 2. Create custom buttons using the module's actions
-1. Click on a button on the Streamdeck representation. Then press 'Create button'.
+1. Click on a button on the Stream Deck representation. Then press 'Create button'.
 2. Enter the text or image you want to use on your button.
 3. Under 'Press actions' press the folder icon, and select 'eyevinn-intercom'. You will then see a list of all available actions in the module. Click on the action you wish to use on this button.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/2f17961e-f7d5-4d11-a31f-83627606b0f2" width="700">
+  <img src="https://github.com/user-attachments/assets/f01fc30d-1963-4d31-96b7-7b215b0f6430" width="700">
 </p>
 
 <table align="center">
  <tr>
   <td align="center">
-   <img src="https://github.com/user-attachments/assets/3e78161c-142d-49af-9f4d-587cd6637ad4" width="400">
+   <img src="https://github.com/user-attachments/assets/e1d3824e-bafb-4b99-a875-cb6e8fe203d5" width="400">
   </td>
   <td align="center">
-   <img src="https://github.com/user-attachments/assets/736135e7-2d34-4d0c-bbe1-1287e88e67a5" width="400">
+   <img src="https://github.com/user-attachments/assets/83987644-faba-42d4-b06e-6b41eb62d74b" width="400">
   </td>
  </tr>
 </table>
@@ -267,23 +267,23 @@ If you want to achieve the functionality where you can press and then hold 'Chan
 Once you have created buttons in the Companion GUI you should see them immediately on your physical Stream Deck device if it's plugged into your computer running Companion.
 
 <p align="center">
- <img src="https://github.com/user-attachments/assets/67dbf430-e65c-4f13-a6d3-f6e3fd3f5bac" width="500">
+ <img src="https://github.com/user-attachments/assets/c2757594-db8f-471a-8b2d-ccd9e45f91b6" width="500">
 </p>
 
 ### Connect to Companion in the Open Intercom UI
 In the Open Intercom UI join one or more calls. On the page with your calls, press the button 'Connect to Companion'. Enter the address of your WebSocket. When you are connected, the button that previously said 'Connect to Companion' will instead say 'Connected' and be green. If you wish to deconnect to Companion, press the same button again.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/11afecec-1e35-4d7b-b438-823af8aabdc6" width="700">
+  <img src="https://github.com/user-attachments/assets/c160ee0f-83bc-47cb-8d83-527ea329e082" width="700">
 </p>
 
 <table align="center">
  <tr>
   <td align="center">
-   <img src="https://github.com/user-attachments/assets/5eb22c90-98e1-441a-8c4f-8e8fc52685ac" width="400">
+   <img src="https://github.com/user-attachments/assets/af64cd67-8c7c-4144-959e-e41585a1b29f" width="400">
   </td>
   <td align="center">
-   <img src="https://github.com/user-attachments/assets/c71c230d-2e0c-4b36-af06-efc4eda72d9f" width="400">
+   <img src="https://github.com/user-attachments/assets/a63e1a6b-7769-4089-bda2-aa559f2584c6" width="400">
   </td>
  </tr>
 </table>
@@ -293,7 +293,7 @@ In the Open Intercom UI join one or more calls. On the page with your calls, pre
 You should then be able to control your Eyevinn Open Intercom calls from your Stream Deck.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/58b2095a-1c34-4e21-8a08-d0b6637b974e" width="800">
+  <img src="https://github.com/user-attachments/assets/ab417350-b16e-4c70-8f89-bff6db32c638" width="800">
 </p>
 
 ### Leaving a Call
@@ -310,13 +310,14 @@ To manage your production, press the ‘Manage’ button to be redirected to the
 On this page, you can add new lines to a production, delete lines from the production, and also delete the production. You can also share links to each line from here. Each link is unique and can only be used once.
 
 **Note:** You are only able to delete a line if there are no participants on that line, and you are only able to delete a production if there are no participants on any of its lines.
+
 <table align="center">
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/84c82712-21a5-4333-a601-e6d75897488e" width="400" alt="manage-production">
+      <img src="https://github.com/user-attachments/assets/7b9ef3af-1611-451f-9eb6-c9e04800fe28" width="400" alt="manage-production">
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/953ce0a4-df5e-45d1-a522-29b7a1d519d2" width="400" alt="delete-production">
+      <img src="https://github.com/user-attachments/assets/c3cd52c9-35d2-4c74-a4a5-01bdbb411490" width="400" alt="delete-production">
     </td>
   </tr>
 </table>
