@@ -23,7 +23,7 @@ We have to setup a project in [OpenAI](https://platform.openai.com), connect it 
 > 
 > | Service Secret Name | Secret Value | Description | Your secret name | Your secret value |
 > | - | - | - | - | - |
-> | `myessthreestore`| _myminio_ | The name of the MinIO-instance | | |
+> | | _myminio_ | The name of the MinIO-instance. Note that this can't be a secret. | | |
 > | `mysecretusername` | _myuser_ | The user name | | |
 > | `mysecretpassword`| _mypwd_ | The password | | |
 > | `minioalias` | _mnalias_ | The MinIO alias for our bucket | | |
@@ -36,7 +36,7 @@ We have to setup a project in [OpenAI](https://platform.openai.com), connect it 
 ### Step 1: Create a MinIO server instance
 We will setup an S3 compatible storage device through [MinIO](https://ap.osaas.io/dashboard/service/minio-minio), on Open Source Cloud. We will need username, password, and a MinIO-instance name for this. Go to [MinIO](https://app.osaas.io/dashboard/service/minio-minio) and click on the "Service Secrets"-tab, then click on the "New Secret"-button and a dialog will be shown where you can create a secret.
 
-We create three secrets: `myessthreestore`, `mysecretusername`, and `mysecretpassword`.
+We create two secrets: `mysecretusername` and `mysecretpassword`.
 
 <img width="453" alt="Screenshot 2025-04-14 at 11 27 09" src="https://github.com/user-attachments/assets/04038f5b-8d92-4f8f-8f09-8fbc831b8bab" />
 
@@ -47,13 +47,15 @@ new dialog called "Create minio" will be shown, _Figure 3_.
 
 Click on the key-icon to the right of each field and choose the correct secret for each field, according to _Table 1_.
 
-<img width="453" alt="Screenshot 2025-04-14 at 13 51 54" src="https://github.com/user-attachments/assets/5e966260-1323-42a3-8748-d3f77f72ff7f" />
+<img width="453" alt="Screenshot 2025-04-24 at 12 29 54" src="https://github.com/user-attachments/assets/13166978-5d01-4558-bae4-1e746cee2bad" />
 
 _Figure 3: Create minio dialog_
 
 When you have filled in all the fields click the "Create" button to create your MinIO-instance and then find this instance in the list of MinIO-instances running. 
 
-<img width="250" alt="Screenshot 2025-04-14 at 14 28 45" src="https://github.com/user-attachments/assets/8ec531ba-f21a-44cd-bd6b-a6ab95d5fd36" />
+
+<img width="250" alt="433372315-8ec531ba-f21a-44cd-bd6b-a6ab95d5fd36" src="https://github.com/user-attachments/assets/8fbe7584-72f4-49c2-936a-61c1b14b3932" />
+
 
 _Figure 4: Copy the URL_
 
