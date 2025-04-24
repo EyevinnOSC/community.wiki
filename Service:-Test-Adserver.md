@@ -23,9 +23,10 @@ A typical flow looks like this:
 4. **Ad server decision**: The Test Adserver uses the client data to select which ads should be played.
 5. **VAST response**: The Test Adserver sends a VAST response, which contains:
    - A list of ads to play (creatives) and their sequence.
+   - Impression URL(s), to confirm that the ad has been delivered. These serve as the first step, providing proof of delivery.
    - Tracking URLs that report how much of the ad the user has viewed (start, firstQuartile, midpoint, thirdQuartile, complete).
    - Metadata like ad durations (e.g., 15s, 30s), media files (e.g., MP4 format, H.264 codec), and click-through URLs (e.g., linking to a webpage).
-6. **Stitcher inserts ads**: The stitcher inserts the ads and tracking pixels into the stream before sending it to the client.
+6. **Stitcher inserts ads**: The stitcher inserts the ads into the stream and sends tracking pixels to the client.
 7. **Tracking events**: As the user watches the stream, the client triggers the tracking URLs at key moments (e.g., start, 25%, 50%, 75%, and complete).
 8. **Test Adserver logs events**: The Test Adserver logs all tracking events and exposes them via its API.
 
@@ -103,7 +104,7 @@ OK, so the origin URL goes in `MRSS_ORIGIN`, but what about the rest? The actual
 ## Step 3: Making a VAST Request
 
 Once you have created your Test Adserver, the interactive Swagger documentation of the Test Adserver API will be available at 
-`https://<tenant>-demo.eyevinn-test-adserver.auto.prod.osaas.io/api/docs/static/index.html`. Useful for trying out API calls on the Test Adserver.
+`https://<tenant>-demo.eyevinn-test-adserver.auto.prod.osaas.io/api/docs/static/index.html`. Useful for trying out API calls on the Test Adserver. To test these endpoints, you will need to retrieve your API key from OSC which is located in Settings > API, and then authorize in the Swagger documentation page.
 
 Try out making a VAST request on the `/vast` endpoint. The required parameters are:
 - dur
@@ -114,9 +115,9 @@ Optional: Is you want the Test Adserver to select ad videos from your custom MRS
 queryparameter. 
 
 I.e. If your MRSS file is located at `https://developer99.github.io/mrssstore/myads.mrss`
-then you'd set `MRSS_ORIGIN=https://developer99.github.io/mrssstore/` and `&coll=myads.mrss`
+then you'd set `MRSS_ORIGIN=https://developer99.github.io/mrssstore/` and `&coll=myads`
 
-![image](https://github.com/user-attachments/assets/a8c308ec-269c-4bf8-bf99-18846fa6cae7)
+<img width="1057" alt="Screenshot 2025-04-24 at 10 55 47" src="https://github.com/user-attachments/assets/1d918bc7-0bde-4b06-be7f-b8ceff50bb91" />
 
 Execute the API call and you should receive something like this:
 
@@ -183,4 +184,76 @@ Execute the API call and you should receive something like this:
 ```
 The VAST will include test creatives with mp4 files and customized tracking links, whose tracking is stored on the Test Adserver itself. Simply use the `/sessions/{sessionId}/events` endpoint to see what events from that VAST was fired.
 
-To learn more about the capabilities of the Test Adserver try out more endpoints on the Swagger page, or take a moment and read the [documentation on Github](https://github.com/Eyevinn/test-adserver) 
+## API Endpoints Explained
+
+### `GET /api/v1/sessions`
+Fetch all sessions stored in the Test Adserver.  
+Each session contains information about individual ad requests, including the request parameters and the corresponding VAST response. This is useful for reviewing what was sent and received during testing.
+
+---
+
+### `GET /api/v1/sessions/{sessionId}`
+Retrieve a specific session by its session ID.  
+Provides detailed insight into a single test session, allowing developers to inspect what request was made and what VAST response was returned.
+
+---
+
+### `GET /api/v1/sessions/{sessionId}/tracking` 
+The response serves as proof that the client played the ad, including progression data (start, 25%, 50%, etc.). Useful for verifying that tracking events fired correctly.
+
+---
+
+### `GET /api/v1/sessions/{sessionId}/events`
+Returns a list of tracking events that were triggered.  
+This shows which tracking URLs were actually hit by the client.
+
+---
+
+### `GET /api/v1/sessions/{sessionId}/vast`
+View the VAST XML response associated with a specific session.  
+This endpoint allows you to see exactly what ad response was returned for a given request.
+
+---
+
+### `GET /api/v1/sessions/{sessionId}/vmap`
+Returns the VMAP document for a given session.  
+VMAP is another XML-based standard that can include multiple VAST responses for defining ad breaks in a stream.
+
+---
+
+### `GET /api/v1/users/{userId}`
+Fetch all sessions tied to a specific user ID.  
+This helps identify sessions initiated by a particular user, assuming the user ID was provided in the original request.
+
+---
+
+### `GET /api/v1/vast`
+Initiates a session by requesting a VAST response.  
+This is the primary entry point for triggering a test ad response in the standard VAST format.
+
+---
+
+### `GET /api/v1/pause-ad`
+Initiates a session by requesting a VAST response for pause ads, which are static image ads shown when content is paused and use a slightly different VAST structure than standard video ads.
+
+---
+
+
+### `GET /api/v1/vmap`
+Similar to the VAST endpoint, but returns a VMAP document.  
+Useful for testing multiple ad breaks and more complex ad schedules.
+
+---
+
+### `GET /api/v1/ads`
+A generic ads endpoint that supports both VAST and VMAP formats.  
+You can specify the format using a query parameter, making it easy to mock different types of ad responses with the same parameters.
+
+---
+
+### `GET /*`
+Endpoint that shows which HTTP requests the client is allowed to make.  
+Useful for testing and debugging the client’s ability to interact with the ad server.
+
+
+To learn more about the capabilities of the Test Adserver try out the endpoints on the Swagger page, or take a moment and read the [documentation on Github](https://github.com/Eyevinn/test-adserver) 
