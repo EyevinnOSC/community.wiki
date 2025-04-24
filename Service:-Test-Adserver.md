@@ -7,6 +7,45 @@ And can be used as an Ad server for testing server-side ad-insertion (SSAI) stit
 
 Providing this service is the open source project [Test Ad Server](https://app.osaas.io/dashboard/service/eyevinn-test-adserver) and it is available as a service in Open Source Cloud.
 
+## What is Test Adserver?
+
+The Eyevinn Test Adserver is the ultimate solution for testing client-side and server-side ad insertion (CSAI/SSAI) workflows. It provides developers and QA teams with a controlled environment to validate ad stitching, verify tracking implementations, and ensure seamless integration across platforms using VAST-based ad workflows. Rather than serving live production ads, this Test Adserver generates predictable, controlled VAST responses with mock creatives and tracking URLs, simulating the behavior of a real ad system.
+
+The Test Adserver mocks the behavior of a real adserver by selecting and returning ads in a standardized VAST format, allowing developers to avoid unnecessary requests to production ad servers. Unlike real ad servers, which may return varying responses, the Test Adserver always delivers consistent and accurate ad responses, making it ideal for automated and repeatable testing.
+
+## Typical Flow
+
+A typical flow looks like this:
+
+1. **User watches a stream**: The client reaches an ad break.
+2. **Client requests ads**: The client asks the SSAI stitcher (e.g., Yospace or AWS MediaTailor) for the ads to be played.
+3. **VAST request**: The stitcher sends a VAST request to the Test Adserver, including relevant client data.
+4. **Ad server decision**: The Test Adserver uses the client data to select which ads should be played.
+5. **VAST response**: The Test Adserver sends a VAST response, which contains:
+   - A list of ads to play (creatives) and their sequence.
+   - Tracking URLs that report how much of the ad the user has viewed (start, firstQuartile, midpoint, thirdQuartile, complete).
+   - Metadata like ad durations (e.g., 15s, 30s), media files (e.g., MP4 format, H.264 codec), and click-through URLs (e.g., linking to a webpage).
+6. **Stitcher inserts ads**: The stitcher inserts the ads and tracking pixels into the stream before sending it to the client.
+7. **Tracking events**: As the user watches the stream, the client triggers the tracking URLs at key moments (e.g., start, 25%, 50%, 75%, and complete).
+8. **Test Adserver logs events**: The Test Adserver logs all tracking events and exposes them via its API.
+
+## Key Benefits of the Test Adserver
+
+- **Always returns ads**: Every request receives a valid VAST response with test ads, ensuring you're never blocked by campaign availability.
+- **Stores all received query parameters**: This makes it easy to debug and validate the data being sent from the client through the SSAI layer to the ad server.
+- **Tracks all playback events**: All impression pings and tracking events (start, quartile, complete) are stored and viewable via API, which is critical for validating client behavior.
+- **Simulates real-world ad flows**: Enables safe testing without risking incorrect impression reporting.
+
+This makes the Eyevinn Test Adserver an essential tool for validating ad-related integrations, ensuring accurate ad responses, and supporting SSAI and client-side ad tracking workflows.
+
+
+This process allows teams to:
+- Verify that the correct ads are selected.
+- Ensure that tracking works as expected.
+- Test the end-to-end integration in a controlled, testable environment.
+
+
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [OSC account](https://app.osaas.io/).
