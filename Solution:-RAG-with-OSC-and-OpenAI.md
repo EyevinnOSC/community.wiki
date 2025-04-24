@@ -32,6 +32,12 @@ We have to setup a project in [OpenAI](https://platform.openai.com), connect it 
 > _Table 1: Secrets used in this guide_
 > 
 > Feel free to fill out the name of your keys and the secret values in the table for easy access throughout this guide.
+>
+> When we refer to these secret-keys or secret-values we will do it with a `<` `>`- notation.<br/>
+> Example: <br/>
+> `<mysecretusername>`- refers to _your_ secret key that corresponds to `mysecretusername` in Table 1.<br/>
+> likewise <br/>
+> `<myuser>`- refers to _your_ secret value that corresponds to `myuser`in Table 1.
 
 ### Step 1: Create a MinIO server instance
 We will setup an S3 compatible storage device through [MinIO](https://ap.osaas.io/dashboard/service/minio-minio), on Open Source Cloud. We will need username, password, and a MinIO-instance name for this. Go to [MinIO](https://app.osaas.io/dashboard/service/minio-minio) and click on the "Service Secrets"-tab, then click on the "New Secret"-button and a dialog will be shown where you can create a secret.
@@ -45,7 +51,7 @@ _Figure 2: Create New Secret dialog_
 After you have created your secrets, click on the "My objstorages"-tab and then click on the button "Create objstorage +" and a
 new dialog called "Create minio" will be shown, _Figure 3_.
 
-Click on the key-icon to the right of each field and choose the correct secret for each field, according to _Table 1_.
+Fill in your name for the MinIO-instance, then click on the key-icon to the right of the rest of the fields and choose the correct secret for each field, according to _Table 1_.
 
 <img width="453" alt="Screenshot 2025-04-24 at 12 29 54" src="https://github.com/user-attachments/assets/13166978-5d01-4558-bae4-1e746cee2bad" />
 
@@ -66,12 +72,12 @@ We will now create a storage bucket in the storage service we created in step 1.
 ```
 % brew install minio/stable/mc
 ```
-Let's start with creating an alias for the MinIO instance we created before. We will need the URL to the instance and the username and password we created in step 1. 
+Let's start with creating an alias for the MinIO instance we created before. We will need the URL to the instance that we copied in Figure4, and also the username and password we created in step 1. 
 > [!NOTE] It is the Secret Value we need to use, not the Service Secret Name.
 
 
 ```
-% mc alias set <mnalias> https://eyevinnlab-<myminio>.minio-minio.auto.prod.osaas.io <myuser> <mypwd>
+% mc alias set <mnalias> <URL to the instance> <myuser> <mypwd>
 Added 'mnalias' successfully.
 ```
 Now we setup a folder called documents on the S3 bucket.
