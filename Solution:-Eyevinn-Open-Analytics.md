@@ -80,7 +80,7 @@ Click the `Create message-queue +`-button and fill in the dialog that follows wi
 ![Screenshot 2025-04-29 at 22 48 36](https://github.com/user-attachments/assets/f712663b-7f96-4123-809d-1175c0ddf921)
 And click the `Create`-button.
 
-### Test queue: Create queue and send message with Python
+### (Optional) Test queue: Create queue and send message with Python
 To verify we will write two small Python application. One that create a queue and place a message on the queue, and one that tries to read from the queue. 
 
 Begin with setup a Python virtual environment.
@@ -129,7 +129,7 @@ Run the script with the access key and secret that we provided when creating the
 % export AWS_SECRET_ACCESS_KEY=<mymqsecretvalue>
 % python send.py
 ```
-### Test queue: Read message from queue
+### (Optional) Test queue: Read message from queue
 Create a Python script we call `recv.py`containing:
 ```
 import boto3
