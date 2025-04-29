@@ -80,7 +80,7 @@ Click the `Create message-queue +`-button and fill in the dialog that follows wi
 ![Screenshot 2025-04-29 at 22 48 36](https://github.com/user-attachments/assets/f712663b-7f96-4123-809d-1175c0ddf921)
 And click the `Create`-button.
 
-### Create queue and send message with Python
+### Test queue: Create queue and send message with Python
 To verify we will write two small Python application. One that create a queue and place a message on the queue, and one that tries to read from the queue. 
 
 Begin with setup a Python virtual environment.
@@ -125,11 +125,34 @@ sqs.send_message(
 
 Run the script with the access key and secret that we provided when creating the message queue service (See Table 1).
 ```
-% export AWS_ACCESS_KEY_ID=_<mymqaccessvalue>_
-% export AWS_SECRET_ACCESS_KEY=_<mymqsecretvalue>_
+% export AWS_ACCESS_KEY_ID=<mymqaccessvalue>
+% export AWS_SECRET_ACCESS_KEY=<mymqsecretvalue>
 % python send.py
 ```
-### Step 3: Player Analytics Eventsink setup
+### Test queue: Read message from queue
+Create a Python script we call `recv.py`containing:
+```
+import boto3
+import os
+
+# Set AWS environment variables
+os.environ['AWS_DEFAULT_REGION'] = 'eu-west-1'
+os.environ['AWS_REGION'] = 'eu-west-1'
+
+sqs = boto3.client("sqs", endpoint_url="https://eyevinnlab-myqueuename.poundifdef-smoothmq.auto.prod.osaas.io/")
+response = sqs.list_queues()
+url = response['QueueUrls'][0]
+msg = sqs.receive_message(QueueUrl=url)
+print(msg['Messages'][0]['Body'])
+```
+And when running it we would get:
+```
+% python recv.py
+Hello world!
+```
+
+
+## Step 3: Player Analytics Eventsink setup
 This is the eventsink module that receives the data from the players and pushes the data on to a processing queue. 
 Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-Player-Analytics-Eventsink.html) that walks you through configuring a Player Analytics Eventsink in Open Source Cloud.
 <br/><br/>
