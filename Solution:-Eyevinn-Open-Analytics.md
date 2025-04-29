@@ -38,16 +38,16 @@ We have to implement a client ([Web](https://github.com/Eyevinn/player-analytics
 > [!NOTE]
 > Throughout this guide it is important that you keep track of your secrets and the values assigned to them. In this guide we will use the following Secret Names and Secret Values as can be seen in the table below.
 >
-> | Service Secret Name | Secret Value | Description | Your secret name | Your secret value |
-> | - | - | - | - | - |
-> | - | _mysink_ | a description | | |
-> | `mysinkuserkey` | _mysinkuservalue_ | mysinkuserdesc | | |
-> | `mysinkpwkey` | _mysinkpwvalue_ | mysinkpwdesc | | |
-> | - | _mymq_ | mymqdesc | | |
-> | `mymquserkey` | _mymquservalue_ | mymquserdesc | | |
-> | `mymqpwkey` | _mymqpwvalue_ | | |
+> | Service | Service Secret Name | Secret Value | Description | Your secret name | Your secret value |
+> | - | - | - | - | - | - |
+> | Sinker | - | _mysink_ | a description | | |
+> | Sinker | `mysinkuserkey` | _mysinkuservalue_ | mysinkuserdesc | | |
+> | Sinker | `mysinkpwkey` | _mysinkpwvalue_ | mysinkpwdesc | | |
+> | SmoothMQ | - | _myqueuename_ | The name of the message-queue | | |
+> | SmoothMQ | `mqaccesskey` | _mymqaccessvalue_ | The Access Key for the queue | | |
+> | SmoothMQ | `mqsecretkey` | _mymqsecretvalue_ | The Secret Key for the queue | |
 >
-> _Table 1: Secrets used in this guide. Step 2 & 3
+> _Table 1: Secrets used in this guide. Step 2 & 3_
 >
 > Feel free to fill out the name of your keys and your secret values in the table for easy access throughout this guide. 
 >
@@ -64,16 +64,34 @@ The SDK:s comes with an informative ReadMe that describes how to incorporate the
 
 Further information regarding the different events and the SEPA specification describing the event-flow can you read here in [Player Analytics Specification](https://github.com/Eyevinn/player-analytics-specification/tree/main) that is useful for all clients. 
 <br/><br/>
+
 ### Step 2: Smooth MQ setup
-[SmoothMQ](https://app.osaas.io/dashboard/service/poundifdef-smoothmq) is a drop-in-replacement for SQS and it is used by the Player Analytics Eventsink as a messageing queue. Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-SmoothMQ.html#) that walks you through configuring SmoothMQ in Open Source Cloud.
+[SmoothMQ](https://app.osaas.io/dashboard/service/poundifdef-smoothmq) is a drop-in-replacement for SQS and it is used by the Player Analytics Eventsink as a messageing queue. 
+
+You will need your OSC Personal Access Token since we are going to use the OSC CLI. This you can find by clicking on the Settings link, down on your left side. This will display your Account-page. To the right of the Account-tab is a tab called `{ } API`, and when you click there you will see your Personal Access Token. Click the copy-symbol.
+
+In the terminal type this:
+```
+% export OSC_ACCESS_TOKEN=<Paste your OSC Personal Access Token here>
+```
+
+Now your OSC Personal Access Token is saved for this terminal-session.
+
+Create the two SmoothMQ service secretes in the OSC web user interface.
 <br/><br/>
+Click the `Create message-queue +` and fill in the dialog that follows with your values:
+![Screenshot 2025-04-29 at 22 48 36](https://github.com/user-attachments/assets/f712663b-7f96-4123-809d-1175c0ddf921)
+And click the `Create`-button.
+
 ### Step 3: Player Analytics Eventsink setup
 This is the eventsink module that receives the data from the players and pushes the data on to a processing queue. 
 Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-Player-Analytics-Eventsink.html) that walks you through configuring a Player Analytics Eventsink in Open Source Cloud.
 <br/><br/>
+
 ### Step 4: ClickHouse setup
 [ClickHouse](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) is a fast, open-source columnar database. Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-ClickHouse.html) for setting up a database instance for your Player Analytics.
 <br/><br/>
+
 ### Step 5: Player Analytics Worker setup
 [Player analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) is the worker module that process the data from the eventsink and processing queue and stores it in a database.
 
