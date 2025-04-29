@@ -29,6 +29,10 @@ This solution is based on the following open source projects made available as s
 ```
 % brew install python
 ```
+* AWS CLI to create a queue
+```
+% brew install awscli
+```
 
 
 ## Overview
@@ -102,11 +106,14 @@ import boto3
 
 # Create a session with explicit configuration
 session = boto3.Session(region_name='eu-west-1')
+
+# NOTE!! endpoint_url is the URL to your SmoothMQ instance
 sqs = session.client("sqs", 
     endpoint_url="https://eyevinnlab-myqueuename.poundifdef-smoothmq.auto.prod.osaas.io/"
 )
 
 # Get existing queues
+# NOTE!! myqueuename below is the name of your SmoothMQ instance (See Table 1)
 response = sqs.list_queues(QueueNamePrefix='myqueuename')
 if response.get('QueueUrls'):
     url = response['QueueUrls'][0]
@@ -139,6 +146,7 @@ import os
 os.environ['AWS_DEFAULT_REGION'] = 'eu-west-1'
 os.environ['AWS_REGION'] = 'eu-west-1'
 
+# NOTE!! enpoint_url is the URL to your SmoothMQ instance
 sqs = boto3.client("sqs", endpoint_url="https://eyevinnlab-myqueuename.poundifdef-smoothmq.auto.prod.osaas.io/")
 response = sqs.list_queues()
 url = response['QueueUrls'][0]
@@ -153,6 +161,32 @@ Hello world!
 
 
 ## Step 3: Player Analytics Eventsink setup
+
+Now when the SmoothMQ instance is up and running we can create a queue that we want to use. 
+
+### Create an SQS queue
+
+NOTE!! The `--endpoint-url` is the URL to your SmoothMQ instance.
+```
+% export AWS_ACCESS_KEY_ID=<mymqaccessvalue>
+% export AWS_SECRET_ACCESS_KEY=<mymqsecretvalue>
+% aws sqs create-queue --queue-name=events --region='eu-west-1' --endpoint-url=https://eyevinnlab-myqueuename.poundifdef-smoothmq.auto.prod.osaas.io
+```
+We have now created a queue named `events` on your SmoothMQ instance.
+You will get an output from the command above, like this:
+```
+{
+    "QueueUrl": "https://sqs.us-east-1.amazonaws.com/1/events"
+}
+```
+This is the URL for your queue. *Take a note on this as you will use it later.*
+
+### Create an EPAS eventsink
+Navigate to the [Player Analytics Eventsink in OSC](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-eventsink) web console. Press the button `Create eventsink +`.
+
+![Screenshot 2025-04-30 at 01 12 41](https://github.com/user-attachments/assets/c56e93de-cf40-48ae-a809-1f8a2ae2ad3a)
+
+
 This is the eventsink module that receives the data from the players and pushes the data on to a processing queue. 
 Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-Player-Analytics-Eventsink.html) that walks you through configuring a Player Analytics Eventsink in Open Source Cloud.
 <br/><br/>
