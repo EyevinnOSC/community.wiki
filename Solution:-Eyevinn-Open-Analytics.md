@@ -57,15 +57,13 @@ We have to implement a client ([Web](https://github.com/Eyevinn/player-analytics
 > likewise <br/>
 > _\<myuser\>_ - refers to _your_ secret value that corresponds to _myuser_ in Table1.
 
-## Step 1
-
-### Step 1: Client setup
+## Step 1: Client setup
 The SDK:s comes with an informative ReadMe that describes how to incorporate them in your app. Both Android-, Swift- and web-SDK:s all try to be so easy to implement that you only initialize them and then the SDK:s do the rest and you don't have to do anything more. You can find the client-setups here for [Web](https://github.com/Eyevinn/player-analytics-client-sdk-web), [Android](https://github.com/Eyevinn/player-analytics-client-sdk-android) and [iOS](https://github.com/Eyevinn/player-analytics-client-sdk-swift).
 
 Further information regarding the different events and the SEPA specification describing the event-flow can you read here in [Player Analytics Specification](https://github.com/Eyevinn/player-analytics-specification/tree/main) that is useful for all clients. 
 <br/><br/>
 
-### Step 2: Smooth MQ setup
+## Step 2: Smooth MQ setup
 [SmoothMQ](https://app.osaas.io/dashboard/service/poundifdef-smoothmq) is a drop-in-replacement for SQS and it is used by the Player Analytics Eventsink as a messageing queue. 
 
 You will need your OSC Personal Access Token since we are going to use the OSC CLI. This you can find by clicking on the Settings link, down on your left side. This will display your Account-page. To the right of the Account-tab is a tab called `{ } API`, and when you click there you will see your Personal Access Token. Click the copy-symbol.
@@ -74,15 +72,63 @@ In the terminal type this:
 ```
 % export OSC_ACCESS_TOKEN=<Paste your OSC Personal Access Token here>
 ```
-
 Now your OSC Personal Access Token is saved for this terminal-session.
 
 Create the two SmoothMQ service secretes in the OSC web user interface.
-<br/><br/>
-Click the `Create message-queue +` and fill in the dialog that follows with your values:
+Click the `Create message-queue +`-button and fill in the dialog that follows with your values:
+
 ![Screenshot 2025-04-29 at 22 48 36](https://github.com/user-attachments/assets/f712663b-7f96-4123-809d-1175c0ddf921)
 And click the `Create`-button.
 
+### Create queue and send message with Python
+To verify we will write two small Python application. One that create a queue and place a message on the queue, and one that tries to read from the queue. 
+
+Begin with setup a Python virtual environment.
+
+```
+% python -m venv .venv
+% . .venv/bin/activate
+```
+
+Install the Boto3 client. 
+
+```
+% python -m pip install boto3
+```
+
+Create a Python script we call `send.py` containing:
+```
+import boto3
+
+# Create a session with explicit configuration
+session = boto3.Session(region_name='eu-west-1')
+sqs = session.client("sqs", 
+    endpoint_url="https://eyevinnlab-myqueuename.poundifdef-smoothmq.auto.prod.osaas.io/"
+)
+
+# Get existing queues
+response = sqs.list_queues(QueueNamePrefix='myqueuename')
+if response.get('QueueUrls'):
+    url = response['QueueUrls'][0]
+else:
+    # Create new queue only if it doesn't exist
+    response = sqs.create_queue(QueueName='myqueuename')
+    url = response['QueueUrl']
+
+# Send message to the queue
+sqs.send_message(
+    QueueUrl=url,
+    MessageBody="Hello world!"
+)
+
+```
+
+Run the script with the access key and secret that we provided when creating the message queue service (See Table 1).
+```
+% export AWS_ACCESS_KEY_ID=_<mymqaccessvalue>_
+% export AWS_SECRET_ACCESS_KEY=_<mymqsecretvalue>_
+% python send.py
+```
 ### Step 3: Player Analytics Eventsink setup
 This is the eventsink module that receives the data from the players and pushes the data on to a processing queue. 
 Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-Player-Analytics-Eventsink.html) that walks you through configuring a Player Analytics Eventsink in Open Source Cloud.
