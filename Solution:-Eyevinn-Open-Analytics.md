@@ -184,6 +184,8 @@ Navigate to the [Player Analytics Eventsink in OSC](https://app.osaas.io/dashboa
 
 Fill out the dialog and press Create.
 `Name`=_Table1.\<mysink\>_, `SqsQueueUrl`=_\<QueueUrl till queue ovan\>_, `AwsAccessKeyId`=_Table1.\<mymqaccessvalue\>_, `AwsSecretAccessKey`=_Table1.\<mymqsecretvalue\>_, `SqsEndpoint`=\<endpoint-url to the instance of your SmoothMQ\>
+
+
 ![Screenshot 2025-04-30 at 01 12 41](https://github.com/user-attachments/assets/c56e93de-cf40-48ae-a809-1f8a2ae2ad3a)
 
 ### (Optional) Send a test event
