@@ -1,18 +1,15 @@
-# Player Analytics
+# Eyevinn Open Analytics
 
 ## Background and starting point
 The Eyevinn Player Analytics Specification (EPAS) is an open sourced framework and specification for tracking events from video- and audio players. It is a modular framework where you can pick and choose the modules you need.
 
 This tutorial is based on the use case where you have a streaming solution up, and running and you want to gather analytics. We will use Open Source Cloud as well as open source components to achieve this. 
 
-## Prerequisites
-* If you have not already done so, sign up for an OSC account, you can create on on [osaas.io](https://www.osaas.io/).
-* A Python environment for testing the setup
 
 
 ![epas_osc (3)](https://github.com/user-attachments/assets/25e2ad54-9b0b-4d96-bc83-b2300cfd111f)
 
-_Figure 1: Eyevinn Player Analytics Solution_
+_Figure 1: Eyevinn Open Analytics_
 
 
 This solution is based on the following open source projects made available as services or components:
@@ -25,14 +22,47 @@ This solution is based on the following open source projects made available as s
 * [Player Analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) - describes the worker-service that picks up events written to the processing queue and writes them to a database.
 * [ClickHouse Service](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) -  a fast and resource efficient real-time data warehouse and open-source database.
 
-> [!NOTE]
-> There are `service instance names`, `user names` and `passwords` required for almost all services. And sometimes you want to create `secret values` for these, thus having to create both a `secret name` and a `secret value` for each. A suggestion is to document thoroughly whilst you are setting up the services below.
+## Prerequisites
+* If you have not already done so, sign up for an OSC account, you can create on on [osaas.io](https://www.osaas.io/).
+* OSC Command line tool [installed](https://docs.osaas.io/osaas-api-docs/docs/cli/usage.html). You need version v 0.14.2 or higher.
+* A Python environment for testing the setup
+```
+% brew install python
+```
 
+
+## Overview
+We have to implement a client ([Web](https://github.com/Eyevinn/player-analytics-client-sdk-web), [Android](https://github.com/Eyevinn/player-analytics-client-sdk-android) or [iOS](https://github.com/Eyevinn/player-analytics-client-sdk-swift)), connect it with a [Player Analytics Eventsink](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-eventsink) that writes out the events on a queue handled by [SmoothMQ](https://app.osaas.io/dashboard/service/poundifdef-smoothmq). This queue is processed by the [Player Analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) who persists the data in a database, here served by [ClickHouse](https://app.osaas.io/dashboard/service/clickhouse-clickhouse). 
+
+
+> [!NOTE]
+> Throughout this guide it is important that you keep track of your secrets and the values assigned to them. In this guide we will use the following Secret Names and Secret Values as can be seen in the table below.
+>
+> | Service Secret Name | Secret Value | Description | Your secret name | Your secret value |
+> | - | - | - | - | - |
+> | - | _mysink_ | a description | | |
+> | `mysinkuserkey` | _mysinkuservalue_ | mysinkuserdesc | | |
+> | `mysinkpwkey` | _mysinkpwvalue_ | mysinkpwdesc | | |
+> | - | _mymq_ | mymqdesc | | |
+> | `mymquserkey` | _mymquservalue_ | mymquserdesc | | |
+> | `mymqpwkey` | _mymqpwvalue_ | | |
+>
+> _Table 1: Secrets used in this guide. Step 2 & 3
+>
+> Feel free to fill out the name of your keys and your secret values in the table for easy access throughout this guide. 
+>
+> When we refer to these secret-keys or secret-values we will do it with a `<` `>`-notation. <br/>
+> Example: <br/>
+> `<mysecretusername>` - refers to _your_ secret key that corresponds to `mysecretusername` in Table 1 <br/>
+> likewise <br/>
+> _\<myuser\>_ - refers to _your_ secret value that corresponds to _myuser_ in Table1.
+
+## Step 1
 
 ### Step 1: Client setup
-The SDK:s comes with an informative ReadMe that describes how to incorporate them in your app. Both Android-, Swift- and web-SDK:s all try to be so easy to implement that you only initialize them and then the SDK:s do the rest and you don't have to do anything more.
+The SDK:s comes with an informative ReadMe that describes how to incorporate them in your app. Both Android-, Swift- and web-SDK:s all try to be so easy to implement that you only initialize them and then the SDK:s do the rest and you don't have to do anything more. You can find the client-setups here for [Web](https://github.com/Eyevinn/player-analytics-client-sdk-web), [Android](https://github.com/Eyevinn/player-analytics-client-sdk-android) and [iOS](https://github.com/Eyevinn/player-analytics-client-sdk-swift).
 
-You will also find good information concerning the different events and the SEPA specification regarding the event-flow in [Player Analytics Specification](https://github.com/Eyevinn/player-analytics-specification/tree/main) that is useful for all clients. 
+Further information regarding the different events and the SEPA specification describing the event-flow can you read here in [Player Analytics Specification](https://github.com/Eyevinn/player-analytics-specification/tree/main) that is useful for all clients. 
 <br/><br/>
 ### Step 2: Smooth MQ setup
 [SmoothMQ](https://app.osaas.io/dashboard/service/poundifdef-smoothmq) is a drop-in-replacement for SQS and it is used by the Player Analytics Eventsink as a messageing queue. Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-SmoothMQ.html#) that walks you through configuring SmoothMQ in Open Source Cloud.
