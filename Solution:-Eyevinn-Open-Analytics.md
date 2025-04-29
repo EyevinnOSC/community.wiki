@@ -45,8 +45,6 @@ We have to implement a client ([Web](https://github.com/Eyevinn/player-analytics
 > | Service | Service Secret Name | Secret Value | Description | Your secret name | Your secret value |
 > | - | - | - | - | - | - |
 > | Sinker | - | _mysink_ | a description | | |
-> | Sinker | `mysinkuserkey` | _mysinkuservalue_ | mysinkuserdesc | | |
-> | Sinker | `mysinkpwkey` | _mysinkpwvalue_ | mysinkpwdesc | | |
 > | SmoothMQ | - | _myqueuename_ | The name of the message-queue | | |
 > | SmoothMQ | `mqaccesskey` | _mymqaccessvalue_ | The Access Key for the queue | | |
 > | SmoothMQ | `mqsecretkey` | _mymqsecretvalue_ | The Secret Key for the queue | |
@@ -162,7 +160,7 @@ Hello world!
 
 ## Step 3: Player Analytics Eventsink setup
 
-Now when the SmoothMQ instance is up and running we can create a queue that we want to use. 
+Now when the SmoothMQ instance is up and running we can create a queue that we want to use. And also configure the eventsink module that receives the data from the players and pushes the data on to a processing queue. 
 
 ### Create an SQS queue
 
@@ -182,16 +180,48 @@ You will get an output from the command above, like this:
 This is the URL for your queue. *Take a note on this as you will use it later.*
 
 ### Create an EPAS eventsink
-Navigate to the [Player Analytics Eventsink in OSC](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-eventsink) web console. Press the button `Create eventsink +`.
+Navigate to the [Player Analytics Eventsink in OSC](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-eventsink) web console. Press the button `Create eventsink +`. 
 
+Fill out the dialog and press Create.
+`Name`=_Table1.\<mysink\>_, `SqsQueueUrl`=_\<QueueUrl till queue ovan\>_, `AwsAccessKeyId`=_Table1.\<mymqaccessvalue\>_, `AwsSecretAccessKey`=_Table1.\<mymqsecretvalue\>_, `SqsEndpoint`=\<endpoint-url to the instance of your SmoothMQ\>
 ![Screenshot 2025-04-30 at 01 12 41](https://github.com/user-attachments/assets/c56e93de-cf40-48ae-a809-1f8a2ae2ad3a)
 
-
-This is the eventsink module that receives the data from the players and pushes the data on to a processing queue. 
-Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-Player-Analytics-Eventsink.html) that walks you through configuring a Player Analytics Eventsink in Open Source Cloud.
+### (Optional) Send a test event
+We can test the eventsink using curl. The URL is the url to your Event sink that you can find on OSC web console.
+```
+% url -X POST --json '{ "event": "init", "sessionId": "3", "timestamp": 1740411580982, "playhead": -1, "duration":
+-1 }' https://eyevinnlab-mysink.eyevinn-player-analytics-eventsink.auto.prod.osaas.io
+{"sessionId":"3","heartbeatInterval":5000}
+```
+We can now use AWS CLI to check the message was placed in the queue.
+```
+%  aws sqs receive-message --queue-url=https://sqs.us-east-1.amazonaws.com/1/events --endpoint-url https://eyevinnlab-myqueuename.poundifdef-smoothmq.auto.prod.osaas.io --region eu-west-1
+```
+If the call is successful you will get an answer like below:
+```
+{ 
+    "Messages": [
+        {
+            "MessageId": "1917361731521220608",
+            "ReceiptHandle": "1917361731521220608",
+            "MD5OfBody": "56e41ee2399ef83003d1d230e8d11212",
+            "Body": "{\"event\":\"init\",\"sessionId\":\"3\",\"timestamp\":1740411580982,\"playhead\":-1,\"duration\":-1}",
+            "MessageAttributes": {
+                "Event": {
+                    "StringValue": "init",
+                    "DataType": "String"
+                },
+                "Time": {
+                    "StringValue": "1740411580982",
+                    "DataType": "String"
+                }
+            }
+        }
+    ]
+}
+```
 <br/><br/>
-
-### Step 4: ClickHouse setup
+## Step 4: ClickHouse setup
 [ClickHouse](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) is a fast, open-source columnar database. Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-ClickHouse.html) for setting up a database instance for your Player Analytics.
 <br/><br/>
 
