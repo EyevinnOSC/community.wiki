@@ -42,12 +42,16 @@ We have to implement a client ([Web](https://github.com/Eyevinn/player-analytics
 > [!NOTE]
 > Throughout this guide it is important that you keep track of your secrets and the values assigned to them. In this guide we will use the following Secret Names and Secret Values as can be seen in the table below.
 >
-> | Service | Service Secret Name | Secret Value | Description | Your secret name | Your secret value |
-> | - | - | - | - | - | - |
-> | Sinker | - | _mysink_ | a description | | |
-> | SmoothMQ | - | _myqueuename_ | The name of the message-queue | | |
-> | SmoothMQ | `mqaccesskey` | _mymqaccessvalue_ | The Access Key for the queue | | |
-> | SmoothMQ | `mqsecretkey` | _mymqsecretvalue_ | The Secret Key for the queue | |
+> | Service | Service Secret Name | Secret Value | Description |
+> | - | :---: | - | - |
+> | Sinker | <p>-<p/> | _mysink_ | The name of the Player Analytics Eventsink instance |
+> | SmoothMQ | - | _myqueuename_ | The name of the message-queue |
+> | SmoothMQ | `mqaccesskey` | _mymqaccessvalue_ | The Access Key for the queue |
+> | SmoothMQ | `mqsecretkey` | _mymqsecretvalue_ | The Secret Key for the queue |
+> | Click House | `myclickdbname` | _myclickdbinstance_ | The name of the ClickHouse DB-instance |
+> | Click House | `myclickdb`| _myclickdbname_ | The name of your database |
+> | Click House | `clickdbuserkey`| _myclickdbuservalue_ | The Admin user for your DB |
+> | Click House | `clickdbsecretkey`| _myclickdbsecretvalue_ | The password used for your user |
 >
 > _Table 1: Secrets used in this guide. Step 2 & 3_
 >
@@ -224,13 +228,23 @@ If the call is successful you will get an answer like below:
 ```
 <br/><br/>
 ## Step 4: ClickHouse setup
-[ClickHouse](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) is a fast, open-source columnar database. Follow [this tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-ClickHouse.html) for setting up a database instance for your Player Analytics.
+ClickHouseDB is a fast, open-source columnar database. We will setup a database instance for your Player Analytics. Go to [ClickHouse](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) and create the Click House secrets from _Table 1_.
+
+Click on `Create clickhouse-server +` and fill out the dialog, by choosing a secret for each field:
+
+![Screenshot 2025-04-30 at 10 45 00](https://github.com/user-attachments/assets/80c8966f-5b9e-4685-9839-bd046dd00ef3)
+
+Then press `Create`.
+
+This will create a ClickHouse DB server-instance called <Table1._myclickdbinstance_> with one database called <Table1._myclickdbname_>. This you can verify by clicking on the three dots upon the card for your DB Server, and choose `Open application`. This will open up a query dialog.
+![Screenshot 2025-04-30 at 13 47 24](https://github.com/user-attachments/assets/3ac1c15a-3d15-46f5-9295-6451c4e53818)
+
 <br/><br/>
 
 ### Step 5: Player Analytics Worker setup
 [Player analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) is the worker module that process the data from the eventsink and processing queue and stores it in a database.
 
-Go to [Player analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) and click on the "Create worker +" button. This dialog will become visible:
+Go to [Player analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) and click on the "Create worker +" button. 
 
 <img width="448" alt="Screenshot 2025-04-17 at 13 43 11" src="https://github.com/user-attachments/assets/c239d92a-914b-424a-b413-039621ce1faf" />
 
