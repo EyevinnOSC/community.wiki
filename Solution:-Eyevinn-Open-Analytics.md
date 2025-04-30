@@ -52,6 +52,7 @@ We have to implement a client ([Web](https://github.com/Eyevinn/player-analytics
 > | Click House | `myclickdb`| _myclickdbname_ | The name of your database |
 > | Click House | `clickdbuserkey`| _myclickdbuservalue_ | The Admin user for your DB |
 > | Click House | `clickdbsecretkey`| _myclickdbsecretvalue_ | The password used for your user |
+> | Worker | - | _myworkername_ | The name of the Player Analytics Worker instance |
 >
 > _Table 1: Secrets used in this guide. Step 2 & 3_
 >
@@ -237,12 +238,20 @@ Click on `Create clickhouse-server +` and fill out the dialog, by choosing a sec
 Then press `Create`.
 
 This will create a ClickHouse DB server-instance called <Table1._myclickdbinstance_> with one database called <Table1._myclickdbname_>. This you can verify by clicking on the three dots upon the card for your DB Server, and choose `Open application`. This will open up a query dialog.
+
+Provide your <Table1._myclickdbuservalue_> and <Table1._myclickdbuserkey_> in the upper right-hand corner. And enter the query:
+```
+select * from system.databases
+```
+And your view ought to be similar to the picture below.
+
 ![Screenshot 2025-04-30 at 13 47 24](https://github.com/user-attachments/assets/3ac1c15a-3d15-46f5-9295-6451c4e53818)
 
+Now we have verified that the DB is valid and up and running.
 <br/><br/>
 
 ### Step 5: Player Analytics Worker setup
-[Player analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) is the worker module that process the data from the eventsink and processing queue and stores it in a database.
+[Player analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) is the worker module that process the data from the queue and stores it in a database.
 
 Go to [Player analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) and click on the "Create worker +" button. 
 
