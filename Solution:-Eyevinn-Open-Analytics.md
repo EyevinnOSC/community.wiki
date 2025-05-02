@@ -86,7 +86,17 @@ Click the `Create message-queue +`-button and fill in the dialog that follows wi
 
 ![Screenshot 2025-04-29 at 22 48 36](https://github.com/user-attachments/assets/f712663b-7f96-4123-809d-1175c0ddf921)
 
+_Figure 2. SmoothMQ parameters_
+
 And click the `Create`-button.
+
+If you click on the tab-link "My message-queues (n)" you can see all running SmoothMQ instances. Locate your SmoothMQ and click on the copy-symbol to the right of the URL. 
+
+![Screenshot 2025-05-02 at 15 12 45](https://github.com/user-attachments/assets/8eef6172-bea8-486e-9f44-eddbcdb1f928)
+
+_Figure 3. SmoothMQ-URL for your instances_
+
+You will need this SmoothMQ-URL below.
 
 ## Step 3: Player Analytics Eventsink setup
 
@@ -94,11 +104,11 @@ Now when the SmoothMQ instance is up and running we can create a queue that we w
 
 ### Create an SQS queue
 
-NOTE!! The `--endpoint-url` is the URL to your SmoothMQ instance.
+NOTE!! The `--endpoint-url` is the SmoothMQ-URL from _Figure 3_ above.
 ```
 % export AWS_ACCESS_KEY_ID=<mymqaccessvalue>
 % export AWS_SECRET_ACCESS_KEY=<mymqsecretvalue>
-% aws sqs create-queue --queue-name=events --region='eu-west-1' --endpoint-url=https://eyevinnlab-myqueuename.poundifdef-smoothmq.auto.prod.osaas.io
+% aws sqs create-queue --queue-name=events --region='eu-west-1' --endpoint-url=<SmoothMQ-URL>
 ```
 We have now created a queue named `events` on your SmoothMQ instance.
 You will get an output from the command above, like this:
@@ -107,16 +117,23 @@ You will get an output from the command above, like this:
     "QueueUrl": "https://sqs.us-east-1.amazonaws.com/1/events"
 }
 ```
-This is the URL for your queue. *Take a note on this as you will use it later.*
+
+_Figure 4: SmoothMQ QueueURL_
+
+This is the QueueURL for your queue. *Take a note on this as you will use it later.*
 
 ### Create an EPAS eventsink
 Navigate to the [Player Analytics Eventsink in OSC](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-eventsink) web console. Press the button `Create eventsink +`. 
 
 Fill out the dialog and press Create.
-`Name`=_Table1.\<mysink\>_, `SqsQueueUrl`=_\<QueueUrl till queue ovan\>_, `AwsAccessKeyId`=_Table1.\<mymqaccessvalue\>_, `AwsSecretAccessKey`=_Table1.\<mymqsecretvalue\>_, `SqsEndpoint`=\<endpoint-url to the instance of your SmoothMQ\>
+`Name`=_Table1.\<mysink\>_, `SqsQueueUrl`=_\<SmoothMQ QueueUrl from Figure 4\>_, `AwsAccessKeyId`=_Table1.\<mymqaccessvalue\>_, `AwsSecretAccessKey`=_Table1.\<mymqsecretvalue\>_, `SqsEndpoint`=\<SmoothMQ-URL for you instance from figure 3\>
 
 
 ![Screenshot 2025-04-30 at 01 12 41](https://github.com/user-attachments/assets/c56e93de-cf40-48ae-a809-1f8a2ae2ad3a)
+
+_Figure 5: Player Analytics Eventsink parameters_
+
+After you press "Create" click the tab-link "My eventsinks (n)" on the upper left corner.
 
 ### (Optional) Send a test event
 We can test the eventsink using curl. The URL is the url to your Event sink that you can find on OSC web console.
