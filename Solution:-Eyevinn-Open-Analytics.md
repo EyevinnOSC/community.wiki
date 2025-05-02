@@ -136,9 +136,10 @@ _Figure 5: Player Analytics Eventsink parameters_
 And click the `Create`-button
 
 If you click on the tab-link "My eventsinks (n)" you can see all running Eventsink-instances. Locate your Eventsink-instance and click on the copy-symbol to the right of the URL.
+
 ![Screenshot 2025-05-02 at 15 36 49](https://github.com/user-attachments/assets/8896d429-02a2-4ac4-a7b8-db41fe49d449)
 
-_Figure 6. Eventsink-URL for your instance.
+_Figure 6. Eventsink-URL for your instance_
 
 ### Send a test event
 We can test the eventsink using curl. The URL is the Eventsink-URL from _Figure 6_.
@@ -214,8 +215,8 @@ _Figure 2: Player Analytics Worker setup dialog_
 | Field name | Description | 
 | - | - |
 | `Name` | _The name you want for your instance_ |
-| `ClickHouseUrl` | _URL to your ClickHouse instance._ **NOTE: ClickHouseUser@ClickHousePassword in the address** |
-| `SqsQueueUrl` | _Not used by SQS but mandatory so fill out with:_  `https://sqs.us-east-1.amazonaws.com/1/events` |
+| `ClickHouseUrl` | _URL to your ClickHouse instance._ **NOTE: ClickHouseUser@ClickHousePassword in the address** `https://myclickdbuservalue:myclickdbsecretvalue@eyevinnlab-myclickdbinstance.clickhouse-clickhouse.auto.prod.osaas.io` |
+| `SqsQueueUrl` | _SmoothMQ QueueURL from figure 4_ |
 | `AwsAccessKeyId` | _User name of the SmoothMQ instance_ (AccessKey) |
 | `AwsSecretAccessKey` | _User password of the SmoothMQ instance_ (SecretKey) |
 | `SqsEndpoint` | _URL to your SmoothMQ instance_ |
