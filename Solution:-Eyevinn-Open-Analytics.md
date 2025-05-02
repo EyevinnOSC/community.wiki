@@ -78,7 +78,7 @@ In the terminal type this:
 Now your OSC Personal Access Token is saved for this terminal-session.
 
 Create the two SmoothMQ service secretes in the OSC web user interface.
-Click the `Create message-queue +`-button and fill in the dialog that follows with your values:
+Click the `Create message-queue +`-button and fill in the dialog that follows with your values: `Name` =  _Table1.\<myqueuename\>_, `AccessKey` = _Table1.\<mqaccesskey\>_, and `SecretKey` = _Table1.\<mqsecretkey\>_
 
 ![Screenshot 2025-04-29 at 22 48 36](https://github.com/user-attachments/assets/f712663b-7f96-4123-809d-1175c0ddf921)
 
@@ -179,7 +179,7 @@ If the call is successful you will get an answer like below:
 ## Step 4: ClickHouse setup
 ClickHouseDB is a fast, open-source columnar database. We will setup a database instance for your Player Analytics. Go to [ClickHouse](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) and create the Click House secrets from _Table 1_.
 
-Click on `Create clickhouse-server +` and fill out the dialog, by choosing a secret for each field:
+Click on `Create clickhouse-server +` and fill out the dialog, by choosing a secret for each field: `Name` = _Table1.\<myclickdbinstance\>_, `Db` = _Table1.\<myclickdb\>_, `User` = _Table1.\<clickdbuserkey\>_, and `Password` = _Table1.\<clickdbsecretkey\>_
 
 ![Screenshot 2025-05-02 at 16 45 01](https://github.com/user-attachments/assets/c19a1f7b-0810-420f-9109-dbe3906b61c7)
 
