@@ -133,19 +133,28 @@ Fill out the dialog and press Create.
 
 _Figure 5: Player Analytics Eventsink parameters_
 
-After you press "Create" click the tab-link "My eventsinks (n)" on the upper left corner.
+And click the `Create`-button
 
-### (Optional) Send a test event
-We can test the eventsink using curl. The URL is the url to your Event sink that you can find on OSC web console.
+If you click on the tab-link "My eventsinks (n)" you can see all running Eventsink-instances. Locate your Eventsink-instance and click on the copy-symbol to the right of the URL.
+![Screenshot 2025-05-02 at 15 36 49](https://github.com/user-attachments/assets/8896d429-02a2-4ac4-a7b8-db41fe49d449)
+
+_Figure 6. Eventsink-URL for your instance.
+
+### Send a test event
+We can test the eventsink using curl. The URL is the Eventsink-URL from _Figure 6_.
 ```
 % url -X POST --json '{ "event": "init", "sessionId": "3", "timestamp": 1740411580982, "playhead": -1, "duration":
--1 }' https://eyevinnlab-mysink.eyevinn-player-analytics-eventsink.auto.prod.osaas.io
+-1 }' <Eventsink-URL from Figure 6>
 {"sessionId":"3","heartbeatInterval":5000}
 ```
-We can now use AWS CLI to check the message was placed in the queue.
+We can now use AWS CLI to check the message was placed in the queue, with the following CLI:
+`aws sqs receive-message --queue-url=<SmoothMQ QueueURL from figure 4> --endpoint-url <SmoothMQ-URL for your instance from Figure 3> --region eu-west-1`
+
+It can look like this:
 ```
 %  aws sqs receive-message --queue-url=https://sqs.us-east-1.amazonaws.com/1/events --endpoint-url https://eyevinnlab-myqueuename.poundifdef-smoothmq.auto.prod.osaas.io --region eu-west-1
 ```
+
 If the call is successful you will get an answer like below:
 ```
 { 
