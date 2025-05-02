@@ -152,3 +152,7 @@ The job can only run once. So before you re-use the command above you have to de
 ```
 
 Now you have setup a RAG with OSC and OpenAI.
+
+### Step 5: Enable it for the users
+
+(TBD: setup OpenAI assistant open web service)
