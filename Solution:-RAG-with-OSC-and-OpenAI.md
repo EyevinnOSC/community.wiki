@@ -2,12 +2,12 @@
 
 Retrieval-augmented generation (RAG) is a technique that enables [generative artificial intelligence](https://en.wikipedia.org/wiki/Generative_artificial_intelligence) (Gen AI) models to retrieve and incorporate new information.
 
-![Example of RAG with OSC for the OSC architect](https://github.com/user-attachments/assets/88c02360-7fb6-4318-b87d-56a888d5ee16)
+![Example of RAG built with OSC components and OpenAI](https://github.com/user-attachments/assets/77a33c96-4b4a-4979-be42-5ddb88b5c3b1)
 
-_Figure 1: Example of RAG solution based on OSC for the OSC architect_
+_Figure 1: Example of RAG built with OSC components and OpenAI_
 
 This Solution Guide will help you create a RAG-setup using [Open Source Cloud](https://app.osaas.io) and [OpenAI](https://platform.openai.com).
-To set all this in context, we will aim for creating an accompanying assistant for our open [EPAS specification](https://github.com/Eyevinn/player-analytics-client-sdk-web). The assistant will be a help for other wanting to use our open EPAS specification.
+To set all this in context, we will aim for creating an accompanying assistant for our [Eyevinn Open Analytics](https://github.com/Eyevinn/player-analytics-client-sdk-web). The assistant will be a help for other wanting to use our open EPAS specification.
 
 ## Prerequisites
 - If you have not already done so, sigh up for an [OSC account](https://app.osaas.io).
