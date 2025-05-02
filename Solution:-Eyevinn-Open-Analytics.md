@@ -40,11 +40,11 @@ We have to implement a client ([Web](https://github.com/Eyevinn/player-analytics
 >
 > | Service | Service Secret Name | Secret Value | Description |
 > | - | :---: | - | - |
-> | Sinker | <p>-<p/> | _mysink_ | The name of the Player Analytics Eventsink instance |
+> | Eventsink | <p>-<p/> | _mysink_ | The name of the Player Analytics Eventsink instance |
 > | SmoothMQ | - | _myqueuename_ | The name of the message-queue |
 > | SmoothMQ | `mqaccesskey` | _mymqaccessvalue_ | The Access Key for the queue |
 > | SmoothMQ | `mqsecretkey` | _mymqsecretvalue_ | The Secret Key for the queue |
-> | Click House | `myclickdbname` | _myclickdbinstance_ | The name of the ClickHouse DB-instance |
+> | Click House | - | _myclickdbinstance_ | The name of the ClickHouse DB-instance |
 > | Click House | `myclickdb`| _myclickdbname_ | The name of your database |
 > | Click House | `clickdbuserkey`| _myclickdbuservalue_ | The Admin user for your DB |
 > | Click House | `clickdbsecretkey`| _myclickdbsecretvalue_ | The password used for your user |
@@ -181,7 +181,7 @@ ClickHouseDB is a fast, open-source columnar database. We will setup a database 
 
 Click on `Create clickhouse-server +` and fill out the dialog, by choosing a secret for each field:
 
-![Screenshot 2025-04-30 at 10 45 00](https://github.com/user-attachments/assets/80c8966f-5b9e-4685-9839-bd046dd00ef3)
+![Screenshot 2025-05-02 at 16 45 01](https://github.com/user-attachments/assets/c19a1f7b-0810-420f-9109-dbe3906b61c7)
 
 _Figure 7. ClickHouse Server parameters_
 
