@@ -85,6 +85,7 @@ Create the two SmoothMQ service secretes in the OSC web user interface.
 Click the `Create message-queue +`-button and fill in the dialog that follows with your values:
 
 ![Screenshot 2025-04-29 at 22 48 36](https://github.com/user-attachments/assets/f712663b-7f96-4123-809d-1175c0ddf921)
+
 And click the `Create`-button.
 
 ### (Optional) Test queue: Create queue and send message with Python
