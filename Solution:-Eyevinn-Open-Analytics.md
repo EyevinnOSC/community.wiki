@@ -25,10 +25,6 @@ This solution is based on the following open source projects made available as s
 ## Prerequisites
 * If you have not already done so, sign up for an OSC account, you can create on on [osaas.io](https://www.osaas.io/).
 * OSC Command line tool [installed](https://docs.osaas.io/osaas-api-docs/docs/cli/usage.html). You need version v 0.14.2 or higher.
-* A Python environment for testing the setup
-```
-% brew install python
-```
 * AWS CLI to create a queue
 ```
 % brew install awscli
