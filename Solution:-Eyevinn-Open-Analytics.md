@@ -278,9 +278,11 @@ _Figure 10. claude_desktop_config.json with our example values_
 
 NOTE: Change the values to your own as explained below:
 
-`CLICKHOUSE_HOST` - is the URL to your ClickHouse Server instance from _Figure 9_
-`CLICKHOUSE_USER` - is your _\<myclickdbuservalue\>_
-`CLICKHOUSE_PASSWORD` - is your _\<myclickdbsecretvalue\>_
+| Parameter | Your value |
+| - | - |
+|`CLICKHOUSE_HOST` | - is the URL to your ClickHouse Server instance from _Figure 9_ |
+|`CLICKHOUSE_USER` | - is your _\<myclickdbuservalue\>_ |
+|`CLICKHOUSE_PASSWORD` | - is your _\<myclickdbsecretvalue\>_ |
 <br/><br/>
 Now you can use your Claude Desktop and query your Open Analytics about your data.
 
