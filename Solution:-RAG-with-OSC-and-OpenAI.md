@@ -10,7 +10,7 @@ This Solution Guide will help you create a RAG-setup using [Open Source Cloud](h
 To set all this in context, we will aim for creating an accompanying assistant for our [Eyevinn Open Analytics](https://github.com/Eyevinn/player-analytics-client-sdk-web). The assistant will be a help for other wanting to use our open EPAS specification.
 
 ## Prerequisites
-- If you have not already done so, sigh up for an [OSC account](https://app.osaas.io).
+- If you have not already done so, sign up for an [OSC account](https://app.osaas.io).
 - Be on a paid subscription plan.
 - OSC command line tool [installed](https://docs.osaas.io/osaas-api-docs/docs/cli/usage.html). You need version v 0.14.2 or higher.
 - An account at [OpenAI](https://platform.openai.com) along with a project where you can create assistants.
