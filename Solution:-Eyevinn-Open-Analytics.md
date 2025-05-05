@@ -285,4 +285,4 @@ Now you can use your Claude Desktop and query your Open Analytics about your dat
 
 <img width="772" alt="Screenshot 2025-05-05 at 12 27 27" src="https://github.com/user-attachments/assets/e60f034e-c68b-47e7-a1d6-c2c7af86120d" />
 
-_Figure 11. Claude Desktop using your ClickHouse data.
+_Figure 11. Claude Desktop using your ClickHouse data._
