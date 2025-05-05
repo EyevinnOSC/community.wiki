@@ -203,7 +203,7 @@ You can get the URL to you ClickHouse Server both from the view above or by clic
 
 <img width="317" alt="Screenshot 2025-05-05 at 11 24 32" src="https://github.com/user-attachments/assets/68b01607-6bcc-4c03-a715-03bb249f23d7" />
 
-_Figure 9. URL to your ClickHouse Server instance
+_Figure 9. URL to your ClickHouse Server instance_
 
 Now we have verified that the DB is valid and up and running.
 <br/><br/>
