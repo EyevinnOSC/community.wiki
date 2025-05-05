@@ -276,7 +276,8 @@ In the event that the file does not exist you can create it and add the followin
 ```
 _Figure 10. claude_desktop_config.json with our example values_
 
-As you can see:
+NOTE: Change the values to your own as explained below:
+
 `CLICKHOUSE_HOST` - is the URL to your ClickHouse Server instance from _Figure 9_
 `CLICKHOUSE_USER` - is your _\<myclickdbuservalue\>_
 `CLICKHOUSE_PASSWORD` - is your _\<myclickdbsecretvalue\>_
