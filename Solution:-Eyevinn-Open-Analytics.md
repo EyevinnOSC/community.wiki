@@ -208,7 +208,7 @@ _Figure 9. URL to your ClickHouse Server instance_
 Now we have verified that the DB is valid and up and running.
 <br/><br/>
 
-### Step 5: Player Analytics Worker setup
+## Step 5: Player Analytics Worker setup
 [Player analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) is the worker module that process the data from the queue and stores it in a database.
 
 Go to [Player analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) and click on the "Create worker +" button. 
