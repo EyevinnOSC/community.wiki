@@ -199,6 +199,12 @@ And your view ought to be similar to the picture below.
 
 _Figure 8. ClickHouse web query interface_
 
+You can get the URL to you ClickHouse Server both from the view above or by clicking the copy symbol on the card for your ClickHouse Server instance:
+
+<img width="317" alt="Screenshot 2025-05-05 at 11 24 32" src="https://github.com/user-attachments/assets/68b01607-6bcc-4c03-a715-03bb249f23d7" />
+
+_Figure 9. URL to your ClickHouse Server instance
+
 Now we have verified that the DB is valid and up and running.
 <br/><br/>
 
@@ -209,7 +215,7 @@ Go to [Player analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-p
 
 <img width="448" alt="Screenshot 2025-04-17 at 13 43 11" src="https://github.com/user-attachments/assets/c239d92a-914b-424a-b413-039621ce1faf" />
 
-_Figure 9: Player Analytics Worker setup dialog_
+_Figure 10: Player Analytics Worker setup dialog_
 
 
 | Field name | Description | 
@@ -224,9 +230,53 @@ _Figure 9: Player Analytics Worker setup dialog_
 _Table 2: Explanation of fields_
 
 After you have pressed `Create` you should wait a few minutes to let the worker start and also create your database. You can see in the log if it is ready.
-<br/><br/>
-### Step 6: Test the full flow
-One easy way to test the full flow is to make a small sample app on either of the platforms and play and pause a movie, then you will see your events appearing in the Click House database.
 
+### Test the full flow
+One easy way to test the full flow is to make a small sample app on either of the platforms and play and pause a movie, then you will see your events appearing in the Click House database.
+<br/><br/>
+## Step 6: Use ClickHouse MCP to query from Claude Desktop
+It is easy to enable ClickHouse to be able to answer natural questions from Claude Desktop thanks to the [ClickHouse MCP Server](https://github.com/ClickHouse/mcp-clickhouse) project. 
+
+### Prerequisites
+Install [Claude Desktop](https://claude.ai/download) and login.
+Run `brew install uv` since ClickHouse MCP needs this fast python package resolver.
+
+Then it is needed to change the `claude_desktop_config.json` file. You can find it at:
+```
+% ~/Library/Application Support/Claude/claude_desktop_config.json
+```
+In the event that the file does not exist you can create it and add the following in the file:
+```
+{
+    "mcpServers": {
+        "Open Analytics": {
+          "command": "uv",
+          "args": [
+            "run",
+            "--with",
+            "mcp-clickhouse",
+            "--python",
+            "3.13",
+            "mcp-clickhouse"
+          ],
+          "env": {
+            "CLICKHOUSE_HOST": "eyevinnlab-myclickdbinstance.clickhouse-clickhouse.auto.prod.osaas.io",
+            "CLICKHOUSE_PORT": "443",
+            "CLICKHOUSE_USER": "myclickdbuservalue",
+            "CLICKHOUSE_PASSWORD": "myclickdbsecretvalue",
+            "CLICKHOUSE_SECURE": "true",
+            "CLICKHOUSE_VERIFY": "true",
+            "CLICKHOUSE_CONNECT_TIMEOUT": "30",
+            "CLICKHOUSE_SEND_RECEIVE_TIMEOUT": "30"
+          }
+        }
+    }
+}
+
+```
+_Figure 10. claude_desktop_config.json with our example values_
+
+As you can see:
+`CLICKHOUSE_HOST` - is the ClickHouseUrl
 
 
