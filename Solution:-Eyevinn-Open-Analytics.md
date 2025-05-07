@@ -289,3 +289,158 @@ Now you can use your Claude Desktop and query your Open Analytics about your dat
 <img width="772" alt="Screenshot 2025-05-05 at 12 27 27" src="https://github.com/user-attachments/assets/e60f034e-c68b-47e7-a1d6-c2c7af86120d" />
 
 _Figure 11. Claude Desktop using your ClickHouse data._
+
+
+## Step 7: Grafana Integration for Analytics Pipeline
+
+After configuring ClickHouse queries with MCP, enhance your analytics by visualizing data in Grafana. Follow these steps to connect Grafana to your ClickHouse instance and build dashboards.
+
+## Architecture Summary
+
+```text
+[Video Player/Client] → [Eyevinn SDK] → [Eventsink] → [SmoothMQ Queue] → [Worker] → [ClickHouse DB] → [MCP Server] → [Grafana Dashboard]
+```
+
+## Prerequisites
+
+Before starting this guide, one should have:
+- An existing ClickHouse instance with analytics data (this is already set up as part of the analytics worker)
+  -  ClickHouse connection details:
+  - Endpoint URL: URL: `https://<your-clickhouse-endpoint>/play`
+  - Database name (typically `epas_default`)
+  - `<Clickhouse-Username>` and `<Clickhouse-password>`
+
+### 7.1: Provision Grafana
+
+**Option A: Create Grafana on OSC** (Recommended)
+
+1. **Create the admin password secret**
+
+   * In OSC UI → Web Services → Service Secrets → New Secret
+   * **Name:** `grafana`
+   * **Value:** Desired admin password
+   * Click **Create**.
+
+2. **Launch Grafana**
+
+   * Go to OSC UI → Web Services → Grafana → Create Grafana
+   * **Name:** `grafana`
+   * **Plugins to Preinstall:** `vertamedia-clickhouse-datasource`
+   * Click **Create** and wait until status is **running**.
+
+
+   <img width="448" alt="Screenshot 2025-05-06 at 10 55 08" src="https://github.com/user-attachments/assets/9b7ca314-d547-4291-a9cc-6d3c02e23e33" />
+
+ <img width="405" alt="Screenshot 2025-04-24 at 11 33 31" src="https://github.com/user-attachments/assets/937a50e6-2fda-44cb-8204-0041330b2ca6" />
+
+3. **Log in to Grafana**
+
+   * Open the provided Grafana URL
+   * Default credentials: **Username:** `admin`, **Password:** `admin`
+   * Set a new password when prompted.
+
+**Option B: Run Grafana Locally with Docker**
+
+```bash
+docker run -d \
+  -p 3000:3000 \
+  --name=grafana \
+  grafana/grafana:latest
+```
+
+* Access: [http://localhost:3000/](http://localhost:3000)
+* Default credentials: admin/admin
+* Set new password.
+* Install ClickHouse plugin:
+
+  * In Grafana: ⚙️ **Plugins** → search **ClickHouse** → **Install** → **Enable**
+  * If needed: `docker restart grafana`
+
+---
+
+### 7.2: Configure ClickHouse Data Source
+
+1. In Grafana sidebar: **Configuration (⚙️) → Data Sources → Add data source**
+2. Select **ClickHouse** (or Altinity plugin).
+3. Enter connection details:
+
+   * **URL:** `https://<your-clickhouse-endpoint>/play`
+   * **Default database:** `epas_default`
+   * **Basic Auth:** Enable
+   * **User:** `<ClickHouse-username>`
+   * **Password:** `<ClickHouse-password>`
+4. Click **Save & Test** and confirm **Data source is working**.
+
+
+<img width="715" alt="Screenshot 2025-04-27 at 17 34 25" src="https://github.com/user-attachments/assets/18a1ed30-212a-4b87-93dc-bf1939f7caee" />
+
+
+<img width="376" alt="Screenshot 2025-04-27 at 17 34 45" src="https://github.com/user-attachments/assets/0be912f5-d8ce-4d1a-a580-53e069876bef" />
+
+
+<img width="1007" alt="Screenshot 2025-04-27 at 17 35 09" src="https://github.com/user-attachments/assets/f4ade298-025e-4310-8284-f16330871860" />
+
+
+---
+
+### 7.3: Import or Build Dashboards
+
+#### 7.3.1: Import Sample Dashboard
+
+1. Grafana sidebar: **+ → Import**
+2. Upload `/sample-grafana-dashboard/Clickhouse-1745399875287.json` or paste its JSON
+3. Select your ClickHouse data source
+4. Click **Import**
+
+#### 7.3.2: Create Custom Panels
+
+* **Event Frequency**
+
+  ```sql
+  SELECT
+    toStartOfHour(timestamp) AS time,
+    event,
+    count(*) AS count_of_events
+  FROM epas_default
+  WHERE $__timeFilter(timestamp)
+  GROUP BY time, event
+  ORDER BY time
+  ```
+
+* **Top Content Titles**
+
+  ```sql
+  SELECT
+    JSONExtractString(payload, 'contentTitle') AS title,
+    count(*) AS plays
+  FROM epas_default
+  WHERE event = 'metadata' AND $__timeFilter(timestamp)
+  GROUP BY title
+  ORDER BY plays DESC
+  LIMIT 10
+  ```
+
+* **Playback Errors**
+
+  ```sql
+  SELECT
+    toStartOfMinute(timestamp) AS time,
+    JSONExtractString(payload, 'reason') AS error_reason,
+    count(*) AS count_errors
+  FROM epas_default
+  WHERE event = 'stopped'
+    AND JSONExtractString(payload, 'reason') = 'error'
+    AND $__timeFilter(timestamp)
+  GROUP BY time, error_reason
+  ORDER BY time
+  ```
+
+<img width="598" alt="Screenshot 2025-04-24 at 11 42 19" src="https://github.com/user-attachments/assets/103f841d-aae4-4e28-a0aa-a4121796ad68" />
+
+
+<img width="669" alt="Screenshot 2025-04-24 at 11 30 53" src="https://github.com/user-attachments/assets/a63cfbb9-68b9-4c18-9986-28478b6d228f" />
+
+
+---
+
+
