@@ -372,10 +372,8 @@ docker run -d \
 4. Click **Save & Test** and confirm **Data source is working**.
 
 
-<img width="715" alt="Screenshot 2025-04-27 at 17 34 25" src="https://github.com/user-attachments/assets/18a1ed30-212a-4b87-93dc-bf1939f7caee" />
+<img width="650" alt="Screenshot 2025-05-07 at 11 56 36" src="https://github.com/user-attachments/assets/e6cb1052-9d6e-4496-bbe2-973cb087e21f" />
 
-
-<img width="376" alt="Screenshot 2025-04-27 at 17 34 45" src="https://github.com/user-attachments/assets/0be912f5-d8ce-4d1a-a580-53e069876bef" />
 
 
 <img width="1007" alt="Screenshot 2025-04-27 at 17 35 09" src="https://github.com/user-attachments/assets/f4ade298-025e-4310-8284-f16330871860" />
