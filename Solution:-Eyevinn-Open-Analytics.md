@@ -326,7 +326,7 @@ Before starting this guide, one should have:
 
  <img width="405" alt="Screenshot 2025-04-24 at 11 33 31" src="https://github.com/user-attachments/assets/937a50e6-2fda-44cb-8204-0041330b2ca6" />
 
-3. **Log in to Grafana**
+2. **Log in to Grafana**
 
    * Open the provided Grafana URL
    * Default credentials: **Username:** `admin`, **Password:** `admin`
