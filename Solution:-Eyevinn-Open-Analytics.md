@@ -379,8 +379,7 @@ docker run -d \
 
 1. Grafana sidebar: **+ → Import**
 2. Upload `/sample-grafana-dashboard/Clickhouse-1745399875287.json` or paste its JSON
-3. **Or import directly using the raw JSON:**
-   [Here](https://eyevinnlab-grafana3.grafana-grafana.auto.prod.osaas.io/d/aekgm1nvquozkd/counting-events?orgId=1&from=now-6h&to=now&timezone=browser&shareView=export)
+3. **Or import directly using the raw JSON** from [this link](https://eyevinnlab-grafana3.grafana-grafana.auto.prod.osaas.io/d/aekgm1nvquozkd/counting-events?orgId=1&from=now-6h&to=now&timezone=browser&shareView=export)
    
 
 
