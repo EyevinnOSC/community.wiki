@@ -318,7 +318,7 @@ Before starting this guide, one should have:
 
    * Go to OSC UI → Web Services → Grafana → Create Grafana
    * **Name:** `grafana`
-   * **Plugins to Preinstall:** `vertamedia-clickhouse-datasource`
+   * **Plugins to Preinstall:** `clickhouse-datasource`
    * Click **Create** and wait until status is **running**.
 
 
