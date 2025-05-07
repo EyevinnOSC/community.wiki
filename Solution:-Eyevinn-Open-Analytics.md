@@ -314,14 +314,7 @@ Before starting this guide, one should have:
 
 **Option A: Create Grafana on OSC** (Recommended)
 
-1. **Create the admin password secret**
-
-   * In OSC UI → Web Services → Service Secrets → New Secret
-   * **Name:** `grafana`
-   * **Value:** Desired admin password
-   * Click **Create**.
-
-2. **Launch Grafana**
+1. **Launch Grafana**
 
    * Go to OSC UI → Web Services → Grafana → Create Grafana
    * **Name:** `grafana`
