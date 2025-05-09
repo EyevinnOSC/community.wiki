@@ -13,19 +13,19 @@ _Figure 1: Eyevinn Open Analytics_
 
 
 This solution is based on the following open source projects made available as services or components:
-* [Player Analytics Specification](https://github.com/Eyevinn/player-analytics-specification) - describes EPAS (Eyevinn Player Analytics Specification) an open specification that defins a standard for implementing analytics in any video/audio player.
-* [Player Analytics Client SDK Web](https://github.com/Eyevinn/player-analytics-client-sdk-web) - describes the client component available for web development
-* [Player Analytics Client SDK Android](https://github.com/Eyevinn/player-analytics-client-sdk-android) - describes the client component available for android development.
-* [Player Analytics Client SDK Swift](https://github.com/Eyevinn/player-analytics-client-sdk-swift) - describes the client component available for iOS, iPadOS, watchOS, tvOS and MacOS.
-* [Player Analytics Eventsink](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-eventsink)  - describes the eventsink service that receives the data from the players and pushes the data on to a processing queue.
-* [SmoothMQ Service](https://app.osaas.io/dashboard/service/poundifdef-smoothmq) - an open source drop-in-replacement for SQS.
-* [Player Analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) - describes the worker-service that picks up events written to the processing queue and writes them to a database.
-* [ClickHouse Service](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) -  a fast and resource efficient real-time data warehouse and open-source database.
+ - [Player Analytics Specification](https://github.com/Eyevinn/player-analytics-specification) - describes EPAS (Eyevinn Player Analytics Specification) an open specification that defins a standard for implementing analytics in any video/audio player.
+ - [Player Analytics Client SDK Web](https://github.com/Eyevinn/player-analytics-client-sdk-web) - describes the client component available for web development
+ - [Player Analytics Client SDK Android](https://github.com/Eyevinn/player-analytics-client-sdk-android) - describes the client component available for android development.
+ - [Player Analytics Client SDK Swift](https://github.com/Eyevinn/player-analytics-client-sdk-swift) - describes the client component available for iOS, iPadOS, watchOS, tvOS and MacOS.
+ - [Player Analytics Eventsink](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-eventsink)  - describes the eventsink service that receives the data from the players and pushes the data on to a processing queue.
+ - [SmoothMQ Service](https://app.osaas.io/dashboard/service/poundifdef-smoothmq) - an open source drop-in-replacement for SQS.
+ - [Player Analytics Worker](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-worker) - describes the worker-service that picks up events written to the processing queue and writes them to a database.
+ - [ClickHouse Service](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) -  a fast and resource efficient real-time data warehouse and open-source database.
 
 ## Prerequisites
-* If you have not already done so, sign up for an OSC account, you can create on on [osaas.io](https://www.osaas.io/).
-* OSC Command line tool [installed](https://docs.osaas.io/osaas-api-docs/docs/cli/usage.html). You need version v 0.14.2 or higher.
-* AWS CLI to create a queue
+ - If you have not already done so, sign up for an OSC account, you can create on on [osaas.io](https://www.osaas.io/).
+ - OSC Command line tool [installed](https://docs.osaas.io/osaas-api-docs/docs/cli/usage.html). You need version v 0.14.2 or higher.
+ - AWS CLI to create a queue
 ```
 % brew install awscli
 ```
