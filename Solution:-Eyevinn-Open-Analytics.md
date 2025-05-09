@@ -13,6 +13,7 @@ _Figure 1: Eyevinn Open Analytics_
 
 
 This solution is based on the following open source projects made available as services or components:
+
  - [Player Analytics Specification](https://github.com/Eyevinn/player-analytics-specification) - describes EPAS (Eyevinn Player Analytics Specification) an open specification that defins a standard for implementing analytics in any video/audio player.
  - [Player Analytics Client SDK Web](https://github.com/Eyevinn/player-analytics-client-sdk-web) - describes the client component available for web development
  - [Player Analytics Client SDK Android](https://github.com/Eyevinn/player-analytics-client-sdk-android) - describes the client component available for android development.
