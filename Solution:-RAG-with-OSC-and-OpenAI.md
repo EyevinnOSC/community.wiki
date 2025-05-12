@@ -99,6 +99,8 @@ Under TOOLS click on the "+Files" button beside the cogwheel.
 >
 > ![Screenshot 2025-04-15 at 14 35 35](https://github.com/user-attachments/assets/d50563d5-4311-4167-9b84-1cdc8306234f)
 > 
+> _Figure 5. Navigate to select vectore store_
+>
 > Then click the "Select vectore store" button in the lower left corner. Followed by the `Vector stores ->` link in the middle. Now you can create a Vector Store by clicking on the "+Create" button. Enter a unique and descriptive name for your vector store. And also copy and save the VectorStoreID, we need this for later. 
 
 In OSC navigate to [S3 Sync Vectorstore](https://app.osaas.io/dashboard/service/eyevinn-s3-sync-vectorstore) and choose the Service Secrets tab. There are many parameters for the S3 Sync Vectorstore, and to use Service Secrets for all of them is the most secure way. In our example we will name our S3 Sync Vectorstore `aisync`.
@@ -155,4 +157,18 @@ Now you have setup a RAG with OSC and OpenAI.
 
 ### Step 5: Enable it for the users
 
-(TBD: setup OpenAI assistant open web service)
+To make the data available you can connect an [OpenAI assistant chatbot](https://app.osaas.io/dashboard/service/boldare-openai-assistant) to your RAG, and thus enabling queries using natural language.
+
+In OSC navigate to [OpenAI Assistant](https://app.osaas.io/dashboard/service/boldare-openai-assistant) and click `Create assistant +`. And you will get the following dialog:
+
+<img width="454" alt="Screenshot 2025-05-12 at 09 46 01" src="https://github.com/user-attachments/assets/98a70b3f-357a-499d-ad72-19e4ba1fdeb5" />
+
+
+_Figure 6. OpenAI Assistant parameters_
+
+`Name` is a unique name for your OpenAI Assistant instance. `OpenAiApiKey` is your OpenAI API key from _Table 2_. `AssistantId` is the unique ID of your Assistant in `platform.openai.com`. 
+| Name of var | Value | Description |
+| - | - | - |
+| Name | epasassistant | A unique name for your OpenAI Assistant instance |
+| OpenAiApiKey | < OpenaiApiKey > | Your OpenAI API key  |
+| AssistantId | 
