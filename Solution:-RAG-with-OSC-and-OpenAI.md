@@ -187,3 +187,5 @@ Click `Create` and wait until the service is ready. Open the URL to your OpenAI 
 
 
 <img width="531" alt="Screenshot 2025-05-12 at 11 48 33" src="https://github.com/user-attachments/assets/395bed29-a40d-4589-8077-37ff4ec283e5" />
+
+_Figure 8. OpenAI Assistant WebUI_
