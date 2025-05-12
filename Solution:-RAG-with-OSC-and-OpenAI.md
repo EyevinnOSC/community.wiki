@@ -166,9 +166,23 @@ In OSC navigate to [OpenAI Assistant](https://app.osaas.io/dashboard/service/bol
 
 _Figure 6. OpenAI Assistant parameters_
 
-`Name` is a unique name for your OpenAI Assistant instance. `OpenAiApiKey` is your OpenAI API key from _Table 2_. `AssistantId` is the unique ID of your Assistant in `platform.openai.com`. 
-| Name of var | Value | Description |
-| - | - | - |
-| Name | epasassistant | A unique name for your OpenAI Assistant instance |
-| OpenAiApiKey | < OpenaiApiKey > | Your OpenAI API key  |
-| AssistantId | 
+`Name` is a unique name for your OpenAI Assistant instance.
+
+`OpenAiApiKey` is your OpenAI API key from _Table 2_.
+
+`AssistantId` is the unique ID of your Assistant on `platform.openai.com`.
+> [!NOTE]
+> This is done on OpenAI
+>
+> Login to OpenAI and navigate to your Playground. On the left-hand side you choose `Assistants` and choose your assistant in the combo. Now you will see the name of your chosen assistant in the textbox, and underneath you can find your AssistantId
+>
+> <img width="392" alt="Screenshot 2025-05-12 at 11 38 55" src="https://github.com/user-attachments/assets/18573154-960e-4688-865d-ce5b0cc99e79" />
+>
+> _Figure 7. Get hold of assistantId_
+ 
+`AppUrl` - you can leave this for now.
+
+Click `Create` and wait until the service is ready. Open the URL to your OpenAI Assistant in a browser to use it.
+
+
+
