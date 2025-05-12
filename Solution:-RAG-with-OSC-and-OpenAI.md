@@ -182,7 +182,8 @@ _Figure 6. OpenAI Assistant parameters_
  
 `AppUrl` - you can leave this for now.
 
-Click `Create` and wait until the service is ready. Open the URL to your OpenAI Assistant in a browser to use it.
+Click `Create` and wait until the service is ready. Open the URL to your OpenAI Assistant in a browser to start using it.
 
 
 
+<img width="531" alt="Screenshot 2025-05-12 at 11 48 33" src="https://github.com/user-attachments/assets/395bed29-a40d-4589-8077-37ff4ec283e5" />
