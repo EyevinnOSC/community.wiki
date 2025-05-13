@@ -297,3 +297,15 @@ Where we can specify the query parameters:
 - timerange: the segments timerange boundaries. e.g. ?timerange=[0:00_0:05) will fetch the segment(s) for the first 5 seconds of media.
 
 ```link to image```
+![Screenshot 2025-05-13 at 12 13 12](https://github.com/user-attachments/assets/5795a858-b3aa-4243-94a7-9b37600ae867)
+![Screenshot 2025-05-13 at 12 18 45](https://github.com/user-attachments/assets/d901fab3-7d8d-4962-a02b-9fa626ba2f1f)
+![Screenshot 2025-05-13 at 12 18 26](https://github.com/user-attachments/assets/bc8aaead-443d-4442-9cbe-117f8c9ff8c8)
+![Screenshot 2025-05-13 at 12 16 14](https://github.com/user-attachments/assets/492c9eb4-cdc9-433e-b245-43ba8c28c271)
+![Screenshot 2025-05-13 at 12 15 22](https://github.com/user-attachments/assets/096f6e49-88e7-4c2c-b030-976c02ad0756)
+![Screenshot 2025-05-13 at 12 14 33](https://github.com/user-attachments/assets/224bc97a-61d6-426f-ab58-c6894153b61e)
+![Screenshot 2025-05-13 at 12 13 45](https://github.com/user-attachments/assets/8858ec31-ebe4-4a74-8837-056a4ab59281)
+![Screenshot 2025-05-13 at 12 12 39](https://github.com/user-attachments/assets/304d1770-1864-4328-b670-218baa3451a6)
+![Screenshot 2025-05-13 at 12 11 58](https://github.com/user-attachments/assets/e646abc7-64b3-4fb2-b510-759c3f40d9db)
+![Screenshot 2025-05-13 at 11 30 32](https://github.com/user-attachments/assets/6ecfa964-ead9-48a7-b33c-a9c756be1a39)
+![Screenshot 2025-05-13 at 11 10 08](https://github.com/user-attachments/assets/04451a97-f859-4dcf-b260-aeb4334fe6c8)
+
