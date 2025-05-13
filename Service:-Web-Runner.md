@@ -31,6 +31,46 @@ It is now time to launch an instance of your web application. Click on the tab "
 
 <img src="https://github.com/user-attachments/assets/cbf87276-b439-4932-97ab-dbb92c30921d" width="472">
 
+<h3>Instance Settings</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Description</th>
+      <th>Example Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Name</strong></td>
+      <td>The name of your Web Runner instance.</td>
+      <td><code>eyevinnWebRunner</code></td>
+    </tr>
+    <tr>
+      <td><strong>GitHubUrl</strong></td>
+      <td>The URL to your GitHub repository containing the application code.</td>
+      <td><code>https://github.com/Eyevinn/repo</code></td>
+    </tr>
+    <tr>
+      <td><strong>GitHubToken</strong></td>
+      <td>A token used to authenticate access to the GitHub repository.</td>
+      <td><code>{{secrets.token}}</code></td>
+    </tr>
+    <tr>
+      <td><strong>OscAccessToken</strong></td>
+      <td>(Optional) Access token required if the Web Runner needs to interact with other Eyevinn OSC services.</td>
+      <td><code>{{secrets.osctoken}}</code></td>
+    </tr>
+    <tr>
+      <td><strong>ConfigService</strong></td>
+      <td>(Optional) The name of your Application Config Service instance used to configure the app.</td>
+      <td><code>name-of-configure-service-instance</code></td>
+    </tr>
+  </tbody>
+</table>
+
+
 <br/><br/>
 When setting up your instance, you are also able to enter "OscAccessToken" and "ConfigService"; these are both optional parameters. OscAccessToken is a personal access token you need to set if the code you want to run in your Web Runner interacts with other Eyevinn Open Source Cloud services. If you wish to set the OscAccessToken, you can locate it in your user settings in Eyevinn Open Source Cloud, under the "API" tab. 
 
