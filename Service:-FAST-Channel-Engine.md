@@ -4,6 +4,21 @@ This tutorial walks you through how to setup linear TV channels for streaming in
 
 Providing this service is the open source project [Channel Engine](https://app.osaas.io/dashboard/service/channel-engine) and it is available as a service in Open Source Cloud.
 
+## What is FAST Channel Engine?
+The FAST Channel Engine is a sustainable system for generating linear streaming channels from VOD content. Based on VOD2Live technology and the Eyevinn Channel Engine library, it enables organizations to create numerous FAST channels with significantly lower energy consumption compared to traditional live-transcoded FAST channels.
+
+The system employs a flexible plugin architecture that enables various content sourcing mechanisms, ranging from simple looping of a single video to complex, scheduled programming with dynamic ad insertion capabilities.
+
+## Key Benefits of the FAST Channel Engine
+* Energy-efficient VOD2Live technology that eliminates redundant transcoding and packaging, consuming a fraction of the energy compared to traditional live-transcoded FAST channels.
+* Multiple plugin options for different channel creation needs
+* Ad insertion capabilities with preroll support across all plugins
+* Passthrough of ad opportunity markers and proven integration with Server-Side Ad Insertion providers
+
+The FAST Channel Engine is built on the open-source Eyevinn Channel Engine library and uses VOD2Live technology to create live-like channels from VOD content. The key differentiator from traditional FAST solutions is the elimination of live transcoding, which significantly reduces resource usage and energy consumption.
+
+The system is designed to be highly configurable through environment variables and supports various deployment options from simple single-channel setups to complex multi-channel deployments with scheduling capabilities.
+
 ## Prerequisites
 
  - If you have not already done so, sign up for an [OSC account](https://app.osaas.io).
