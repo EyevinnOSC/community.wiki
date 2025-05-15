@@ -207,6 +207,7 @@ Add the following to the `package.json` file:
   },
   ...
 }
+```
 
 Then start the server:
 
