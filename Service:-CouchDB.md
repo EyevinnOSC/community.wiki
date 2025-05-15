@@ -52,6 +52,16 @@ await db.insert({
 });
 ```
 
+### Adding CORS to your CouchDB
+In the CouchDB interface, you can add Cross-Origin Resource Sharing (CORS). To do so, press the gear icon in the navigation bar and select "CORS" in the Configuration menu.
+
+<img src="https://github.com/user-attachments/assets/dc4e3a96-32a0-4069-8b02-244fc4dbb660" width="900">
+
+Then press "Enable CORS", if it has not already been enabled. You will then be able to enter domains that your database will accept requests from.
+
+<img src="https://github.com/user-attachments/assets/7722827e-8a17-42ea-9ef1-a650994b600f" width="900">
+
+
 # Additional Reading
 
 - [NoSQL Key-Value database with open web services](https://dev.to/oscdev/nosql-key-value-database-with-open-web-services-3hg9)
