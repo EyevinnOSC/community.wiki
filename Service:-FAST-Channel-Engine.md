@@ -147,17 +147,33 @@ Provide the HLS capable video player with the HLS playback URL that you received
 
 ## Linear channel using a WebHook
 
-In this example we will configure the engine to call a webhook that responds with a VOD URL of what to play next. This enables a more dynamic channel where decision of what to play can be taken just in time. We will use the [Birme Lambda](https://docs.osaas.io/osaas.wiki/Service%3A-Birme-Lambda.html) service for this example webhook.
+In this example we will configure the engine to call a webhook that responds with a VOD URL of what to play next. This enables a more dynamic channel where decision of what to play can be taken just in time. We will use the [Web Runner](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html) service that enables you to run custom code in Eyevinn Open Source Cloud.
 
-### Step 1: Lambda code for the webhook
+### Step 1: Building the webhook
 
-We will develop a basic webhook in Javascript that picks a random VOD from a list for VODs and inserts a pre-roll house ad in the beginning.
+We will develop a basic webhook in Javascript that picks a random VOD from a list for VODs and inserts a pre-roll house ad in the beginning. Create a folder called `mywebhook` and initiate a Node javascript project.
 
+```bash
+% mkdir webhook
+% cd webhook/
+% npm init
 ```
-const { randomUUID } = require('crypto');
 
-exports.handler = async (event) => {
-  const channelId = event.query.channelId;
+Initiate the project with the default values. In this example we will use `fastify` for the API middleware so will need to install that dependency.
+
+```bash
+% npm install --save fastify
+```
+
+Create file called `index.js` in your project that contains this code.
+
+```javascript
+const fastify = require('fastify');
+const { randomUUID } = require('node:crypto');
+
+const app = fastify();
+app.get('/nextVod', (request, reply) => {
+  const channelId = request.query.channelId;
   console.log(`Requesting next VOD for channel ${channelId}`);
 
   const vods = [
@@ -165,51 +181,84 @@ exports.handler = async (event) => {
     'https://lab.cdn.eyevinn.technology/Channel-Engine-Promo-Mar-2023-PnA8E-jw5x.mp4/manifest.m3u8',
     'https://lab.cdn.eyevinn.technology/eyevinn-reel-feb-2023-_2Y7i4eOAi.mp4/manifest.m3u8'
   ];
-  return {
-    body: {
-      id: randomUUID(),
-      title: 'Example',
-      hlsUrl: vods[Math.floor(Math.random() * vods.length)],
-      prerollUrl: 'https://maitv-vod.lab.eyevinn.technology/VINN.mp4/master.m3u8',
-      prerollDurationMs: 105000
-    }
+  const vodResponse = {
+    id: randomUUID(),
+    title: 'Example',
+    hlsUrl: vods[Math.floor(Math.random() * vods.length)],
+    prerollUrl: 'https://maitv-vod.lab.eyevinn.technology/VINN.mp4/master.m3u8',
+    prerollDurationMs: 105000
   };
-};
+  reply.send(vodResponse);
+});
+
+app.listen({ port: 8080, host: '0.0.0.0' }, (err, address) => {
+  if (err) console.error(err);
+  console.log(`Server listening at ${address}`);
+});
 ```
 
-We save this code to a file we call `index.js`
+Add the following to the `package.json` file:
 
-### Step 2: Bundle the code
+```json
+{
+  ...
+  "scripts": {
+    "start": "node index.js"
+  },
+  ...
+}
 
-We need to bundle this code in a zip file so we can upload it to a Birme Lambda instance.
+Then start the server:
 
-```
-zip bundle.zip index.js
-```
+```bash
+% npm start
+> webhook@1.0.0 start
+> node index.js
 
-### Step 3: Create Lambda and upload code
-
-We will create a Lambda instance in the [web user interface](https://app.osaas.io/dashboard/service/birme-lambda) that we call `webhook`.
-
-![Skärmavbild 2024-09-20 kl  23 19 57](https://github.com/user-attachments/assets/00defa0c-baf8-46c5-a7f3-3703e014f709)
-
-The URL to the Lambda is then `https://eyevinn-webhook.birme-lambda.auto.prod.osaas.io` (replace `eyevinn` with your tenant id).
-
-We upload the file using `curl` but other tools can be used as well.
-
-```
-curl -v -H 'Authorization: Bearer <SAT>' -F upload=@bundle.zip https://eyevinn-webhook.birme-lambda.auto.prod.osaas.io/upload
+Server listening at http://127.0.0.1:8080
 ```
 
-Replace `<SAT>` with the Service Access Token that you have acquired. Example on how to acquire a service access token is found [here](https://docs.osaas.io/osaas-api-docs/docs/index.html#example-acquire-an-sat-for-fast-engine-as-a-service).
+You can try it out using `curl`:
 
-### Step 4: Create channel
+```bash
+% curl "http://localhost:8080/nextVod?channelId=foo"
+{"id":"96811e90-346f-459e-b540-38846617ca97","title":"Example","hlsUrl":"https://lab.cdn.eyevinn.technology/Channel-Engine-Promo-Mar-2023-PnA8E-jw5x.mp4/manifest.m3u8","prerollUrl":"https://maitv-vod.lab.eyevinn.technology/VINN.mp4/master.m3u8","prerollDurationMs":105000}
+```
 
-When we now create the channel we choose the plugin `WebHook` and the URL to the Lambda event request endpoint, which in this case is `https://eyevinn-webhook.birme-lambda.auto.prod.osaas.io/event`
+### Step 2: Deploy the webhook as Web Runner
 
-![Skärmavbild 2024-09-20 kl  23 24 40](https://github.com/user-attachments/assets/60a6f152-1f71-4f17-add1-21d6e07ec5d7)
+Initialize an empty Git repository and commit your files.
 
-### Step 5: Watch
+```bash
+% git init
+% git add index.js package-lock.json package.json
+% git commit -m "my webhook"
+```
+
+Sign in to [GitHub](https://github.com) and [create a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories) where you push this code to. Then create a Web Runner for this repository by following the [Web Runner instructions](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html).
+
+![Skärmavbild 2025-05-15 kl  21 29 44](https://github.com/user-attachments/assets/084f6578-de8b-455c-ae22-226341f90798)
+
+- Name: `mywebhook`
+- GitHubUrl: `<link-to-your-github-repository>`
+- GitHubToken: `<your-github-token>`
+
+The URL to the webhook is found on the instance card, for example `https://eyevinnlab-mywebhook.eyevinn-web-runner.auto.prod.osaas.io`. Verify that the webhook is up and running with `curl`.
+
+```bash
+% curl "https://eyevinnlab-mywebhook.eyevinn-web-runner.auto.prod.osaas.io/nextVod?channelId=foo"
+{"id":"e08d4ff6-b125-4795-80df-de037896bbbe","title":"Example","hlsUrl":"https://lab.cdn.eyevinn.technology/Channel-Engine-Promo-Mar-2023-PnA8E-jw5x.mp4/manifest.m3u8","prerollUrl":"https://maitv-vod.lab.eyevinn.technology/VINN.mp4/master.m3u8","prerollDurationMs":105000}
+```
+
+Now you have a webhook available that can provide the engine on what to play next.
+
+### Step 3: Create channel
+
+When we now create the channel we choose the plugin `WebHook` and the URL to the endpoint provided by the Web Runner above, which in this case is `https://eyevinnlab-mywebhook.eyevinn-web-runner.auto.prod.osaas.io/nextVod`
+
+![Skärmavbild 2025-05-15 kl  21 42 22](https://github.com/user-attachments/assets/59dbb26d-f8e5-45d1-abe9-2f1ec9cff356)
+
+### Step 3: Watch
 
 Provide the HLS capable video player with the HLS playback URL that you received and available in the instance card.
 
