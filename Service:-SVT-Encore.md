@@ -130,5 +130,5 @@ You can provide a URL to a YAML file containing a list of available profiles to 
 
 # Additional Documentation
 
-- [Solution VOD Transcoding](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html)
-- [Getting started with MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
+- To learn how to set up and manage VOD (Video on Demand) transcoding workflows using the Open Source Cloud platform, check out: [Solution VOD Transcoding](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html)
+- To set up scalable object storage using MinIO on Open Source Cloud, see: [Getting started with MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
