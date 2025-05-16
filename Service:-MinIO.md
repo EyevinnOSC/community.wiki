@@ -109,7 +109,7 @@ To create a CDN distribution in AWS CloudFront for the bucket `tutorial` that we
 % npx @osaas/cli web cdn-create --origin-path=/tutorial minio-minio guide
 ```
 
-# Security - Best Practices
+## Security - Best Practices
 To ensure the security of your MinIO deployment, consider the following best practices, especially when using the service in production environments:
 
 * **Use Strong Credentials:** Choose strong, complex passwords for the RootUser and avoid using default or easily guessable usernames.
