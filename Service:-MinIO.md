@@ -114,7 +114,7 @@ To ensure the security of your MinIO deployment, consider the following best pra
 
 * **Use Strong Credentials:** Choose strong, complex passwords for the RootUser and avoid using default or easily guessable usernames.
 * **Restrict Anonymous Access:** Avoid enabling anonymous access (mc anonymous set download) unless absolutely necessary. If enabled, monitor access and review content exposure regularly.
-* **Enable HTTPS:** Always access your MinIO server over HTTPS to encrypt data in transit. This is particularly important when using the AWS CLI or exposing public URLs.
+* **Enable HTTPS:** Always access your MinIO server over HTTPS to encrypt data in transit. This is particularly important when using the AWS CLI or exposing public URLs. This is provided by default for all service in Open Source Cloud.
 * ** Limit Access with Policies:** Use access policies to restrict what users or clients can do. MinIO supports fine-grained policy management similar to AWS IAM.
 * **Regularly Rotate Access Keys:** Rotate the AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY periodically to reduce the risk of credential leaks.
 
