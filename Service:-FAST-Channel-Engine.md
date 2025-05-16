@@ -361,4 +361,4 @@ Now when playing the channel we created you will find that 20 seconds into the V
 <img width="416" alt="Skärmavbild 2024-09-23 kl  23 55 57" src="https://github.com/user-attachments/assets/30b9356b-f111-4163-a0d8-8daa5b47c22d">
 
 # Additional Documentation
-Check out the [Channel Engine Bridge service](https://docs.osaas.io/osaas.wiki/Service%3A-Channel-Engine-Bridge.html).
+[This guide](https://docs.osaas.io/osaas.wiki/Service%3A-Channel-Engine-Bridge.html) explains how to set up a Channel Engine Bridge in Open Source Cloud to push a FAST Channel to an alternate live origin, such as AWS MediaPackage or an AWS S3 bucket. It is intended for use cases where pulling directly from the channel engine is not suitable.
