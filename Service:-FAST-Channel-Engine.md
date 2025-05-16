@@ -27,6 +27,7 @@ The system is designed to be highly configurable through environment variables a
 ## Limitations
 
  - Only VOD files of HLS streaming format is supported. If you need to output a channel in both HLS and MPEG-DASH we recommend using a [Channel Engine Bridge](https://docs.osaas.io/osaas.wiki/Service%3A-Channel-Engine-Bridge.html) to a repackager origin.
+- The FAST Channel Engine service does not currently support integration with the [FAST Engine Scheduling service](https://app.osaas.io/dashboard/service/eyevinn-schedule-service).
 
 ## Linear channel from looping a VOD
 
