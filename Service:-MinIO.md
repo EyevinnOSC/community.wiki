@@ -109,6 +109,17 @@ To create a CDN distribution in AWS CloudFront for the bucket `tutorial` that we
 % npx @osaas/cli web cdn-create --origin-path=/tutorial minio-minio guide
 ```
 
+# Security - Best Practices
+To ensure the security of your MinIO deployment, consider the following best practices, especially when using the service in production environments:
+
+* **Use Strong Credentials:** Choose strong, complex passwords for the RootUser and avoid using default or easily guessable usernames.
+* **Restrict Anonymous Access:** Avoid enabling anonymous access (mc anonymous set download) unless absolutely necessary. If enabled, monitor access and review content exposure regularly.
+* **Enable HTTPS:** Always access your MinIO server over HTTPS to encrypt data in transit. This is particularly important when using the AWS CLI or exposing public URLs.
+* ** Limit Access with Policies:** Use access policies to restrict what users or clients can do. MinIO supports fine-grained policy management similar to AWS IAM.
+* **Regularly Rotate Access Keys:** Rotate the AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY periodically to reduce the risk of credential leaks.
+
+
 # Additional documentation
 
 - [Guide to setup a Web user interface for your storage](https://docs.osaas.io/osaas.wiki/Service%3A-Filestash.html)
+- [Guide to create a RAG-setup (Retrieval-Augmented Generation)](https://docs.osaas.io/osaas.wiki/Solution%3A-RAG-with-OSC-and-OpenAI.html)
