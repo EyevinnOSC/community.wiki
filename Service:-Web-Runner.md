@@ -72,7 +72,7 @@ It is now time to launch an instance of your web application. Click on the tab "
 
 
 <br/><br/>
-When setting up your instance, you are also able to enter "OscAccessToken" and "ConfigService"; these are both optional parameters. OscAccessToken is a personal access token you need to set if the code you want to run in your Web Runner interacts with other Eyevinn Open Source Cloud services. If you wish to set the OscAccessToken, you can locate it in your user settings in Eyevinn Open Source Cloud, under the "API" tab. 
+When setting up your instance, you are also able to enter `OscAccessToken` and `ConfigService` - these are both optional parameters. OscAccessToken is a personal access token you need to set if the code you want to run in your Web Runner interacts with other Eyevinn Open Source Cloud services. If you wish to set the `OscAccessToken`, you can locate it in your user settings in Eyevinn Open Source Cloud, under the "API" tab. 
 
 <table>
   <tr>
@@ -85,7 +85,7 @@ When setting up your instance, you are also able to enter "OscAccessToken" and "
 </table>
 <br/><br/>
 
-If you have created an instance of the [Application Config Service](https://app.osaas.io/dashboard/service/eyevinn-app-config-svc) and wish to use it to provide configuration for the application in your Web Runner, enter the name you gave the Config Service instance when creating it into the "ConfigService" field when creating your Web Runner. To learn more about configuring your Web Runner application, [see the section below](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html#configuring-your-application).
+If you have created an instance of the [Application Config Service](https://app.osaas.io/dashboard/service/eyevinn-app-config-svc) and wish to use it to provide configuration for the application in your Web Runner, enter the name you gave the Config Service instance when creating it into the `ConfigService` field when creating your Web Runner. To learn more about configuring your Web Runner application, [see the section below](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html#configuring-your-application).
 
 When you have entered the settings you want for your Web Runner instance, press "Create", and you will soon have an instance of your application running.
 
