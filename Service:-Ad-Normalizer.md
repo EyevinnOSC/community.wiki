@@ -59,7 +59,7 @@ Create an [Encore Packager](https://app.osaas.io/dashboard/service/eyevinn-encor
 1. Name your instance (f.ex. "vod").
 2. Set RedisUrl to $REDIS but with `redis://` protocol, e.g. `redis://172.232.131.169:10507`
 3. Set RedisQueue to the name of the redis queue used for packaging jobs, e.g. `package`
-4. Set OutputFolder as the S3 URL, f.ex. `s3://demoassets`.
+4. Set OutputFolder as the S3 URL, f.ex. `s3://demoassets/`. Trailing slash here is important.
 5. Set PersonalAccessToken to $OSC_TOKEN.
 6. Set AwsAccessKeyId/AwsSecretAccessKey to $USER and $PASSWORD.
 7. Set S3EndpointUrl to $IO_SERVICE, e.g. `https://eyevinnlab-guide.minio-minio.auto.prod.osaas.io`
