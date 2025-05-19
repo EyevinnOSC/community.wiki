@@ -63,6 +63,7 @@ Create an [Encore Packager](https://app.osaas.io/dashboard/service/eyevinn-encor
 5. Set PersonalAccessToken to $OSC_TOKEN.
 6. Set AwsAccessKeyId/AwsSecretAccessKey to $USER and $PASSWORD.
 7. Set S3EndpointUrl to $IO_SERVICE, e.g. `https://eyevinnlab-guide.minio-minio.auto.prod.osaas.io`
+8. Set callback URL to $AD_NORMALIZER
 
 ## Step 4: Create S3 bucket
 
