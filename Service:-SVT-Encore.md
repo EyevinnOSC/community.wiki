@@ -45,7 +45,54 @@ Navigate to [SVT Encore service](https://app.osaas.io/dashboard/service/encore) 
 
 <img width="474" alt="Skärmavbild 2025-01-28 kl  11 59 12" src="https://github.com/user-attachments/assets/3e9c10ea-3d97-46b3-a259-4b63d0dedbeb" />
 
-Give the queue a name and enter the credentials for the MinIO storage.
+<br /><br />
+
+<table>
+  <thead>
+    <tr>
+      <th>Field Name</th>
+      <th>Description</th>
+      <th>Example Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Name</td>
+      <td>A unique name for the SVT Encore instance</td>
+      <td>eyevinnencore</td>
+    </tr>
+    <tr>
+      <td>Profiles URL</td>
+      <td>URL pointing to the list of transcoding profiles</td>
+      <td>https://example.com/profiles.json</td>
+    </tr>
+    <tr>
+      <td>S3 Access Key Id</td>
+      <td>The <code>RootUser</code> you set when creating your MinIO instance</td>
+      <td>{{secrets.objstorekeyid}}</td>
+    </tr>
+    <tr>
+      <td>S3 Secret Access Key</td>
+      <td>The <code>RootPassword</code> you set when creating your MinIO instance</td>
+      <td>{{secrets.objstoresecretkey}}</td>
+    </tr>
+    <tr>
+      <td>S3 Session Token</td>
+      <td>Temporary session token</td>
+      <td>{{secrets.token}}</td>
+    </tr>
+    <tr>
+      <td>S3 Region</td>
+      <td>Region of the S3 bucket</td>
+      <td>se-sto-1</td>
+    </tr>
+    <tr>
+      <td>S3 Endpoint</td>
+      <td>URL to your MinIO service instance, copy the URL on the MinIO instance card</td>
+      <td>https://eyevinnlab-encore.minio-minio.auto.prod.osaas.io</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Step 4: Submit a job
 
