@@ -20,17 +20,15 @@ Once it is running, the ad server service is available at https://eyevinnlab-dem
 
 ![image](https://github.com/user-attachments/assets/28230792-c501-439d-8e77-fcf141707eda)
 
-## Step 1: Setup transcoding pipeline
+## Step 1: Setup transcoder and storage
 
-One can follow the instructions to [setup a transcoding and packaging pipeline](https://docs.osaas.io/osaas.wiki/Solution%3A-VOD-Transcoding.html#vod-transcoding-and-packaging) but we list all steps here for reference.
+Setup an [SVT Encore video file transcoder](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html) and a storage bucket.
 
-- Open your OSC account and navigate to Settings->API->Personal access token. Copy the token to the clipboard. We call it $OSC_TOKEN.
+- Open your OSC account and navigate to Settings->API->Personal access token. Copy the token to the clipboard. We call it `$OSC_TOKEN`.
 
 - Create a [minio storage](https://app.osaas.io/dashboard/service/minio-minio) instance over OSC. Name it as "guide" and set RootUser/RootPassword as "root"/"abc123456" for example. We call the credentials $USER and $PASSWORD. Once it is running, the minio service is available at https://eyevinnlab-guide.minio-minio.auto.prod.osaas.io. We call it $IO_SERVICE.
 
-- Create a [valkey-io](https://app.osaas.io/dashboard/service/valkey-io-valkey) instance and name it as "vod" for example. Once it is running, the service will be accessible from a public ip/port (e.g. 172.232.131.169:10507). One can copy the address and call it $REDIS.
-
-- Create a [SVT Encore](https://app.osaas.io/dashboard/service/encore) instance and name it as "blog" for example. Pass it the $USER and $PASSWORD as S3AccessKeyid and S3SecretAccessKey and ignore the rest. Once it is running, the instance is accessible from https://eyevinnlab-blog.encore.prod.osaas.io. We call it $ENCORE.
+- Create a [SVT Encore](https://app.osaas.io/dashboard/service/encore) instance and name it as "blog" for example. Once it is running, the instance is accessible from https://eyevinnlab-blog.encore.prod.osaas.io. We call it $ENCORE.
 
 ## Step 2: Create an [ad-normalizer](https://app.osaas.io/dashboard/service/eyevinn-ad-normalizer) instance
 
@@ -65,7 +63,6 @@ Create an [Encore Packager](https://app.osaas.io/dashboard/service/eyevinn-encor
 5. Set PersonalAccessToken to $OSC_TOKEN.
 6. Set AwsAccessKeyId/AwsSecretAccessKey to $USER and $PASSWORD.
 7. Set S3EndpointUrl to $IO_SERVICE, e.g. `https://eyevinnlab-guide.minio-minio.auto.prod.osaas.io`
-8. Set CallbackUrl to $AD_NORMALIZER, e.g. `https://eyevinnlab-demo.eyevinn-ad-normalizer.auto.prod.osaas.io`
 
 ## Step 4: Create S3 bucket
 
