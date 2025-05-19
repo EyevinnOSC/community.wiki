@@ -45,7 +45,7 @@ Click on the "Create normalizer" button.
 7. Set S3EndpointUrl to the $IO_SERVICE but without protocol, e.g. `eyevinnlab-guide.minio-minio.auto.prod.osaas.io`
 8. Set EncoreProfile to `x264-1080p-medium` or other supported profiles.
 9. Set RedisUrl to $REDIS but with `redis://` protocol, e.g. `redis://172.232.131.169:10507`
-10. Set AssetServerUrl to $IO_SERVICE, e.g. `https://eyevinnlab-guide.minio-minio.auto.prod.osaas.io`
+10. Set AssetServerUrl to $IO_SERVICE and the bucket name as path, e.g. `https://eyevinnlab-guide.minio-minio.auto.prod.osaas.io/demoassets`
 11. Set OscAccessToken to $OSC_TOKEN.
 
 Once it is up and running, the service can be accessed from https://eyevinnlab-demo.eyevinn-ad-normalizer.auto.prod.osaas.io. We call it $AD_NORMALIZER.
