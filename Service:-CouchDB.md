@@ -16,9 +16,9 @@ Create a service secret for the database admin password.
 
 The admin password to just serve as an example.
 
-## Step 2: Create database server
+## Step 2: Create a database server
 
-Click on the button "Create couchdb" in the web user interface. Then enter the following values in the create couchdb dialog.
+Click on the button "Create couchdb" in the web user interface. Then, enter your desired instance name and an admin password in the Create CouchDB dialog.
 
 <img width="464" alt="Skärmavbild 2025-02-12 kl  09 58 30" src="https://github.com/user-attachments/assets/cd234ade-3490-4eb8-bd49-39f8dc8998b4" />
 
@@ -36,7 +36,7 @@ Now you can create a database `guide` and create a document.
 
 <img width="1363" alt="Skärmavbild 2025-02-12 kl  10 03 35" src="https://github.com/user-attachments/assets/92961a79-de9b-4636-a5c5-53aabeab78cd" />
 
-The connection URL to this database instance in this example is `https://admin:secret@eyevinnlab-guide.apache-couchdb.auto.prod.osaas.io` and you can use any of the CouchDB clients available to access the documents from your application. Following example is using the javascript library `nano`.
+The connection URL to this database instance in this example is `https://admin:secret@eyevinnlab-guide.apache-couchdb.auto.prod.osaas.io`, and you can use any of the CouchDB clients available to access the documents from your application. The following example is using the JavaScript library `nano`.
 
 ```javascript
 const url = new URL('https://eyevinnlab-guide.apache-couchdb.auto.prod.osaas.io');
@@ -57,7 +57,7 @@ In the CouchDB interface, you can add Cross-Origin Resource Sharing (CORS). To d
 
 <img src="https://github.com/user-attachments/assets/dc4e3a96-32a0-4069-8b02-244fc4dbb660" width="900">
 
-Then press "Enable CORS", if it has not already been enabled. You will then be able to enter domains that your database will accept requests from.
+Then, press "Enable CORS" if it has not already been enabled. You will then be able to enter domains that your database will accept requests from.
 
 <img src="https://github.com/user-attachments/assets/7722827e-8a17-42ea-9ef1-a650994b600f" width="900">
 
