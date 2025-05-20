@@ -2,9 +2,9 @@
 
 ## About this guide
 
-This tutorial walks you through using an Open Source Cloud solution for creating VOD files for streaming and distributing through a MinIO storage service in Eyevinn Open Source Cloud.
+This tutorial walks you through how to use [Eyevinn Open Source Cloud](https://www.osaas.io/) (OSC) to create a solution for creating VOD files for streaming and distributing through a MinIO storage service.
 
-This solution is based on the following open source projects made available as a service:
+This solution is based on the following open source projects made available as a service in OSC:
 
 - [SVT Encore](https://app.osaas.io/dashboard/service/encore)
 - [Valkey](https://app.osaas.io/dashboard/service/valkey-io-valkey)
@@ -27,8 +27,8 @@ The version of SVT Encore run in Eyevinn OSC is compiled from sources available 
 
 ### Prerequisites
 
-- If you have not already done so, sign up for an OSC account.
-- 4 remaining services on your subscription plan or individually purchased services are included in this solution.
+- If you have not already done so, [sign up for an OSC account](https://app.osaas.io/).
+- You need to either have 4 services left on your subscription plan, or you will need to purchase the services individually for this solution.
 - MinIO storage service in OSC or S3-compatible object storage solution
 
 ### Step 0: Set up storage
@@ -37,113 +37,212 @@ Set up your storage where the Video On-Demand files will be placed. To set up a 
 
 ### Step 1: Create Encore Queue
 
-Go to the web user interface and navigate to the service called [SVT Encore](https://app.osaas.io/dashboard/service/encore). Click on the button “Create queue” and give the queue a name.
+Go to the web user interface and navigate to the service called [SVT Encore](https://app.osaas.io/dashboard/service/encore). Click on the button “Create queue” and give the queue a name, and fill in the desired parameters as specified by **Table 1**.
 
-![Skarmavbild-2024-10-21-kl -17 15 16-1024x626](https://github.com/user-attachments/assets/75e6376c-cc89-4b35-9f31-82bb69892ed4)
+<image src="https://github.com/user-attachments/assets/0ae305c8-3f63-4084-90e7-7fa5f922082e" width="500">
 
-You can leave the Profiles URL empty for now and then press Create.
-
-<img width="503" alt="Skarmavbild-2024-10-21-kl -17 17 57" src="https://github.com/user-attachments/assets/e0a3e75a-5caf-4576-aafb-abf00d22d4d5">
-
-Now you have an instance of SVT Encore running with one single queue and ready to receive transcoding jobs for processing. You can try this out by clicking on the menu item Open API docs to access the online REST API documentation and submit a job.
-
-The URL to the instance is `https://demo-blog.encore.prod.osaas.io`, and save this for later.
-
-![Skarmavbild-2024-10-21-kl -17 21 17-1024x382](https://github.com/user-attachments/assets/bd509052-1b5e-4a90-bb8f-d8f0d2e921c2)
-
-### Step 2: Create a Valkey queue
-Valkey provides a Redis-compatible key/value store, and we will create a queue for the packaging jobs. Navigate to the [Valkey service](https://app.osaas.io/dashboard/service/valkey-io-valkey) in Open Source Cloud and press “Create valkey”. Give the instance a name and press "Create".
-
-![Skarmavbild-2024-10-31-kl -18 47 05-768x426](https://github.com/user-attachments/assets/a5f0eac0-0853-4fef-b8dd-9fb99ec81532)
-
-Note down the IP and port of the Valkey instance card, and this is what will be the Redis URL that we will refer to later in this blog. In this example, it would be `redis://172.232.131.169:10511`. Save this for later.
-
-![Skarmavbild-2024-10-31-kl -18 48 18-768x503](https://github.com/user-attachments/assets/6ebd4ee8-db8b-4024-8ef1-06e3c36645df)
-
-### Step 3: Launch an Encore Callback Listener
-
-We will now create a separate service that can be used to monitor a transcoding job in SVT Encore, so we know when the file is ready to be packaged. Navigate to the [Encore Callback Listener](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener) in the web user interface. Click on the button “Create callback” and enter the name of the instance, the Redis URL (above), URL to the SVT Encore instance that we created last time, and the name of the queue. We will call this queue “package” now. In this example:
-
- - Redis URL: `redis://172.232.131.169:10511`
- - SVT Encore URL. `https://demo-blog.encore.prod.osaas.io`
-
-![Skarmavbild-2024-10-31-kl -18 51 50-768x425](https://github.com/user-attachments/assets/d29e36cf-6f32-4fff-8dda-5187c4baa5a4)
-
-**Important: the URL to the SVT Encore instance is without the trailing slash.**
-
-The URL to the callback listener in this case is `https://eyevinn-vod.eyevinn-encore-callback-listener.auto.prod.osaas.io/encoreCallback`. Save that for later.
-
-### Step 4: Create Encore Packager service
-
-We can now move on with creating the [Encore Packager service](https://app.osaas.io/dashboard/service/eyevinn-encore-packager). Enter the name of the instance, Redis URL, name of queue in Redis (Valkey), output S3 URL, OSC token, and the credentials for the output S3 bucket. In this example, we will have the following values:
-
-<img width="470" alt="Skärmavbild 2024-11-20 kl  13 43 39" src="https://github.com/user-attachments/assets/3e215c50-bce6-4d6f-a15d-a838a133de52">
-
+<br />
 
 <table>
   <thead>
     <tr>
       <th>Field Name</th>
       <th>Description</th>
-      <th>Example value</th>
+      <th>Example Value</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Name</strong></td>
-      <td>Name of the instance</td>
-      <td>vod</td>
+      <td>Name</td>
+      <td>A unique name for the SVT Encore instance</td>
+      <td>eyevinnencore</td>
     </tr>
     <tr>
-      <td><strong>RedisUrl</strong></td>
-      <td>Redis server connection string</td>
-      <td>redis://172.232.131.169:10514</td>
+      <td>Profiles URL</td>
+      <td>URL pointing to the list of transcoding profiles</td>
+      <td>https://example.com/profiles.json</td>
     </tr>
     <tr>
-      <td><strong>RedisQueue</strong></td>
-      <td>Name of the Redis queue to consume (Valkey)</td>
-      <td>package</td>
-    </tr>
-    <tr>
-      <td><strong>OutputFolder</strong></td>
-      <td>Destination folder (S3 path) for output files</td>
-      <td>s3://osc-tutorial/</td>
-    </tr>
-    <tr>
-      <td><strong>PersonalAccessToken</strong></td>
-      <td>Personal OSC Access Token, located under Settings --> API </td>
-      <td>{{secrets.osctoken}}</td>
-    </tr>
-    <tr>
-      <td><strong>AwsAccessKeyId</strong></td>
-      <td>The RootUser that you specified when creating the service instance</td>
+      <td>S3 Access Key Id</td>
+      <td>The <code>RootUser</code> you set when creating your MinIO instance</td>
       <td>{{secrets.objstorekeyid}}</td>
     </tr>
     <tr>
-      <td><strong>AwsSecretAccessKey</strong></td>
-      <td>The RootPassword that you specified when creating the service instance</td>
+      <td>S3 Secret Access Key</td>
+      <td>The <code>RootPassword</code> you set when creating your MinIO instance</td>
       <td>{{secrets.objstoresecretkey}}</td>
     </tr>
     <tr>
-      <td><strong>AwsRegion</strong></td>
-      <td>Region for the S3-compatible storage (Optional)</td>
+      <td>S3 Session Token</td>
+      <td>If your S3 set up requires a session token, enter it here</td>
+      <td>{{secrets.token}}</td>
+    </tr>
+    <tr>
+      <td>S3 Region</td>
+      <td>Region of the S3 bucket</td>
       <td>se-sto-1</td>
     </tr>
     <tr>
-      <td><strong>AwsSessionToken</strong></td>
-      <td>Optional temporary session token (if applicable)</td>
-      <td><em>(empty)</em></td>
-    </tr>
-    <tr>
-      <td><strong>S3EndpointUrl</strong></td>
-      <td>Your MinIO service instance URL</td>
-      <td>https://se-sto-1.linodeobjects.com</td>
+      <td>S3 Endpoint</td>
+      <td>URL to your MinIO service instance, copy the URL on the MinIO instance card</td>
+      <td>https://eyevinnlab-encore.minio-minio.auto.prod.osaas.io</td>
     </tr>
   </tbody>
 </table>
 
+<p><em>Table 1. Instance parameters for an SVT Encore instance</em></p>
 
-The `AwsAccessKeyId` is the RootUser, and the `AwsSecretAccessKey` is the RootPassword that you specified when creating the service instance.
+You can leave the Profiles URL empty for now and then press "Create".
+
+<img width="503" alt="Skarmavbild-2024-10-21-kl -17 17 57" src="https://github.com/user-attachments/assets/e0a3e75a-5caf-4576-aafb-abf00d22d4d5">
+
+Now you have an instance of SVT Encore running with one single queue, ready to receive transcoding jobs for processing. You can try this out by clicking on the menu item "Open API docs" to access the online REST API documentation and submit a job.
+
+<img src="https://github.com/user-attachments/assets/a4a8d72d-8b32-47cb-a252-8b3f82b33fa4" width="500">
+
+The URL to the instance can be found on the instance card you just created. Press the copy button and save it for later. The instance URL for this example is `https://demo-blog.encore.prod.osaas.io`.
+
+### Step 2: Create a Valkey queue
+Valkey provides a Redis-compatible key/value store, and we will use it to create a queue for the packaging jobs. Navigate to the [Valkey service](https://app.osaas.io/dashboard/service/valkey-io-valkey) in Open Source Cloud and press “Create valkey”. Give the instance a name and optionally a password, and press "Create". For this example, we will not give our instance a password.
+
+<image src="https://github.com/user-attachments/assets/ff8d30ec-f7f4-433c-ba6e-61e8500fb2e9" width="500">
+
+Note down the IP and port of the Valkey instance card, and this is what will be the Redis URL that we will refer to later in this blog. In this example, it would be `redis://172.232.131.169:10511`. Save this for later.
+
+<image src="https://github.com/user-attachments/assets/6ebd4ee8-db8b-4024-8ef1-06e3c36645df" width="500">
+
+### Step 3: Launch an Encore Callback Listener
+
+We will now create a separate service that can be used to monitor a transcoding job in SVT Encore, so we know when the file is ready to be packaged. Navigate to the [Encore Callback Listener](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener) in the web user interface. Click on the button “Create callback” and enter the instance parameters according to **Table 2**. In this example:
+
+ - Redis URL: `redis://172.232.131.169:10511`
+ - SVT Encore URL. `https://demo-blog.encore.prod.osaas.io`
+
+<image src="https://github.com/user-attachments/assets/22d0593c-79d4-4d12-8e3a-f784a0a5a2e0" width="500">
+
+<table>
+  <thead>
+    <tr>
+      <th>Field Name</th>
+      <th>Description</th>
+      <th>Example Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Name</td>
+      <td>Name for this Encore Callback Listener instance</td>
+      <td>vod</td>
+    </tr>
+    <tr>
+      <td>RedisUrl</td>
+      <td>Redis URL created from your Valkey instance</td>
+      <td>redis://172.232.131.169:10511</td>
+    </tr>
+    <tr>
+      <td>EncoreUrl</td>
+      <td>Base URL of the Encore service to receive callbacks - **without trailing slash**</td>
+      <td>https://demo-blog.encore.prod.osaas.io</td>
+    </tr>
+    <tr>
+      <td>RedisQueue</td>
+      <td>Name of the Redis queue</td>
+      <td>package</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Table 2. Parameters for configuring an Encore Callback Listener instance</em></p>
+**Important: the URL to the SVT Encore instance is without the trailing slash.**
+
+<image src="https://github.com/user-attachments/assets/d29e36cf-6f32-4fff-8dda-5187c4baa5a4" width="500">
+
+The URL to the callback listener in this case is `https://eyevinn-vod.eyevinn-encore-callback-listener.auto.prod.osaas.io/encoreCallback`. Save the URL to your Encore Callback Listener instance for later.
+
+### Step 4: Create Encore Packager service
+
+We can now move on with creating the [Encore Packager service](https://app.osaas.io/dashboard/service/eyevinn-encore-packager). Enter the instance parameters according to Table 3. In this example, we will have the following values:
+
+![image](https://github.com/user-attachments/assets/8a056778-a6f1-43e7-af85-ff3a763f591f)
+
+<table>
+  <thead>
+    <tr>
+      <th>Field Name</th>
+      <th>Description</th>
+      <th>Example Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Name*</td>
+      <td>Name for this Encore Packager instance</td>
+      <td>vod</td>
+    </tr>
+    <tr>
+      <td>RedisUrl*</td>
+      <td>Redis URL created from your Valkey instance</td>
+      <td>redis://172.232.131.169:10511</td>
+    </tr>
+    <tr>
+      <td>RedisQueue</td>
+      <td>Name of the Redis queue, from the Encore Callback Listener instance</td>
+      <td>package</td>
+    </tr>
+    <tr>
+      <td>OutputFolder*</td>
+      <td>Destination S3 path</td>
+      <td>s3://osc-tutorial/</td>
+    </tr>
+    <tr>
+      <td>Concurrency</td>
+      <td>Number of parallel packaging tasks</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>PersonalAccessToken*</td>
+      <td>Your OSC personal access token. Located in OSC under 'Settings' --> 'API'-tab </td>
+      <td>{{secrets.osctoken}}</td>
+    </tr>
+    <tr>
+      <td>AwsAccessKeyId*</td>
+      <td>The RootUser that you specified when creating the MinIO service instance</td>
+      <td>{{secrets.objstorekeyid}}</td>
+    </tr>
+    <tr>
+      <td>AwsSecretAccessKey*</td>
+      <td>The RootPassword that you specified when creating the MinIO service instance</td>
+      <td>{{secrets.objstoresecretkey}}</td>
+    </tr>
+    <tr>
+      <td>AwsRegion</td>
+      <td>(Optional) Region for the object store service</td>
+      <td>se-sto-1</td>
+    </tr>
+    <tr>
+      <td>AwsSessionToken</td>
+      <td>(Optional) Temporary session token for AWS credentials</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>S3EndpointUrl</td>
+      <td>Endpoint URL of the S3-compatible object storage</td>
+      <td>https://se-stp-1.linodeobjects.com</td>
+    </tr>
+    <tr>
+      <td>OutputSubfolderTemplate</td>
+      <td>(Optional) Template for naming output subfolders</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>CallbackUrl</td>
+      <td>URL to notify when packaging completes</td>
+      <td>https://eyevinn-vod.eyevinn-encore</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Table 3. Parameters for configuring an Encore Packager instance</em></p>
  
 Then press "Create" and wait for the instance to be ready.
 
@@ -152,7 +251,13 @@ Then press "Create" and wait for the instance to be ready.
 We will use an example video available at `https://testcontent.eyevinn.technology/mp4/stswe-tvplus-promo.mp4`.
 Start the process by running this command in your terminal.
 
-Navigate back to the SVT Encore service and press the menu item to open the API docs again. Click on the POST /encoreJobs bar and button “Try it out” and enter the following JSON. The `progressCallbackUri` must point to our Encore Callback Listener for VOD packaging that we created.
+Navigate back to the [SVT Encore service](https://app.osaas.io/dashboard/service/encore) and press the menu item to open the API docs again. Click on the `POST /encoreJobs` bar and button “Try it out”.
+
+![image](https://github.com/user-attachments/assets/35f59ca4-582c-454f-8124-a6a7be37fe22)
+
+![image](https://github.com/user-attachments/assets/05b6a570-31eb-4176-ae1c-f09a7491bd9e)
+
+Then, enter the following JSON in the Request body and press "Execute". The `progressCallbackUri` must point to our Encore Callback Listener for VOD packaging that we created.
 
 ```json
 {
@@ -182,10 +287,10 @@ When the transcoding process is completed, it will place a job on the packaging 
 As described above, the transcode command points out the source file that Encore will use as the input for the transcode process. This file needs to be accessible via HTTP(S) by Encore, and in some cases, there may be a challenge to provide public HTTP(S) access to the source files. One reasonably easy way to do this is to share an S3 stored file via a pre-signed URL.
  
 1. Select the file you wish to share
-2. Click Actions->Share with a presigned URL
+2. Click Actions -> Share with a pre-signed URL
 3. Enter a suitably short expiration time (make sure to allow enough access for the transcode process to complete)
 
-![image](https://github.com/Eyevinn/osaas/assets/96189992/82635c1e-fee9-4813-aed3-cc4d6293f3f0)
+<image src="https://github.com/Eyevinn/osaas/assets/96189992/82635c1e-fee9-4813-aed3-cc4d6293f3f0" width="500">
 
 Note: The presigned URL will be a very long string (including some "special" characters), so to make sure the transcode command works properly, please enclose the URL with quotes: 
 `
