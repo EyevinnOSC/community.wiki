@@ -4,14 +4,15 @@ Instructions on how to use Intercom in Open Source Cloud.
 
 ## Prerequisites
 
- - An Open Source Cloud account
- - An Intercom service instance created by your Tenant administrator
+- An Open Source Cloud account
+- An Intercom service instance created by your Tenant administrator
 
 ## Login and Open Intercom app
 
-Log on to https://app.osaas.io/ and browse for the service called Intercom. When selected, click the three dots next to your running service and click “Open application” or click on the service card. 
+Log on to https://app.osaas.io/ and browse for the service called Intercom. When selected, click the three dots next to your running service and click “Open application” or click on the service card.
 
 This step needs to be done each time because the application can’t be saved as a bookmark for safety reasons.
+
 <p align="center">
 <img width="1700" alt="launch-application" src="https://github.com/Eyevinn/osaas/assets/109201562/2a5a0f48-0e85-4548-a9eb-2fc525e8604a">
 </p>
@@ -20,7 +21,8 @@ This step needs to be done each time because the application can’t be saved as
 
 When entering the Intercom application for the first time, you will be prompted to enter a username and your input and output device. These can be changed later. If your device does not show in the list, try to refresh the devices by clicking the ‘Refresh Devices’ button. Once you have entered your information, press 'Next' to continue.
 
-**Note:** On some devices, you are not able to change the input device or output device and instead the device’s main settings will be used. 
+**Note:** On some devices, you are not able to change the input device or output device and instead the device’s main settings will be used.
+
 <p align="center">
 <img src="https://github.com/user-attachments/assets/2e27830e-c7be-40c2-9ee7-abc237929e5e" width="600" alt="enter-user-settings">
 </p>
@@ -28,17 +30,18 @@ When entering the Intercom application for the first time, you will be prompted 
 ## Overview
 
 You will then be redirected to the landing page. On this page, you will be able to view all productions you have access to and also manage or create new productions. If you wish to change your user settings, you can click on the settings icon in the top right corner.
+
 <p align="center">
 <img src="https://github.com/user-attachments/assets/2906dc15-b836-4e6e-b0c5-8490a8a63d09" width="1700" alt="landing-page">
 </p>
 
 ## Creating a Production
 
-To create a new production, on the landing page press the ‘Create’ button in the top right corner. Then, enter a name for your production, and a name for a production line. It is mandatory to have both a production name and one line in your production. You can add more lines to your production by pressing the ‘Add Line’ button. 
+To create a new production, on the landing page press the ‘Create’ button in the top right corner. Then, enter a name for your production, and a name for a production line. It is mandatory to have both a production name and one line in your production. You can add more lines to your production by pressing the ‘Add Line’ button.
 
 If you wish to use the line you are creating for an audio feed, for example, if you wish to use program audio as the input for that line, you can check the ‘This line will be used for an audio feed checkbox.
 
-Press ‘Create Production’ when you have created all the lines you want. You can add more lines to the production later. 
+Press ‘Create Production’ when you have created all the lines you want. You can add more lines to the production later.
 
 <table align="center">
   <tr>
@@ -54,6 +57,7 @@ Press ‘Create Production’ when you have created all the lines you want. You 
 When you have created your production you should have received a confirmation message and can return to the landing page by pressing the blue back arrow.
 
 If you wish to copy the links to the production’s lines, you can press the ‘Copy Links’ button to do so.
+
 <p align="center">
 <img src="https://github.com/user-attachments/assets/2d32e46d-d135-43a7-aa58-128c0fa3fcee" width="500" alt="copy-production-links">
 </p>
@@ -61,13 +65,14 @@ If you wish to copy the links to the production’s lines, you can press the ‘
 ## Joining a Production Line
 
 To join a production, click on a production on the landing page to expand it. From there you can choose what line to join. You will be able to join more lines in the production later.
+
 <p align="center">
 <img src="https://github.com/user-attachments/assets/011141fc-1eba-46dd-989e-6f8e60454316" width="600" alt="join-line">
 </p>
 
 ### Joining a Line with an Audio Feed
 
-If you wish to join a line marked for an audio feed, you will have two options when joining the line. You can choose to join the line either as a listener or as the audio feed. By default, the option to join the line as a listener is selected. By joining the line as a listener, you will be able to listen on the line but not speak. By joining as the audio feed, you will only be able to have an input, but not listen. For example, you might want to have a program audio as the input on an audio feed line. 
+If you wish to join a line marked for an audio feed, you will have two options when joining the line. You can choose to join the line either as a listener or as the audio feed. By default, the option to join the line as a listener is selected. By joining the line as a listener, you will be able to listen on the line but not speak. By joining as the audio feed, you will only be able to have an input, but not listen. For example, you might want to have a program audio as the input on an audio feed line.
 
 On the landing page, a line for a program feed has a blue color and a TV icon.
 
@@ -81,7 +86,6 @@ On the landing page, a line for a program feed has a blue color and a TV icon.
     </td>
   </tr>
 </table>
-
 
 ## View and Manage Calls
 
@@ -130,6 +134,7 @@ When there is activity on a call you are in, that call will have a red pulsation
 </p>
 
 ### Changing input and output device for your calls
+
 If you are using Firefox as your browser you will be able to have different devices for each call in the same browser window.
 
 <p align="center">
@@ -162,6 +167,7 @@ For users of Google Chrome, Microsoft Edge or Safari, you are not able to use di
 </p>
 
 ### Sharing a line with someone who is not logged into Open Source Cloud
+
 If you want to share a line with someone who is not logged into Eyevinn Open Source Cloud, click the 'Share Line' button to generate a unique URL to send to that person.
 
 **Note:** Each URL can only be used once. If you want to invite multiple people who are not logged in, you’ll need to refresh the URL for each recipient.
@@ -178,6 +184,7 @@ If you want to share a line with someone who is not logged into Eyevinn Open Sou
 </table>
 
 ### Adding Several Calls
+
 If you wish to join another call, press the ‘Add Call’ button in the top right corner and enter the needed information.
 
   <tr>
@@ -193,14 +200,14 @@ If you wish to join another call, press the ‘Add Call’ button in the top rig
 You can also mute and unmute yourself on all calls by pressing the ‘Unmute/Mute all’ button in the top right corner.
 
 ### IFB Functionality
+
 If you have joined several calls and at least one of them is a line with an audio feed that you have joined as a listener, you will experience an IFB functionality. If you, or someone else, on another line is speaking, the volume will decrease on the line with the audio feed.
 
 **Note:** The IFB functionality is not available on iOS devices (iPhones and iPads) due to constraints on those devices.
 
 ## Controlling your calls with an Elgato Stream Deck using Companion
-It is possible to control your calls using an Elgato Stream Deck, alongside Bitfocus Companion. When you have the connection set up, you can handle mute of input/output, push to talk, and volume from your Stream Deck for your calls without having the browser with Intercom running focused.
 
-Eyevinn currently has a Bitfocus Companion module awaiting approval. In the meantime, you can clone the module repo here and follow the instructions stated in the README.md file: https://github.com/Eyevinn/companion-module-eyevinn-intercom.
+It is possible to control your calls using an Elgato Stream Deck, alongside Bitfocus Companion. When you have the connection set up, you can handle mute of input/output, push to talk, and volume from your Stream Deck for your calls without having the browser with Intercom running focused.
 
 You will then need to download the Bitfocus Companion GUI, and launch it.
 Under the 'Connections' tab, you have the option to add connections. Search for Eyevinn Intercom, and it should show in the list of possible modules to connect. Then press the 'Add' button.
@@ -224,9 +231,10 @@ Once you have added the Eyevinn Intercom module to your Companion GUI, go to the
 Thereafter, go to the 'Buttons' tab. From here you have two options.
 
 ### Option 1. Use buttons directly from the module's presets
+
 1. Go to the tab 'Presets' and select eyevinn-intercom.
 2. Select what buttons you want to use in your stream deck. The buttons inside e.g. folder 'Call 1 buttons' will include ready-made buttons for your call with index 1, etc.
-If you want to achieve the functionality where you can press and then hold 'Channel X' and then perform any actions on that call, select the 'Channel X Buttons' folder. 
+   If you want to achieve the functionality where you can press and then hold 'Channel X' and then perform any actions on that call, select the 'Channel X Buttons' folder.
 3. When you have found the buttons you want, you can drag-and-drop them to the place you want on your stream deck device.
 
 <p align="center">
@@ -245,6 +253,7 @@ If you want to achieve the functionality where you can press and then hold 'Chan
 </table>
 
 ### Option 2. Create custom buttons using the module's actions
+
 1. Click on a button on the Stream Deck representation. Then press 'Create button'.
 2. Enter the text or image you want to use on your button.
 3. Under 'Press actions' press the folder icon, and select 'eyevinn-intercom'. You will then see a list of all available actions in the module. Click on the action you wish to use on this button.
@@ -271,6 +280,7 @@ Once you have created buttons in the Companion GUI you should see them immediate
 </p>
 
 ### Connect to Companion in the Open Intercom UI
+
 In the Open Intercom UI join one or more calls. On the page with your calls, press the button 'Connect to Companion'. Enter the address of your WebSocket. When you are connected, the button that previously said 'Connect to Companion' will instead say 'Connected' and be green. If you wish to deconnect to Companion, press the same button again.
 
 <p align="center">
@@ -297,13 +307,17 @@ You should then be able to control your Eyevinn Open Intercom calls from your St
 </p>
 
 ### Leaving a Call
+
 You can choose to leave one call by pressing the ‘Leave Call’ button or to leave all calls by either pressing the blue back arrow or the Intercom logo in the top left corner of the page.
+
 <p align="center">
   <img src="https://github.com/user-attachments/assets/56527569-b777-424a-bd5d-b3c980188287" width="800" alt="leave-call">
 </p>
 
 ## Managing Productions
+
 To manage your production, press the ‘Manage’ button to be redirected to the ‘Manage Productions’ page.
+
 <p align="center">
 <img src="https://github.com/user-attachments/assets/894e7dba-3c7e-4b2d-9be7-623250c42ae7" width="1400" alt="manage-productions">
 </p>
