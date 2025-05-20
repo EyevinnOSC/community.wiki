@@ -54,7 +54,7 @@ Go to the web user interface and navigate to the service called [SVT Encore](htt
   <tbody>
     <tr>
       <td>Name</td>
-      <td>A unique name for the SVT Encore instance</td>
+      <td>Name for the SVT Encore instance</td>
       <td>eyevinnencore</td>
     </tr>
     <tr>
@@ -84,7 +84,7 @@ Go to the web user interface and navigate to the service called [SVT Encore](htt
     </tr>
     <tr>
       <td>S3 Endpoint</td>
-      <td>URL to your MinIO service instance, copy the URL on the MinIO instance card</td>
+      <td>S3 Endpoint URL, in this example it's the URL of the MinIO instance in OSC</td>
       <td>https://eyevinnlab-encore.minio-minio.auto.prod.osaas.io</td>
     </tr>
   </tbody>
@@ -96,9 +96,16 @@ You can leave the Profiles URL empty for now and then press "Create".
 
 <img width="503" alt="Skarmavbild-2024-10-21-kl -17 17 57" src="https://github.com/user-attachments/assets/e0a3e75a-5caf-4576-aafb-abf00d22d4d5">
 
-Now you have an instance of SVT Encore running with one single queue, ready to receive transcoding jobs for processing. You can try this out by clicking on the menu item "Open API docs" to access the online REST API documentation and submit a job.
+Now you have an instance of SVT Encore running with one single queue, ready to receive transcoding jobs for processing. You can try this out by clicking on the menu item "Open API Docs" to access the online REST API documentation and submit a job.
 
-<img src="https://github.com/user-attachments/assets/a4a8d72d-8b32-47cb-a252-8b3f82b33fa4" width="500">
+<table>
+<td>
+<image src="https://github.com/user-attachments/assets/22bf113c-3f42-4c92-b1e9-adee7044161e" width="500">
+</td>
+<td>
+<image src="https://github.com/user-attachments/assets/c6972de2-37ee-4155-be7d-5cb715bba00d" width="400">
+</td>
+</table>
 
 The URL to the instance can be found on the instance card you just created. Press the copy button and save it for later. The instance URL for this example is `https://demo-blog.encore.prod.osaas.io`.
 
@@ -141,7 +148,7 @@ We will now create a separate service that can be used to monitor a transcoding 
     </tr>
     <tr>
       <td>EncoreUrl</td>
-      <td>Base URL of the Encore service to receive callbacks - **without trailing slash**</td>
+      <td>Base URL of the Encore service to receive callbacks - without trailing slash</td>
       <td>https://demo-blog.encore.prod.osaas.io</td>
     </tr>
     <tr>
@@ -163,7 +170,7 @@ The URL to the callback listener in this case is `https://eyevinn-vod.eyevinn-en
 
 We can now move on with creating the [Encore Packager service](https://app.osaas.io/dashboard/service/eyevinn-encore-packager). Enter the instance parameters according to Table 3. In this example, we will have the following values:
 
-![image](https://github.com/user-attachments/assets/8a056778-a6f1-43e7-af85-ff3a763f591f)
+<image src="https://github.com/user-attachments/assets/8a056778-a6f1-43e7-af85-ff3a763f591f" width="500">
 
 <table>
   <thead>
@@ -175,12 +182,12 @@ We can now move on with creating the [Encore Packager service](https://app.osaas
   </thead>
   <tbody>
     <tr>
-      <td>Name*</td>
+      <td>Name</td>
       <td>Name for this Encore Packager instance</td>
       <td>vod</td>
     </tr>
     <tr>
-      <td>RedisUrl*</td>
+      <td>RedisUrl</td>
       <td>Redis URL created from your Valkey instance</td>
       <td>redis://172.232.131.169:10511</td>
     </tr>
@@ -190,7 +197,7 @@ We can now move on with creating the [Encore Packager service](https://app.osaas
       <td>package</td>
     </tr>
     <tr>
-      <td>OutputFolder*</td>
+      <td>OutputFolder</td>
       <td>Destination S3 path</td>
       <td>s3://osc-tutorial/</td>
     </tr>
@@ -200,28 +207,28 @@ We can now move on with creating the [Encore Packager service](https://app.osaas
       <td></td>
     </tr>
     <tr>
-      <td>PersonalAccessToken*</td>
+      <td>PersonalAccessToken</td>
       <td>Your OSC personal access token. Located in OSC under 'Settings' --> 'API'-tab </td>
       <td>{{secrets.osctoken}}</td>
     </tr>
     <tr>
-      <td>AwsAccessKeyId*</td>
+      <td>AwsAccessKeyId</td>
       <td>The RootUser that you specified when creating the MinIO service instance</td>
       <td>{{secrets.objstorekeyid}}</td>
     </tr>
     <tr>
-      <td>AwsSecretAccessKey*</td>
+      <td>AwsSecretAccessKey</td>
       <td>The RootPassword that you specified when creating the MinIO service instance</td>
       <td>{{secrets.objstoresecretkey}}</td>
     </tr>
     <tr>
       <td>AwsRegion</td>
-      <td>(Optional) Region for the object store service</td>
+      <td>Region for the object store service</td>
       <td>se-sto-1</td>
     </tr>
     <tr>
       <td>AwsSessionToken</td>
-      <td>(Optional) Temporary session token for AWS credentials</td>
+      <td>Temporary session token for AWS credentials</td>
       <td></td>
     </tr>
     <tr>
@@ -231,7 +238,7 @@ We can now move on with creating the [Encore Packager service](https://app.osaas
     </tr>
     <tr>
       <td>OutputSubfolderTemplate</td>
-      <td>(Optional) Template for naming output subfolders</td>
+      <td>Template for naming output subfolders</td>
       <td></td>
     </tr>
     <tr>
@@ -253,9 +260,9 @@ Start the process by running this command in your terminal.
 
 Navigate back to the [SVT Encore service](https://app.osaas.io/dashboard/service/encore) and press the menu item to open the API docs again. Click on the `POST /encoreJobs` bar and button “Try it out”.
 
-![image](https://github.com/user-attachments/assets/35f59ca4-582c-454f-8124-a6a7be37fe22)
+<image src="https://github.com/user-attachments/assets/35f59ca4-582c-454f-8124-a6a7be37fe22" width="500">
 
-![image](https://github.com/user-attachments/assets/05b6a570-31eb-4176-ae1c-f09a7491bd9e)
+<image src="https://github.com/user-attachments/assets/05b6a570-31eb-4176-ae1c-f09a7491bd9e" width="500">
 
 Then, enter the following JSON in the Request body and press "Execute". The `progressCallbackUri` must point to our Encore Callback Listener for VOD packaging that we created.
 
