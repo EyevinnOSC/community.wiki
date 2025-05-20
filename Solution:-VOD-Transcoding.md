@@ -64,12 +64,12 @@ Go to the web user interface and navigate to the service called [SVT Encore](htt
     </tr>
     <tr>
       <td>S3 Access Key Id</td>
-      <td>The <code>RootUser</code> you set when creating your MinIO instance</td>
+      <td> In this example, the <code>RootUser</code> you set when creating your MinIO instance</td>
       <td>{{secrets.objstorekeyid}}</td>
     </tr>
     <tr>
       <td>S3 Secret Access Key</td>
-      <td>The <code>RootPassword</code> you set when creating your MinIO instance</td>
+      <td>In this example, the <code>RootPassword</code> you set when creating your MinIO instance</td>
       <td>{{secrets.objstoresecretkey}}</td>
     </tr>
     <tr>
@@ -84,7 +84,7 @@ Go to the web user interface and navigate to the service called [SVT Encore](htt
     </tr>
     <tr>
       <td>S3 Endpoint</td>
-      <td>S3 Endpoint URL, in this example it's the URL of the MinIO instance in OSC</td>
+      <td>Endpoint URL of the S3-compatible object storage</td>
       <td>https://eyevinnlab-encore.minio-minio.auto.prod.osaas.io</td>
     </tr>
   </tbody>
@@ -114,7 +114,8 @@ Valkey provides a Redis-compatible key/value store, and we will use it to create
 
 <image src="https://github.com/user-attachments/assets/ff8d30ec-f7f4-433c-ba6e-61e8500fb2e9" width="500">
 
-Note down the IP and port of the Valkey instance card, and this is what will be the Redis URL that we will refer to later in this blog. In this example, it would be `redis://172.232.131.169:10511`. Save this for later.
+Note down the IP and port of the Valkey instance card, and this is what will be the Redis URL that we will refer to later in this blog. The Redis URL is constructed by adding `redis://`in front of the IP and port.
+In this example, it would be `redis://172.232.131.169:10511`. Save this for later.
 
 <image src="https://github.com/user-attachments/assets/6ebd4ee8-db8b-4024-8ef1-06e3c36645df" width="500">
 
@@ -160,6 +161,7 @@ We will now create a separate service that can be used to monitor a transcoding 
 </table>
 
 <p><em>Table 2. Parameters for configuring an Encore Callback Listener instance</em></p>
+
 **Important: the URL to the SVT Encore instance is without the trailing slash.**
 
 <image src="https://github.com/user-attachments/assets/d29e36cf-6f32-4fff-8dda-5187c4baa5a4" width="500">
@@ -234,7 +236,7 @@ We can now move on with creating the [Encore Packager service](https://app.osaas
     <tr>
       <td>S3EndpointUrl</td>
       <td>Endpoint URL of the S3-compatible object storage</td>
-      <td>https://se-stp-1.linodeobjects.com</td>
+      <td>https://eyevinnlab-encore.minio-minio.auto.prod.osaas.io</td>
     </tr>
     <tr>
       <td>OutputSubfolderTemplate</td>
@@ -243,8 +245,8 @@ We can now move on with creating the [Encore Packager service](https://app.osaas
     </tr>
     <tr>
       <td>CallbackUrl</td>
-      <td>URL to notify when packaging completes</td>
-      <td>https://eyevinn-vod.eyevinn-encore</td>
+      <td>URL to your Encore Callback Listener instance</td>
+      <td>https://eyevinn-vod.eyevinn-encore-callback-listener.auto.prod.osaas.io</td>
     </tr>
   </tbody>
 </table>
