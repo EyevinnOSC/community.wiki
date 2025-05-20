@@ -47,6 +47,7 @@ Navigate to [SVT Encore service](https://app.osaas.io/dashboard/service/encore) 
 
 <br /><br />
 
+
 <table>
   <thead>
     <tr>
@@ -58,27 +59,27 @@ Navigate to [SVT Encore service](https://app.osaas.io/dashboard/service/encore) 
   <tbody>
     <tr>
       <td>Name</td>
-      <td>A unique name for the SVT Encore instance</td>
-      <td>eyevinnencore</td>
+      <td>Name for the SVT Encore instance</td>
+      <td>vod</td>
     </tr>
     <tr>
       <td>Profiles URL</td>
       <td>URL pointing to the list of transcoding profiles</td>
-      <td>https://example.com/profiles.json</td>
+      <td></td>
     </tr>
     <tr>
       <td>S3 Access Key Id</td>
-      <td>The <code>RootUser</code> you set when creating your MinIO instance</td>
+      <td> Your S3 storage access key ID. In this example, the <code>RootUser</code> you set when creating your MinIO instance</td>
       <td>{{secrets.objstorekeyid}}</td>
     </tr>
     <tr>
       <td>S3 Secret Access Key</td>
-      <td>The <code>RootPassword</code> you set when creating your MinIO instance</td>
+      <td> Your S3 storage secret access key. In this example, the <code>RootPassword</code> you set when creating your MinIO instance</td>
       <td>{{secrets.objstoresecretkey}}</td>
     </tr>
     <tr>
       <td>S3 Session Token</td>
-      <td>Temporary session token</td>
+      <td>If your S3 set up requires a session token, enter it here</td>
       <td>{{secrets.token}}</td>
     </tr>
     <tr>
@@ -88,8 +89,8 @@ Navigate to [SVT Encore service](https://app.osaas.io/dashboard/service/encore) 
     </tr>
     <tr>
       <td>S3 Endpoint</td>
-      <td>URL to your MinIO service instance, copy the URL on the MinIO instance card</td>
-      <td>https://eyevinnlab-encore.minio-minio.auto.prod.osaas.io</td>
+      <td>Endpoint URL of the S3-compatible object storage</td>
+      <td>https://eyevinn-demo.minio-minio.auto.prod.osaas.io</td>
     </tr>
   </tbody>
 </table>
