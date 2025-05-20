@@ -41,9 +41,7 @@ Click on the "Create normalizer" button.
 3. Set AdServerUrl as $AD_SERVER_VAST, e.g. `https://eyevinnlab-demo.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/vast`
 4. Set PackagingQueueName as the name of the redis queue used for packaging jobs, e.g. `package`
 5. Set OutputBucketUrl as the S3 URL, f.ex. `s3://demoassets`.
-6. Fill in $USER and $PASSWORD as the S3AccessKey and S3SecretKey in order to access the storage instance.
-7. Set S3EndpointUrl to the $IO_SERVICE but without protocol, e.g. `eyevinnlab-guide.minio-minio.auto.prod.osaas.io`
-8. Set EncoreProfile to `x264-1080p-medium` or other supported profiles.
+8. Set EncoreProfile to `x264-1080p-medium` or other supported profiles. Any profile that your encore instance knows will work here.
 9. Set RedisUrl to $REDIS but with `redis://` protocol, e.g. `redis://172.232.131.169:10507`
 10. Set AssetServerUrl to $IO_SERVICE and the bucket name as path, e.g. `https://eyevinnlab-guide.minio-minio.auto.prod.osaas.io/demoassets`
 11. Set OscAccessToken to $OSC_TOKEN.
