@@ -29,7 +29,7 @@ The version of SVT Encore run in Eyevinn OSC is compiled from sources available 
 
 - If you have not already done so, [sign up for an OSC account](https://app.osaas.io/).
 - You need to either have 4 services left on your subscription plan, or you will need to purchase the services individually for this solution.
-- MinIO storage service in OSC or S3-compatible object storage solution
+- [MinIO storage service in OSC](https://app.osaas.io/dashboard/service/minio-minio) or S3-compatible object storage solution
 
 ### Step 0: Set up storage
 
@@ -39,9 +39,9 @@ Set up your storage where the Video On-Demand files will be placed. To set up a 
 
 Go to the web user interface and navigate to the service called [SVT Encore](https://app.osaas.io/dashboard/service/encore). Click on the button “Create queue” and give the queue a name, and fill in the desired parameters as specified by **Table 1**.
 
-<image src="https://github.com/user-attachments/assets/0ae305c8-3f63-4084-90e7-7fa5f922082e" width="500">
+<image src="https://github.com/user-attachments/assets/2550155e-0373-4f01-914b-5d99f3476fe1" width="500">
 
-<br />
+<br /><br />
 
 <table>
   <thead>
@@ -55,12 +55,12 @@ Go to the web user interface and navigate to the service called [SVT Encore](htt
     <tr>
       <td>Name</td>
       <td>Name for the SVT Encore instance</td>
-      <td>eyevinnencore</td>
+      <td>vod</td>
     </tr>
     <tr>
       <td>Profiles URL</td>
       <td>URL pointing to the list of transcoding profiles</td>
-      <td>https://example.com/profiles.json</td>
+      <td></td>
     </tr>
     <tr>
       <td>S3 Access Key Id</td>
@@ -85,7 +85,7 @@ Go to the web user interface and navigate to the service called [SVT Encore](htt
     <tr>
       <td>S3 Endpoint</td>
       <td>Endpoint URL of the S3-compatible object storage</td>
-      <td>https://eyevinnlab-encore.minio-minio.auto.prod.osaas.io</td>
+      <td>https://eyevinn-demo.minio-minio.auto.prod.osaas.io</td>
     </tr>
   </tbody>
 </table>
@@ -149,7 +149,7 @@ We will now create a separate service that can be used to monitor a transcoding 
     </tr>
     <tr>
       <td>EncoreUrl</td>
-      <td>Base URL of the Encore service to receive callbacks - without trailing slash</td>
+      <td>URL to the SVT Encore service instance - without trailing slash</td>
       <td>https://demo-blog.encore.prod.osaas.io</td>
     </tr>
     <tr>
@@ -172,7 +172,7 @@ The URL to the callback listener in this case is `https://eyevinn-vod.eyevinn-en
 
 We can now move on with creating the [Encore Packager service](https://app.osaas.io/dashboard/service/eyevinn-encore-packager). Enter the instance parameters according to Table 3. In this example, we will have the following values:
 
-<image src="https://github.com/user-attachments/assets/8a056778-a6f1-43e7-af85-ff3a763f591f" width="500">
+<image src="https://github.com/user-attachments/assets/27653bf5-6057-41b5-9961-c5d8479ba0db" width="500">
 
 <table>
   <thead>
@@ -236,7 +236,7 @@ We can now move on with creating the [Encore Packager service](https://app.osaas
     <tr>
       <td>S3EndpointUrl</td>
       <td>Endpoint URL of the S3-compatible object storage</td>
-      <td>https://eyevinnlab-encore.minio-minio.auto.prod.osaas.io</td>
+      <td>https://eyevinn-demo.minio-minio.auto.prod.osaas.io</td>
     </tr>
     <tr>
       <td>OutputSubfolderTemplate</td>
