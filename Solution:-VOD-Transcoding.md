@@ -39,8 +39,7 @@ Set up your storage where the Video On-Demand files will be placed. To set up a 
 
 Go to the web user interface and navigate to the service called [SVT Encore](https://app.osaas.io/dashboard/service/encore). Click on the button “Create queue” and give the queue a name, and fill in the desired parameters as specified by **Table 1**.
 
-<image src="https://github.com/user-attachments/assets/2550155e-0373-4f01-914b-5d99f3476fe1" width="500">
-
+<image src="https://github.com/user-attachments/assets/74c756ab-443f-4cb1-bbfe-c23282790dbf" width="500">
 <br /><br />
 
 <table>
@@ -55,7 +54,7 @@ Go to the web user interface and navigate to the service called [SVT Encore](htt
     <tr>
       <td>Name</td>
       <td>Name for the SVT Encore instance</td>
-      <td>vod</td>
+      <td>blog</td>
     </tr>
     <tr>
       <td>Profiles URL</td>
@@ -64,7 +63,7 @@ Go to the web user interface and navigate to the service called [SVT Encore](htt
     </tr>
     <tr>
       <td>S3 Access Key Id</td>
-      <td> In this example, the <code>RootUser</code> you set when creating your MinIO instance</td>
+      <td>In this example, the <code>RootUser</code> you set when creating your MinIO instance</td>
       <td>{{secrets.objstorekeyid}}</td>
     </tr>
     <tr>
@@ -99,12 +98,12 @@ You can leave the Profiles URL empty for now and then press "Create".
 Now you have an instance of SVT Encore running with one single queue, ready to receive transcoding jobs for processing. You can try this out by clicking on the menu item "Open API Docs" to access the online REST API documentation and submit a job.
 
 <table>
-<td>
-<image src="https://github.com/user-attachments/assets/22bf113c-3f42-4c92-b1e9-adee7044161e" width="500">
-</td>
-<td>
-<image src="https://github.com/user-attachments/assets/c6972de2-37ee-4155-be7d-5cb715bba00d" width="400">
-</td>
+  <td>
+     <image src="https://github.com/user-attachments/assets/22bf113c-3f42-4c92-b1e9-adee7044161e" width="500">
+  </td>
+  <td>
+    <image src="https://github.com/user-attachments/assets/c6972de2-37ee-4155-be7d-5cb715bba00d" width="400">
+  </td>
 </table>
 
 The URL to the instance can be found on the instance card you just created. Press the copy button and save it for later. The instance URL for this example is `https://demo-blog.encore.prod.osaas.io`.
