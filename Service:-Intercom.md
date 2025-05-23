@@ -60,7 +60,7 @@ Click on the back arrow when the production has been created.
 
 Join the line `testing` in your production by clicking on the button Join.
 
-<img width="473" alt="Skärmavbild 2025-02-16 kl  23 20 20" src="https://github.com/user-attachments/assets/215a379e-295d-46bb-856f-daa27146af6c" />
+<img width="431" alt="Screenshot 2025-05-20 at 15 10 31" src="https://github.com/user-attachments/assets/bdab030b-a76c-480a-bed2-130ed4af8251" />
 
 Now you have joined the line and can invite others.
 
