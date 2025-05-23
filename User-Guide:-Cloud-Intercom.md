@@ -32,7 +32,7 @@ When entering the Intercom application for the first time, you will be prompted 
 You will then be redirected to the landing page. On this page, you will be able to view all productions you have access to and also manage or create new productions. If you wish to change your user settings, you can click on the settings icon in the top right corner.
 
 <p align="center">
-<img src="https://github.com/user-attachments/assets/2906dc15-b836-4e6e-b0c5-8490a8a63d09" width="1700" alt="landing-page">
+<img src="https://github.com/user-attachments/assets/645cc408-e14e-4589-b9eb-2c60d8e51585" width="1700" alt="landing-page" />
 </p>
 
 ## Creating a Production
@@ -59,7 +59,8 @@ When you have created your production you should have received a confirmation me
 If you wish to copy the links to the production’s lines, you can press the ‘Copy Links’ button to do so.
 
 <p align="center">
-<img src="https://github.com/user-attachments/assets/2d32e46d-d135-43a7-aa58-128c0fa3fcee" width="500" alt="copy-production-links">
+<img src="https://github.com/user-attachments/assets/17bacd6f-f56b-4aac-a648-edbf27472232" width="500" alt="copy-production-links" />
+
 </p>
 
 ## Joining a Production Line
@@ -67,7 +68,7 @@ If you wish to copy the links to the production’s lines, you can press the ‘
 To join a production, click on a production on the landing page to expand it. From there you can choose what line to join. You will be able to join more lines in the production later.
 
 <p align="center">
-<img src="https://github.com/user-attachments/assets/011141fc-1eba-46dd-989e-6f8e60454316" width="600" alt="join-line">
+  <img src="https://github.com/user-attachments/assets/7303528b-9262-45b2-83b7-fdea7693d510" width="600" alt="join-line" />
 </p>
 
 ### Joining a Line with an Audio Feed
@@ -79,7 +80,7 @@ On the landing page, a line for a program feed has a blue color and a TV icon.
 <table align="center">
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/165d70a6-3598-4da0-8761-82c02dc47359" width="300" alt="join-audio-feed-line">
+      <img src="https://github.com/user-attachments/assets/8335b722-9321-454f-b9ea-476ce1b59e38" width="300" alt="join-audio-feed-line" />
     </td>
     <td align="center">
       <img src="https://github.com/user-attachments/assets/a9a3ec51-e096-4632-b27e-1de2279485fa" width="400" alt="audio-feed-join-options">
@@ -144,7 +145,12 @@ If you are using Firefox as your browser you will be able to have different devi
 
 For users of Google Chrome, Microsoft Edge or Safari, you are not able to use different devices on each call, the device you have chosen in your settings will be the device used for all your calls, in the same browser window. If you wish to change what device is used while you are in one or more calls, press the settings icon. If you want to have different devices for your calls, you can work around this by having each call in a separate browser window.
 
-<img src="https://github.com/user-attachments/assets/b7059a51-2045-496d-8ad5-17a07bbbc22f" align="center">
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b7059a51-2045-496d-8ad5-17a07bbbc22f" align="center">
+</p>
+
+<br/>
+
 <table align="center">
  <tr>
   <td align="center">
@@ -168,9 +174,23 @@ For users of Google Chrome, Microsoft Edge or Safari, you are not able to use di
 
 ### Sharing a line with someone who is not logged into Open Source Cloud
 
-If you want to share a line with someone who is not logged into Eyevinn Open Source Cloud, click the 'Share Line' button to generate a unique URL to send to that person.
+If you want to share a line with someone who is not logged into Eyevinn Open Source Cloud, you can do that from both a call and from the main page.
+
+Pressing the link-button on the main page will show unique URLs to all lines in that production. 
 
 **Note:** Each URL can only be used once. If you want to invite multiple people who are not logged in, you’ll need to refresh the URL for each recipient.
+
+<p align="center">
+ <img src="https://github.com/user-attachments/assets/1fb52f9f-b0cc-402b-9993-9758513862a7" width="800" alt="share-production-links">
+</p>
+
+<br/>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7fcc5346-b135-40ca-85fd-50464aefa8d5" width="800" alt="production-links">
+</p>
+
+If you are in a call you can click the 'Share Line' button to generate the unique URL.
 
 <table align="center">
   <tr>
@@ -187,12 +207,19 @@ If you want to share a line with someone who is not logged into Eyevinn Open Sou
 
 If you wish to join another call, press the ‘Add Call’ button in the top right corner and enter the needed information.
 
+<p align="center">
+ <img src="https://github.com/user-attachments/assets/8313e3d0-991a-495e-989f-cf8243aa9bab" width="1000" alt="add-call">
+</p>
+
+<br/>
+
+<table align="center">
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/8313e3d0-991a-495e-989f-cf8243aa9bab" width="900" alt="add-call">
+      <img src="https://github.com/user-attachments/assets/2e5b8cf7-f2b9-4dc0-8150-032e547a6827" width="400" alt="join-call">
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/560633e3-dd31-44d1-b33b-aa16b27d52ae" width="300" alt="join-call">
+      <img src="https://github.com/user-attachments/assets/88611b99-1ce6-4b6c-982a-a0b40fc820ea" width="400" alt="production-list">
     </td>
   </tr>
 </table>
@@ -306,6 +333,25 @@ You should then be able to control your Eyevinn Open Intercom calls from your St
   <img src="https://github.com/user-attachments/assets/ab417350-b16e-4c70-8f89-bff6db32c638" width="800">
 </p>
 
+
+### Hotkeys
+
+If you want to control the calls using hotkeys, you can personalize the keys in the hotkey-settings. For the hotkeys to work the intercom-window needs to be active, so you are not able to use the hotkeys if you are working in another program-window or another browser-tab. If you need to be able to do that then you need to install the companion-module in the example above.
+
+You will get a warning if you are trying to add the same hotkey to several calls and the global mute will always be the same on all calls.
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/f202592e-5bcd-4372-b982-b3d579855763" width="400" alt="open-hotkeys-settings">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/c7eec2ec-0289-4340-b57a-1e850fcdcc27" width="600" alt="hotkeys-settings">
+    </td>
+  </tr>
+</table>
+
+
 ### Leaving a Call
 
 You can choose to leave one call by pressing the ‘Leave Call’ button or to leave all calls by either pressing the blue back arrow or the Intercom logo in the top left corner of the page.
@@ -319,19 +365,38 @@ You can choose to leave one call by pressing the ‘Leave Call’ button or to l
 To manage your production, press the ‘Manage’ button to be redirected to the ‘Manage Productions’ page.
 
 <p align="center">
-<img src="https://github.com/user-attachments/assets/894e7dba-3c7e-4b2d-9be7-623250c42ae7" width="1400" alt="manage-productions">
+  <img src="https://github.com/user-attachments/assets/991f1a48-1026-4030-ad2f-f17a507c31b9" width="1400" alt="manage-productions">
 </p>
-On this page, you can add new lines to a production, delete lines from the production, and also delete the production. You can also share links to each line from here. Each link is unique and can only be used once.
+
+On this page, you can add new lines to a production, delete lines from the production, and also delete the production. You can also change the name of a production or a line.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ec786165-0fa8-43db-880f-42946cf8f651" width="900" alt="manage-page">
+</p>
 
 **Note:** You are only able to delete a line if there are no participants on that line, and you are only able to delete a production if there are no participants on any of its lines.
 
 <table align="center">
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/7b9ef3af-1611-451f-9eb6-c9e04800fe28" width="400" alt="manage-production">
+      <img src="https://github.com/user-attachments/assets/07acf51c-09be-4d99-8161-44d11e44a21c" height="400" alt="manage-production">
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/c3cd52c9-35d2-4c74-a4a5-01bdbb411490" width="400" alt="delete-production">
+      <img src="https://github.com/user-attachments/assets/c26d6c5c-3362-44e6-bde7-482b0cecbb06" height="400" alt="delete-production">
     </td>
   </tr>
 </table>
+
+When pressing the pen next to the production-name or the line-name, the field becomes editable and when pressing the save-icon the old name is replaced.
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/4eff6055-d61e-4646-af5b-b2a7e6d6a8ac" height="170" alt="manage-production">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/da027278-e3f6-4f68-b32f-24a0a42763eb" height=170" alt="edit-name">
+    </td>
+  </tr>
+</table>
+
