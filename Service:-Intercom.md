@@ -33,14 +33,15 @@ Give the database the name `intercom` and press create.
 
 Now go back to the Eyevinn Open Source Cloud web console and navigate to the [open web service called Intercom](https://app.osaas.io/dashboard/service/eyevinn-intercom-manager). Create a new system by clicking on the button Create system.
 
-<img width="485" alt="Skärmavbild 2025-02-16 kl  23 13 06" src="https://github.com/user-attachments/assets/180cb91c-203b-4348-be65-4ec326813694" />
+<img width="467" alt="Skärmavbild 2025-05-25 kl  14 16 01" src="https://github.com/user-attachments/assets/75b70cee-de38-4d78-8940-627dae86fe20" />
 
 Entering the values:
 
 - Name: `tutorial`
 - SmbUrl: `https://sfu02-se-sto.node.osaas.io` - this is a demo/test Symphony Media Bridge. For production use you need to run your own dedicated instance. Contact osc@eyevinn.se if you want assistance with setting this up or that we will host it for you.
 - SmbApiKey: `ZRTdTVS3rJ`
-- MongoDbUrl: Enter the URL to the CouchDB instance you created, in our example `https://admin:secret@eyevinnlab-intercom.apache-couchdb.auto.prod.osaas.io/intercom` where `intercom` is the name of the database you created.
+- DbUrl: Enter the URL to the CouchDB instance you created, in our example `https://admin:secret@eyevinnlab-intercom.apache-couchdb.auto.prod.osaas.io/intercom` where `intercom` is the name of the database you created.
+- OscAccessToken: Provide personal access token for automatic re-authentication and sharing production lines with external users
 
 When the instance is up and running click on the card.
 
