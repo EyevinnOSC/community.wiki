@@ -41,7 +41,7 @@ Entering the values:
 - SmbUrl: `https://sfu02-se-sto.node.osaas.io` - this is a demo/test Symphony Media Bridge. For production use you need to run your own dedicated instance. Contact osc@eyevinn.se if you want assistance with setting this up or that we will host it for you.
 - SmbApiKey: `ZRTdTVS3rJ`
 - DbUrl: Enter the URL to the CouchDB instance you created, in our example `https://admin:secret@eyevinnlab-intercom.apache-couchdb.auto.prod.osaas.io/intercom` where `intercom` is the name of the database you created.
-- OscAccessToken: Provide personal access token for automatic re-authentication and sharing production lines with external users. In the screenshot above the token is stored in a secret called `osctoken`. This field can be left empty to start with.
+- OscAccessToken: Provide personal access token for automatic re-authentication and sharing production lines with external users. In the screenshot above the token is stored in a [secret](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) called `osctoken`. This field can be left empty to start with.
 
 When the instance is up and running click on the card.
 
