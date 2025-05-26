@@ -75,17 +75,31 @@ Invite users to your tenant (team) in Eyevinn Open Source Cloud and ask them to 
 
 ### Invite external users to your production line
 
-If you want to share a line with someone who is not logged into Eyevinn Open Source Cloud, click the 'Share Line' button to generate a unique URL to send to that person.
+If you want to share a line with someone who is not logged into Eyevinn Open Source Cloud, you can do that from both a call and from the main page.
+
+Pressing the link-button on the main page will show unique URLs to all lines in that production. 
 
 **Note:** Each URL can only be used once. If you want to invite multiple people who are not logged in, you’ll need to refresh the URL for each recipient.
 
-<table align="start">
+<p align="center">
+ <img src="https://github.com/user-attachments/assets/1fb52f9f-b0cc-402b-9993-9758513862a7" width="800" alt="share-production-links">
+</p>
+
+<br/>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7fcc5346-b135-40ca-85fd-50464aefa8d5" width="800" alt="production-links">
+</p>
+
+If you are in a call you can click the 'Share Line' button to generate the unique URL.
+
+<table align="center">
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/2883568f-40dc-4b99-a319-d0f8623268ce" width="500">
+      <img src="https://github.com/user-attachments/assets/2883568f-40dc-4b99-a319-d0f8623268ce" width="500" alt="call-hotkeys">
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/221991ed-8cba-4ef2-90d4-1ca6648bc2d2" width="300">
+      <img src="https://github.com/user-attachments/assets/221991ed-8cba-4ef2-90d4-1ca6648bc2d2" width="300" alt="call-participants">
     </td>
   </tr>
 </table>
