@@ -45,6 +45,14 @@ Entering the values:
 
 When the instance is up and running click on the card.
 
+### Troubleshooting
+
+If the instance is not starting up correctly check the following:
+
+- verify that the database URL contains the credentials, hostname and the database url. The URL should be in the form `https://admin:<database-password>@<tenant-id>-<database-instance-name>.apache-couchdb.auto.prod.osaas.io/<database-name>` for example `https://admin:secret@eyevinnlab-intercom.apache-couchdb.auto.prod.osaas.io/intercom`
+- verify that the database referred to has been correctly created and exists.
+- if you are referring to [secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for instance parameters make sure they exists in this service.
+
 You will be asked to give permissions to the audio devices. Accept for this website or once.
 
 <img width="639" alt="Skärmavbild 2025-02-16 kl  23 18 04" src="https://github.com/user-attachments/assets/68b98beb-3b07-408e-8fab-57155c9ca2e4" />
