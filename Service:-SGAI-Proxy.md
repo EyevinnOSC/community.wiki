@@ -38,7 +38,7 @@ Optionally, you can use the [Ad Normalizer service] (https://github.com/EyevinnO
 ## Step 5: Create a [SGAI proxy](https://app.osaas.io/dashboard/service/eyevinn-sgai-ad-proxy) instance
 Click on the "Create proxy" button.
 
-<img width="634" alt="Screenshot 2024-11-12 at 14 44 38" src="https://github.com/user-attachments/assets/b23cc85e-ef57-4d60-a46e-9f177a0f7da6">
+<img width="467" alt="Skärmavbild 2025-05-26 kl  12 36 22" src="https://github.com/user-attachments/assets/e65f6862-12a3-45c4-9f3b-91c48874e01a" />
 
 1. Fill in a name (e.g., demo)
 2. Parse Test Ad Server VAST endpoint from Step 3: https://eyevinnlab-sgai.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/vast?dur=[template.duration]&uid=[template.sessionId]&ps=[template.pod]
