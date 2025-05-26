@@ -43,8 +43,6 @@ Entering the values:
 - DbUrl: Enter the URL to the CouchDB instance you created, in our example `https://admin:secret@eyevinnlab-intercom.apache-couchdb.auto.prod.osaas.io/intercom` where `intercom` is the name of the database you created.
 - OscAccessToken: Provide personal access token for automatic re-authentication and sharing production lines with external users. In the screenshot above the token is stored in a [secret](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) called `osctoken`. This field can be left empty to start with.
 
-When the instance is up and running click on the card.
-
 ### Troubleshooting
 
 If the instance is not starting up correctly check the following:
@@ -53,13 +51,17 @@ If the instance is not starting up correctly check the following:
 - verify that the database referred to has been correctly created and exists.
 - if you are referring to [secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for instance parameters make sure they exists in this service.
 
+## Step 4: Access the application
+
+When the instance is up and running click on the card to access the application.
+
 You will be asked to give permissions to the audio devices. Accept for this website or once.
 
 <img width="639" alt="Skärmavbild 2025-02-16 kl  23 18 04" src="https://github.com/user-attachments/assets/68b98beb-3b07-408e-8fab-57155c9ca2e4" />
 
 Enter your username and press Next.
 
-## Step 3: Create a production
+## Step 5: Create a production
 
 Create a new production with one line. You can add more lines later.
 
@@ -75,7 +77,7 @@ Now you have joined the line and can invite others.
 
 <img width="512" alt="Skärmavbild 2025-02-16 kl  23 20 55" src="https://github.com/user-attachments/assets/93fac5ba-3d77-45a1-92ee-ef311721d123" />
 
-## Step 4: Invite others to the production
+## Step 6: Invite others to the production
 
 Invite users to your tenant (team) in Eyevinn Open Source Cloud and ask them to navigate to the Intercom open web service. Then they will click on the instance card that you created and will get access to the intercom system you created. Only users logged in and part of your team will have access to your system.
 
