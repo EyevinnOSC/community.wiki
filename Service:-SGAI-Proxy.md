@@ -47,8 +47,6 @@ Click on the "Create proxy" button.
 5. Choose insertion mode: dynamic
 6. Skip the rest and create it
 
-<img width="448" alt="Screenshot 2024-11-12 at 14 50 59" src="https://github.com/user-attachments/assets/acbdcb8c-ee38-403b-93e4-06c4d9e72a25">
-
 Then the proxied stream will be available at https://${TENANT_ID}-${PROXY_NAME}.eyevinn-sgai-ad-proxy.auto.prod.osaas.io/loop/master.m3u8
 
 For example, https://eyevinnlab-demo.eyevinn-sgai-ad-proxy.auto.prod.osaas.io/loop/master.m3u8
