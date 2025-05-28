@@ -243,10 +243,10 @@ Under the 'Connections' tab, you have the option to add connections. Search for 
   <img src="https://github.com/user-attachments/assets/c7f92720-ca1f-41d4-8b25-89df69f99e45" width="700">
 </p>
 
-What the Eyevinn Intercom Companion module does is that it hosts a WebSocket server, and via the WebSocket, any actions you do on your stream deck will reflect in the Intercom UI. Therefore, you will at this step be able to specify what port to run the WebSocket server.
+The Eyevinn Intercom Companion module hosts a WebSocket server through which all communication with the Intercom web app happens. When starting the module you may specify the network interface and port the WebSocket server is hosted on.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/879aa731-af51-4d83-ba40-bdea250aa8d3" width="700">
+  <img src="https://github.com/user-attachments/assets/4e75faf2-66d4-4c4e-b325-238a3f3fb384" width="700">
 </p>
 
 Once you have added the Eyevinn Intercom module to your Companion GUI, go to the 'Surfaces' tab and make sure you can see your Stream Deck device in the list.
