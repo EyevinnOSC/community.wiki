@@ -62,3 +62,37 @@ To access the application click on the instance card or copy the URL and use for
 Hello, world!
 ```
 
+## Echo application
+
+This example shows how you can send data to the WASM application. We will develop a simple application that echo what is on STDIN to STDOUT. Create a file called `echo.rs`
+
+```rust
+use std::io::{self, BufRead, BufReader};
+
+fn main() {
+  let stdin = io::stdin();
+  let reader = BufReader::new(stdin.lock());
+  
+  for line in reader.lines() {
+    match line {
+      Ok(content) => println!("{}", content),
+      Err(e) => eprintln!("Error reading input: {}", e),
+    }
+  }
+}
+```
+
+Compile and upload the WASM file to the bucket.
+
+```
+% rustc echo.rs --target wasm32-wasip1
+```
+
+Create a WASM runner with the URL to this WASM file.
+
+Now we can do an HTTP POST to the runner and what we send in the body will be received on STDIN by the application and it will write the same thing on STDOUT and return to us.
+
+```bash
+% curl -X POST -H 'Content-Type: text/plain' -d 'Hello' https://eyevinnlab-echo.eyevinn-wasm-runner.auto.prod.osaas.io
+Hello
+```
