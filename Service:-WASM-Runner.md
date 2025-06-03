@@ -1,0 +1,64 @@
+# Getting Started
+
+The open web service [WASM Runner](https://app.osaas.io/dashboard/service/eyevinn-wasm-runner) enables you to run your WebAssembly application in Eyevinn Open Source Cloud as a server less application. Develop your high performance application, compile to WebAssembly and make it instantly available.
+
+## Prerequisites
+
+ - If you have not already done so, [sign up for an OSC account](https://app.osaas.io/).
+ - [Rust](http://rust-lang.org/tools/install) installed for this tutorial.
+
+## Step 1: Create a Hello World application
+
+Create a sample application (example in Rust) that just prints "Hello, world!":
+
+```rust
+fn main() {
+  println!("Hello, world!");
+}
+```
+
+Save this to a file called `main.rs` and then compile it to WebAssembly (WASM):
+
+```
+% rustup target add wasm32-wasip1
+% rustc main.rs --target wasm32-wasip1
+```
+
+Now you have a file called `main.wasm`.
+
+## Step 2: Upload the file to a bucket
+
+Next step is to make the file `main.wasm` available for download. In this tutorial we will create a bucket on a [MinIO service](https://app.osaas.io/dashboard/service/minio-minio) where we will upload the file. Read the [MinIO tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) for a guide on how to create a bucket.
+
+In this example we have uploaded the file to a bucket and it is accessible on the address `https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io/code/main.wasm`.
+
+## Step 3: Create WASM runner
+
+It is now time to create your WASM runner. Navigate to the [WASM runner service](https://app.osaas.io/dashboard/service/eyevinn-wasm-runner) in the Eyevinn Open Source Cloud web console. Click on the button "Create wasm-runner".
+
+![Skärmavbild 2025-06-04 kl  00 40 48](https://github.com/user-attachments/assets/d7a82675-6435-4fee-828c-34c766319af1)
+
+### Instance Settings
+
+| Field | Description | Example Value |
+| ----- | ----------- | ------------- |
+| Name  | The name of your WASM Runner instance. | `guide` |
+| WasmUrl | The URL to your WASM code. | `https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io/code/main.wasm` |
+| OscAccessToken | (Optional) Access token required if the Web Runner needs to interact with other Eyevinn OSC services. | |
+| ConfigService | (Optional) The name of your Application Config Service instance used to configure the app. | |
+
+When setting up your instance, you are also able to enter OscAccessToken and ConfigService - these are both optional parameters. OscAccessToken is a personal access token you need to set if the code you want to run in your WASM Runner interacts with other Eyevinn Open Source Cloud services. If you wish to set the OscAccessToken, you can locate it in your user settings in Eyevinn Open Source Cloud, under the "API" tab.
+
+![442736212-499bcf8c-577c-4248-8ec1-b1c29458c71b](https://github.com/user-attachments/assets/9ae4c755-f2e9-4fd2-876f-d8653b2a616e)
+
+If you have created an instance of the [Application Config Service](https://app.osaas.io/dashboard/service/eyevinn-app-config-svc) and wish to use it to provide configuration for the application in your WASM Runner, enter the name you gave the Config Service instance when creating it into the ConfigService field when creating your WASM Runner. This is the same way as you [configure a Web Runner instance](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html#configuring-your-application).
+
+When you have entered the settings you want for your WASM Runner instance, press "Create", and you will soon have an instance of your application running.
+
+To access the application click on the instance card or copy the URL and use for example `curl` to test your application. In this example we can run on the command line.
+
+```bash
+% curl https://eyevinnlab-guide.eyevinn-wasm-runner.auto.prod.osaas.io
+Hello, world!
+```
+
