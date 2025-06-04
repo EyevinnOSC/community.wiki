@@ -155,3 +155,8 @@ We provide the `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `OSC_ACCESS_TOKE
 <img width="1268" alt="Skärmavbild 2025-06-04 kl  14 29 28" src="https://github.com/user-attachments/assets/9fe3f7b4-bef7-4e02-a33b-2b968acebecb" />
 
 Full example is available in this [GitHub repository](https://github.com/EyevinnOSC/wasm-example).
+
+We can verify that this WASM runner is up and running in the Eyevinn Open Source Cloud web console.
+
+<img width="511" alt="Skärmavbild 2025-06-04 kl  14 31 08" src="https://github.com/user-attachments/assets/c2d3e74b-d8ff-4137-813f-121d378a1e46" />
+
