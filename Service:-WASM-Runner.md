@@ -96,3 +96,62 @@ Now we can do an HTTP POST to the runner and what we send in the body will be re
 % curl -X POST -H 'Content-Type: text/plain' -d 'Hello' https://eyevinnlab-echo.eyevinn-wasm-runner.auto.prod.osaas.io
 Hello
 ```
+
+## Continuous integration (CI) workflow
+
+You can create a continuous integration (CI) workflow to build and deploy your application as a serverless WASM runner with GitHub workflows and Open Source Cloud.
+
+As an example we will create a GitHub workflow for this sample application that will build and deploy when code is pushed to `main` branch.
+
+```yaml
+name: Deploy on push to main
+on:
+  push:
+    branches:
+      - main
+```
+
+Then we add a job for building and deploying the WASM code. First we checkout the code, install the WebAssembly target and compile the code to WASM.
+
+```yaml
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Install target for WebAssembly
+        run: rustup target add wasm32-wasip1
+      - name: Build WebAssembly
+        run: rustc main.rs --target wasm32-wasip1
+```
+
+Then upload the WASM code to a bucket.
+
+```yaml
+      - name: Upload WebAssembly artifact to bucket
+        run: |
+          aws s3 cp --endpoint-url https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io main.wasm s3://artifacts/main.wasm
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+```
+
+And final step is to deploy the code to a WASM Runner. We cannot update an existing WASM Runner instance so we need to first remove existing one and create a new one. We are using the OSC command line tool for this.
+
+```yaml
+      - name: Deploy as WASM runner in Open Source Cloud
+        run: |
+          npx -y @osaas/cli remove eyevinn-wasm-runner ghdemo -y || true
+          npx -y @osaas/cli create eyevinn-wasm-runner ghdemo -o WasmUrl=https://artifacts.osaas.io/artifacts/main.wasm
+        env:
+          OSC_ACCESS_TOKEN: ${{ secrets.OSC_ACCESS_TOKEN }}
+```
+
+We provide the `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `OSC_ACCESS_TOKEN` stored as secrets in GitHub repository.
+
+<img width="1268" alt="Skärmavbild 2025-06-04 kl  14 29 28" src="https://github.com/user-attachments/assets/9fe3f7b4-bef7-4e02-a33b-2b968acebecb" />
+
+Full example is available in this [GitHub repository](https://github.com/EyevinnOSC/wasm-example).
