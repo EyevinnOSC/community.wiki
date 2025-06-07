@@ -82,3 +82,9 @@ Press the button "Execute" and wait a few minutes. When the job has finished the
 We can open the video file and the generated subtitle file in VLC to check the result.
 
 ![Skärmavbild 2025-06-07 kl  23 01 36](https://github.com/user-attachments/assets/41da87e3-0116-4423-998c-2b65c0bbfdd3)
+
+## Include subtitle in VOD package
+
+We can now take this generated subtitle file and include it when we create a VOD package. For example using [Shaka Packager in Open Source Cloud and the Open Source Cloud CLI](https://docs.osaas.io/osaas.wiki/Service%3A-Shaka-Packager.html).
+
+
