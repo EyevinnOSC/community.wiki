@@ -5,6 +5,7 @@ Create a streaming package from an ABR bundle with [Shaka Packager](https://app.
 ## Prerequisites
 
 - If you have not already done so, [sign up for an OSC account](https://app.osaas.io/).
+- [NodeJS installed](https://nodejs.org/en/download) on your local computer.
 - An ABR bundle for your video files stored on a storage bucket. Can be created using the [open web service Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html) and stored using the [open web service Minio](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html).
 
 ## Step 1: Create an ABR bundle
@@ -26,3 +27,17 @@ Create an ABR bundle by following the [SVT Encore tutorial](https://docs.osaas.i
 [2025-01-28 12:12:27 CET] 5.4MiB STANDARD tutorial_x264_324.mp4
 [2025-01-28 12:12:26 CET]  12MiB STANDARD tutorial_x264_806.mp4
 ```
+
+## Step 2: Use Shaka Packager to create a streaming package
+
+We will use this Shaka Packager service to create a streaming package that can be placed on a CDN origin for streaming delivery. Create a job in Open Source Cloud using the CLI. You obtain the `<personal-access-token>` on Settings/API in the Open Source Cloud web console.
+
+As it is recommended to store the username and password to the Minio storage as service secrets we have stored the username in a secret called `accesskeyid` and the password in a secret called `secretkey`. Read section [How to work with secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for more information on how to create a secret for a service.
+
+```bash
+% export OSC_ACCESS_TOKEN=<personal-access-token>
+% npx -y @osaas/cli create eyevinn-shaka-packager-s3 guide \
+  -o cmdLineArgs="s3://output/tutorial s3://output/tutorial/vod/ -i a:audio=tutorial_STEREO.mp4 -i v:324=tutorial_x264_324.mp4 -i v:806=tutorial_x264_806.mp4 -i v:1312=tutorial_x264_1312.mp4 -i v:2069=tutorial_x264_2069.mp4 -i v:3100=tutorial_x264_3100.mp4" \
+  -o awsAccessKeyId="{{secrets.accesskeyid}}" -o awsSecretAccessKey="{{secrets.secretkey}}"
+```
+
