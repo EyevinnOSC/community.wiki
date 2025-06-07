@@ -85,6 +85,40 @@ We can open the video file and the generated subtitle file in VLC to check the r
 
 ## Include subtitle in VOD package
 
-We can now take this generated subtitle file and include it when we create a VOD package. For example using [Shaka Packager in Open Source Cloud and the Open Source Cloud CLI](https://docs.osaas.io/osaas.wiki/Service%3A-Shaka-Packager.html).
+We can now take this generated subtitle file and include it when we create a VOD package. For example using [Shaka Packager in Open Source Cloud and the Open Source Cloud CLI](https://docs.osaas.io/osaas.wiki/Service%3A-Shaka-Packager.html). For Shaka Packager we need to have the subtitles in the VTT format. Let us run a subtitle generation job again but with `vtt` as subtitle format.
 
+```json
+{
+  "url": "s3://input/osc-reel.mp4",
+  "language": "en",
+  "format": "vtt",
+  "bucket": "subs",
+  "key": "osc-reel_en1"
+}
+```
 
+We should now have a file in VTT format in addition to SubRip.
+
+```bash
+% aws s3 --endpoint-url=<minio-endpoint-url> ls s3://subs/
+2025-06-07 22:59:15       1332 osc-reel_en1.srt
+2025-06-07 23:13:15       1307 osc-reel_en1.vtt
+```
+
+Copy this VTT file to the input bucket.
+
+```bash
+% aws s3 --endpoint-url=<minio-endpoint-url> cp s3://subs/osc-reel_en1.vtt s3://input/
+```
+
+Now we can create a VOD package by creating a Shaka Packager job in Open Source Cloud.
+
+```
+% npx -y @osaas/cli create eyevinn-shaka-packager-s3 subs \
+  -o cmdLineArgs="-s s3://input -d s3://subs/vod/ -i a:audio=osc-reel.mp4 -i v:2069=osc-reel.mp4 -i t:en=osc-reel_en1.vtt" \
+  -o awsAccessKeyId="{{secrets.accesskeyid}}" \
+  -o awsSecretAccessKey="{{secrets.secretkey}}" \
+  -o s3EndpointUrl=<minio-endpoint-url>
+```
+
+![Skärmavbild 2025-06-07 kl  23 26 21](https://github.com/user-attachments/assets/e068f388-d9f1-46dd-8837-c2bbb743af4b)
