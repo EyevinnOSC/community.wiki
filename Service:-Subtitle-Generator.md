@@ -11,31 +11,40 @@ Based on [OpenAI Speech to Text](https://platform.openai.com/docs/guides/speech-
 
 ## Step 1: Create secrets
 
-Navigate to the Subtitle Generator service in the Eyevinn Open Source Cloud web console. Click on the tab Service Secrets and create a service secret for the Open AI API key.
+Navigate to the Subtitle Generator service in the Eyevinn Open Source Cloud web console. Click on the tab Service Secrets and [create a service secret](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for the Open AI API key.
 
 ![Skärmavbild 2025-02-20 kl  23 57 09](https://github.com/user-attachments/assets/a2cd470b-565f-4d6e-bcef-66429b352c8c)
 
-## Step 2: Create a storage bucket
+## Step 2: Create storage buckets
 
-Follow this [guide](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) to create a storage bucket for the video files and another bucket for the generated subtitle files.
+Create two storage buckets `input` and `subs`. Read this [guide](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) to learn how to create buckets with the open web service Minio in Open Source Cloud.
+
+Download this [example file](http://testcontent.eyevinn.technology/mp4/osc-reel.mp4) and upload it to the `input` bucket:
 
 ```bash
-% mc ls vodsvcinput/
-[2025-02-20 22:02:02 CET]     0B autosubs/
-[2025-02-20 21:00:16 CET]     0B subs/
+% export AWS_ACCESS_KEY_ID=<minio-username>
+% export AWS_SECRET_ACCESS_KEY=<minio-password>
+% aws s3 --endpoint-url=<minio-endpoint-url> cp osc-reel.mp4 s3://input/
+```
+
+Verify that the file has been uploaded successfully
+
+```bash
+% aws s3 --endpoint-url=<minio-endpoint-url> ls s3://input/
+2025-06-07 22:11:56  147287789 osc-reel.mp4
 ```
 
 ## Step 3: Create a Subtitle Generator
 
 Go to the tab "My generators" and click on the button "Create generator". Enter the following in the create instance dialog:
 
-![Skärmavbild 2025-02-21 kl  00 01 59](https://github.com/user-attachments/assets/e63bb660-b6f9-47ee-b11e-eb658399fa6e)
+![Skärmavbild 2025-06-07 kl  22 21 47](https://github.com/user-attachments/assets/2b2ce056-4a2b-46ae-9d9e-777eeb7c9c17)
 
 - `Name`: the name of your generator
 - `Openaikey`: the OpenAI API key
 - `AwsAccessKeyId`: access key id for the S3 buckets
 - `AwsSecretAccessKey`: secret access key for the S3 buckets
-- `AwsRegion`: for AWS S3 buckets provide in which region the buckets are
+- `AwsRegion`: for AWS S3 buckets provide in which region the buckets are. For MinIO instances in Open Source Cloud write `osc`
 - `S3Endpoint`: for non AWS S3 buckets provide the server endpoint (for example a MinIO instance)
 
 Now press the button create.
@@ -48,25 +57,26 @@ Click on the three dots on the instance card and open the menu. Click on the men
 
 Now you are presented with the API documentation that you can use to try this out. Select the accordion `/transcribe/s3` and as an example enter the following values.
 
-![Skärmavbild 2025-02-21 kl  00 05 39](https://github.com/user-attachments/assets/04b9b019-c9b6-4e16-b1ad-2e13dbc568a1)
+![Skärmavbild 2025-06-07 kl  22 19 47](https://github.com/user-attachments/assets/d65c7929-07b7-42bf-ac08-de5bbbf84bed)
+
 
 ```json
 {
-  "url": "s3://autosubs/osc-sprint-27.mp4",
+  "url": "s3://input/osc-reel.mp4",
   "language": "en",
   "format": "srt",
   "bucket": "subs",
-  "key": "osc-sprint-27_en1"
+  "key": "osc-reel_en1"
 }
 ```
 
-This will create subtitles for the file `osc-sprint-27.mp4` available on the S3 bucket `autosubs`. It will transcribe and translate to English (if spoken language is not English). The subtitles will be written to a file on a bucket called `subs` and in the SubRip format (SRT). The file will be called `osc-sprint-27_en1.srt`.
+This will create subtitles for the file `osc-reel.mp4` available on the S3 bucket `input`. It will transcribe and translate to English (if spoken language is not English). The subtitles will be written to a file on a bucket called `subs` and in the SubRip format (SRT). The file will be called `osc-reel_en1.srt`.
 
 Press the button "Execute" and wait a few minutes. When the job has finished the subtitle file will be placed in the S3 bucket that you specified.
 
 ```bash
-% mc ls guide/subs/
-[2025-02-20 23:26:54 CET]  17KiB STANDARD osc-sprint-27_en1.srt
+% aws s3 --endpoint-url=<minio-endpoint-url> ls s3://subs/
+[2025-02-20 23:26:54 CET]  17KiB STANDARD osc-reel_en1.srt
 ```
 
 We can open the video file and the generated subtitle file in VLC to check the result.
