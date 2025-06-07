@@ -88,12 +88,20 @@ We can also check that the streaming package has been created.
 To verify that the streaming package is correct we can provide it to a [streaming video player](https://web.player.eyevinn.technology/). Before we do that we need to give public access to the folder called VOD on the output bucket. We also need to configure CORS so it can be accessed from a video player served from another origin.
 
 ```
-% mc anonymous set download encore/output/vod/
-Access permission for `birme/output/vod/` is set to `download`
-% mc admin config set birme/output api cors_allow_origin="*"
+% mc anonymous set download encore/output/tutorial/vod/
+Access permission for `encore/output/tutorial/vod/` is set to `download`
+% mc admin config set encore/output api cors_allow_origin="*"
 Successfully applied new settings.
 ```
 
-Now you can provide the URL `<minio-endpoint-url>/output/vod/index.m3u8` to the video player.
+Now you can provide the URL `<minio-endpoint-url>/output/tutorial/vod/index.m3u8` to the video player.
 
+![Skärmavbild 2025-06-07 kl  20 50 23](https://github.com/user-attachments/assets/bd42845d-71de-4834-9f1e-22e88e32457d)
 
+## Troubleshooting
+
+- If you get 403 forbidden when trying to access the streaming package check that you have allowed public access to the folder where you placed the package.
+
+## Support
+
+Join our [Slack workspace](https://slack.osaas.io) for real-time support and to connect with other users.
