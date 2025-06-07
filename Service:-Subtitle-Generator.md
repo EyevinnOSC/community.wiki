@@ -81,6 +81,4 @@ Press the button "Execute" and wait a few minutes. When the job has finished the
 
 We can open the video file and the generated subtitle file in VLC to check the result.
 
-![Skärmavbild 2025-02-21 kl  00 13 01](https://github.com/user-attachments/assets/4bad96e2-9284-4678-b85e-d9ff359581ed)
-
-In the above example the language spoken in the video was Swedish and as we specified we wanted subtitles in English it has not only transcribed but also translated the subtitles.
+![Skärmavbild 2025-06-07 kl  23 01 36](https://github.com/user-attachments/assets/41da87e3-0116-4423-998c-2b65c0bbfdd3)
