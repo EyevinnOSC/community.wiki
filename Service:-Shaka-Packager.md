@@ -37,7 +37,48 @@ As it is recommended to store the username and password to the Minio storage as 
 ```bash
 % export OSC_ACCESS_TOKEN=<personal-access-token>
 % npx -y @osaas/cli create eyevinn-shaka-packager-s3 guide \
-  -o cmdLineArgs="s3://output/tutorial s3://output/tutorial/vod/ -i a:audio=tutorial_STEREO.mp4 -i v:324=tutorial_x264_324.mp4 -i v:806=tutorial_x264_806.mp4 -i v:1312=tutorial_x264_1312.mp4 -i v:2069=tutorial_x264_2069.mp4 -i v:3100=tutorial_x264_3100.mp4" \
-  -o awsAccessKeyId="{{secrets.accesskeyid}}" -o awsSecretAccessKey="{{secrets.secretkey}}"
+  -o cmdLineArgs="-s s3://output/tutorial -d s3://output/tutorial/vod/ -i a:audio=tutorial_STEREO.mp4 -i v:324=tutorial_x264_324.mp4 -i v:806=tutorial_x264_806.mp4 -i v:1312=tutorial_x264_1312.mp4 -i v:2069=tutorial_x264_2069.mp4 -i v:3100=tutorial_x264_3100.mp4" \
+  -o awsAccessKeyId="{{secrets.accesskeyid}}" \
+  -o awsSecretAccessKey="{{secrets.secretkey}}" \
+  -o s3EndpointUrl="<minio-endpoint-url>"
+Instance created:
+{
+  name: 'guide',
+  status: 'Running',
+  cmdLineArgs: '-s s3://output/tutorial -d s3://output/tutorial/vod/ -i a:audio=tutorial_STEREO.mp4 -i v:324=tutorial_x264_324.mp4 -i v:806=tutorial_x264_806.mp4 -i v:1312=tutorial_x264_1312.mp4 -i v:2069=tutorial_x264_2069.mp4 -i v:3100=tutorial_x264_3100.mp4',
+  awsAccessKeyId: '{{secrets.accesskeyid}}',
+  awsSecretAccessKey: '{{secrets.secretkey}}',
+  s3EndpointUrl: 'https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io'
+}
 ```
 
+The `cmdLineArgs` provided to the Shaka Packager job in this example are:
+- `-s`: Source folder URL
+- `-d`: Destination folder URL
+- `-i`: Input options on the format: `[a|v|t]:<key>=<filename>[:hlsName]`
+
+For a complete list of options see the [Shaka Packager S3 repository](https://github.com/Eyevinn/shaka-packager-s3)
+
+You can now go to the [Shaka Packager service in Eyevinn Open Source Cloud web console](https://app.osaas.io/dashboard/service/eyevinn-shaka-packager-s3) to verify the job has been created.
+
+![Skärmavbild 2025-06-07 kl  20 26 37](https://github.com/user-attachments/assets/dd102fc3-1316-4eec-8940-752a99523406)
+
+We can also check that the streaming package has been created.
+
+```
+% aws s3 --endpoint-url=<minio-endpoint-url> ls s3://output/tutorial/vod/
+                           PRE audio/
+                           PRE video-1312/
+                           PRE video-2069/
+                           PRE video-3100/
+                           PRE video-324/
+                           PRE video-806/
+2025-06-07 20:33:19        711 audio.m3u8
+2025-06-07 20:33:20       1234 index.m3u8
+2025-06-07 20:33:20       6621 manifest.mpd
+2025-06-07 20:33:20        806 video-1312.m3u8
+2025-06-07 20:33:20        806 video-2069.m3u8
+2025-06-07 20:33:20        806 video-3100.m3u8
+2025-06-07 20:33:21        787 video-324.m3u8
+2025-06-07 20:33:21        787 video-806.m3u8
+```
