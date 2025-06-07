@@ -2,6 +2,8 @@
 
 The [Subtitle Generator](https://app.osaas.io/dashboard/service/eyevinn-auto-subtitles) is an open web service that uses Open AI Whisper to generate subtitles for a video or audio file. A compressed audio file is created and split into smaller chunks with time code information preserved. This makes it possible to combine all subtitle segments into one subtitle file with correct timing information. It attempts to produce more professional-looking subtitles that are easier to read and follow industry standards for broadcast and streaming platforms. This tutorial walks you through how you quickly can get started with automatic subtitling in Eyevinn Open Source Cloud.
 
+Based on [OpenAI Speech to Text](https://platform.openai.com/docs/guides/speech-to-text) for transcription and translation (whisper-1 model). Visit the OpenAI documentation for a full list of supported languages.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for free for an [Eyevinn OSC account](https://app.osaas.io/).
@@ -58,7 +60,7 @@ Now you are presented with the API documentation that you can use to try this ou
 }
 ```
 
-This will create subtitles for the file `osc-scprint-27.mp4` available on the S3 bucket `autosubs`. It will transcribe and translate to English (if spoken language is not English). The subtitles will be written to a file on a bucket called `subs` and in the SubRip format (SRT). The file will be called `osc-sprint-27_en1.srt`.
+This will create subtitles for the file `osc-sprint-27.mp4` available on the S3 bucket `autosubs`. It will transcribe and translate to English (if spoken language is not English). The subtitles will be written to a file on a bucket called `subs` and in the SubRip format (SRT). The file will be called `osc-sprint-27_en1.srt`.
 
 Press the button "Execute" and wait a few minutes. When the job has finished the subtitle file will be placed in the S3 bucket that you specified.
 
