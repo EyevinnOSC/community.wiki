@@ -53,6 +53,7 @@ Instance created:
 ```
 
 The `cmdLineArgs` provided to the Shaka Packager job in this example are:
+
 - `-s`: Source folder URL
 - `-d`: Destination folder URL
 - `-i`: Input options on the format: `[a|v|t]:<key>=<filename>[:hlsName]`
