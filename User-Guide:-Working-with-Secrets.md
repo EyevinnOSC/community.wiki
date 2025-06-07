@@ -43,3 +43,10 @@ Now when you want to provide the instance parameters you can refer to the secret
 Providing instance parameters as secrets may now look like this.
 
 ![Skärmavbild 2025-05-26 kl  17 20 19](https://github.com/user-attachments/assets/d390b86c-3a8d-4a99-8f1d-a1559ea98f43)
+
+## Refer to a secret in CLI
+
+When using the Open Source Cloud CLI you can also refer to a secret when creating an instance. For example if you have stored the admin password for your couchdb instance in a secret called `mysecret` you would refer to it the following way when creating the CouchDB instance using the CLI.
+
+```
+% npx -y @osaas/cli create apache-couchdb mydb -o AdminPassword="{{secrets.mysecret}}"
