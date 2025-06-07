@@ -82,3 +82,18 @@ We can also check that the streaming package has been created.
 2025-06-07 20:33:21        787 video-324.m3u8
 2025-06-07 20:33:21        787 video-806.m3u8
 ```
+
+## Step 3: Play the video
+
+To verify that the streaming package is correct we can provide it to a [streaming video player](https://web.player.eyevinn.technology/). Before we do that we need to give public access to the folder called VOD on the output bucket. We also need to configure CORS so it can be accessed from a video player served from another origin.
+
+```
+% mc anonymous set download encore/output/vod/
+Access permission for `birme/output/vod/` is set to `download`
+% mc admin config set birme/output api cors_allow_origin="*"
+Successfully applied new settings.
+```
+
+Now you can provide the URL `<minio-endpoint-url>/output/vod/index.m3u8` to the video player.
+
+
