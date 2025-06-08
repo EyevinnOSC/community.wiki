@@ -7,11 +7,19 @@ Based on [OpenAI Speech to Text](https://platform.openai.com/docs/guides/speech-
 ## Prerequisites
 
 - If you have not already done so, sign up for free for an [Eyevinn OSC account](https://app.osaas.io/).
-- An OpenAI account and API key.
+- An [OpenAI account and API key](https://help.openai.com/en/articles/4936850-where-do-i-find-my-openai-api-key).
+- [AWS S3 CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) installed.
+
+In this tutorial we will use 3 open web services in Eyevinn Open Source Cloud, in addition to this Subtitle Generator we will use:
+
+- [MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-Intercom.html)
+- [Shaka Packager](https://docs.osaas.io/osaas.wiki/Service%3A-Shaka-Packager.html)
+
+This implies that you have at least 3 available services on your subscription plan. See [pricing](https://docs.osaas.io/osaas.wiki/Pricing.html) for more details.
 
 ## Step 1: Create secrets
 
-Navigate to the Subtitle Generator service in the Eyevinn Open Source Cloud web console. Click on the tab Service Secrets and [create a service secret](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for the Open AI API key.
+Navigate to the [Subtitle Generator service](https://app.osaas.io/dashboard/service/eyevinn-auto-subtitles) in the Eyevinn Open Source Cloud web console. Click on the tab Service Secrets and [create a service secret](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for the OpenAI API key.
 
 ![Skärmavbild 2025-02-20 kl  23 57 09](https://github.com/user-attachments/assets/a2cd470b-565f-4d6e-bcef-66429b352c8c)
 
@@ -40,10 +48,12 @@ Go to the tab "My generators" and click on the button "Create generator". Enter 
 
 ![Skärmavbild 2025-06-07 kl  22 21 47](https://github.com/user-attachments/assets/2b2ce056-4a2b-46ae-9d9e-777eeb7c9c17)
 
+We have also stored the credentials for the MinIO bucket as secrets in this example.
+
 - `Name`: the name of your generator
-- `Openaikey`: the OpenAI API key
-- `AwsAccessKeyId`: access key id for the S3 buckets
-- `AwsSecretAccessKey`: secret access key for the S3 buckets
+- `Openaikey`: the OpenAI API key, in this example: `{{secrets.openaikey}}`
+- `AwsAccessKeyId`: access key id for the S3 buckets, in this example: `{{secrets.accesskeyid}}`
+- `AwsSecretAccessKey`: secret access key for the S3 buckets, in this example: `{{secrets.secretaccesskey}}`
 - `AwsRegion`: for AWS S3 buckets provide in which region the buckets are. For MinIO instances in Open Source Cloud write `osc`
 - `S3Endpoint`: for non AWS S3 buckets provide the server endpoint (for example a MinIO instance)
 
@@ -111,7 +121,7 @@ Copy this VTT file to the input bucket.
 % aws s3 --endpoint-url=<minio-endpoint-url> cp s3://subs/osc-reel_en1.vtt s3://input/
 ```
 
-Now we can create a VOD package by creating a Shaka Packager job in Open Source Cloud.
+Now we can create a VOD package by creating a [Shaka Packager job](https://docs.osaas.io/osaas.wiki/Service%3A-Shaka-Packager.html) in Open Source Cloud. Before running the command below make sure you have created the secrets `accesskeyid` and `secretkey` for the Shaka Packager service. These are not the same as you created for the Subtitle Generator service.
 
 ```
 % npx -y @osaas/cli create eyevinn-shaka-packager-s3 subs \
@@ -122,3 +132,7 @@ Now we can create a VOD package by creating a Shaka Packager job in Open Source 
 ```
 
 ![Skärmavbild 2025-06-07 kl  23 26 21](https://github.com/user-attachments/assets/e068f388-d9f1-46dd-8837-c2bbb743af4b)
+
+## Support
+
+Join our [Slack workspace](https://slack.osaas.io/) for real-time support and to connect with other users.
