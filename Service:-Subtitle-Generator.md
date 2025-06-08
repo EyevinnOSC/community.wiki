@@ -133,6 +133,21 @@ Now we can create a VOD package by creating a [Shaka Packager job](https://docs.
 
 ![Skärmavbild 2025-06-07 kl  23 26 21](https://github.com/user-attachments/assets/e068f388-d9f1-46dd-8837-c2bbb743af4b)
 
+## Provide callback endpoint for status reporting
+
+In the subtitle job request you can provide an URL to a callback endpoint. This endpoint will receive an HTTP POST when subtitle process has started and completed. This way your application can get a notification when the submitted job has finished. Extend the JSON payload with this.
+
+```json
+{
+  "url": "s3://input/osc-reel.mp4",
+  "callbackUrl": "<your-callback-listener-endpoint-url>",
+  "language": "en",
+  "format": "vtt",
+  "bucket": "subs",
+  "key": "osc-reel_en1"
+}
+```
+
 ## Support
 
 Join our [Slack workspace](https://slack.osaas.io/) for real-time support and to connect with other users.
