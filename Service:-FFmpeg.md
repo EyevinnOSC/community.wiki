@@ -36,4 +36,21 @@ The source file is on the bucket called `input` on the MinIO instance with the a
 
 <img width="1130" alt="Skärmavbild 2025-06-29 kl  15 38 01" src="https://github.com/user-attachments/assets/15791b6e-ff37-41d9-b2f8-753e98f6c77b" />
 
+Once completed the 30 first seconds of the file VINN.mp4 is available in the bucket and folder as specified. Here verified using the MinIO client.
 
+```bash
+% mc ls birme/output/example1/
+[2025-06-29 15:45:44 CEST] 7.6MiB STANDARD trailer-30sec.mov
+```
+
+### Repackage the content from HLS to a MP4 container
+
+This example downloads an HLS package and repackage that into one MP4 video file.
+
+```bash
+% npx -y @osaas/cli create eyevinn-ffmpeg-s3 demo \
+  -o awsAccessKeyId="{{secrets.accesskeyid}}" \
+  -o awsSecretAccessKey="{{secrets.secretaccesskey}}" \
+  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io" \
+  -o cmdLineArgs="-i https://vod.demo.osaas.io/osc-reel-9dd16/index.m3u8 -c:v copy -c:a copy s3://output/example2/osc-reel.mp4"
+```
