@@ -1,2 +1,35 @@
 # Getting Started
 
+Process video with the versatile open source tool [FFmpeg](https://ffmpeg.org) running as a [job in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-ffmpeg-s3). Available as an open web service to process videos without having to host your own infrastructure for it.
+
+## Prerequisites
+
+- If you have not already done so, [sign up for an OSC account](https://app.osaas.io/).
+- [NodeJS installed](https://nodejs.org/en/download) on your local computer.
+- A storage bucket for storing and writing the result. Create and manage storage buckets with the [open web service Minio](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html).
+
+## Store access credentials as secrets
+
+Create secrets for the access credentials to the storage server, for example `acesskeyid` and `secretaccesskey `. Read the [guide on how to work with secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for instructions on how to create a secret and refer to it.
+
+## Examples
+
+Here are some examples of use cases that can be solved with FFmpeg and how we with the Open Source Cloud CLI can create an FFmpeg job. Before running any of the examples you need to set your personal access token in the environment variable `OSC_ACCESS_TOKEN`.
+
+```bash
+% export OSC_ACCESS_TOKEN=<your-personal-access-token>
+```
+
+You find your personal access token in the Open Source Cloud web console ([Settings/API](https://app.osaas.io/dashboard/settings/api)).
+
+### Extract first 30 seconds of a video
+
+```bash
+% npx -y @osaas/cli create eyevinn-ffmpeg-s3 example1 \
+  -o awsAccessKeyId="{{secrets.awsaccesskeyid}}" \
+  -o awsSecretAccessKey="{{secrets.awssecretaccesskey}}" \
+  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io" \
+  -o cmdLineArgs="-i s3://input/VINN.mp4 -ss 0 -t 30 -c:v copy -c:a copy s3://output/example1/trailer-30sec.mov"
+```
+
+The source file is on the bucket called `input` on the MinIO instance with the address `https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io`. The output is stored in the bucket called `output` on the same MinIO instance.
