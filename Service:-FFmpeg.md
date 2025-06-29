@@ -48,9 +48,46 @@ Once completed the 30 first seconds of the file VINN.mp4 is available in the buc
 This example downloads an HLS package and repackage that into one MP4 video file.
 
 ```bash
-% npx -y @osaas/cli create eyevinn-ffmpeg-s3 demo \
+% npx -y @osaas/cli create eyevinn-ffmpeg-s3 example2 \
   -o awsAccessKeyId="{{secrets.accesskeyid}}" \
   -o awsSecretAccessKey="{{secrets.secretaccesskey}}" \
   -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io" \
   -o cmdLineArgs="-i https://vod.demo.osaas.io/osc-reel-9dd16/index.m3u8 -c:v copy -c:a copy s3://output/example2/osc-reel.mp4"
 ```
+
+And let us verify the output, again with the MinIO client.
+
+```bash
+% mc ls birme/output/example2/
+[2025-06-29 15:50:59 CEST]  24MiB STANDARD osc-reel.mp4
+```
+
+### Crop a video
+
+Here's an example command cropping a video to a width of 640 pixels, a height of 640 pixels, and starting the crop from coordinates 900 pixels across and 50 pixels down:
+
+```bash
+% npx -y @osaas/cli create eyevinn-ffmpeg-s3 example3 \
+  -o awsAccessKeyId="{{secrets.accesskeyid}}" \
+  -o awsSecretAccessKey="{{secrets.secretaccesskey}}" \
+  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io" \
+  -o cmdLineArgs="-i https://vod.demo.osaas.io/osc-reel-9dd16/index.m3u8 -filter:v "crop=640:640:900:50" s3://output/example3/osc-reel-cropped.mp4"
+```
+
+<img width="1304" alt="Skärmavbild 2025-06-29 kl  15 56 26" src="https://github.com/user-attachments/assets/38062ee8-61d1-4949-bc27-8de7c93ae258" />
+
+### Convert video to GIF
+
+In this example we convert the OSC reel to an animated GIF.
+
+```bash
+% npx -y @osaas/cli create eyevinn-ffmpeg-s3 example4 \
+  -o awsAccessKeyId="{{secrets.accesskeyid}}" \
+  -o awsSecretAccessKey="{{secrets.secretaccesskey}}" \
+  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io" \
+  -o cmdLineArgs="-i https://vod.demo.osaas.io/osc-reel-9dd16/index.m3u8 -vf "fps=10,scale=320:-1:flags=lanczos" -c:v gif  s3://output/example4/osc-reel.gif"
+```
+
+Here is the resulting file.
+
+![osc-reel](https://github.com/user-attachments/assets/bb6a6fda-095a-405d-bd10-5440023f9037)
