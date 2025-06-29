@@ -26,10 +26,14 @@ You find your personal access token in the Open Source Cloud web console ([Setti
 
 ```bash
 % npx -y @osaas/cli create eyevinn-ffmpeg-s3 example1 \
-  -o awsAccessKeyId="{{secrets.awsaccesskeyid}}" \
-  -o awsSecretAccessKey="{{secrets.awssecretaccesskey}}" \
+  -o awsAccessKeyId="{{secrets.acesskeyid}}" \
+  -o awsSecretAccessKey="{{secrets.secretaccesskey}}" \
   -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io" \
   -o cmdLineArgs="-i s3://input/VINN.mp4 -ss 0 -t 30 -c:v copy -c:a copy s3://output/example1/trailer-30sec.mov"
 ```
 
 The source file is on the bucket called `input` on the MinIO instance with the address `https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io`. The output is stored in the bucket called `output` on the same MinIO instance.
+
+<img width="1130" alt="Skärmavbild 2025-06-29 kl  15 38 01" src="https://github.com/user-attachments/assets/15791b6e-ff37-41d9-b2f8-753e98f6c77b" />
+
+
