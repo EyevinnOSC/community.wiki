@@ -91,3 +91,11 @@ In this example we convert the OSC reel to an animated GIF.
 Here is the resulting file.
 
 ![osc-reel](https://github.com/user-attachments/assets/bb6a6fda-095a-405d-bd10-5440023f9037)
+
+## Troubleshooting
+
+Ensure that the secrets you are referring to exists as you get no immediate feedback if that is wrong today.
+
+## Support
+
+Join our [Slack workspace](https://slack.osaas.io/) for real-time support and to connect with other users.
