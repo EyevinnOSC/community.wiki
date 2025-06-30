@@ -71,6 +71,13 @@ Add this to the Claude settings file (claude_desktop_config.json).
 ```json
 {
   "mcpServers": {
+    "local-mcp-osc": {
+      "command": "npx",
+      "args": ["-y", "@osaas/mcp-server"],
+      "env": {
+        "OSC_ACCESS_TOKEN": "<osc-access-token>"
+      }
+    },
     "remote-mcp-osc": {
       "command": "npx",
       "args": ["-y", "@osaas/client-mcp"],
