@@ -1,5 +1,5 @@
 # Getting Started
-The [SGAI-Proxy](https://github.com/Eyevinn/sgai-ad-proxy) is a simple HTTP proxy server that inserts ads into a video stream. It is designed to be used together with a video player (e.g., AVPlayer) that supports Server Guided Ad Insertion (SGAI). The proxy server intercepts the video stream from the origin server and inserts ads into the media playlist as interstitials at specified time points.
+The [SGAI-Proxy](https://github.com/Eyevinn/sgai-ad-proxy) is a simple HTTP proxy server that inserts ads into a video stream. It is designed to be used together with a video player (e.g., QuickTime Player) that supports Server Guided Ad Insertion (SGAI). The proxy server intercepts the video stream from the origin server and inserts ads into the media playlist as interstitials at specified time points.
 
 ## Prerequisites
 
@@ -38,7 +38,7 @@ Optionally, you can use the [Ad Normalizer service] (https://github.com/EyevinnO
 ## Step 5: Create a [SGAI proxy](https://app.osaas.io/dashboard/service/eyevinn-sgai-ad-proxy) instance
 Click on the "Create proxy" button.
 
-<img width="467" alt="Skärmavbild 2025-05-26 kl  12 36 22" src="https://github.com/user-attachments/assets/e65f6862-12a3-45c4-9f3b-91c48874e01a" />
+<img width="467" alt="Skärmavbild 2025-05-26 kl  12 36 22" src="https://github.com/user-attachments/assets/06c89180-bf0e-4706-9c6f-d14e230299a8" />
 
 1. Fill in a name (e.g., demo)
 2. Parse Test Ad Server VAST endpoint from Step 3: https://eyevinnlab-sgai.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/vast?dur=[template.duration]&uid=[template.sessionId]&ps=[template.pod]
@@ -47,7 +47,7 @@ Click on the "Create proxy" button.
 5. Choose insertion mode: dynamic
 6. Skip the rest and create it
 
-Then the proxied stream will be available at https://${TENANT_ID}-${PROXY_NAME}.eyevinn-sgai-ad-proxy.auto.prod.osaas.io/loop/master.m3u8
+Then the proxied stream will be available at https://${TENANT_ID}-${PROXY_NAME}.eyevinn-sgai-ad-proxy.auto.prod.osaas.io/${PATH_TO_PLAYLIST}
 
 For example, https://eyevinnlab-demo.eyevinn-sgai-ad-proxy.auto.prod.osaas.io/loop/master.m3u8
 
@@ -67,3 +67,6 @@ This command will insert an ad break at 0 seconds to the live edge with a durati
 If you want to insert ads into a VoD stream, you **MUST** choose `static` ad insertion mode instead. This is essential for VoD streams, as they do not support real-time ad insertion.
 
 This option will create a fixed set of ad breaks in advance and have them inserted into the stream without the need for dynamic ad requests. It is useful for testing purposes or when you want to have a predictable ad experience. However, it may not be suitable for all use cases, as it does not allow for real-time ad decisioning or targeting.
+
+## Step 9: Test with custom fragmented MP4 assets
+In cases where the video player only accepts fMP4 assets but the ad server only returns raw MP4 assets, one could specify a test asset via field TestAssetUrl, e.g., https://eyevinnlab-adtracking.minio-minio.auto.prod.osaas.io/tutorial/index.m3u8. Then the proxy will replace the raw MP4 assets from ad server with this fMP4 asset.
