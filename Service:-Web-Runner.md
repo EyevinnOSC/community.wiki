@@ -6,30 +6,17 @@ The open web service [Web Runner](https://app.osaas.io/dashboard/service/eyevinn
 
 - If you have not already done so, [sign up for an OSC account](https://app.osaas.io/).
 
-## Step 1: Create a GitHub personal access token
-To access your GitHub repository, you need to [create a GitHub Personal Access Token first](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic).
+## Create web runner
 
-1. [Verify your email address](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/verifying-your-email-address), if it hasn't been verified yet.
-2. In the upper-right corner of any page on GitHub, click your profile photo, then click "Settings".
-3. In the left sidebar, click  "Developer settings".
-4. In the left sidebar, under  "Personal access tokens", click "Tokens (classic)".
-5. Select "Generate new token", then click "Generate new token (classic)".
-6. In the "Note" field, give your token a descriptive name.
-7. To give your token an expiration, select "Expiration", then choose a default option or click "Custom" to enter a date.
-8. Select the scopes you'd like to grant this token. To use your token to access repositories from the command line, select "repo". A token with no assigned scopes can only access public information. For more information, see [Scopes for OAuth apps](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps#available-scopes).
-9. Click "Generate token" and copy it to the clipboard.
+Navigate to the [open web service Web Runner](https://app.osaas.io/dashboard/service/eyevinn-web-runner) in the OSC web console.
 
-## Step 2: Store token as a Service Secret
+_If the source code is on a private GitHub repository you need to first generate a GitHub personal access token and store it in as a service secret in Open Source Cloud first._
 
-Now navigate to the [Web Runner service](https://app.osaas.io/dashboard/service/eyevinn-web-runner) in the Eyevinn Open Source Cloud platform. Click on the tab "Service Secrets" and click on the button "New Secret". Give the secret a name and paste the GitHub token from your clipboard.
+To launch your web application click on the tab "My web-runners" and then on the button "Create web-runner". 
 
-![Skärmavbild 2025-01-20 kl  17 13 14](https://github.com/user-attachments/assets/c9c80d9f-7e39-4004-abf6-dc3f3e0de7c3)
+Enter the URL to your source code. It can be an URL to a GitHub repository or an S3 URL. If your GitHub repository is private you also need to enter a reference to the secret you created.
 
-## Step 3: Create web runner
-
-It is now time to launch an instance of your web application. Click on the tab "My web-runners" and then on the button "Create web-runner". Enter the GitHub URL for your application code and enter a reference to the secret you created in step 2.
-
-<img src="https://github.com/user-attachments/assets/cbf87276-b439-4932-97ab-dbb92c30921d" width="472">
+<img width="466" alt="Skärmavbild 2025-07-05 kl  13 05 56" src="https://github.com/user-attachments/assets/d4469ec2-a12a-4146-bd3b-b6f1b9ea91b7" />
 
 <h3>Instance Settings</h3>
 
@@ -45,17 +32,37 @@ It is now time to launch an instance of your web application. Click on the tab "
     <tr>
       <td><strong>Name</strong></td>
       <td>The name of your Web Runner instance.</td>
-      <td><code>eyevinnWebRunner</code></td>
+      <td><code>guide</code></td>
     </tr>
     <tr>
-      <td><strong>GitHubUrl</strong></td>
-      <td>The URL to your GitHub repository containing the application code.</td>
-      <td><code>https://github.com/Eyevinn/repo</code></td>
+      <td><strong>SourceUrl</strong></td>
+      <td>The S3 URL to your source code in a zip file or the URL to your GitHub repository containing the application code.</td>
+      <td><code>s3://code/my-app.zip</code></td>
     </tr>
     <tr>
       <td><strong>GitHubToken</strong></td>
-      <td>A token used to authenticate access to the GitHub repository.</td>
+      <td>A token used to authenticate access to the GitHub repository (optional).</td>
       <td><code>{{secrets.token}}</code></td>
+    </tr>
+    <tr>
+      <td><strong>AwsAccessKeyId</strong></td>
+      <td>Access Key Id for S3 access (required when source is on S3 bucket).</td>
+      <td><code>birme</code></td>
+    </tr>
+    <tr>
+      <td><strong>AwsSecretAccessKey</strong></td>
+      <td>Secret Access Key for S3 access (required when source is on S3 bucket).</td>
+      <td><code>{{secret.secretaccesskey}}</code></td>
+    </tr>
+    <tr>
+      <td><strong>AwsRegion</strong></td>
+      <td>AWS Region for S3 access.</td>
+      <td><code>{{secret.secretaccesskey}}</code></td>
+    </tr>
+    <tr>
+      <td><strong>S3EndpointUrl</strong></td>
+      <td>S3 Endpoint URL when S3 bucket on on AWS.</td>
+      <td><code>https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io</code></td>
     </tr>
     <tr>
       <td><strong>OscAccessToken</strong></td>
@@ -137,3 +144,26 @@ export async function getChannelUrl() {
   return undefined;
 }
 ```
+
+## Source Code on a private GitHub repository
+
+### Create a GitHub personal access token
+To access your GitHub repository, you need to [create a GitHub Personal Access Token first](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic).
+
+1. [Verify your email address](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/verifying-your-email-address), if it hasn't been verified yet.
+2. In the upper-right corner of any page on GitHub, click your profile photo, then click "Settings".
+3. In the left sidebar, click  "Developer settings".
+4. In the left sidebar, under  "Personal access tokens", click "Tokens (classic)".
+5. Select "Generate new token", then click "Generate new token (classic)".
+6. In the "Note" field, give your token a descriptive name.
+7. To give your token an expiration, select "Expiration", then choose a default option or click "Custom" to enter a date.
+8. Select the scopes you'd like to grant this token. To use your token to access repositories from the command line, select "repo". A token with no assigned scopes can only access public information. For more information, see [Scopes for OAuth apps](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps#available-scopes).
+9. Click "Generate token" and copy it to the clipboard.
+
+### Store token as a Service Secret
+
+Now navigate to the [Web Runner service](https://app.osaas.io/dashboard/service/eyevinn-web-runner) in the Eyevinn Open Source Cloud platform. Click on the tab "Service Secrets" and click on the button "New Secret". Give the secret a name and paste the GitHub token from your clipboard.
+
+![Skärmavbild 2025-01-20 kl  17 13 14](https://github.com/user-attachments/assets/c9c80d9f-7e39-4004-abf6-dc3f3e0de7c3)
+
+
