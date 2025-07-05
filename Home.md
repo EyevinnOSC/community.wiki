@@ -64,32 +64,7 @@ We support Model Context Protocol (MCP) for integrating with AI assistants and a
 
 ![Skärmavbild 2025-04-01 kl  21 14 59](https://github.com/user-attachments/assets/97b1c892-617e-475d-9bc7-1b43a1c90218)
 
-Add this to the Claude settings file (claude_desktop_config.json).
-
-![claude_settings](https://github.com/user-attachments/assets/37d03ca3-4578-4a1f-9c6f-be28ffe204aa)
-
-```json
-{
-  "mcpServers": {
-    "local-mcp-osc": {
-      "command": "npx",
-      "args": ["-y", "@osaas/mcp-server"],
-      "env": {
-        "OSC_ACCESS_TOKEN": "<osc-access-token>"
-      }
-    },
-    "remote-mcp-osc": {
-      "command": "npx",
-      "args": ["-y", "@osaas/client-mcp"],
-      "env": {
-        "OSC_ACCESS_TOKEN": "<osc-access-token>"
-      }
-    }
-  }
-}
-```
-
-Obtain the `<osc-access-token>` under Settings in the Eyevinn Open Source Cloud web user interface. Restart Claude for the changes to take effect.
+Read this [user guide for instructions](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html) on how to enable Open Source Cloud with AI agents.
 
 # Join the Conversation
 
