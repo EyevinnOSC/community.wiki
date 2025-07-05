@@ -42,7 +42,7 @@ Enter the URL to your source code. It can be an URL to a GitHub repository or an
     <tr>
       <td><strong>GitHubToken</strong></td>
       <td>A token used to authenticate access to the GitHub repository (optional).</td>
-      <td><code>{{secrets.token}}</code></td>
+      <td></td>
     </tr>
     <tr>
       <td><strong>AwsAccessKeyId</strong></td>
@@ -57,7 +57,7 @@ Enter the URL to your source code. It can be an URL to a GitHub repository or an
     <tr>
       <td><strong>AwsRegion</strong></td>
       <td>AWS Region for S3 access.</td>
-      <td><code>{{secret.secretaccesskey}}</code></td>
+      <td></td>
     </tr>
     <tr>
       <td><strong>S3EndpointUrl</strong></td>
