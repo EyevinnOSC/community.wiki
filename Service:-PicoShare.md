@@ -10,7 +10,7 @@ PicoShare is a minimalist service for sharing images and other files. Available 
 
 First determine a secret access key and store it as a service secret. For instructions on how to work with secrets in Open Source Cloud read this [guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html). Store the password in a secret called `mysharedsecret`.
 
-<img width="459" height="360" alt="Skärmavbild 2025-07-21 kl  23 46 33" src="https://github.com/user-attachments/assets/d01ae80c-6194-4997-84aa-f3995a4a347e" />
+<img alt="Skärmavbild 2025-07-21 kl  23 46 33" src="https://github.com/user-attachments/assets/d01ae80c-6194-4997-84aa-f3995a4a347e" />
 
 ## Step 2: Create a PicoShare instance
 
