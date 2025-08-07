@@ -11,8 +11,8 @@ Sign up and in only a few minutes you can set up a new linear test-channel (FAST
 # 4 Step Quick Start Guide 
 Quick start guide to set up a hosted OSC service includes the following steps:
 
- 1. Create an Eyevinn Open Source Cloud portal account
- 2. Create a tenant for you and your organization. You are now automatically assigned to the Basic plan with is for free.
+ 1. Create an Eyevinn Open Source Cloud portal account (=user)
+ 2. Create a team for you and your organization. You are now automatically assigned to the Basic plan with is for free.
  3. You can now browse to the desired service and click the service card to enter the detailed view.
  4. Create and start the OSC service, whether it is setting up a new FAST channel, starting a test tool, or setting up a transcoding queue. Each service has its own start process.
  5. On the Basic plan you are limited to be running only one OSC service and instance at the time. If you wish to be running more you need to enter upgrade to any of the paid plans.
@@ -21,22 +21,32 @@ Quick start guide to set up a hosted OSC service includes the following steps:
 
 This guide provides instructions to create a new OSC account and subscribe to your first Eyevinn Open Source service.
 
-## Accounts
+## Accounts = User
 Eyevinn Open Source Cloud is a multi-tenant environment where you can easily manage your own subscriptions and those of the organizations you are a part of. 
 
-### Account Creation
+### Account/User Creation
 User accounts are created at [https://app.osaas.io/](https://app.osaas.io/) by signing up with an email address. The log in link is emailed and the signed in session is token based and passwordless. 
 
-Tenant is created in the portal.
+### Team 
+
+A Team represents a logical and isolated tenant for an organization. This concept provides a secure and structured environment where members of an organization can collaborate, manage services, and handle billing — all scoped to the specific team context.
+
+Each team includes:
+
+Users: People who work together within the team. You can invite members and control who can do what.
+Services: All services are created and used within the team.
+Billing: Each team has its own billing setup. Usage and invoices are separated per team.
+
+Everything inside a team is isolated, no one outside the team can access its services or data.
 
 ### Payment
 Read more about the pricing under the [pricing](Pricing) section.
 
 ## Using Eyevinn Open Source Cloud
 Using Eyevinn Open Source Cloud portal is very straightforward. Access OSC services from the left menu bar.  
- - “Tenant” lists the components you are currently having active. 
+ - “Dashboard” lists the components you are currently having active. 
  - “Browse” gives access to all OSaaS components available on the Eyevinn OSC portal. From here you can search for new components to subscribe to. 
- - “Tenant Management” for Tenant owners and administrators. Here you manage users and subscription plans.
+ - “Management” for Tenant owners and administrators. Here you manage users and subscription plans.
  
 ![Skärmavbild 2024-11-12 kl  17 47 49](https://github.com/user-attachments/assets/4a8eb8d6-78d9-4995-84ec-bcc4a8a28e81)
 
