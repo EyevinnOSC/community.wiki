@@ -21,10 +21,15 @@ Quick start guide to set up a hosted OSC service includes the following steps:
 
 This guide provides instructions to create a new OSC account and subscribe to your first Eyevinn Open Source service.
 
-## Accounts = User
+## Accounts
 Eyevinn Open Source Cloud is a multi-tenant environment where you can easily manage your own subscriptions and those of the organizations you are a part of. 
 
-### Account/User Creation
+### User
+
+A User is an individual that belongs to a team who can access and manage its services based on their role.
+
+Account/User Creation:
+
 User accounts are created at [https://app.osaas.io/](https://app.osaas.io/) by signing up with an email address. The log in link is emailed and the signed in session is token based and passwordless. 
 
 ### Team 
