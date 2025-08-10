@@ -38,11 +38,9 @@ A Team represents a logical and isolated tenant for an organization. This concep
 
 Each team includes:
 
-**Users:** People who work together within the team. You can invite members and control who can do what.
-
-**Services:** All services are created and used within the team.
-
-**Billing:** Each team has its own billing setup. Usage and invoices are separated per team.
+- **Users:** People who work together within the team. You can invite members and control who can do what.
+- **Services:** All services are created and used within the team.
+- **Billing:** Each team has its own billing setup. Usage and invoices are separated per team.
 
 Everything inside a team is isolated, no one outside the team can access its services or data.
 
