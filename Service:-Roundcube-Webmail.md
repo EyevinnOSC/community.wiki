@@ -33,3 +33,4 @@ Login with the credentials for your email account.
  
 <img width="1397" height="766" alt="Skärmavbild 2025-08-10 kl  14 20 25" src="https://github.com/user-attachments/assets/11bbfe4c-6603-4266-98fd-74014c6a778b" />
 
+Now you have a webmail instance connected with the mail service you configured and you can share the instance URL with others that have accounts on this mail service if you want to provide browser-based mail client for them.
