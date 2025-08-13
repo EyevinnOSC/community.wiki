@@ -308,7 +308,20 @@ Once you have created buttons in the Companion GUI you should see them immediate
 
 ### Connect to Companion in the Open Intercom UI
 
-In the Open Intercom UI join one or more calls. On the page with your calls, press the button 'Connect to Companion'. Enter the address of your WebSocket. When you are connected, the button that previously said 'Connect to Companion' will instead say 'Connected' and be green. If you wish to deconnect to Companion, press the same button again.
+In the Open Intercom UI, join one or more calls. On the page with your calls, press the button 'Connect to Companion'. Enter the address of your WebSocket. The format of the WebSocket address should be `ws://{host}:{port}`. In the Companion GUI you have been able to select your **WebSocket Bind Interface** and **WebSocket Port**, as per the instructions in the [previous section](https://github.com/EyevinnOSC/community/wiki/User-Guide%3A-Cloud-Intercom/_edit#controlling-your-calls-with-an-elgato-stream-deck-using-companion). The **WebSocket Bind Interface** value, is the host in your WebSocket address, and the **WebSocket Port** should be entered as the port in the address. In the image below, the WebSocket has been set up to run locally at Bind Interface `127.0.0.1`, and `12345` has been selected as its port. Therefore, the WebSocket address that should be entered in the Open Intercom UI is `ws://127.0.0.1:12345`.
+
+<table align="center">
+ <tr>
+  <td align="center">
+   <img src="https://github.com/user-attachments/assets/9294d657-134c-404e-bd40-78183bf43924" width="400">
+  </td>
+  <td align="center">
+   <img src="https://github.com/user-attachments/assets/4525fd3e-e16c-401c-904c-b7985038152f" width="400">
+  </td>
+ </tr>
+</table>
+
+When you are connected, the button that previously said 'Connect to Companion' will instead say 'Connected' and be green. If you wish to deconnect to Companion, press the same button again.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/c160ee0f-83bc-47cb-8d83-527ea329e082" width="700">
