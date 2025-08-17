@@ -1,5 +1,7 @@
 The pricing model for Eyevinn Open Source Cloud is subscription based. A subscription depending on the plan grants you access to a number of active OSC services. An active OSC service is a service with one or more instances running.
 
+<img width="1151" height="485" alt="Screenshot 2025-08-17 at 12 44 32" src="https://github.com/user-attachments/assets/3992d0c0-6676-4fdc-9e26-f88c085b0a0f" />
+
 ![Skärmavbild 2025-03-05 kl  23 32 47](https://github.com/user-attachments/assets/3bd18a69-eb61-442e-940c-5518b8c0711d)
 
 You can activate and deactivate services within the plan as much as you like. For example you can be running Test Adserver-instances and FAST Channel Engine-instances and you can choose to replace the Test Adserver-instances with Chaos Proxy-instances instead.
