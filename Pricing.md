@@ -1,6 +1,13 @@
 The pricing model for Eyevinn Open Source Cloud is subscription based. A subscription depending on the plan grants you access to a number of active OSC services. An active OSC service is a service with one or more instances running.
 
-Each service instance will require between 10-160 usage tokens per day, depending on the service type. All paid plans get a number of usage tokens added each day. 
+* Each service instance uses 10–160 tokens per day, depending on the type of service.
+* When you sign up and create a team, you immediately get 300 free tokens to try things out.
+* If you upgrade to a paid plan, you get another 300 tokens right away.
+* On paid plans, your team also receives a daily refill of tokens:
+* * Personal plan: 20 tokens per day
+* * Professional plan: 50 tokens per day
+* * Business plan: 160 tokens per day
+* If you run out of tokens, you can’t start new service instances until more tokens are available.
 
 <img width="1151" height="485" alt="Screenshot 2025-08-17 at 12 44 32" src="https://github.com/user-attachments/assets/3992d0c0-6676-4fdc-9e26-f88c085b0a0f" />
 
