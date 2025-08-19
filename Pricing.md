@@ -9,7 +9,7 @@ The pricing model for Eyevinn Open Source Cloud is subscription based. A subscri
 * * Business plan: 160 tokens per day
 * If you run out of tokens, you can’t start new service instances until more tokens are available.
 
-<img width="1151" height="485" alt="Screenshot 2025-08-17 at 12 44 32" src="https://github.com/user-attachments/assets/3992d0c0-6676-4fdc-9e26-f88c085b0a0f" />
+<img width="1212" height="564" alt="Screenshot 2025-08-19 at 05 36 20" src="https://github.com/user-attachments/assets/cf4aa0ec-28aa-4640-ad43-35b71582e51d" />
 
 You can activate and deactivate services within the plan as much as you like. For example you can be running Test Adserver-instances and FAST Channel Engine-instances and you can choose to replace the Test Adserver-instances with Chaos Proxy-instances instead.
 
@@ -21,23 +21,23 @@ For the need of reserved and dedicated compute nodes we have the Enterprise plan
 
 ## Basic plan
 
-On this plan you can browse through the large catalog of open web services and try them all out with the limitation that you can only have one (1) service active at a time. For example this means that you cannot create an SQL database with a Wordpress blog instance as that would require having two services active at the same time.
+On this plan you can browse through the large catalog of open web services and try them all out with the only limitation that you can only have 5 service active at a time. 
 
 ## Personal plan
 
-The Personal plan costs only 29 EUR per month and includes 2 active services and 50 instances running. With this plan you get 20 usage tokens added each day.
+The Personal plan costs only 29 EUR per month and includes 5 active services. With this plan you get 20 usage tokens added each day.
 
-This is the entry-level plan that is sufficient for personal projects where you only need at maximum 2 services active at a time. You can for example launch a Wordpress blog with an SQL database, create up to 50 virtual channels with a webhook provided by a Web Runner service.
+This is the entry-level plan that is sufficient for personal projects where you only need at maximum 5 services active at a time. You can for example launch a Wordpress blog with an SQL database, create up to 50 virtual channels with a webhook provided by a Web Runner service.
 
 ## Professional plan
 
-The Professional plan costs 199 EUR per month and includes 5 active services and 100 instances running. With this plan you get 50 usage tokens added each day.
+The Professional plan costs 199 EUR per month and includes 5 active services. With this plan you get 50 usage tokens added each day.
 
 This plan is the entry-level to more professional use cases. On this plan you can for example setup a VOD processing pipeline including transcoding, packaging and storage.
 
 ## Business plan
 
-The Business plan costs 599 EUR per month and includes 15 active services at a time and 100 instances running. With this plan you get 160 usage tokens added each day.
+The Business plan costs 599 EUR per month and includes 15 active services at a time. With this plan you get 160 usage tokens added each day.
 
 
 This plan enables you to build larger solutions consisting of many open web services. For example a VOD processing pipeline combined with a virtual channel playout platform where the streams are continuously being monitored with the stream monitor service.
