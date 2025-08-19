@@ -383,7 +383,7 @@ Then, enter a descriptive username for the WHIP session. The username will be sh
   </tr>
 </table>
 
-Now, navigate to your WHIP client of choice. For this guide, we will cover three WHIP clients - OBS, [Eyevinn Web WHIP Client](https://web.whip.eyevinn.technology/), and the[Eyevinn WHIP-MPEGTS Client](https://github.com/Eyevinn/whip-mpegts).
+Now, navigate to your WHIP client of choice. For this guide, we will cover three WHIP clients - OBS, [Eyevinn Web WHIP Client](https://web.whip.eyevinn.technology/), and the [Eyevinn WHIP-MPEGTS Client](https://github.com/Eyevinn/whip-mpegts).
 
 ### OBS
 
@@ -416,7 +416,7 @@ If you press 'Stop Streaming' in the OBS UI, the WHIP session will disappear fro
 
 ### Eyevinn Web WHIP Client
 
-Navigate to Eyevinn's Web WHIP Client available [here](https://web.whip.eyevinn.technology/), or set up the [project available on GitHub](https://github.com/Eyevinn/whip) yourself.
+Navigate to Eyevinn's Web WHIP Client available [here](https://web.whip.eyevinn.technology/), or set up and run the [project available on GitHub](https://github.com/Eyevinn/whip) yourself.
 
 In the input field labelled 'WHIP Endpoint', paste the URL you have generated in the Open Intercom UI.
 
