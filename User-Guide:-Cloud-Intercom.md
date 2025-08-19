@@ -365,6 +365,135 @@ You will get a warning if you are trying to add the same hotkey to several calls
 </table>
 
 
+## Send a WHIP stream to your Intercom calls
+
+It is possible to stream from a WHIP (WebRTC HTTP Ingest Protocol) client to calls in Open Intercom. The following section will guide you through how to do so using OBS, Eyevinn's web WHIP client, and Eyevinn whip-mpegts client. 
+
+Join a call in the Intercom UI as per previous instructions. Press the 'Get WHIP URL'-button located at the bottom left on each call.
+Then, enter a descriptive username for the WHIP session. The username will be shown in the participant list of the call. Then, copy the generated URL. In this example, I have decided to call my WHIP session 'pgm'.
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/2287d9a7-c11f-4a36-b6bd-cc5d4f173d90" width="400">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/b8b5939a-8b1a-4bfd-94bb-bb5866f4ed7c" width="600">
+    </td>
+  </tr>
+</table>
+
+Now, navigate to your WHIP client of choice. For this guide, we will cover three WHIP clients - OBS, [Eyevinn Web WHIP Client](https://web.whip.eyevinn.technology/), and the[Eyevinn WHIP-MPEGTS Client](https://github.com/Eyevinn/whip-mpegts).
+
+### OBS
+
+Set up your audio input capture in OBS as desired and when ready, navigate to 'Settings'.
+
+<p align="center">
+<img width="1000" height="280" alt="image" src="https://github.com/user-attachments/assets/a2acac33-b14e-448b-a3c4-d5eada730cf6" />
+</p>
+
+From there, select 'Stream' in the navigation menu on the left side. Then, in the dropdown labelled 'Service', select WHIP. 
+In the 'Server' input field, paste the WHIP URL you copied in the Open Intercom UI. Press 'Apply' followed by 'OK' to apply your settings.
+
+<p align="center">
+  <img width="1000" height="750" alt="image" src="https://github.com/user-attachments/assets/a4b5a0f0-11db-4fd7-abf9-2b36266f5942" />
+</p>
+
+When ready, press 'Start Streaming'. 
+
+<p align="center">
+  <img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/8a2c3979-176c-4f8b-8729-f7ca92577108" />
+</p>
+
+You should see the WHIP session show in the participant list of the call you are in shortly. It will show up with the name you previously entered in the 'username' field when generating the WHIP URL.
+
+<p align="center">
+  <img width="409" height="600" alt="image" src="https://github.com/user-attachments/assets/8d301fca-78b6-479f-8771-4d01b4cda6a9" />
+</p>
+
+If you press 'Stop Streaming' in the OBS UI, the WHIP session will disappear from the call's participant list.
+
+### Eyevinn Web WHIP Client
+
+Navigate to Eyevinn's Web WHIP Client available [here](https://web.whip.eyevinn.technology/), or set up the [project available on GitHub](https://github.com/Eyevinn/whip) yourself.
+
+In the input field labelled 'WHIP Endpoint', paste the URL you have generated in the Open Intercom UI.
+
+Then press the 'Camera'-button to start streaming.
+
+<p align="center">
+  <img width="800" height="590" alt="image" src="https://github.com/user-attachments/assets/692c6777-ddc6-4469-bd09-770ab10d20b7" />
+</p>
+
+You should then be able to see the WHIP session in the call's participant list.
+
+<p align="center">
+  <img width="350" height="680" alt="image" src="https://github.com/user-attachments/assets/a772325a-db1b-40d9-93ed-e164ad7f05a4" />
+</p>
+
+To stop streaming from the client, you can press 'Delete' under Resources.
+
+<p align="center">
+<img width="750" height="250" alt="image" src="https://github.com/user-attachments/assets/9da0e07b-7248-4547-9df5-36eb4d520cc5" />
+</p>
+
+### WHIP-MPEGTS
+
+The whip-mpegts client ingests an mpeg-ts unicast, multicast or SRT stream and sends it to the WHIP endpoint. This tutorial will go through the steps needed to run the whip-mpegts 'Quick Start' tutorial on MacOS with Z shell.
+
+**Prerequisites**
+1. Make sure to have homebrew installed
+2. Download GStreamer installers from their (both runtime and development) [website](https://gstreamer.freedesktop.org/download/#macos). Once downloaded, install them.
+3. Add the following environment variables to your `~/.zshrc` file and add the following environment variables.
+<pre>
+# Gstreamer-related environmental variables to be added.                                                                                                                                 
+# Tell pkg-config where to find the .pc files                                                                                              
+export PKG_CONFIG_PATH=/Library/Frameworks/GStreamer.framework/Versions/Current/lib/pkgconfig                                               
+# We will use the pkg-config provided by the GStreamer.framework                                                                            
+export PATH=/Library/Frameworks/GStreamer.framework/Versions/Current/bin:$PATH                                                              
+export GST_PLUGIN_PATH=/Library/Frameworks/GStreamer.framework/Versions/Current/lib:$GST_PLUGIN_PATH                                        
+export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:$GST_PLUGIN_PATH
+</pre>
+
+4. Run `source ~/.zshrc` to apply the changes.
+
+5. Run `gst-launch-1.0 --version` to see if GStreamer is installed and running
+
+6. Download other dependencies: `brew install libsoup@2 sqlite3`
+
+7. Clone the [Eyevinn whip-mpegts repository](https://github.com/Eyevinn/whip-mpegts). Navigate to the file CMakeLists.txt and find this line:
+`set(ENV{PKG_CONFIG_PATH} "/opt/homebrew/opt/libsoup@2/lib/pkgconfig:/opt/homebrew/opt/icu4c/lib/pkgconfig/"`
+
+and add `:/usr/local/opt/sqlite/bin` to the path, so that the full, new path would be:
+`"/opt/homebrew/opt/libsoup@2/lib/pkgconfig:/opt/homebrew/opt/icu4c/lib/pkgconfig/:/usr/local/opt/sqlite/bin"`
+
+8. Run `cmake -DCMAKE_BUILD_TYPE=Release -G "Unix Makefiles" .` and see if it builds.
+
+9. Run `make` and see if the executable `whip-mpegts` is available.
+
+For this tutorial, we will set up a test stream and stream to our Open Intercom call using the 'Quick Start' instructions as described in the project's README.md file.
+
+To create a test stream on port 9998, run:
+<pre>
+gst-launch-1.0 -v \
+    videotestsrc ! clockoverlay ! video/x-raw, height=360, width=640 ! videoconvert ! x264enc tune=zerolatency ! video/x-h264, profile=constrained-baseline ! mux. \
+    audiotestsrc ! audio/x-raw, format=S16LE, channels=2, rate=44100 ! audioconvert ! voaacenc ! aacparse ! mux. \
+    mpegtsmux name=mux ! queue ! srtsink uri="srt://127.0.0.1:9998?mode=caller" wait-for-connection=false
+</pre>
+
+Finally, to send the stream to your Open Intercom call, run this command but replace <YOUR_WHIP_URL> with the WHIP URL you copied from the Open Intercom UI:
+`./whip-mpegts -a "127.0.0.1" -p 9998 -u "<YOUR_WHIP_URL>" -s`
+
+For example, the command for the WHIP URL in this tutorial would be:
+`./whip-mpegts -a "127.0.0.1" -p 9998 -u "https://eyevinnlab-beta.eyevinn-intercom-manager.auto.prod.osaas.io/api/v1/whip/16/1/pgm" -s`
+
+The WHIP Session should now show up on the call's participant list.
+
+<p align="center">
+<img width="350" height="650" alt="image" src="https://github.com/user-attachments/assets/aae868fa-fe71-4b05-a045-76310b1a4e4f" />
+</p>
+
 ### Leaving a Call
 
 You can choose to leave one call by pressing the ‘Leave Call’ button or to leave all calls by either pressing the blue back arrow or the Intercom logo in the top left corner of the page.
