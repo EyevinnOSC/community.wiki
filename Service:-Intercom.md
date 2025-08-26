@@ -5,7 +5,8 @@
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io)
-- Every instance of an OSC-service that you launch consumes 10 - 160 tokens per day running. Amount of tokens varies depending on the type of service. When you sign up and create a team you get 300 tokens that you can use. This is your starting balance and when you upgrade to a paid plan you get an additional 300 tokens. On the paid plan your team receives a daily refill of tokens and amount of tokens varies depending on paid plan tier.
+- New users on free plan can try this out 15 days for free.
+- To use the intercom OSC-service you need both a running couchDB- and an intercom-instance. These consume 20 tokens per day and from the 300 you get that lasts for 15 days, assuming no other instances are running. For longer uses see the [paid-plan](https://app.osaas.io/dashboard/pricing) alternatives.
 
 ## Step 1: Create a database for the Intercom system
 
