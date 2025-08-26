@@ -5,8 +5,9 @@
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io)
-- New users on free plan can try this out 15 days for free.
-- To use the intercom OSC-service you need both a running couchDB- and an intercom-instance. These consume 20 tokens per day and from the 300 you get that lasts for 15 days, assuming no other instances are running. For longer uses see the [paid-plan](https://app.osaas.io/dashboard/pricing) alternatives.
+- New signed up users can try this out 15 days for free*
+
+\* Intercom solution consists of a CouchDB database and an Intercom instance, together consuming 20 tokens per day. From the 300 tokens you get on sign-up this will last for 15 days. To continued usage see the [paid-plan](https://app.osaas.io/dashboard/pricing) alternatives
 
 ## Step 1: Create a database for the Intercom system
 
