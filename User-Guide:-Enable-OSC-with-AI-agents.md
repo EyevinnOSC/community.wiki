@@ -2,11 +2,11 @@ The integration of Model Context Protocol (MCP) into Eyevinn Open Source Cloud (
 
 In this guide we describe how you enable this in your favorite AI agent.
 
-# For Claude Desktop Users
+## For Claude Desktop Users
 
 Configure and extend your Claude for Desktop so that it can get access to all the tools provided by Open Source Cloud. Don't worry it will ask for your permissions before executing any actions.
 
-## Step 1: Download Claude for Desktop
+### Step 1: Download Claude for Desktop
 
 Start by downloading [Claude for Desktop](https://claude.ai/download), choosing either macOS or Windows.
 
@@ -14,7 +14,7 @@ Follow the installation instructions.
 
 If you already have Claude for Desktop, make sure it’s on the latest version by clicking on the Claude menu on your computer and selecting “Check for Updates…“
 
-## Step 2: Connect Claude with OSC
+### Step 2: Connect Claude with OSC
 
 Open up the Claude menu on your computer and select "Settings...".
 
@@ -34,7 +34,7 @@ Then press Add.
 
 Go to the connector and press the button "Connect". You are now prompted to authenticate with Open Source Cloud and allow access for Claude to access your OSC account on your behalf. Press the button "Allow" to allow this.
 
-## Step 3: Try it out!
+### Step 3: Try it out!
 
 You can now talk to Claude to help you perform various tasks and it will complete the tasks using all the open source tools that Eyevinn Open Source Cloud are making available. 
 
@@ -46,7 +46,7 @@ Here are some things you might try to ask Claude:
 
 As needed, Claude will call the relevant tools and seek your approval before taking an action.
 
-# For Claude Code Users
+## For Claude Code Users
 
 In your terminal run the following command.
 
@@ -82,7 +82,7 @@ Now connect with OSC by entering this command.
  ⎿  Authentication successful. Reconnected to osc.
 ```
 
-# For VS Code Users
+## For VS Code Users
 
 Click on View and Command Palette menu item.
 
