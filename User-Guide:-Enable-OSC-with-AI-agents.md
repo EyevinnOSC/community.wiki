@@ -45,3 +45,39 @@ Here are some things you might try to ask Claude:
 - Can you take my video file and turn it into a black and white movie?
 
 As needed, Claude will call the relevant tools and seek your approval before taking an action.
+
+# For Claude Code Users
+
+In your terminal run the following command.
+
+```
+% Claude mcp add --transport http osc https://ai.svc.prod.osaas.io/mcp
+Added HTTP MCP server osc with URL: https://ai.svc.prod.osaas.io/mcp to local config
+```
+
+Then start Claude Code
+
+```
+% claude
+╭───────────────────────────────────────────────────╮
+│ ✻ Welcome to Claude Code!                         │
+│                                                   │
+│   /help for help, /status for your current setup  │
+│                                                   │
+│   cwd: /Users/birme/Code/eyevinn/infra-osaas      │
+╰───────────────────────────────────────────────────╯
+
+ Tips for getting started:
+
+  Run /init to create a CLAUDE.md file with instructions for Claude
+  Use Claude to help with file analysis, editing, bash commands and git
+  Be as specific as you would with another engineer for the best results
+  ✔ Run /terminal-setup to set up terminal integration
+```
+
+Now connect with OSC by entering this command.
+
+```
+> /mcp osc
+ ⎿  Authentication successful. Reconnected to osc.
+```
