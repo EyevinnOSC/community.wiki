@@ -81,3 +81,29 @@ Now connect with OSC by entering this command.
 > /mcp osc
  ⎿  Authentication successful. Reconnected to osc.
 ```
+
+# For VS Code Users
+
+Click on View and Command Palette menu item.
+
+<img width="319" height="136" alt="Skärmavbild 2025-09-15 kl  20 50 36" src="https://github.com/user-attachments/assets/fa45a836-fafc-4541-a779-0e2ac7b80708" />
+
+Start typing "MCP" and choose Add server.
+
+<img width="658" height="202" alt="Skärmavbild 2025-09-15 kl  20 51 30" src="https://github.com/user-attachments/assets/1aba3d3f-a0bc-4752-a1c9-1218752c2271" />
+
+Choose HTTP.
+
+<img width="623" height="195" alt="Skärmavbild 2025-09-15 kl  20 52 14" src="https://github.com/user-attachments/assets/9dda8d69-a3f2-464e-85fe-ba396040b8c8" />
+
+Enter the following URL: `https://ai.svc.prod.osaas.io/mcp`
+
+Give it a name, for example "Open Source Cloud".
+
+Choose whether it should be globally available or only the current workspace. Then choose Allow when asked for allowing authentication.
+
+<img width="386" height="295" alt="Skärmavbild 2025-09-15 kl  20 53 53" src="https://github.com/user-attachments/assets/22742330-1889-4c6e-979f-4b1ecdd58425" />
+
+Authenticate in Open Source Cloud and give VS Code access to your account. Once authenticated you should have the tools available for your agent.
+
+<img width="612" height="194" alt="Skärmavbild 2025-09-15 kl  20 55 20" src="https://github.com/user-attachments/assets/a2a75c20-b796-404a-a18a-e705711427d4" />
