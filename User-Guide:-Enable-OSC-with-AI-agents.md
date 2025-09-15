@@ -14,79 +14,27 @@ Follow the installation instructions.
 
 If you already have Claude for Desktop, make sure it’s on the latest version by clicking on the Claude menu on your computer and selecting “Check for Updates…“
 
-## Step 2: Add the OSC configuration
+## Step 2: Connect Claude with OSC
 
-Get started by opening up the Claude menu on your computer and select “Settings…” Please note that these are not the Claude Account Settings found in the app window itself.
+Open up the Claude menu on your computer and select "Settings...".
 
-This is what it should look like on a Mac:
+<img width="979" height="785" alt="Skärmavbild 2025-09-15 kl  14 27 27" src="https://github.com/user-attachments/assets/86cbe8db-b4d5-49e7-92d1-be191eeb0f40" />
 
-<img width="241" alt="Skärmavbild 2025-07-05 kl  10 57 02" src="https://github.com/user-attachments/assets/e9911f91-116b-4326-aae4-e6cc18695cc7" />
+Select the menu alternative on the left labelled "Connectors".
 
-Click on “Developer” in the left-hand bar of the Settings pane, and then click on “Edit Config”:
+In the bottom of the list you find a button "Add custom connector"
 
-<img width="844" alt="quickstart-developer" src="https://github.com/user-attachments/assets/ad17fc72-2f49-487b-9007-d47b12b7b0bf" />
+<img width="811" height="184" alt="Skärmavbild 2025-09-15 kl  14 28 23" src="https://github.com/user-attachments/assets/c06eba55-ab56-4958-b6f7-80acb32d4d21" />
 
-This will create a configuration file at:
+Click on it and give the connector a name, for example "OSC" and enter the URL `https://ai.svc.prod.osaas.io/mcp`.
 
-- macOS: `~/Library/Application\ Support/Claude/claude_desktop_config.json`
-- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+<img width="532" height="457" alt="Skärmavbild 2025-09-15 kl  14 28 53" src="https://github.com/user-attachments/assets/dbf9b1b5-a010-4d5f-83a1-2cb4e687ec46" />
 
-if you don’t already have one, and will display the file in your file system.
+Then press Add.
 
-Open up the configuration file in any text editor. Now navigate to the [Settings/MCP](https://app.osaas.io/dashboard/settings/mcp) in Open Source Cloud web console.
+Go to the connector and press the button "Connect". You are now prompted to authenticate with Open Source Cloud and allow access for Claude to access your OSC account on your behalf. Press the button "Allow" to allow this.
 
-<img width="606" alt="Skärmavbild 2025-07-05 kl  10 55 44" src="https://github.com/user-attachments/assets/404f980d-d6a8-4049-a681-1a479c67d4e6" />
-
-Replace the file contents in the configuration file with the configuration snippet that you find on this page. 
-
-```
-{
-  "mcpServers": {
-    "local-mcp-osc": {
-      "command": "npx",
-      "args": ["-y", "@osaas/mcp-server"],
-      "env": {
-        "OSC_ACCESS_TOKEN": "<your-personal-access-token>"
-      }
-    },
-    "remote-mcp-osc": {
-      "command": "npx",
-      "args": ["-y", "@osaas/client-mcp"],
-      "env": {
-        "OSC_ACCESS_TOKEN": "<your-personal-access-token>"
-      }
-    }
-  }
-}
-```
-The configuration snippet is prefilled with `<your-personal-access-token>` so you can just copy the configuration snippet to your clipboard and paste it in the configuration file.
-
-You will also need [Node.js](https://nodejs.org/) on your computer for this to run properly. To verify you have Node installed, open the command line on your computer.
-
-- On macOS, open the Terminal from your Applications folder
-- On Windows, press Windows + R, type “cmd”, and press Enter
-
-Once in the command line, verify you have Node installed by entering in the following command:
-
-```
-% node --version
-```
-
-If you get an error saying “command not found” or “node is not recognized”, download Node from [nodejs.org](https://nodejs.org/).
-
-## Step 3: Restart Claude
-
-After updating your configuration file, you need to restart Claude for Desktop.
-
-Upon restarting, you should see a slider icon in the bottom left corner of the input box:
-
-<img width="535" alt="Skärmavbild 2025-07-05 kl  11 04 59" src="https://github.com/user-attachments/assets/97f9aae9-812c-430f-8be7-b423554c7f37" />
-
-After clicking on the slider icon, you should see the tools that come with the OSC integration.
-
-<img width="319" alt="Skärmavbild 2025-07-05 kl  11 06 03" src="https://github.com/user-attachments/assets/85cbdc8b-17f9-45a5-89ff-10ad4c8b61c4" />
-
-## Step 4: Try it out!
+## Step 3: Try it out!
 
 You can now talk to Claude to help you perform various tasks and it will complete the tasks using all the open source tools that Eyevinn Open Source Cloud are making available. 
 
