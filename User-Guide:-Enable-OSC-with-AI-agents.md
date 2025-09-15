@@ -1,3 +1,5 @@
+# Connect AI Agents with OSC
+
 The integration of Model Context Protocol (MCP) into Eyevinn Open Source Cloud (OSC) now enables anyone – regardless of technical expertise – to deploy and manage sophisticated web services simply by [describing their needs in plain language](https://web.player.eyevinn.technology/?manifest=https%3A%2F%2Feyevinn.ce.prod.osaas.io%2Fchannels%2Foscmcpdemos%2Fmaster.m3u8).
 
 In this guide we describe how you enable this in your favorite AI agent.
