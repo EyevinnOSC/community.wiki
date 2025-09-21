@@ -5,7 +5,6 @@ The Claude Code Slack Bot brings AI-powered coding assistance directly to your S
 ## Overview
 
 **Service URL**: https://app.osaas.io/browse/mpociot-claude-code-slack-bot  
-**GitHub Repository**: https://github.com/eyevinn-osaas/claude-code-slack-bot
 
 ### Key Features
 - AI-driven coding assistance in Slack
@@ -34,13 +33,60 @@ Before setting up the Claude Code Slack Bot, ensure you have:
 2. Click **"Create New App"**
 3. Select **"From an app manifest"**
 4. Choose your workspace
-5. Clone the repository to get the manifest file:
-   ```bash
-   git clone https://github.com/eyevinn-osaas/claude-code-slack-bot
-   cd claude-code-slack-bot
+5. Copy the following manifest content:
+   ```json
+   {
+     "display_information": {
+       "name": "Claude Code Bot",
+       "description": "AI-powered coding assistant using Claude Code SDK",
+       "background_color": "#4A154B",
+       "long_description": "This bot integrates Claude Code SDK with Slack to provide AI-powered coding assistance directly in your workspace. It supports streaming responses, maintains conversation context, and can help with code reviews, debugging, and general programming questions."
+     },
+     "features": {
+       "app_home": {
+         "home_tab_enabled": false,
+         "messages_tab_enabled": true,
+         "messages_tab_read_only_enabled": false
+       },
+       "bot_user": {
+         "display_name": "Claude Code",
+         "always_online": true
+       }
+     },
+     "oauth_config": {
+       "scopes": {
+         "bot": [
+           "app_mentions:read",
+           "channels:history",
+           "chat:write",
+           "chat:write.public",
+           "im:history",
+           "im:read",
+           "im:write",
+           "users:read",
+           "reactions:read",
+           "reactions:write"
+         ]
+       }
+     },
+     "settings": {
+       "event_subscriptions": {
+         "bot_events": [
+           "app_mention",
+           "message.im",
+           "member_joined_channel"
+         ]
+       },
+       "interactivity": {
+         "is_enabled": false
+       },
+       "org_deploy_enabled": false,
+       "socket_mode_enabled": true,
+       "token_rotation_enabled": false
+     }
+   }
    ```
-6. Copy the contents from `slack-app-manifest.json` or `slack-app-manifest.yaml`
-7. Paste the manifest content and create the app
+6. Paste the manifest content and create the app
 
 #### Method 2: Manual Setup
 
@@ -83,19 +129,21 @@ For GitHub integration capabilities:
    - `read:org` - for organization access
 4. Generate and copy the token
 
-### Step 4: Deploy via OSaaS
+### Step 4: Deploy via Open Source Cloud
 
 1. **Access the service**:
    - Visit https://app.osaas.io/browse/mpociot-claude-code-slack-bot
    - Click on the service to deploy
 
-2. **Configure environment variables**:
+2. **Configure instance options**:
    - **Name**: Give your instance a descriptive name
    - **Slack Bot Token**: Your `xoxb-` token
    - **Slack App Token**: Your `xapp-` token  
    - **Slack Signing Secret**: From your app's Basic Information
    - **Anthropic API Key**: Your Claude API key
    - **GitHub Token**: (Optional) Your GitHub personal access token
+
+   **Recommended**: Store sensitive tokens and API keys as service secrets in Open Source Cloud for enhanced security. See the [Working with Secrets guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for detailed instructions.
 
 3. **Deploy the service**:
    - Review your configuration
@@ -149,7 +197,7 @@ function calculateTotal(items) {
 **Bot not responding:**
 - Verify all tokens are correctly configured
 - Check that the bot is invited to the channel
-- Ensure the service is running in OSaaS dashboard
+- Ensure the service is running in Open Source Cloud dashboard
 
 **Permission errors:**
 - Verify bot has necessary scopes in Slack app settings
@@ -161,17 +209,16 @@ function calculateTotal(items) {
 
 ### Support
 
-- **GitHub Issues**: Report bugs at https://github.com/eyevinn-osaas/claude-code-slack-bot/issues
-- **OSaaS Support**: Contact support through the OSaaS platform
-- **Community**: Join discussions in relevant Slack communities
+- **Open Source Cloud Support**: Contact support through the Open Source Cloud platform
+- **Community**: Join discussions in the [Open Source Cloud Slack community](https://slack.osaas.io)
 
-## Pricing
+## Usage
 
-The service offers transparent pricing starting around €200 for subscription access. Check the OSaaS platform for current pricing details and available plans.
+Running an instance of this service consumes 10 usage tokens from your Open Source Cloud account.
 
 ## Security Considerations
 
-- Store all tokens and API keys securely
+- Store all tokens and API keys as service secrets in Open Source Cloud (see [Working with Secrets guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html))
 - Regularly rotate access tokens
 - Monitor bot usage and access logs
 - Restrict bot permissions to necessary channels only
