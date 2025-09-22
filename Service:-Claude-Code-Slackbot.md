@@ -34,8 +34,8 @@ Before setting up the Claude Code Slack Bot, ensure you have:
 3. Select **"From an app manifest"**
 4. Choose your workspace
 5. Copy the following manifest content:
-   ```json
-   {
+```json
+{
      "display_information": {
        "name": "Claude Code Bot",
        "description": "AI-powered coding assistant using Claude Code SDK",
@@ -65,7 +65,8 @@ Before setting up the Claude Code Slack Bot, ensure you have:
            "im:write",
            "users:read",
            "reactions:read",
-           "reactions:write"
+           "reactions:write",
+           "channels:read"
          ]
        }
      },
@@ -85,7 +86,7 @@ Before setting up the Claude Code Slack Bot, ensure you have:
        "token_rotation_enabled": false
      }
    }
-   ```
+```
 6. Paste the manifest content and create the app
 
 #### Method 2: Manual Setup
