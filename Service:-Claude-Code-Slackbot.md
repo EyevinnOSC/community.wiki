@@ -196,7 +196,7 @@ For simpler setups or testing purposes:
    - **Slack Signing Secret**: From your app's Basic Information
    - **Anthropic API Key**: Your Claude API key
    
-   **For GitHub Integration** (choose one option):
+3. **For GitHub Integration** (choose one option):
    - **Option A - GitHub App** (Recommended):
      - **GitHub App ID**: Your GitHub App ID
      - **GitHub Private Key**: Content of your `.pem` file
@@ -206,7 +206,7 @@ For simpler setups or testing purposes:
 
    **Recommended**: Store sensitive tokens and API keys as service secrets in Open Source Cloud for enhanced security. See the [Working with Secrets guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for detailed instructions.
 
-3. **Deploy the service**:
+4. **Deploy the service**:
    - Review your configuration
    - Click deploy
    - Wait for the service to start
