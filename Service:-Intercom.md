@@ -31,15 +31,16 @@ Click on the button Create Database in the top right corner.
 
 Give the database the name `intercom` and press create.
 ## Step 2: Create Symphony Media Bridge
-- Open the SMB service page: https://app.osaas.io/dashboard/service/eyevinn-docker-wrtc-sfu.
-- Click the Create button on the Symphony Media Bridge card to open the Create dialog.
+- Open the SMB service page: https://app.osaas.io/dashboard/service/eyevinn-docker-wrtc-sfu
+- Click the Create button on the Symphony Media Bridge card to open the Create dialog
+  - Fill required fields
+  - Name: Friendly identifier (example: docker-wrtc-sfu)
+  - ApiKey: Paste a secure API key for the SMB instance
 <img width="573" height="482" alt="image" src="https://github.com/user-attachments/assets/34e9b4e1-95b4-466b-a3c7-94b580a90198" />
 
-  - Fill required fields
-  - Name: Friendly identifier (example: docker-wrtc-sfu).
-  - ApiKey: Paste a secure API key for the SMB instance.
+
 - Click Create to provision the SMB instance
-- After creation, wait until the SMB instance shows Status: running on the service card.
+- After creation, wait until the SMB instance shows Status: running on the service card
 <img width="501" height="246" alt="image" src="https://github.com/user-attachments/assets/5ef63415-aba5-4ef8-bab2-e1fe17475bfe" />
 
 - When you return to the Intercom Create form, the SMB instance URL will automatically appear in the SMBUrl selection dropdown
