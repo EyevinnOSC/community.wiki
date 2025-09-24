@@ -15,6 +15,10 @@ The Claude Code Slack Bot brings AI-powered coding assistance directly to your S
 - GitHub integration with App support for enhanced security
 - Open-source with no vendor lock-in
 
+## Video Tutorial
+
+Watch the complete setup guide: [Claude Code Slackbot Setup Tutorial](https://youtu.be/A-L21IFxPIA?si=cdvcVmtCZ4LQGME9)
+
 ## Prerequisites
 
 Before setting up the Claude Code Slack Bot, ensure you have:
