@@ -48,13 +48,13 @@ Give the database the name `intercom` and press create.
 Now go back to the Eyevinn Open Source Cloud web console and navigate to the [open web service called Intercom](https://app.osaas.io/dashboard/service/eyevinn-intercom-manager). Create a new system by clicking on the button Create system.
 
 - When you return to the Intercom Create form, the SMB instance URL will automatically appear in the SMBUrl selection dropdown
-<img width="671" height="1067" alt="image" src="https://github.com/user-attachments/assets/36876252-8bb5-4401-9c3e-4b3627936729" />
+<img width="573" height="482" alt="image" src="https://github.com/user-attachments/assets/36876252-8bb5-4401-9c3e-4b3627936729" />
 
 
 Entering the values:
 
 - Name: `tutorial`
-- SmbUrl: `https://sfu02-se-sto.node.osaas.io` - this is a demo/test Symphony Media Bridge.  For production use, run a dedicated SMB instance and use that instance’s URL. If you created your own SMB earlier, select it from the dropdown when creating the Intercom service; otherwise use the test URL only for development or evaluation. Contact osc@eyevinn.se if you want assistance with setting this up or that we will host it for you.
+- SmbUrl: `https://eyevinn-intercom.eyevinn-docker-wrtc-sfu.auto.prod.osaas.io` - For production use, run a dedicated SMB instance and use that instance’s URL. If you created your own SMB earlier, select it from the dropdown when creating the Intercom service; otherwise use the test URL only for development or evaluation. Contact osc@eyevinn.se if you want assistance with setting this up or that we will host it for you.
 - SmbApiKey: `ZRTdTVS3rJ`
 - DbUrl: Enter the URL to the CouchDB instance you created, in our example `https://admin:secret@eyevinnlab-intercom.apache-couchdb.auto.prod.osaas.io/intercom` where `intercom` is the name of the database you created.
 - OscAccessToken: Provide personal access token for automatic re-authentication and sharing production lines with external users. In the screenshot above the token is stored in a [secret](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) called `osctoken`. This field can be left empty to start with.
