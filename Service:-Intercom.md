@@ -43,10 +43,12 @@ Give the database the name `intercom` and press create.
 - After creation, wait until the SMB instance shows Status: running on the service card
 <img width="501" height="246" alt="image" src="https://github.com/user-attachments/assets/5ef63415-aba5-4ef8-bab2-e1fe17475bfe" />
 
-- When you return to the Intercom Create form, the SMB instance URL will automatically appear in the SMBUrl selection dropdown
-<img width="551" height="792" alt="image" src="https://github.com/user-attachments/assets/4f1cefee-f589-4814-9017-436b207bacab" />
-
 ## Step 3: Create Intercom system
+
+- When you return to the Intercom Create form, the SMB instance URL will automatically appear in the SMBUrl selection dropdown
+<img width="671" height="1067" alt="image" src="https://github.com/user-attachments/assets/36876252-8bb5-4401-9c3e-4b3627936729" />
+
+
 
 Now go back to the Eyevinn Open Source Cloud web console and navigate to the [open web service called Intercom](https://app.osaas.io/dashboard/service/eyevinn-intercom-manager). Create a new system by clicking on the button Create system.
 
