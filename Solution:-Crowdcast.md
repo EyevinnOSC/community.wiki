@@ -22,9 +22,10 @@ Navigate to the [Solutions](https://app.osaas.io/dashboard/solutions) section in
 <img width="563" height="486" alt="Skärmavbild 2025-10-03 kl  18 08 12" src="https://github.com/user-attachments/assets/7f61d8c5-0846-4e16-9cb8-390b6cd930cd" />
 
 Fill in the form:
-- **crowdcast_name**: the name of the Crowdcast solution.
-- **smb_api_key**: set an API key for the Symphony Media Bridge.
-- **whip_key**: set a key for clients sending media into your solution.
+
+ - **crowdcast_name**: the name of the Crowdcast solution.
+ - **smb_api_key**: set an API key for the Symphony Media Bridge.
+ - **whip_key**: set a key for clients sending media into your solution.
 
 <img width="770" height="666" alt="Skärmavbild 2025-10-03 kl  18 08 41" src="https://github.com/user-attachments/assets/bec6904f-3067-4b03-b407-2d9c70070005" />
 
