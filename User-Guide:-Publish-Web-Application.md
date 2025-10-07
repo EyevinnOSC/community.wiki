@@ -17,6 +17,17 @@ Before you begin, ensure you have:
 - Node.js and npm installed (for CLI usage)
 - Git installed (for repository management)
 
+## Instance Naming Guidelines
+
+**Important**: OSC instance names must follow these rules:
+- Only alphanumeric characters (a-z, A-Z, 0-9)
+- No hyphens (-), underscores (_), or special characters
+- Must start with a letter
+- Maximum length: typically 20-30 characters
+
+**Valid Examples**: `myapp`, `backend01`, `database`, `cache`
+**Invalid Examples**: `my-app`, `backend_01`, `my.app`, `123app`
+
 ## Method 1: Static Website Publishing
 
 Use this method for frontend-only applications such as React, Vue, Angular, or any static HTML/CSS/JS sites.
@@ -28,8 +39,8 @@ npx create-react-app my-app
 cd my-app
 
 # Important: Set PUBLIC_URL for proper routing in OSC
-# Replace 'my-app' with your actual application name
-PUBLIC_URL=/my-app/ npm run build
+# Replace 'myapp' with your actual application name
+PUBLIC_URL=/myapp/ npm run build
 ```
 
 **For other frameworks:**
@@ -39,11 +50,11 @@ npm run build
 # Output typically in 'dist' directory
 
 # Angular
-ng build --base-href /my-app/
+ng build --base-href /myapp/
 # Output in 'dist/my-app' directory
 
 # Static HTML/CSS/JS
-# Ensure all assets use relative paths or absolute paths starting with /my-app/
+# Ensure all assets use relative paths or absolute paths starting with /myapp/
 ```
 
 ### Step 2: Install OSC CLI (if not already installed)
@@ -63,16 +74,16 @@ npx @osaas/cli@latest auth status
 ### Step 4: Deploy to OSC
 ```bash
 # Deploy the build directory
-npx @osaas/cli@latest web publish my-app build/
+npx @osaas/cli@latest web publish myapp build/
 
 # For other frameworks, adjust the directory:
-# Vue: npx @osaas/cli@latest web publish my-app dist/
-# Angular: npx @osaas/cli@latest web publish my-app dist/my-app/
+# Vue: npx @osaas/cli@latest web publish myapp dist/
+# Angular: npx @osaas/cli@latest web publish myapp dist/my-app/
 ```
 
 ### Step 5: Access Your Application
 After successful deployment, you'll receive:
-- A unique URL where your application is hosted: `https://my-app--[unique-id].app.osaas.io`
+- A unique URL where your application is hosted: `https://myapp--[unique-id].app.osaas.io`
 - CDN URL for global distribution
 
 ### Step 6: Optional CDN Configuration
@@ -92,18 +103,18 @@ First, create any backend services your application needs using OSC CLI or dashb
 
 ```bash
 # Create a PostgreSQL database
-npx @osaas/cli@latest create birme-osc-postgresql my-db \
+npx @osaas/cli@latest create birme-osc-postgresql mydb \
   -o username=myuser \
   -o password=mypassword \
   -o database=myappdb
 
 # Create a Valkey (Redis-compatible) cache
-npx @osaas/cli@latest create valkey-io-valkey my-cache
+npx @osaas/cli@latest create valkey-io-valkey mycache
 
 # Create other services as needed:
-# - MariaDB: npx @osaas/cli@latest create linuxserver-docker-mariadb my-mariadb -o username=user -o password=pass -o database=mydb
-# - ClickHouse: npx @osaas/cli@latest create clickhouse-clickhouse my-analytics -o user=user -o password=pass
-# - MinIO: npx @osaas/cli@latest create minio-minio my-storage -o rootUser=admin -o rootPassword=pass
+# - MariaDB: npx @osaas/cli@latest create linuxserver-docker-mariadb mymariadb -o username=user -o password=pass -o database=mydb
+# - ClickHouse: npx @osaas/cli@latest create clickhouse-clickhouse myanalytics -o user=user -o password=pass
+# - MinIO: npx @osaas/cli@latest create minio-minio mystorage -o rootUser=admin -o rootPassword=pass
 ```
 
 **Available OSC Services:**
@@ -140,7 +151,7 @@ EOF
 
 ```bash
 # Create a Web Runner instance to deploy your app from GitHub
-npx @osaas/cli@latest create eyevinn-web-runner my-app \
+npx @osaas/cli@latest create eyevinn-web-runner myapp \
   -o sourceUrl=https://github.com/yourusername/your-app.git \
   -o githubToken=your_github_token
 
@@ -152,8 +163,8 @@ npx @osaas/cli@latest create eyevinn-web-runner my-app \
 
 ```bash
 # Create secrets for sensitive data
-npx @osaas/cli@latest secrets create my-app DATABASE_PASSWORD mypassword
-npx @osaas/cli@latest secrets create my-app API_KEY your_api_key
+npx @osaas/cli@latest secrets create myapp DATABASE_PASSWORD mypassword
+npx @osaas/cli@latest secrets create myapp API_KEY your_api_key
 
 # Set environment variables through the dashboard or CLI
 # Common environment variables for web applications:
@@ -167,25 +178,25 @@ npx @osaas/cli@latest secrets create my-app API_KEY your_api_key
 
 ```bash
 # Get connection URLs for your services
-npx @osaas/cli@latest describe birme-osc-postgresql my-db
-npx @osaas/cli@latest describe valkey-io-valkey my-cache
+npx @osaas/cli@latest describe birme-osc-postgresql mydb
+npx @osaas/cli@latest describe valkey-io-valkey mycache
 
 # Update your application's environment variables with service URLs
 # Deploy or redeploy your Web Runner instance
-npx @osaas/cli@latest restart eyevinn-web-runner my-app
+npx @osaas/cli@latest restart eyevinn-web-runner myapp
 ```
 
 ### Step 6: Verify Deployment
 
 ```bash
 # Check service status
-npx @osaas/cli@latest describe eyevinn-web-runner my-app
+npx @osaas/cli@latest describe eyevinn-web-runner myapp
 
 # View logs
-npx @osaas/cli@latest logs eyevinn-web-runner my-app
+npx @osaas/cli@latest logs eyevinn-web-runner myapp
 
 # Get the application URL
-npx @osaas/cli@latest describe eyevinn-web-runner my-app
+npx @osaas/cli@latest describe eyevinn-web-runner myapp
 ```
 
 ## AI Agent Instructions
@@ -222,29 +233,29 @@ npx @osaas/cli@latest list
 npm run build  # or appropriate build command
 
 # Deploy to OSC
-npx @osaas/cli@latest web publish ${APP_NAME} ${BUILD_DIR}/
+npx @osaas/cli@latest web publish ${APPNAME} ${BUILD_DIR}/
 ```
 
 **For Full-Stack Applications:**
 ```bash
 # Create required services first
-npx @osaas/cli@latest create ${SERVICE_TYPE} ${SERVICE_NAME}
+npx @osaas/cli@latest create ${SERVICE_TYPE} ${SERVICENAME}
 
 # Deploy application
-npx @osaas/cli@latest create eyevinn-web-runner ${APP_NAME} \
+npx @osaas/cli@latest create eyevinn-web-runner ${APPNAME} \
   -o sourceUrl=${GITHUB_URL}
 ```
 
 ### 4. Post-Deployment Verification
 ```bash
 # Check deployment status
-npx @osaas/cli@latest describe eyevinn-web-runner ${APP_NAME}
+npx @osaas/cli@latest describe eyevinn-web-runner ${APPNAME}
 
 # Test application endpoint
 curl -I ${APP_URL}
 
 # Monitor logs for errors
-npx @osaas/cli@latest logs eyevinn-web-runner ${APP_NAME}
+npx @osaas/cli@latest logs eyevinn-web-runner ${APPNAME}
 ```
 
 ### 5. Error Handling
@@ -282,8 +293,8 @@ npx @osaas/cli@latest logs eyevinn-web-runner ${APP_NAME}
 
 ```bash
 # 1. Create and prepare the application
-npx create-react-app my-fullstack-app
-cd my-fullstack-app
+npx create-react-app myfullstackapp
+cd myfullstackapp
 
 # 2. Add backend dependencies to package.json
 npm install express cors dotenv
@@ -328,17 +339,17 @@ EOF
 git init
 git add .
 git commit -m "Initial commit"
-git remote add origin https://github.com/yourusername/my-fullstack-app.git
+git remote add origin https://github.com/yourusername/myfullstackapp.git
 git push -u origin main
 
 # 7. Deploy backend with Web Runner
 export OSC_ACCESS_TOKEN=your_token_here
-npx @osaas/cli@latest create eyevinn-web-runner my-app-backend \
-  -o sourceUrl=https://github.com/yourusername/my-fullstack-app.git
+npx @osaas/cli@latest create eyevinn-web-runner myappbackend \
+  -o sourceUrl=https://github.com/yourusername/myfullstackapp.git
 
 # 8. Build and deploy frontend
-PUBLIC_URL=/my-app/ npm run build
-npx @osaas/cli@latest web publish my-app-frontend build/
+PUBLIC_URL=/myappfrontend/ npm run build
+npx @osaas/cli@latest web publish myappfrontend build/
 ```
 
 ### Example 2: Static Website with Database Integration
@@ -347,20 +358,20 @@ npx @osaas/cli@latest web publish my-app-frontend build/
 
 ```bash
 # 1. Create database service
-npx @osaas/cli@latest create birme-osc-postgresql my-data-db \
+npx @osaas/cli@latest create birme-osc-postgresql mydatadb \
   -o username=datauser \
   -o password=securepass123 \
   -o database=appdata
 
 # 2. Create API service to expose database
-npx @osaas/cli@latest create eyevinn-web-runner my-api \
-  -o sourceUrl=https://github.com/yourusername/my-api.git
+npx @osaas/cli@latest create eyevinn-web-runner myapi \
+  -o sourceUrl=https://github.com/yourusername/myapi.git
 
 # 3. Deploy static frontend
-npx @osaas/cli@latest web publish my-static-app dist/
+npx @osaas/cli@latest web publish mystaticapp dist/
 
 # 4. Configure API endpoint in frontend
-# Update your frontend code to use: https://my-api--[id].app.osaas.io/api
+# Update your frontend code to use: https://myapi--[id].app.osaas.io/api
 ```
 
 ### Example 3: E-commerce Application with Multiple Services
@@ -369,30 +380,30 @@ npx @osaas/cli@latest web publish my-static-app dist/
 
 ```bash
 # 1. Create all required services
-npx @osaas/cli@latest create birme-osc-postgresql ecommerce-db \
+npx @osaas/cli@latest create birme-osc-postgresql ecommercedb \
   -o username=ecomuser \
   -o password=ecompass123 \
   -o database=ecommerce
 
-npx @osaas/cli@latest create valkey-io-valkey ecommerce-cache
+npx @osaas/cli@latest create valkey-io-valkey ecommercecache
 
-npx @osaas/cli@latest create minio-minio ecommerce-storage \
+npx @osaas/cli@latest create minio-minio ecommercestorage \
   -o rootUser=admin \
   -o rootPassword=adminpass123
 
 # 2. Create secrets for sensitive data
-npx @osaas/cli@latest secrets create ecommerce-app DB_PASSWORD ecompass123
-npx @osaas/cli@latest secrets create ecommerce-app STRIPE_SECRET_KEY sk_test_xxx
-npx @osaas/cli@latest secrets create ecommerce-app JWT_SECRET your_jwt_secret
+npx @osaas/cli@latest secrets create ecommerceapp DB_PASSWORD ecompass123
+npx @osaas/cli@latest secrets create ecommerceapp STRIPE_SECRET_KEY sk_test_xxx
+npx @osaas/cli@latest secrets create ecommerceapp JWT_SECRET your_jwt_secret
 
 # 3. Deploy the application
-npx @osaas/cli@latest create eyevinn-web-runner ecommerce-app \
-  -o sourceUrl=https://github.com/yourusername/ecommerce-app.git
+npx @osaas/cli@latest create eyevinn-web-runner ecommerceapp \
+  -o sourceUrl=https://github.com/yourusername/ecommerceapp.git
 
 # 4. Get service URLs and update environment variables
-npx @osaas/cli@latest describe birme-osc-postgresql ecommerce-db
-npx @osaas/cli@latest describe valkey-io-valkey ecommerce-cache
-npx @osaas/cli@latest describe minio-minio ecommerce-storage
+npx @osaas/cli@latest describe birme-osc-postgresql ecommercedb
+npx @osaas/cli@latest describe valkey-io-valkey ecommercecache
+npx @osaas/cli@latest describe minio-minio ecommercestorage
 ```
 
 This guide ensures both users and AI agents can successfully publish web applications in Eyevinn Open Source Cloud using open web services.
