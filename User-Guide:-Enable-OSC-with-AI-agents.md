@@ -84,6 +84,21 @@ Now connect with OSC by entering this command.
  ⎿  Authentication successful. Reconnected to osc.
 ```
 
+### Troubleshooting
+
+If no web browser opens up you can use your personal access token instead. Navigate to Settings/API in the Open Source Cloud web console, and add this to your Claude configuration file `~/.claude.json`. Replace `<personal-access-token>` below with the token you find on the settings page.
+
+```
+"mcpServers": {
+  "osc": {
+    "type": "http",
+    "url": "https://ai.svc.prod.osaas.io/mcp",
+    "headers": {
+      "Authorization": "Bearer <personal-access-token>"
+  }
+},
+```
+
 ## For VS Code Users
 
 Click on View and Command Palette menu item.
