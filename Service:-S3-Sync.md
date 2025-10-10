@@ -1,6 +1,6 @@
 # Getting Started
 
-With the open web service [S3 Sync](https://app.osaas.io/dashboard/service/eyevinn-s3-sync) you can sync files on one S3 bucket to another S3 bucket without having to download all files from one bucket and then upload them to the other bucket. This tutorial help you get started how you can use this service to synchronize two buckets.
+With the open web service [S3 Sync](https://app.osaas.io/dashboard/service/eyevinn-s3-sync) you can sync files on one S3 bucket to another S3 bucket without having to download all files from one bucket and then upload them to the other bucket. The service includes advanced features like large file handling with multipart uploads, support for temporary AWS credentials, and cross-region synchronization. This tutorial help you get started how you can use this service to synchronize two buckets.
 
 ## Prerequisites
 
@@ -41,13 +41,83 @@ Now press the button "Create" to create and start the job.
 
 <img width="1128" alt="Skärmavbild 2025-01-11 kl  00 14 00" src="https://github.com/user-attachments/assets/125bdbae-ec27-49cf-bac3-09c38d6027a5" />
 
+## Advanced Features
+
+The S3 Sync service includes several advanced capabilities:
+
+### Large File Handling
+- Files larger than 500MB are automatically processed using multipart uploads
+- Files are split into 100MB chunks for efficient transfer
+- Progress logging is provided for large file transfers
+- Automatic fallback to traditional copy for smaller files
+
+### Session Token Support
+- Compatible with temporary AWS credentials
+- Supports AWS session tokens for enhanced security
+- Ideal for use with AWS STS (Security Token Service)
+
+### Cross-Region and Custom Endpoints
+- Sync between different AWS regions
+- Support for S3-compatible storage services
+- Custom endpoint configuration for non-AWS S3 implementations
+
+### Flexible Configuration Options
+- Configurable staging directory (default: `/tmp/data`)
+- Single file copy mode for individual file transfers
+- Custom AWS CLI path specification
+- Environment variable support for credential management
+
 ## Step 4: Verify job completed
 
 You can verify that the files have been successfully completed by clicking on the blue document icon. That will open up the logs for the job. It should look something like this.
 
 <img width="911" alt="Skärmavbild 2025-01-11 kl  00 15 41" src="https://github.com/user-attachments/assets/b28c525c-d196-4da5-919c-61cee936c079" />
 
+# CLI Usage
+
+For advanced users, the S3 Sync service is also available as a command-line tool. The CLI provides access to all the advanced features mentioned above.
+
+## Installation
+
+The CLI tool is available as an npm package:
+
+```bash
+npm install -g @eyevinn/s3-sync
+```
+
+## Basic Usage
+
+```bash
+s3-sync <source-s3-url> <destination-s3-url> [options]
+```
+
+## Command-Line Options
+
+### Source S3 Configuration
+- `--source-region`: Source S3 region
+- `--source-endpoint`: Source S3 endpoint  
+- `--source-access-key`: Source S3 access key
+- `--source-secret-key`: Source S3 secret key
+- `--source-session-token`: Source S3 session token
+
+### Destination S3 Configuration
+- `--dest-region`: Destination S3 region
+- `--dest-endpoint`: Destination S3 endpoint
+- `--dest-access-key`: Destination S3 access key
+- `--dest-secret-key`: Destination S3 secret key
+- `--dest-session-token`: Destination S3 session token
+
+### Additional Options
+- `--staging-dir`: Staging directory (default: `/tmp/data`)
+- `--single-file`: Use copy instead of sync for single file operations
+- `--aws-cli-path`: Full path to AWS CLI executable (default: `aws`)
+
+## Environment Variables
+
+All CLI options can be configured using environment variables for easier deployment and CI/CD integration.
+
 # Additional Documentation
 
 - [Guide to setup a MinIO server instance](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
 - [Guide to setup a Web user interface for your storage](https://docs.osaas.io/osaas.wiki/Service%3A-Filestash.html)
+- [S3 Sync GitHub Repository](https://github.com/Eyevinn/s3-sync)
