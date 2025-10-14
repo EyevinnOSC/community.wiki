@@ -67,13 +67,49 @@ Each {i:N} targets the Nth segment for corruption.
 
 To see what corruptions are available, see the list of [supported corruptions.](https://github.com/Eyevinn/chaos-stream-proxy?tab=readme-ov-file#corruptions)
 
-Some examples corruptions:
+## Test Use Cases and Examples
+
+### Network Resilience Testing
+Test how your streaming service handles various network conditions and failures:
 
 **Segment delay of 3000ms on first and second segment of a HLS VOD stream:**
 `https://eyevinnlab-sandra.eyevinn-chaos-stream-proxy.auto.prod.osaas.io/api/v2/manifests/hls/proxy-master.m3u8?url=https://maitv-vod.lab.eyevinn.technology/VINN.mp4/master.m3u8&delay=[{i:0,ms:3000},{i:1,ms:3000}]`
 
 **MPEG-DASH live stream with a segment download speed limited to 10kB/s on all segments:**
 `https://eyevinnlab-sandra.eyevinn-chaos-stream-proxy.auto.prod.osaas.io/api/v2/manifests/dash/proxy-master.mpd?url=https://f53accc45b7aded64ed8085068f31881.egress.mediapackage-vod.eu-north-1.amazonaws.com/out/v1/1c63bf88e2664639a6c293b4d055e6bb/64651f16da554640930b7ce2cd9f758b/66d211307b7d43d3bd515a3bfb654e1c/manifest.mpd&throttle=[{i:*,rate:10000}]`
+
+### Error Handling Validation
+Test how your player responds to various HTTP error codes:
+
+**Return 404 status code on sixth segment:**
+`https://<chaos-proxy>/api/v2/manifests/hls/proxy-master.m3u8?url=<stream_url>&statusCode=[{i:5,code:404}]`
+
+**Return 500 server error on all segments for specific bitrate:**
+`https://<chaos-proxy>/api/v2/manifests/hls/proxy-master.m3u8?url=<stream_url>&statusCode=[{i:*,code:500}]`
+
+### Timeout Scenarios
+Simulate network timeouts to test player buffering and recovery:
+
+**Force timeout on third segment:**
+`https://<chaos-proxy>/api/v2/manifests/hls/proxy-master.m3u8?url=<stream_url>&timeout=[{i:2}]`
+
+### Bandwidth Limitation Testing
+Test adaptive bitrate behavior under various bandwidth constraints:
+
+**Throttle segment download to 50kB/s for segments 10-15:**
+`https://<chaos-proxy>/api/v2/manifests/hls/proxy-master.m3u8?url=<stream_url>&throttle=[{i:9,rate:50000},{i:10,rate:50000},{i:11,rate:50000},{i:12,rate:50000},{i:13,rate:50000},{i:14,rate:50000}]`
+
+### Live Stream Robustness Testing
+For live streams, test segment availability and real-time error handling:
+
+**Introduce 2-second delay every 10 segments in live stream:**
+`https://<chaos-proxy>/api/v2/manifests/hls/proxy-master.m3u8?url=<live_stream_url>&delay=[{i:9,ms:2000},{i:19,ms:2000},{i:29,ms:2000}]`
+
+### Monitoring and Analytics Validation
+Test if your monitoring systems correctly detect and report streaming issues:
+
+**Mix multiple corruptions to create realistic failure scenarios:**
+`https://<chaos-proxy>/api/v2/manifests/hls/proxy-master.m3u8?url=<stream_url>&delay=[{i:0,ms:1000}]&statusCode=[{i:3,code:404}]&throttle=[{i:5,rate:5000}]`
 
 # Additional documentation
 See the GitHub repository for the [Eyevinn Chaos Stream Proxy](https://github.com/Eyevinn/chaos-stream-proxy).
