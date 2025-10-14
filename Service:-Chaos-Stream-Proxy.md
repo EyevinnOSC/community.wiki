@@ -26,12 +26,16 @@ Stateful mode is a configuration option in the Chaos Stream Proxy that allows th
 
 When ready, press "Create". You will then shortly have an instance of the Chaos Stream Proxy running.
 
+Once your instance is created, you can find your chaos proxy URL in the OSC dashboard. The URL will be displayed in the instance details and typically follows the format: `https://<instance-name>.eyevinn-chaos-stream-proxy.auto.prod.osaas.io`
+
 ## Simulate errors
 To simulate different errors, append a stringified JSON as a query parameter to the proxy URL. Each corruption type uses its own format and targets specific segments:
 
-`https://<chaos-proxy>/api/v2/manifests/hls/proxy-master.m3u8?url=<some_url>&some_corruption=[{i:0},{i:1},...]`
+`https://<chaos-proxy>/api/v2/manifests/hls/proxy-master.m3u8?url=<stream_url>&some_corruption=[{i:0},{i:1},...]`
 
 Each {i:N} targets the Nth segment for corruption.
+
+> **Note:** Replace `<chaos-proxy>` with your actual instance URL from the OSC dashboard and `<stream_url>` with your target stream URL.
 
 ### Available query parameters:
 <table>
@@ -73,10 +77,10 @@ To see what corruptions are available, see the list of [supported corruptions.](
 Test how your streaming service handles various network conditions and failures:
 
 **Segment delay of 3000ms on first and second segment of a HLS VOD stream:**
-`https://eyevinnlab-sandra.eyevinn-chaos-stream-proxy.auto.prod.osaas.io/api/v2/manifests/hls/proxy-master.m3u8?url=https://maitv-vod.lab.eyevinn.technology/VINN.mp4/master.m3u8&delay=[{i:0,ms:3000},{i:1,ms:3000}]`
+`https://<chaos-proxy>/api/v2/manifests/hls/proxy-master.m3u8?url=https://maitv-vod.lab.eyevinn.technology/VINN.mp4/master.m3u8&delay=[{i:0,ms:3000},{i:1,ms:3000}]`
 
 **MPEG-DASH live stream with a segment download speed limited to 10kB/s on all segments:**
-`https://eyevinnlab-sandra.eyevinn-chaos-stream-proxy.auto.prod.osaas.io/api/v2/manifests/dash/proxy-master.mpd?url=https://f53accc45b7aded64ed8085068f31881.egress.mediapackage-vod.eu-north-1.amazonaws.com/out/v1/1c63bf88e2664639a6c293b4d055e6bb/64651f16da554640930b7ce2cd9f758b/66d211307b7d43d3bd515a3bfb654e1c/manifest.mpd&throttle=[{i:*,rate:10000}]`
+`https://<chaos-proxy>/api/v2/manifests/dash/proxy-master.mpd?url=<dash_stream_url>&throttle=[{i:*,rate:10000}]`
 
 ### Error Handling Validation
 Test how your player responds to various HTTP error codes:
