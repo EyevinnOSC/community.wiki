@@ -38,22 +38,23 @@ The Channel Engine Scheduler streamlines the process of managing linear TV chann
 
 Navigate to the [Channel Engine Scheduler service](https://app.osaas.io/browse/eyevinn-channel-scheduler) in OSC web user interface.
 
-Click on the "Deploy" button to create a new instance.
+Click on the "Create scheduler" button to create a new instance.
 
-[Screenshot placeholder: OSC service page with Deploy button]
+<img width="1458" height="921" alt="Skärmavbild 2025-10-27 kl  22 18 01" src="https://github.com/user-attachments/assets/11bd4e5d-ae01-4014-945c-6b89764f2a99" />
 
-Enter the following values in the creation dialog:
+Enter the following values in the creation dialog (assuming the OSC Access Token is stored in a secret called `osctoken`):
 
 - **Name**: `channel-scheduler` (or your preferred instance name)
-- **OscAccessToken**: `{{secrets.osc_access_token}}` (optional, for OSC integration)
+- **OscAccessToken**: `{{secrets.osctoken}}` (optional, for OSC integration)
 
-[Screenshot placeholder: Instance creation dialog with configuration fields]
+<img width="686" height="550" alt="Skärmavbild 2025-10-27 kl  22 18 39" src="https://github.com/user-attachments/assets/7f3b3a2b-1981-4114-99e7-7df46d06f301" />
+
 
 You can also create the instance using the [OSC command line tool](https://docs.osaas.io/osaas-api-docs/docs/cli/usage.html):
 
 ```bash
 % osc create eyevinn-channel-scheduler channel-scheduler \
-  -o OscAccessToken="{{secrets.osc_access_token}}"
+  -o OscAccessToken="{{secrets.osctoken}}"
 
 Instance created:
 {
@@ -67,30 +68,21 @@ Instance created:
 
 Once the instance is created, you can access the scheduler interface using the provided URL from the instance card.
 
-[Screenshot placeholder: Instance card showing the scheduler URL]
+<img width="497" height="522" alt="Skärmavbild 2025-10-27 kl  22 20 09" src="https://github.com/user-attachments/assets/7dcba899-4595-40d4-abfb-0eae39c72e34" />
 
 Open the URL in your web browser to access the Channel Engine Scheduler interface.
 
-[Screenshot placeholder: Channel Engine Scheduler main interface]
+<img width="1459" height="921" alt="Skärmavbild 2025-10-27 kl  22 20 40" src="https://github.com/user-attachments/assets/db5a7fa0-d17a-4eb9-8c93-3ab5c2557694" />
 
 ### Step 3: Configure Channel Engines
 
-In the scheduler interface, you can either:
+In the scheduler interface:
 
-1. **Link existing Channel Engine instances**: Connect to already running Channel Engine instances
-2. **Create new Channel Engine instances**: The scheduler can automatically create new engines when needed
-
-[Screenshot placeholder: Channel Engine configuration interface]
-
-To link an existing Channel Engine:
-- Click on "Link Engine" 
-- Enter the Channel Engine instance URL
-- Verify the connection
-
-To create a new Channel Engine:
+To create a new Channel Engine for a schedule:
 - Click on "Create Engine"
-- Configure the engine parameters
 - The scheduler will automatically deploy and manage the engine
+
+<img width="787" height="594" alt="Skärmavbild 2025-10-27 kl  22 22 25" src="https://github.com/user-attachments/assets/36924cab-c143-4d76-86f2-82e845c0e7ff" />
 
 ### Step 4: Add Content to VOD Library
 
@@ -99,9 +91,8 @@ Upload or configure your VOD content library:
 1. Navigate to the VOD Library section
 2. Add content by providing HLS manifest URLs
 3. Add metadata such as title, duration, and description
-4. Organize content into categories for easier scheduling
 
-[Screenshot placeholder: VOD Library interface with content management]
+<img width="1422" height="911" alt="Skärmavbild 2025-10-27 kl  22 23 39" src="https://github.com/user-attachments/assets/da349052-a612-4f6d-a9aa-5e897d315340" />
 
 ### Step 5: Create a Schedule
 
@@ -109,17 +100,9 @@ Create your first channel schedule:
 
 1. Select or create a Channel Engine instance
 2. Navigate to the Schedule view
-3. Add content blocks by dragging VODs from the library
-4. Set start times and durations
-5. Configure looping behavior if needed
+3. Add content blocks by clicking the plus sign on the VOD
 
-[Screenshot placeholder: Schedule interface with content blocks and timeline]
-
-The scheduler provides a professional rundown view with:
-- Real-time status indicators
-- Content preview capabilities
-- Automatic conflict detection
-- Easy drag-and-drop scheduling
+<img width="1452" height="923" alt="Skärmavbild 2025-10-27 kl  22 24 33" src="https://github.com/user-attachments/assets/f92006e3-0b5b-4c42-a792-a653a555144c" />
 
 ### Step 6: Monitor Channel Status
 
@@ -127,10 +110,9 @@ The scheduler provides real-time monitoring of your channels:
 
 - Channel status indicators (running, stopped, error)
 - Live preview of current content
-- Performance metrics and analytics
 - Webhook status monitoring
 
-[Screenshot placeholder: Channel monitoring dashboard]
+<img width="1425" height="509" alt="Skärmavbild 2025-10-27 kl  22 27 04" src="https://github.com/user-attachments/assets/738914d8-89b9-40fe-9d5c-d5121f5b3993" />
 
 ## Managing Multiple Channels
 
@@ -141,34 +123,7 @@ The Channel Engine Scheduler can manage multiple channels simultaneously:
 3. Switch between channel views using the navigation menu
 4. Set up automated scheduling rules for recurring content
 
-[Screenshot placeholder: Multi-channel dashboard view]
-
-## Webhook Integration
-
-Configure webhooks for external system integration:
-
-1. Navigate to Settings > Webhooks
-2. Add webhook endpoints for status updates
-3. Configure event triggers (channel start, content change, errors)
-4. Test webhook connectivity
-
-[Screenshot placeholder: Webhook configuration interface]
-
-## Advanced Features
-
-### Intelligent Content Looping
-
-Configure automatic content looping with:
-- Smart gap filling between scheduled content
-- Automatic repeat detection
-- Intelligent content selection based on duration
-
-### Live Stream Previews
-
-Monitor your channels with:
-- Real-time preview windows
-- Quality monitoring
-- Stream health indicators
+<img width="1407" height="885" alt="Skärmavbild 2025-10-27 kl  22 27 40" src="https://github.com/user-attachments/assets/259dd291-d49f-4ef8-b5b1-5fc0025c0bc8" />
 
 ### Automated Engine Management
 
