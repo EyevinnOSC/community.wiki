@@ -36,7 +36,7 @@ Analyze a video file for EBU R128 audio compliance and generate a JSON report:
 
 This analyzes the audio in `video.mp4` from the `input` bucket and uploads the compliance report to the `output` bucket.
 
-*[Screenshot placeholder: OSC dashboard showing Audio QC job creation]*
+<img width="878" height="789" alt="Skärmavbild 2025-10-31 kl  08 52 36" src="https://github.com/user-attachments/assets/a5bee02d-769d-44fb-b80a-3dbc279e09f5" />
 
 ### Analyze with verbose output and specific audio stream
 
@@ -51,8 +51,6 @@ Check compliance for a specific audio stream with detailed verbose output:
 ```
 
 This analyzes the second audio stream (index 1) with verbose logging and saves the detailed report.
-
-*[Screenshot placeholder: JSON compliance report showing loudness measurements]*
 
 ### Broadcast content compliance check
 
@@ -79,8 +77,6 @@ Check compliance for content available via HTTP streaming:
 
 This analyzes audio from an HLS stream and outputs the compliance report to stdout (no S3 upload).
 
-*[Screenshot placeholder: CLI output showing compliance check results]*
-
 ### Music content analysis
 
 Analyze music content with different loudness targets:
@@ -104,8 +100,6 @@ The Audio QC service generates detailed JSON reports containing:
 - **True Peak**: Maximum peak level in dBTP
 - **Compliance Status**: Boolean indicating if content meets EBU R128 standards
 - **Violations**: Specific details about any compliance issues
-
-*[Screenshot placeholder: Sample JSON report structure]*
 
 ## Troubleshooting
 
