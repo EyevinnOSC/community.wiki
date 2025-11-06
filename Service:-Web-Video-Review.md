@@ -22,6 +22,8 @@ Web Video Review is a professional video review application that enables you to:
 - **Multi-track audio support**: Review and analyze multiple audio tracks within video files
 - **Broadcast format support**: Native support for professional broadcast formats including MXF, TS, and M2TS
 
+<img width="1463" height="842" alt="Skärmavbild 2025-11-05 kl  14 30 52" src="https://github.com/user-attachments/assets/d369e354-5742-4585-8520-947b3cac2951" />
+
 ## Setting up Web Video Review
 
 ### Step 1: Create Web Video Review Instance
@@ -66,6 +68,8 @@ Once the instance is created, you can access the video review interface using th
 3. **Format Support**: The application automatically handles transcoding for various video formats
 
 ### Video Analysis Features
+
+<img width="1464" height="844" alt="Skärmavbild 2025-11-05 kl  14 31 12" src="https://github.com/user-attachments/assets/3590f770-ea45-43ad-b955-d70638190afc" />
 
 #### Timeline Navigation
 - Use the timeline controls for precise navigation through your video content
