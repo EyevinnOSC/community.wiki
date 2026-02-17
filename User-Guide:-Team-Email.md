@@ -93,14 +93,22 @@ npx -y @osaas/cli mail delete
 
 ## Using with AI Agents
 
-If you have [OSC connected to AI agents via MCP](User-Guide:-Enable-OSC-with-AI-agents), you can ask your AI assistant to manage your mailbox:
+If you have [OSC connected to AI agents via MCP](User-Guide:-Enable-OSC-with-AI-agents), you can ask your AI assistant to manage your mailbox using natural language:
 
 - "Check if I have a team mailbox"
 - "Create a team mailbox with a secure password"
-- "Change my mailbox password"
+- "Change my mailbox password to something more secure"
 - "Delete my team mailbox"
+- "Show me my SMTP and IMAP connection details"
 
-The AI agent will use the MCP tools to interact with the mail provisioning API on your behalf.
+The AI agent will use the following MCP tools to interact with the mail provisioning API on your behalf:
+
+- `get-mail-status` - Check mailbox status and get connection details
+- `create-mailbox` - Create a new team mailbox (requires paid plan)
+- `change-mail-password` - Update mailbox password
+- `delete-mailbox` - Remove team mailbox
+
+**Note**: Creating a mailbox requires a **Professional** or **Business** plan. If you're on the free tier, the AI agent will suggest upgrading your plan.
 
 ## Troubleshooting
 
