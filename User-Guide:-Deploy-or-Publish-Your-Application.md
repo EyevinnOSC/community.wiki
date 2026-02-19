@@ -1,0 +1,169 @@
+# User Guide: Deploy or Publish Your Application
+
+After building an application using open web services in Eyevinn Open Source Cloud (OSC), you have three paths to choose from. Each path is fully supported, and you can switch between them at any time.
+
+## Overview
+
+| Path | Best for | Requirement | Link |
+|------|----------|-------------|------|
+| **1. Open Source — Submit to OSC Catalog** | Sharing with the community, earning revenue | Public GitHub repo, MIT/Apache 2.0 license | [Builders Dashboard](https://app.osaas.io/dashboard/builders) |
+| **2. Private Deployment on OSC** | Running your app without open sourcing | GitHub repo (public or private), Node.js/Python/WASM | [My Apps Dashboard](https://app.osaas.io/dashboard/my-apps) |
+| **3. External Deployment** | Deploying on your own infrastructure | None — zero lock-in | Use OSC service APIs from anywhere |
+
+## Path 1: Submit to the OSC Catalog (Open Source)
+
+Make your creation publicly available as a one-click service that other OSC users can deploy. You earn revenue share from every user who runs your service.
+
+### Requirements
+
+- A **public GitHub repository**
+- An open source license: **MIT** or **Apache 2.0**
+- A **Dockerfile** in the repository root
+- The container must read the `PORT` environment variable to determine the listening port
+- Environment variables for any user-configurable settings
+
+### How to Submit
+
+1. Log in to [Eyevinn Open Source Cloud](https://app.osaas.io)
+2. Navigate to the **Builders Dashboard** at [app.osaas.io/dashboard/builders](https://app.osaas.io/dashboard/builders)
+3. Enter the public URL to your GitHub repository
+4. If your service requires environment variables, toggle "Enable env variables" and specify them
+5. Click **Add new repository** to submit
+
+Your code enters a review queue. Once accepted, it becomes available in the OSC service catalog for anyone to deploy with one click.
+
+### Revenue Sharing
+
+As a creator, you earn a share of the revenue generated when other users create instances of your service. See the [Creator Guide](https://docs.osaas.io/osaas.wiki/Creator.html) for details.
+
+### Preparing Your Dockerfile
+
+Your Dockerfile must produce a container that:
+- Listens on the port specified by the `PORT` environment variable
+- Starts cleanly without manual intervention
+
+Example for a Node.js application:
+
+```dockerfile
+FROM node:20-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM node:20-alpine
+WORKDIR /app
+COPY --from=build /app/dist ./dist
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/package.json ./
+EXPOSE 8080
+CMD ["node", "dist/index.js"]
+```
+
+## Path 2: Deploy Privately on OSC
+
+Run your application on OSC infrastructure without open sourcing it. No public repository or open source license required.
+
+### Supported Tech Stacks
+
+- **Node.js** — npm-based projects with a `package.json`
+- **Python** — pip-based projects with a `requirements.txt`
+- **WebAssembly** — Compiled `.wasm` modules
+
+### Requirements
+
+- A GitHub repository (public or private)
+- A `/health` endpoint that returns HTTP 200 for OSC to monitor your application
+- Your app must listen on the port specified by the `PORT` environment variable
+- No Dockerfile needed — OSC automatically handles containerization
+
+### How to Deploy
+
+1. Log in to [Eyevinn Open Source Cloud](https://app.osaas.io)
+2. Navigate to **My Apps** at [app.osaas.io/dashboard/my-apps](https://app.osaas.io/dashboard/my-apps)
+3. Click **Create App**
+4. Provide:
+   - A unique application name (alphanumeric only, no hyphens or special characters)
+   - Your GitHub repository URL
+   - The runtime type (Node.js, Python, or WebAssembly)
+   - A GitHub personal access token (required for private repositories)
+5. Click **Deploy**
+
+Your app will be built, deployed, and assigned a public URL.
+
+### Using MCP or CLI
+
+You can also deploy using the OSC MCP tool `create-my-app` or the CLI:
+
+```bash
+# Using CLI
+npx @osaas/cli@latest app create myapp \
+  --type nodejs \
+  --github-url https://github.com/youruser/yourrepo
+
+# Using MCP (via AI agent)
+# Ask your AI agent: "Deploy my app from https://github.com/youruser/yourrepo as a Node.js app called myapp"
+```
+
+### Connecting OSC Services
+
+Your private app can use any OSC service (databases, caches, storage, etc.). Create services first, then configure your app with their connection URLs via environment variables or a parameter store.
+
+## Path 3: Deploy Externally
+
+Deploy your application anywhere you want — AWS, Vercel, your own servers, or any other hosting provider. This is fully supported with **zero lock-in**.
+
+### How It Works
+
+All OSC-hosted services (databases, media processing, analytics, storage, etc.) expose standard APIs that are accessible from any host on the internet. Your externally deployed application connects to OSC services using:
+
+- **Service URLs** — Each OSC service instance has a public HTTPS URL
+- **Authentication** — Use your OSC Personal Access Token (PAT) for API authentication
+- **Standard protocols** — PostgreSQL connections, S3-compatible storage, Redis-compatible caching, REST APIs
+
+### Example: External App Using OSC Database
+
+```bash
+# 1. Create a PostgreSQL database on OSC (via CLI or MCP)
+npx @osaas/cli@latest create birme-osc-postgresql mydb \
+  -o username=myuser -o password=mypassword -o database=myappdb
+
+# 2. Get the connection URL
+npx @osaas/cli@latest describe birme-osc-postgresql mydb
+
+# 3. Use the connection URL in your externally deployed app
+# Example: DATABASE_URL=postgresql://myuser:mypassword@mydb-xxxxx.db.osaas.io:5432/myappdb
+```
+
+### Why This Matters
+
+- **No vendor lock-in** — Every OSC service is based on open source software
+- **Portable architecture** — If you ever want to self-host, you can run the same open source software on your own infrastructure
+- **Hybrid approach** — Use OSC for services that are hard to manage (databases, media processing) while running your application code wherever you prefer
+
+## Decision Matrix for AI Agents
+
+When helping a user decide which path to take, consider these factors:
+
+| Factor | Path 1: Open Source | Path 2: Private OSC | Path 3: External |
+|--------|-------------------|---------------------|-------------------|
+| Code is open source | Required | Not required | Not required |
+| Wants to earn revenue | Yes | No | No |
+| Needs managed hosting | Yes (via catalog) | Yes (via My Apps) | No (self-managed) |
+| Supported stacks | Any (with Dockerfile) | Node.js, Python, WASM | Any |
+| OSC services accessible | Yes | Yes | Yes |
+
+### Recommended Flow
+
+1. First ask: "Would you like to make this available to the OSC community, or keep it private?"
+2. If open source → Path 1 (builders dashboard)
+3. If private and wants OSC hosting → Path 2 (my-apps dashboard)
+4. If private and has own hosting → Path 3 (external deployment)
+
+## Related Resources
+
+- [Creator Guide](https://docs.osaas.io/osaas.wiki/Creator.html) — Detailed guide for submitting services to the catalog
+- [Publish Web Application Guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Publish-Web-Application.html) — Static and full-stack deployment methods
+- [OSC CLI Guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-OSC-CLI.html) — Command-line tool reference
+- [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) — Managing sensitive configuration
