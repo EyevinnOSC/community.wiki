@@ -67,6 +67,15 @@ Once in the detailed view, there is more information about the OSC service such 
 
 _Fig 2: OSC service detailed view._
 
+### Discovering Services
+
+The dashboard home page offers several ways to discover services:
+
+- **Explore by Category** — A grid of category cards (AI, Databases, Media, Storage, and more) shows all service categories with their service counts. Click a category card to jump directly to that category on the Browse page.
+- **Trending Services** — Shows recently added services sorted by popularity, so you can quickly see what others are using.
+
+On the Browse page, the **All** tab shows Most Subscribed services, followed by Trending (new services sorted by usage), a Solutions banner, and the full Available Services catalog.
+
 ## Requesting a service
 Users with the "member" role now have the ability to request activation for services that have not yet been enabled. To submit a request, navigate to a service that has not been activated and click the "Request Activation" button located in the top right corner. A popup will appear prompting you to provide a reason for the request. Once a request is submitted, the tenant owner or an administrator will review the request and determine whether to approve or deny it. You will be notified of the decision. 
 
@@ -80,6 +89,10 @@ We support Model Context Protocol (MCP) for integrating with AI assistants and a
 ![Skärmavbild 2025-04-01 kl  21 14 59](https://github.com/user-attachments/assets/97b1c892-617e-475d-9bc7-1b43a1c90218)
 
 Read this [user guide for instructions](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html) on how to enable Open Source Cloud with AI agents.
+
+## Service Status
+
+You can check the current operational status of the Eyevinn Open Source Cloud platform and its services at [https://app.osaas.io/status](https://app.osaas.io/status). This page shows live uptime information for all OSC infrastructure components.
 
 # Join the Conversation
 
