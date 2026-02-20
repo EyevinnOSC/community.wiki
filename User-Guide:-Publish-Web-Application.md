@@ -4,9 +4,10 @@ This guide provides comprehensive instructions for publishing web applications b
 
 ## Overview
 
-There are two main approaches for publishing web applications in OSC:
+There are three main approaches for publishing web applications and servers in OSC:
 1. **Static Website Publishing** - For frontend-only applications (React, Vue, Angular, static sites)
 2. **Full-Stack Application Publishing** - For applications with backend services and databases
+3. **MCP Server Hosting** - Deploy a custom Model Context Protocol (MCP) server with a public HTTPS endpoint
 
 ## Prerequisites
 
@@ -198,6 +199,58 @@ npx @osaas/cli@latest logs eyevinn-web-runner myapp
 # Get the application URL
 npx @osaas/cli@latest describe eyevinn-web-runner myapp
 ```
+
+## Method 3: MCP Server Hosting
+
+Use this method to host a custom [Model Context Protocol (MCP)](https://www.osaas.io/mcp) server on OSC and expose it via a public HTTPS endpoint. This lets AI agents (Claude, Cursor, VS Code, etc.) connect to your server from anywhere.
+
+### Prerequisites
+
+- Your MCP server is in a **GitHub repository** (public or private)
+- The server is written in **Node.js, Python, or WebAssembly**
+- It exposes an HTTP transport endpoint (e.g. `/mcp`)
+
+### Step 1: Push your MCP server to GitHub
+
+Ensure your repository has a `Dockerfile` or follows a standard project layout that OSC's My Apps runtime can build.
+
+### Step 2: Deploy via My Apps
+
+1. Go to [app.osaas.io/dashboard/my-apps](https://app.osaas.io/dashboard/my-apps)
+2. Click **Add application**
+3. Enter your GitHub repository URL
+4. Select the runtime (**Node.js**, **Python**, or **WebAssembly**)
+5. Give the app a name (alphanumeric only, e.g. `mymcpserver`)
+6. Click **Deploy**
+
+OSC builds and deploys your server automatically. Once running, it receives a public HTTPS URL:
+
+```
+https://<appname>.auto.prod.osaas.io
+```
+
+### Step 3: Connect AI agents to your MCP server
+
+Use the public URL as the MCP endpoint. For example in Claude Code:
+
+```bash
+claude mcp add --transport http mymcp https://<appname>.auto.prod.osaas.io/mcp
+```
+
+Or in `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "mymcp": {
+      "type": "http",
+      "url": "https://<appname>.auto.prod.osaas.io/mcp"
+    }
+  }
+}
+```
+
+For a full step-by-step tutorial, see [Deploy an MCP Server on OSC](https://www.osaas.io/tutorials/deploy-mcp-server) on the OSC website.
 
 ## AI Agent Instructions
 

@@ -45,3 +45,9 @@ This plan enables you to build larger solutions consisting of many open web serv
 ## Enterprise plan
 
 All self-service plans are running instances on shared resources. If you wish to have reserved processing nodes contact us at osc@eyevinn.se and we will provide you with a quote for the Enterprise plan that is tailored to your needs.
+
+# Estimating Token Costs
+
+To estimate how many tokens different services consume and plan your usage, use the **Token Cost Calculator** on the [pricing page](https://www.osaas.io/pricing#token-calculator).
+
+You can also access the calculator directly from the **Team Settings → Usage** page in the OSC dashboard — look for the "Estimate token costs per service" link below the Upgrade plan button.
