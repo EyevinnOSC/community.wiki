@@ -84,11 +84,17 @@ Users with the "member" role now have the ability to request activation for serv
 
 ## Model Context Protocol
 
-We support Model Context Protocol (MCP) for integrating with AI assistants and agents that supports MCP. This enables your AI agent to administrate your web services in Eyevinn Open Source Cloud for you. For example creating an S3 bucket for storing files in OSC.
+We support Model Context Protocol (MCP) for integrating with AI assistants and agents that supports MCP. This enables your AI agent to administrate your web services in Eyevinn Open Source Cloud for you. For example:
+
+- Creating an S3 bucket for storing files
+- Setting up a parameter store for managing application configuration
+- Deploying web applications
+- Managing databases and services
+- Creating live streaming channels
 
 ![Skärmavbild 2025-04-01 kl  21 14 59](https://github.com/user-attachments/assets/97b1c892-617e-475d-9bc7-1b43a1c90218)
 
-Read this [user guide for instructions](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html) on how to enable Open Source Cloud with AI agents.
+Read this [user guide for instructions](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html) on how to enable Open Source Cloud with AI agents. Supported AI tools include Claude Desktop, Claude Code, VS Code, and Cursor.
 
 ## Service Status
 

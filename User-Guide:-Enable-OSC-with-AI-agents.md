@@ -14,23 +14,23 @@ Start by downloading [Claude for Desktop](https://claude.ai/download), choosing 
 
 Follow the installation instructions.
 
-If you already have Claude for Desktop, make sure it’s on the latest version by clicking on the Claude menu on your computer and selecting “Check for Updates…“
+If you already have Claude for Desktop, make sure it's on the latest version by clicking on the Claude menu on your computer and selecting "Check for Updates…"
 
 ### Step 2: Connect Claude with OSC
 
 Open up the Claude menu on your computer and select "Settings...".
 
-<img width="979" height="785" alt="Skärmavbild 2025-09-15 kl  14 27 27" src="https://github.com/user-attachments/assets/86cbe8db-b4d5-49e7-92d1-be191eeb0f40" />
+<img width="979" height="785" alt="Skärmavbild 2025-09-15 kl  14 27 27" src="https://github.com/user-attachments/assets/86cbe8db-b4d5-49e7-92d1-be191eeb0f40" />
 
 Select the menu alternative on the left labelled "Connectors".
 
 In the bottom of the list you find a button "Add custom connector"
 
-<img width="811" height="184" alt="Skärmavbild 2025-09-15 kl  14 28 23" src="https://github.com/user-attachments/assets/c06eba55-ab56-4958-b6f7-80acb32d4d21" />
+<img width="811" height="184" alt="Skärmavbild 2025-09-15 kl  14 28 23" src="https://github.com/user-attachments/assets/c06eba55-ab56-4958-b6f7-80acb32d4d21" />
 
 Click on it and give the connector a name, for example "OSC" and enter the URL `https://ai.svc.prod.osaas.io/mcp`.
 
-<img width="532" height="457" alt="Skärmavbild 2025-09-15 kl  14 28 53" src="https://github.com/user-attachments/assets/dbf9b1b5-a010-4d5f-83a1-2cb4e687ec46" />
+<img width="532" height="457" alt="Skärmavbild 2025-09-15 kl  14 28 53" src="https://github.com/user-attachments/assets/dbf9b1b5-a010-4d5f-83a1-2cb4e687ec46" />
 
 Then press Add.
 
@@ -38,7 +38,7 @@ Go to the connector and press the button "Connect". You are now prompted to auth
 
 ### Step 3: Try it out!
 
-You can now talk to Claude to help you perform various tasks and it will complete the tasks using all the open source tools that Eyevinn Open Source Cloud are making available. 
+You can now talk to Claude to help you perform various tasks and it will complete the tasks using all the open source tools that Eyevinn Open Source Cloud are making available.
 
 Here are some things you might try to ask Claude:
 
@@ -83,7 +83,7 @@ Now connect with OSC by entering this command.
 
 ```
 > /mcp osc
- ⎿  Authentication successful. Reconnected to osc.
+ ⎿  Authentication successful. Reconnected to osc.
 ```
 
 ### Troubleshooting
@@ -105,15 +105,15 @@ If no web browser opens up you can use your personal access token instead. Navig
 
 Click on View and Command Palette menu item.
 
-<img width="319" height="136" alt="Skärmavbild 2025-09-15 kl  20 50 36" src="https://github.com/user-attachments/assets/fa45a836-fafc-4541-a779-0e2ac7b80708" />
+<img width="319" height="136" alt="Skärmavbild 2025-09-15 kl  20 50 36" src="https://github.com/user-attachments/assets/fa45a836-fafc-4541-a779-0e2ac7b80708" />
 
 Start typing "MCP" and choose Add server.
 
-<img width="658" height="202" alt="Skärmavbild 2025-09-15 kl  20 51 30" src="https://github.com/user-attachments/assets/1aba3d3f-a0bc-4752-a1c9-1218752c2271" />
+<img width="658" height="202" alt="Skärmavbild 2025-09-15 kl  20 51 30" src="https://github.com/user-attachments/assets/1aba3d3f-a0bc-4752-a1c9-1218752c2271" />
 
 Choose HTTP.
 
-<img width="623" height="195" alt="Skärmavbild 2025-09-15 kl  20 52 14" src="https://github.com/user-attachments/assets/9dda8d69-a3f2-464e-85fe-ba396040b8c8" />
+<img width="623" height="195" alt="Skärmavbild 2025-09-15 kl  20 52 14" src="https://github.com/user-attachments/assets/9dda8d69-a3f2-464e-85fe-ba396040b8c8" />
 
 Enter the following URL: `https://ai.svc.prod.osaas.io/mcp`
 
@@ -121,8 +121,59 @@ Give it a name, for example "Open Source Cloud".
 
 Choose whether it should be globally available or only the current workspace. Then choose Allow when asked for allowing authentication.
 
-<img width="386" height="295" alt="Skärmavbild 2025-09-15 kl  20 53 53" src="https://github.com/user-attachments/assets/22742330-1889-4c6e-979f-4b1ecdd58425" />
+<img width="386" height="295" alt="Skärmavbild 2025-09-15 kl  20 53 53" src="https://github.com/user-attachments/assets/22742330-1889-4c6e-979f-4b1ecdd58425" />
 
 Authenticate in Open Source Cloud and give VS Code access to your account. Once authenticated you should have the tools available for your agent.
 
-<img width="612" height="194" alt="Skärmavbild 2025-09-15 kl  20 55 20" src="https://github.com/user-attachments/assets/a2a75c20-b796-404a-a18a-e705711427d4" />
+<img width="612" height="194" alt="Skärmavbild 2025-09-15 kl  20 55 20" src="https://github.com/user-attachments/assets/a2a75c20-b796-404a-a18a-e705711427d4" />
+
+## For Cursor Users
+
+Cursor supports MCP through a configuration file.
+
+### Step 1: Create or Edit the MCP Configuration File
+
+Create or edit the file at `~/.cursor/mcp.json` with the following content:
+
+```json
+{
+  "mcpServers": {
+    "osc": {
+      "type": "http",
+      "url": "https://ai.svc.prod.osaas.io/mcp"
+    }
+  }
+}
+```
+
+### Step 2: Restart Cursor
+
+Close and reopen Cursor for the configuration to take effect.
+
+### Step 3: Authenticate
+
+When you first interact with your AI agent in Cursor, it will prompt you to authenticate with OSC. Click the authentication link and grant access.
+
+### Troubleshooting
+
+If authentication via browser doesn't work, you can use your personal access token:
+
+1. Navigate to [Settings/API](https://app.osaas.io/dashboard/settings/api) in the OSC web console
+2. Copy your personal access token
+3. Update `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "osc": {
+      "type": "http",
+      "url": "https://ai.svc.prod.osaas.io/mcp",
+      "headers": {
+        "Authorization": "Bearer <your-personal-access-token>"
+      }
+    }
+  }
+}
+```
+
+Replace `<your-personal-access-token>` with your actual token.
