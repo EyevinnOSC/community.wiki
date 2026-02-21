@@ -51,3 +51,14 @@ All self-service plans are running instances on shared resources. If you wish to
 To estimate how many tokens different services consume and plan your usage, use the **Token Cost Calculator** on the [pricing page](https://www.osaas.io/pricing#token-calculator).
 
 You can also access the calculator directly from the **Team Settings → Usage** page in the OSC dashboard — look for the "Estimate token costs per service" link below the Upgrade plan button.
+
+# Low Token Warning
+
+The OSC dashboard displays a warning banner at the top when your token balance is projected to run out soon:
+
+* **Yellow warning** — tokens projected to run out within **14 days**
+* **Red danger banner** — tokens projected to run out within **7 days**
+
+The banner takes into account your current token balance, your daily usage rate, and your daily token refill. You can dismiss it for the current session by clicking the ✕ button. It will reappear in new sessions until you upgrade your plan or your token situation improves.
+
+To address a low token balance, click **Upgrade Plan** in the banner or navigate to **Team Settings → Pricing**.
