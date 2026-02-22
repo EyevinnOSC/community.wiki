@@ -223,6 +223,10 @@ Ensure your repository has a `Dockerfile` or follows a standard project layout t
 5. Give the app a name (alphanumeric only, e.g. `mymcpserver`)
 6. Click **Deploy**
 
+> **Monorepo support**: If your server lives in a subdirectory of a larger repository (e.g. `packages/my-mcp-server`), specify the subdirectory path in the **Sub Path** field when creating the app. The build will run from that subdirectory instead of the repository root.
+
+> **Note**: `.osc.yaml` configuration files are not currently supported. Apps are built from the repository root (or the specified sub path) using the Dockerfile or standard runtime conventions.
+
 OSC builds and deploys your server automatically. Once running, it receives a public HTTPS URL:
 
 ```
@@ -298,6 +302,14 @@ npx @osaas/cli@latest create ${SERVICE_TYPE} ${SERVICENAME}
 npx @osaas/cli@latest create eyevinn-web-runner ${APPNAME} \
   -o sourceUrl=${GITHUB_URL}
 ```
+
+**For Monorepo Applications (via MCP `create-my-app` tool):**
+
+When the application is in a subdirectory of the repository, pass the `subPath` parameter:
+
+> "Create a Node.js app called `myapp` from https://github.com/org/monorepo with sub path `packages/backend`"
+
+The MCP tool will set `subPath=packages/backend` so the build runs from that directory.
 
 ### 4. Post-Deployment Verification
 ```bash

@@ -17,6 +17,15 @@ A parameter store is a key-value storage system for managing application configu
 - **Feature Flags** - Toggle features on/off dynamically
 - **Secrets Management** - Store API keys and sensitive configuration (combined with OSC Service Secrets for sensitive values)
 
+## Naming Rules
+
+Parameter store names must be **alphanumeric only** (letters and digits, no underscores, hyphens, or other special characters):
+
+- ✅ Valid: `myconfig`, `myStore123`, `configprod`
+- ❌ Invalid: `my_config`, `my-config`, `my.config`
+
+The same name is used for both the Valkey instance and the App Config Service instance.
+
 ## Quick Setup via MCP (Recommended)
 
 The fastest way to set up a parameter store is using the OSC MCP tools with an AI agent.
