@@ -106,6 +106,10 @@ npx @osaas/cli@latest app create myapp \
 # Ask your AI agent: "Deploy my app from https://github.com/youruser/yourrepo as a Node.js app called myapp"
 ```
 
+### Managing Your App After Deployment
+
+Once deployed, you can restart, rebuild, enable high-availability mode, and configure custom domains. See [Managing Custom Apps](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html) for the full guide.
+
 ### Connecting OSC Services
 
 Your private app can use any OSC service (databases, caches, storage, etc.). Create services first, then configure your app with their connection URLs via environment variables or a parameter store.
@@ -163,6 +167,7 @@ When helping a user decide which path to take, consider these factors:
 
 ## Related Resources
 
+- [Managing Custom Apps](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html) — Restart, rebuild, high-availability, and custom domains
 - [Creator Guide](https://docs.osaas.io/osaas.wiki/Creator.html) — Detailed guide for submitting services to the catalog
 - [Publish Web Application Guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Publish-Web-Application.html) — Static and full-stack deployment methods
 - [OSC CLI Guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-OSC-CLI.html) — Command-line tool reference
