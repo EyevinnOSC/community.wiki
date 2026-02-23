@@ -28,7 +28,7 @@ In the bottom of the list you find a button "Add custom connector"
 
 <img width="811" height="184" alt="Skärmavbild 2025-09-15 kl  14 28 23" src="https://github.com/user-attachments/assets/c06eba55-ab56-4958-b6f7-80acb32d4d21" />
 
-Click on it and give the connector a name, for example "OSC" and enter the URL `https://ai.svc.prod.osaas.io/mcp`.
+Click on it and give the connector a name, for example "OSC" and enter the URL `https://mcp.osaas.io/mcp`.
 
 <img width="532" height="457" alt="Skärmavbild 2025-09-15 kl  14 28 53" src="https://github.com/user-attachments/assets/dbf9b1b5-a010-4d5f-83a1-2cb4e687ec46" />
 
@@ -55,8 +55,8 @@ As needed, Claude will call the relevant tools and seek your approval before tak
 In your terminal run the following command.
 
 ```
-% Claude mcp add --transport http osc https://ai.svc.prod.osaas.io/mcp
-Added HTTP MCP server osc with URL: https://ai.svc.prod.osaas.io/mcp to local config
+% Claude mcp add --transport http osc https://mcp.osaas.io/mcp
+Added HTTP MCP server osc with URL: https://mcp.osaas.io/mcp to local config
 ```
 
 Then start Claude Code
@@ -98,7 +98,7 @@ If no web browser opens up you can use your personal access token instead. Navig
 "mcpServers": {
   "osc": {
     "type": "http",
-    "url": "https://ai.svc.prod.osaas.io/mcp",
+    "url": "https://mcp.osaas.io/mcp",
     "headers": {
       "Authorization": "Bearer <personal-access-token>"
   }
@@ -119,7 +119,7 @@ Choose HTTP.
 
 <img width="623" height="195" alt="Skärmavbild 2025-09-15 kl  20 52 14" src="https://github.com/user-attachments/assets/9dda8d69-a3f2-464e-85fe-ba396040b8c8" />
 
-Enter the following URL: `https://ai.svc.prod.osaas.io/mcp`
+Enter the following URL: `https://mcp.osaas.io/mcp`
 
 Give it a name, for example "Open Source Cloud".
 
@@ -144,7 +144,7 @@ Create or edit the file at `~/.cursor/mcp.json` with the following content:
   "mcpServers": {
     "osc": {
       "type": "http",
-      "url": "https://ai.svc.prod.osaas.io/mcp"
+      "url": "https://mcp.osaas.io/mcp"
     }
   }
 }
@@ -171,7 +171,7 @@ If authentication via browser doesn't work, you can use your personal access tok
   "mcpServers": {
     "osc": {
       "type": "http",
-      "url": "https://ai.svc.prod.osaas.io/mcp",
+      "url": "https://mcp.osaas.io/mcp",
       "headers": {
         "Authorization": "Bearer <your-personal-access-token>"
       }
