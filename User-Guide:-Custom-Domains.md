@@ -1,99 +1,152 @@
 # Custom Domains for Your Applications
 
-Eyevinn Open Source Cloud allows you to use your own custom domain name for applications deployed via the "My Apps" feature. This guide shows you how to set up custom domains for your applications.
+Eyevinn Open Source Cloud allows you to assign custom domain names to applications deployed via the "My Apps" feature. This guide explains the two types of domains available and how to configure each one.
 
-## What is a Custom Domain?
+## Domain Types: Managed vs Custom
 
-By default, applications deployed on OSC receive a URL like:
+OSC supports two distinct domain types. Understanding the difference is important before you begin.
+
+### Managed Domains
+
+Managed domains are subdomains under the OSC platform domain. They are covered by a wildcard TLS certificate managed by the platform — no DNS configuration is required from you.
+
+Managed domain patterns:
+
+| Environment | Pattern |
+|-------------|---------|
+| Production | `<subdomain>.apps.osaas.io` |
+| Stage | `<subdomain>.apps.stage.osaas.io` |
+| Dev | `<subdomain>.apps.dev.osaas.io` |
+
+You choose the subdomain prefix; the platform ensures it is unique and provides automatic HTTPS.
+
+### Custom Domains
+
+Custom domains are domain names you own and control (e.g., `myapp.example.com`). They require:
+
+- A paid OSC plan
+- DNS configuration at your domain registrar (CNAME record pointing to the OSC load balancer)
+- An individual Let's Encrypt certificate, which the platform provisions automatically once DNS is configured
+
+Custom domains are not available on the free plan. The option is disabled in the web console unless your account is on a paid plan.
+
+## Default Application URL
+
+When you deploy an application via My Apps without configuring a domain, it receives a default URL in this format:
 
 ```
-https://myapp--abc123.app.osaas.io
+https://<10-char-hash>.apps.osaas.io
 ```
 
-With custom domains, you can instead use your own domain:
-
-```
-https://myapp.example.com
-```
+The 10-character hash is a stable identifier derived from your tenant ID and application name.
 
 ## Prerequisites
 
-- A deployed application in OSC via the "My Apps" dashboard
-- A domain name that you own
-- Access to your domain's DNS settings
+- A deployed application in OSC via the My Apps dashboard
+- For managed domains: any plan
+- For custom domains: a paid OSC plan, a domain name you own, and access to your DNS provider's settings
 
-## How Custom Domains Work
+## Setting Up a Managed Domain
 
-When you configure a custom domain for your OSC application:
+Managed domains are the simplest option. No DNS changes are needed.
 
-1. OSC creates a proxy service that routes traffic from your custom domain to your application
-2. An ingress is created with SSL/TLS certificate (automatically provisioned via Let's Encrypt)
-3. Your DNS CNAME record points your domain to the OSC infrastructure
+### Via Web Console
+
+1. Navigate to [My Apps](https://app.osaas.io/dashboard/my-apps)
+2. Click the **Domains** tab
+3. Click **Add Domain**
+4. Select **Managed** as the domain type
+5. Enter your desired subdomain (e.g., `my-app`)
+6. The full domain is shown in the UI (e.g., `my-app.apps.osaas.io`)
+7. Select the instance to map to this domain
+8. Click **Add Domain** to confirm
+
+The domain is active immediately once created.
+
+### Via MCP (AI Agent)
+
+You can ask the OSC Architect to set up a managed domain:
+
+> "Create a managed domain `my-app.apps.osaas.io` for instance `myapp` of service `eyevinn-web-runner`"
+
+Or use the MCP tool directly:
+
+```
+create-my-domain
+  domain: "my-app.apps.osaas.io"
+  instanceName: "myapp"
+  serviceId: "eyevinn-web-runner"
+```
 
 ## Setting Up a Custom Domain
 
-### Step 1: Deploy Your Application
+Custom domains require DNS configuration in addition to the steps above.
 
-First, deploy your application using the "My Apps" feature:
+### Step 1: Add the Domain in OSC
+
+#### Via Web Console
 
 1. Navigate to [My Apps](https://app.osaas.io/dashboard/my-apps)
-2. Click **Create App**
-3. Provide your application details (name, GitHub URL, runtime type)
-4. Wait for deployment to complete
+2. Click the **Domains** tab
+3. Click **Add Domain**
+4. Select **Custom** as the domain type (requires a paid plan)
+5. Enter your domain name (e.g., `myapp.example.com`)
+6. Select the instance to map to this domain
+7. Click **Add Domain** to confirm
 
-You'll receive a default URL like `https://myapp--abc123.app.osaas.io`.
+After creation, the domain appears in the table with a **Custom** badge. Click the info icon next to it to see the DNS target you need to use.
 
-### Step 2: Configure Custom Domain in OSC
+#### Via MCP (AI Agent)
 
-Via the Web Console:
+> "Create a custom domain `myapp.example.com` for instance `myapp` of service `eyevinn-web-runner`"
 
-1. Go to your application in the "My Apps" dashboard
-2. Click on the application instance
-3. Look for the **Custom Domain** section
-4. Enter your desired domain name (e.g., `myapp.example.com`)
-5. Click **Save** or **Update**
-
-Via CLI:
-
-```bash
-npx @osaas/cli app update myapp \
-  --custom-domain myapp.example.com
-```
-
-Via MCP (AI Agent):
-
-> "Set up a custom domain myapp.example.com for my application myapp"
-
-### Step 3: Get the CNAME Target
-
-After configuring the custom domain in OSC, you'll receive a CNAME target. This is typically:
+Or use the MCP tool directly:
 
 ```
-myapp.osaas-custom-domain.prod.osaas.io
+create-my-domain
+  domain: "myapp.example.com"
+  instanceName: "myapp"
+  serviceId: "eyevinn-web-runner"
 ```
 
-The exact target will be shown in your application details.
+The tool returns the domain details including the `dnsTarget` value you need for the next step.
 
-### Step 4: Update Your DNS Settings
+### Step 2: Get the DNS Target
+
+After creating a custom domain, OSC returns a `dnsTarget` value. This is the hostname or IP address of the OSC load balancer, dynamically provided by the platform.
+
+In the web console, you can retrieve this at any time by clicking the info icon next to the domain in the Domains tab.
+
+Via MCP:
+
+```
+list-my-domains
+```
+
+The output for each custom domain includes a `DNS Target` line with the value to use.
+
+### Step 3: Configure DNS at Your Registrar
 
 In your domain registrar's DNS management panel:
 
 1. Create a new **CNAME record**
-2. Set the **Name/Host** to your subdomain (e.g., `myapp` or `www`)
-3. Set the **Value/Target** to the CNAME provided by OSC
-4. Set **TTL** to 300 (5 minutes) or your preferred value
+2. Set the **Name/Host** to your subdomain (e.g., `myapp` for `myapp.example.com`)
+3. Set the **Value/Target** to the DNS target shown in the OSC web console or returned by the API
+4. Set **TTL** to 300 (5 minutes) is recommended initially
 
-Example DNS record:
+Example DNS record (using the target provided by OSC after domain creation):
 
 | Type | Name | Value | TTL |
 |------|------|-------|-----|
-| CNAME | myapp | myapp.osaas-custom-domain.prod.osaas.io | 300 |
+| CNAME | myapp | `<dns-target-from-osc>` | 300 |
 
-### Step 5: Wait for DNS Propagation
+Do not use a hardcoded hostname — always copy the actual `dnsTarget` value from OSC, as it reflects the live load balancer address.
+
+### Step 4: Wait for DNS Propagation
 
 DNS changes can take anywhere from a few minutes to 48 hours to propagate globally. Typically, it takes 5-15 minutes.
 
-You can check DNS propagation using:
+You can check propagation using:
 
 ```bash
 # Check if your CNAME is resolving
@@ -103,11 +156,9 @@ dig myapp.example.com CNAME
 nslookup myapp.example.com
 ```
 
-### Step 6: Verify SSL Certificate
+### Step 5: SSL Certificate Provisioning
 
-OSC automatically provisions an SSL/TLS certificate via Let's Encrypt for your custom domain. This process begins once your DNS record is properly configured and pointing to OSC.
-
-Certificate provisioning typically takes 2-5 minutes after DNS propagation is complete.
+Once DNS is correctly configured, OSC automatically provisions an individual Let's Encrypt TLS certificate for your custom domain via cert-manager. Certificate provisioning typically takes 2-5 minutes after DNS propagation completes.
 
 You can verify the certificate by visiting your custom domain in a browser:
 
@@ -117,61 +168,102 @@ https://myapp.example.com
 
 The browser should show a valid SSL certificate without warnings.
 
+## Updating a Domain
+
+To change the domain mapped to an existing instance:
+
+### Via Web Console
+
+1. Navigate to My Apps and click the **Domains** tab
+2. In the row for the domain you want to change, click **Edit**
+3. Enter the new domain and confirm
+
+### Via MCP
+
+```
+update-my-domain
+  instanceName: "myapp"
+  domain: "newdomain.example.com"
+  serviceId: "eyevinn-web-runner"
+```
+
+If switching to a custom domain, a new DNS target will be returned — update your DNS accordingly.
+
+## Removing a Domain
+
+To remove a domain mapping from your application:
+
+### Via Web Console
+
+1. Navigate to My Apps and click the **Domains** tab
+2. In the row for the domain you want to remove, click **Delete**
+3. Confirm the deletion in the dialog
+
+After removing the domain in OSC, also delete the corresponding DNS record from your registrar (for custom domains).
+
+### Via MCP
+
+```
+delete-my-domain
+  serviceId: "eyevinn-web-runner"
+  instanceName: "myapp"
+```
+
+## Listing Your Domains
+
+### Via Web Console
+
+All your domain mappings are listed in My Apps under the **Domains** tab. The table shows the domain name, instance name, service ID, and domain type (Managed or Custom).
+
+### Via MCP
+
+```
+list-my-domains
+```
+
 ## Using a Root Domain (Apex Domain)
 
-Some DNS providers don't allow CNAME records on root domains (e.g., `example.com` without a subdomain). If you want to use a root domain:
+Some DNS providers do not allow CNAME records on root domains (e.g., `example.com` without a subdomain). Options:
 
 ### Option 1: Use ALIAS or ANAME Records (if supported)
 
-Some DNS providers (Cloudflare, DNSimple, NS1) support ALIAS or ANAME records that work like CNAME for root domains:
+Some DNS providers (Cloudflare, DNSimple, NS1) support ALIAS or ANAME records that function like CNAME records for root domains. Use the DNS target from OSC as the value.
 
-| Type | Name | Value | TTL |
-|------|------|-------|-----|
-| ALIAS | @ | myapp.osaas-custom-domain.prod.osaas.io | 300 |
+### Option 2: Use a Subdomain and Redirect
 
-### Option 2: Use a Redirect
-
-Set up a redirect from the root domain to `www` subdomain:
-
-1. Configure `www.example.com` as a custom domain in OSC (with CNAME)
-2. Set up a redirect from `example.com` → `www.example.com` in your DNS provider's dashboard
-
-### Option 3: Use A Records with IP Addresses
-
-Contact OSC support to get the IP addresses for the custom domain ingress. Create A records pointing to those IPs.
-
-Note: IP addresses can change, so this is the least recommended option.
+1. Configure `www.example.com` as a custom domain in OSC
+2. Set up a redirect from `example.com` to `www.example.com` in your DNS provider's dashboard
 
 ## Troubleshooting
 
-### My custom domain shows a certificate error
+### Certificate error on custom domain
 
-**Possible causes:**
+Possible causes:
 - DNS record not yet propagated
-- DNS record pointing to the wrong target
+- CNAME target is incorrect
 - Let's Encrypt certificate not yet provisioned
 
-**Solutions:**
-1. Verify your DNS record is correct using `dig` or `nslookup`
-2. Wait 5-10 minutes for certificate provisioning
-3. Check that your CNAME value exactly matches what OSC provided
+Steps to resolve:
+1. Verify the DNS record using `dig myapp.example.com CNAME`
+2. Confirm the CNAME value exactly matches the `dnsTarget` shown in the web console
+3. Wait 5-10 minutes for certificate provisioning after DNS propagation completes
 
-### My custom domain shows "Not Found" or 404
+### "Not Found" or 404 on the custom domain
 
-**Possible causes:**
-- Custom domain not configured in OSC
-- Application not running
-- Proxy service not created
+Possible causes:
+- Domain not yet created in OSC
+- Application instance not in a running state
+- DNS not yet propagated
 
-**Solutions:**
-1. Verify the custom domain is configured in your application settings
-2. Check that your application instance is in "Running" state
-3. Contact support if the issue persists
+Steps to resolve:
+1. Verify the domain mapping exists in the Domains tab
+2. Check that the application instance is running in My Apps
+3. Verify DNS propagation with `dig` or an online tool like https://dnschecker.org
 
 ### DNS not propagating
 
-**Solutions:**
-1. Reduce TTL to 300 seconds (5 minutes)
+Steps to resolve:
+1. Reduce TTL to 300 seconds (5 minutes) if it is higher
 2. Clear your local DNS cache:
    ```bash
    # macOS
@@ -183,79 +275,35 @@ Note: IP addresses can change, so this is the least recommended option.
    # Linux
    sudo systemd-resolve --flush-caches
    ```
-3. Use a different DNS server (e.g., Google's 8.8.8.8) to test
-4. Use online tools like https://dnschecker.org to verify propagation
+3. Test with a public DNS server (e.g., Google's 8.8.8.8) to confirm propagation
 
-### Certificate renewal issues
+### Custom domain option is disabled in the web console
 
-Let's Encrypt certificates are valid for 90 days and should automatically renew. If you see certificate expiration warnings:
+Custom domains require a paid OSC plan. If the **Custom** option is greyed out in the Add Domain dialog, your current plan does not include custom domains.
 
-1. Check that your DNS record is still correctly configured
-2. Verify the application instance is still running
-3. Contact OSC support if auto-renewal failed
+## Best Practices
 
-## Multiple Custom Domains
+- Use subdomains rather than root domains to avoid CNAME limitations.
+- Set a low TTL (300 seconds) initially so DNS changes take effect quickly.
+- Once DNS is stable, you can increase TTL (e.g., 3600 seconds) for better caching.
+- If you delete an application in OSC, also remove the DNS record at your registrar.
+- Let's Encrypt certificates renew automatically. If a renewal fails, verify the DNS record still points to the correct target.
 
-Currently, each application can have one custom domain configured. If you need multiple domains pointing to the same application:
+## Security Notes
 
-1. Configure one domain as the custom domain in OSC
-2. Use DNS redirects for additional domains to point to the primary custom domain
-
-## Custom Domain Best Practices
-
-### Use Subdomains
-
-For production applications, use a subdomain rather than the root domain:
-
-- Good: `app.example.com`, `api.example.com`, `dashboard.example.com`
-- Avoid: `example.com` (root domain complications)
-
-### Set Appropriate TTL
-
-- **Development/Testing**: Use low TTL (300 seconds) for quick changes
-- **Production**: Use higher TTL (3600 seconds or more) for better DNS caching
-
-### Monitor Certificate Expiration
-
-While Let's Encrypt certificates auto-renew, monitor your application to ensure certificates remain valid. OSC handles renewal automatically, but DNS misconfigurations can prevent renewal.
-
-### Keep DNS Records Updated
-
-If you delete your application in OSC, remember to also remove the corresponding DNS record.
-
-## Security Considerations
-
-- All custom domains automatically receive SSL/TLS certificates via Let's Encrypt
-- OSC enforces HTTPS - HTTP requests are automatically redirected to HTTPS
-- The ingress includes security headers and protections
-- Maximum request body size is 64MB by default
-
-## Removing a Custom Domain
-
-To remove a custom domain from your application:
-
-Via Web Console:
-1. Go to your application in "My Apps"
-2. Clear the custom domain field
-3. Save changes
-
-Via CLI:
-```bash
-npx @osaas/cli app update myapp --custom-domain ""
-```
-
-After removing the custom domain in OSC, also delete the DNS record from your domain registrar.
+- All custom domains receive SSL/TLS certificates via Let's Encrypt automatically.
+- HTTP requests are automatically redirected to HTTPS.
+- The maximum request body size is 64MB.
 
 ## Related Resources
 
 - [User Guide: Deploy or Publish Your Application](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Deploy-or-Publish-Your-Application.html) - Application deployment methods
 - [User Guide: Publish Web Application](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Publish-Web-Application.html) - Detailed publishing guide
 - [Service: Web Runner](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html) - Running Node.js applications
-- [OSC CLI Guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-OSC-CLI.html) - Command-line tool reference
 
 ## Need Help?
 
-If you encounter issues setting up a custom domain:
+If you encounter issues setting up a domain:
 
 - Check the [FAQ](https://docs.osaas.io/osaas.wiki/FAQ.html)
 - Ask in the [GitHub Community Forum](https://github.com/EyevinnOSC/community/discussions)
