@@ -222,6 +222,17 @@ Use consistent naming conventions:
 - If your app caches config values, implement a refresh mechanism
 - Use the web UI for manual updates, use the API for automated deployments
 
+## Character Handling in Values
+
+Parameter store values support all characters including shell special characters (`!`, `$`, backticks, quotes, etc.). Values are stored via JSON and preserved faithfully in the parameter store itself.
+
+When values are injected as environment variables into Web Runner apps, they are properly shell-quoted to prevent expansion. This requires `@osaas/cli` version 4.27.0 or later (deployed automatically by OSC).
+
+### Password Best Practices
+
+- All characters are supported in parameter values
+- If you encounter issues with special characters in older deployments, recreate the app (`delete-my-app` + `create-my-app`) to get the latest CLI version
+
 ## Troubleshooting
 
 ### App Config Service won't start
@@ -235,6 +246,15 @@ Use consistent naming conventions:
 - Verify the ConfigService parameter matches the exact name of your App Config Service instance
 - Check that the App Config Service instance is running
 - Look at the Web Runner logs for connection errors
+- If logs show `[CONFIG] ERROR` or `Authorization: command not found`, the config service token may have expired — recreate the app with `delete-my-app` + `create-my-app`
+
+### Zero environment variables loaded
+
+If logs show `[CONFIG] Loaded 0 environment variable(s)` or `[CONFIG] WARNING: Config service returned no valid environment variables`:
+
+1. Verify the parameter store has values: use `list-parameters` MCP tool or the App Config web UI
+2. Check if the config service authentication failed (look for error messages in the logs)
+3. If auth failed, recreate the app to get a fresh token
 
 ### Can't access the web UI
 

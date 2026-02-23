@@ -98,6 +98,20 @@ When you have entered the settings you want for your Web Runner instance, press 
 
 Now you have deployed an instance of your application. This instance will listen to file events on a MinIO bucket and create a VOD transcoding job when a new file is created.
 
+## Auto-Injected Environment Variables
+
+OSC automatically injects the following environment variables into your Web Runner app. These are set **after** parameter store values are loaded, but only if the variable is not already set:
+
+| Variable | Value | Description |
+|----------|-------|-------------|
+| `APP_URL` | `https://{hostname}` | The public URL of your app. Only set if `OSC_HOSTNAME` is available. |
+| `AUTH_URL` | `https://{hostname}/api/auth` | Auth callback URL (useful for NextAuth/Auth.js). Customizable via the `AUTH_PATH` parameter. |
+| `PORT` | `8000` | The port your app should listen on. |
+
+**Precedence**: If you set `AUTH_URL` or `APP_URL` in your parameter store, those values take precedence and OSC will not override them. This lets you customize auth routing or use custom domains.
+
+**NextAuth/Auth.js users**: OSC's auto-injected `AUTH_URL` is compatible with NextAuth v5 (Auth.js). For NextAuth v4, set `NEXTAUTH_URL` in your parameter store instead.
+
 ## Configuring your application
 
 To provide configuration to your application, you can use the [Application Config](https://app.osaas.io/dashboard/service/eyevinn-app-config-svc) open web service. With this service, you can manage configuration values and get the configuration values through the API it provides. 
