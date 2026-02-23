@@ -221,6 +221,19 @@ All your domain mappings are listed in My Apps under the **Domains** tab. The ta
 list-my-domains
 ```
 
+## Checking Domain Availability
+
+Before creating a managed domain, you can verify whether a subdomain is already taken.
+
+### Via MCP
+
+```
+check-domain-availability
+  domain: "my-app.apps.osaas.io"
+```
+
+The tool returns whether the domain is available. If it is already in use by another tenant, you will need to choose a different subdomain.
+
 ## Using a Root Domain (Apex Domain)
 
 Some DNS providers do not allow CNAME records on root domains (e.g., `example.com` without a subdomain). Options:

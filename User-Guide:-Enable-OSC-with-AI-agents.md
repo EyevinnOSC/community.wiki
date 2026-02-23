@@ -86,6 +86,10 @@ Now connect with OSC by entering this command.
  ⎿  Authentication successful. Reconnected to osc.
 ```
 
+### Build a Full-Stack App with Claude Code and OSC
+
+Want to see a complete example? The [Build & Deploy a Full-Stack App with Claude Code](https://www.osaas.io/tutorials/claude-code-fullstack-deploy) tutorial walks through a 5-step workflow — from project setup to a live production deployment — using Claude Code with the OSC MCP integration.
+
 ### Troubleshooting
 
 If no web browser opens up you can use your personal access token instead. Navigate to Settings/API in the Open Source Cloud web console, and add this to your Claude configuration file `~/.claude.json`. Replace `<personal-access-token>` below with the token you find on the settings page.
