@@ -4,25 +4,25 @@ After deploying a custom application via [My Apps](https://app.osaas.io/dashboar
 
 ## Restart vs Rebuild
 
-When your application needs updating, you have two options:
+When your application needs updating, you have two options. **Restart is the default and recommended approach** for deploying new code. It is faster because it reuses the build cache. Only use rebuild when you specifically need to clear caches.
 
-### Restart
+### Restart (default — use this for code updates)
 
-A restart pulls the latest code from GitHub and restarts the application container. It reuses the existing dependency cache (node_modules) if the lockfile has not changed.
+A restart pulls the latest code from GitHub and restarts the application container. It reuses the existing build and dependency cache (e.g. node_modules) if the lockfile has not changed. This makes restarts significantly faster than rebuilds.
 
-Use restart when:
-- You pushed new code to your repository
+**Use restart when:**
+- You pushed new code to your repository (this is the most common case)
 - You changed configuration values in the parameter store
 - The application is stuck or unresponsive
 
-### Rebuild
+### Rebuild (only when caches need clearing)
 
-A rebuild fully recreates the application instance from scratch. It deletes the running instance and creates a new one, clearing all caches and rebuilding from the latest source code and container image.
+A rebuild fully recreates the application instance from scratch. It deletes the running instance and creates a new one, clearing all caches and rebuilding from the latest source code and container image. This is slower than a restart because no caches are reused.
 
-Use rebuild when:
-- You changed `package.json` dependencies and the cached node_modules are stale
+**Only use rebuild when:**
+- You changed `package.json` (or equivalent) dependencies and the cached node_modules are stale
 - You need to pick up a new base image or runtime version
-- A restart did not resolve your issue
+- A restart did not resolve your issue (rebuild as a last resort)
 
 ### How to Restart or Rebuild
 
@@ -124,15 +124,21 @@ Changes to the parameter store take effect on the next restart or rebuild.
 
 ## Decision Matrix for AI Agents
 
-When a user asks about managing their app, use this guide:
+When a user asks about managing their app, use this guide. **The default action for deploying new code is always restart (without rebuild).** Restart uses the build cache and is significantly faster. Only use rebuild when caches are explicitly the problem.
 
-| User wants to... | Recommended action |
-|---|---|
-| Deploy latest code changes | Restart |
-| Fix dependency or cache issues | Rebuild |
-| Achieve zero-downtime updates | Enable HA, then restart |
-| Use a custom domain | See [Custom Domains guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) |
-| Change environment variables | Update parameter store, then restart |
+| User wants to... | Recommended action | Use rebuild? |
+|---|---|---|
+| Deploy latest code changes | Restart | No |
+| Update after pushing new commits | Restart | No |
+| Fix a bug by pushing a code fix | Restart | No |
+| Fix dependency or cache issues | Rebuild | Yes |
+| Pick up new base image / runtime | Rebuild | Yes |
+| Restart did not fix the issue | Rebuild (as last resort) | Yes |
+| Achieve zero-downtime updates | Enable HA, then restart | No |
+| Use a custom domain | See [Custom Domains guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) | N/A |
+| Change environment variables | Update parameter store, then restart | No |
+
+**Important for AI agents:** When using the `restart-my-app` MCP tool, do NOT set `rebuild=true` unless the user specifically asks for a rebuild or the situation matches one of the "Yes" cases above. Omitting the `rebuild` parameter (or setting it to `false`) triggers a fast restart that reuses the build cache.
 
 ## Related Resources
 
