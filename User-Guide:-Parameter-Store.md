@@ -224,14 +224,41 @@ Use consistent naming conventions:
 
 ## Character Handling in Values
 
-Parameter store values support all characters including shell special characters (`!`, `$`, backticks, quotes, etc.). Values are stored via JSON and preserved faithfully in the parameter store itself.
+Parameter store values are stored via JSON and preserved faithfully in the parameter store itself. However, when values are **injected as environment variables** into your application at startup, shell metacharacters can cause problems.
 
-When values are injected as environment variables into Web Runner apps, they are properly shell-quoted to prevent expansion. This requires `@osaas/cli` version 4.27.0 or later (deployed automatically by OSC).
+### Shell Metacharacter Warning
 
-### Password Best Practices
+⚠️ **Avoid shell metacharacters in parameter values** that will be injected as environment variables. The following characters may be silently corrupted or cause unexpected behaviour at runtime:
 
-- All characters are supported in parameter values
-- If you encounter issues with special characters in older deployments, recreate the app (`delete-my-app` + `create-my-app`) to get the latest CLI version
+```
+! $ # & * ? [ ] ( ) { } | ; < > `
+```
+
+**Safe characters** for environment variable values:
+- Alphanumeric characters (`a-z`, `A-Z`, `0-9`)
+- Hyphens (`-`), underscores (`_`), dots (`.`), slashes (`/`), colons (`:`), at-signs (`@`)
+- Most printable characters **except** the shell metacharacters listed above
+
+### Handling Special Characters in Passwords
+
+If your password or secret must contain shell metacharacters (e.g., `Mypassword2024!`), use base64 encoding:
+
+```bash
+# Encode the value
+echo -n 'Mypassword2024!' | base64
+# Output: TXlwYXNzd29yZDIwMjQh
+
+# Store the base64-encoded value in the parameter store
+```
+
+Then decode it in your application code:
+
+```javascript
+// Node.js example
+const password = Buffer.from(process.env.MY_PASSWORD, 'base64').toString('utf-8');
+```
+
+This ensures the value is preserved faithfully through the environment variable injection.
 
 ## Troubleshooting
 

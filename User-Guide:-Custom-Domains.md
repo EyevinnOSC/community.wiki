@@ -76,7 +76,10 @@ create-my-domain
   domain: "my-app.apps.osaas.io"
   instanceName: "myapp"
   serviceId: "eyevinn-web-runner"
+  isManaged: true
 ```
+
+Setting `isManaged: true` explicitly requests a platform-managed domain. When omitted, the platform infers the type from the domain pattern.
 
 ## Setting Up a Custom Domain
 
