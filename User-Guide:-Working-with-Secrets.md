@@ -28,7 +28,7 @@ The secret you created is now available in the list of secrets for this service.
 
 ## Modify a secret
 
-There is now way to actual see the secret but you can modify and change it. Click on the button Edit in the secrets table.
+There is no way to actually see the secret but you can modify and change it. Click on the button Edit in the secrets table.
 
 ![Skärmavbild 2025-05-26 kl  17 18 35](https://github.com/user-attachments/assets/e27aec55-c78f-4e02-bc71-7fb344f0d716)
 

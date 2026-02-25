@@ -19,6 +19,8 @@ A restart pulls the latest code from GitHub and restarts the application contain
 
 A rebuild fully recreates the application instance from scratch. It deletes the running instance and creates a new one, clearing all caches and rebuilding from the latest source code and container image. This is slower than a restart because no caches are reused.
 
+> **Note:** When rebuilding via the `restart-my-app` MCP tool, any parameter store (ConfigService) binding is automatically preserved and re-applied to the new instance.
+
 **Only use rebuild when:**
 - You changed `package.json` (or equivalent) dependencies and the cached node_modules are stale
 - You need to pick up a new base image or runtime version
@@ -109,6 +111,18 @@ You can assign a custom domain to your application so users access it at your ow
 Application logs can be viewed via the MCP tools:
 
 > "Show me the logs for my app called myapp"
+
+> "Show me the last 50 lines of logs for myapp"
+
+> "Show me errors in the logs for myapp since 2026-02-24T10:00:00Z"
+
+When using the `get-logs-for-instance` MCP tool, you can narrow results with optional filter parameters:
+
+| Parameter | Description | Example |
+|-----------|-------------|---------|
+| `tail` | Return only the last N lines | `tail=50` |
+| `since` | Return only logs after this ISO 8601 timestamp | `since="2026-02-24T10:00:00Z"` |
+| `level` | Filter to a specific log level (`error`, `warn`, or `info`) | `level=error` |
 
 Or via CLI:
 
