@@ -25,6 +25,7 @@ A rebuild fully recreates the application instance from scratch. It deletes the 
 - You changed `package.json` (or equivalent) dependencies and the cached node_modules are stale
 - You need to pick up a new base image or runtime version
 - A restart did not resolve your issue (rebuild as a last resort)
+- Your app with a parameter store (ConfigService) fails to load environment variables with an expired token error (apps created before 2026-02-25 used short-lived tokens — a rebuild migrates them to a long-lived refresh token that auto-renews)
 
 ### How to Restart or Rebuild
 
@@ -148,6 +149,7 @@ When a user asks about managing their app, use this guide. **The default action 
 | Fix dependency or cache issues | Rebuild | Yes |
 | Pick up new base image / runtime | Rebuild | Yes |
 | Restart did not fix the issue | Rebuild (as last resort) | Yes |
+| Fix expired config token / env vars not loading | Rebuild (migrates to long-lived refresh token) | Yes |
 | Achieve zero-downtime updates | Enable HA, then restart | No |
 | Use a custom domain | See [Custom Domains guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) | N/A |
 | Change environment variables | Update parameter store, then restart | No |

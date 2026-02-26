@@ -47,6 +47,10 @@ Here are some things you might try to ask Claude:
 - Can you take my video file and turn it into a black and white movie?
 - Can you create a team mailbox for me? (Professional/Business plans only)
 - Can you check the status of my team email?
+- What is the status of my eyevinn-test-adserver instance?
+- Restart my eyevinn-subtitle-generator instance called mysubs
+- Create a service token for eyevinn-test-adserver so I can call its API
+- Create a delegate token for my service instance so I can share temporary access with a colleague
 
 As needed, Claude will call the relevant tools and seek your approval before taking an action.
 
