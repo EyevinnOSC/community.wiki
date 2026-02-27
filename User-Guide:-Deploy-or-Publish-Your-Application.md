@@ -7,7 +7,7 @@ After building an application using open web services in Eyevinn Open Source Clo
 | Path | Best for | Requirement | Link |
 |------|----------|-------------|------|
 | **1. Open Source — Submit to OSC Catalog** | Sharing with the community, earning revenue | Public GitHub repo, MIT/Apache 2.0 license | [Builders Dashboard](https://app.osaas.io/dashboard/builders) |
-| **2. Private Deployment on OSC** | Running your app without open sourcing | GitHub repo (public or private), Node.js/Python/WASM | [My Apps Dashboard](https://app.osaas.io/dashboard/my-apps) |
+| **2. Private Deployment on OSC** | Running your app without open sourcing | Any HTTPS git repo (GitHub, GitLab, Gitea, etc.), Node.js/Python/WASM | [My Apps Dashboard](https://app.osaas.io/dashboard/my-apps) |
 | **3. External Deployment** | Deploying on your own infrastructure | None — zero lock-in | Use OSC service APIs from anywhere |
 
 ## Path 1: Submit to the OSC Catalog (Open Source)
@@ -73,7 +73,7 @@ Run your application on OSC infrastructure without open sourcing it. No public r
 
 ### Requirements
 
-- A GitHub repository (public or private)
+- A git repository (public or private) on any HTTPS git host — GitHub, GitLab, Gitea, or self-hosted
 - A `/health` endpoint that returns HTTP 200 for OSC to monitor your application
 - Your app must listen on the port specified by the `PORT` environment variable
 - No Dockerfile needed — OSC automatically handles containerization
@@ -83,28 +83,40 @@ Run your application on OSC infrastructure without open sourcing it. No public r
 1. Log in to [Eyevinn Open Source Cloud](https://app.osaas.io)
 2. Navigate to **My Apps** at [app.osaas.io/dashboard/my-apps](https://app.osaas.io/dashboard/my-apps)
 3. Click **Create App**
-4. Provide:
+4. Choose your git source:
+   - **I have a git repository** — provide any HTTPS git URL (GitHub, GitLab, Gitea, etc.)
+   - **I need a git repository** — OSC provisions a managed Gitea repository for you and shows push instructions before deploying
+5. Provide:
    - A unique application name (alphanumeric only, no hyphens or special characters)
-   - Your GitHub repository URL
+   - Your git repository URL (e.g. `https://github.com/youruser/yourrepo` or `https://gitlab.com/youruser/yourrepo`)
    - The runtime type (Node.js, Python, or WebAssembly)
-   - A GitHub personal access token (required for private repositories)
-5. Click **Deploy**
+   - An access token (required for private repositories)
+6. Click **Deploy**
 
 Your app will be built, deployed, and assigned a public URL.
+
+> **Tip:** If you don't have a git repository yet, select **"I need a git repository"** in the Create App dialog. OSC will provision a managed Gitea instance for your account and create a repository. You'll receive push instructions so you can push your code before the app is deployed.
 
 ### Using MCP or CLI
 
 You can also deploy using the OSC MCP tool `create-my-app` or the CLI:
 
 ```bash
-# Using CLI
+# Using CLI (GitHub)
 npx @osaas/cli@latest app create myapp \
   --type nodejs \
   --github-url https://github.com/youruser/yourrepo
 
-# Using MCP (via AI agent)
+# Using MCP (via AI agent — accepts any HTTPS git URL)
 # Ask your AI agent: "Deploy my app from https://github.com/youruser/yourrepo as a Node.js app called myapp"
+# Or with GitLab: "Deploy my app from https://gitlab.com/youruser/yourrepo as a Node.js app called myapp"
 ```
+
+If you need a managed git repository first, ask your AI agent:
+
+> "Set up a git repository for my app called myapp"
+
+The `setup-git-repo` MCP tool provisions a Gitea repository under your account and returns clone URL and push instructions.
 
 ### Managing Your App After Deployment
 

@@ -8,7 +8,7 @@ When your application needs updating, you have two options. **Restart is the def
 
 ### Restart (default — use this for code updates)
 
-A restart pulls the latest code from GitHub and restarts the application container. It reuses the existing build and dependency cache (e.g. node_modules) if the lockfile has not changed. This makes restarts significantly faster than rebuilds.
+A restart pulls the latest code from your git repository and restarts the application container. It reuses the existing build and dependency cache (e.g. node_modules) if the lockfile has not changed. This makes restarts significantly faster than rebuilds.
 
 **Use restart when:**
 - You pushed new code to your repository (this is the most common case)
@@ -95,8 +95,8 @@ The update flow:
 ### What Gets Copied to the Standby?
 
 When HA is enabled, the standby instance receives an exact copy of the active instance's configuration, including:
-- GitHub repository URL
-- GitHub token (for private repos)
+- Git repository URL
+- Access token (for private repos)
 - Parameter store (ConfigService) configuration
 - OSC access token
 - Sub-path (for monorepo deployments)
