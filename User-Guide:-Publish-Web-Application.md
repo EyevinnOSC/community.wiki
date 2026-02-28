@@ -206,11 +206,11 @@ Use this method to host a custom [Model Context Protocol (MCP)](https://www.osaa
 
 ### Prerequisites
 
-- Your MCP server is in a **GitHub repository** (public or private)
+- Your MCP server is in a **git repository** on any HTTPS git host (GitHub, GitLab, Gitea, or self-hosted)
 - The server is written in **Node.js, Python, or WebAssembly**
 - It exposes an HTTP transport endpoint (e.g. `/mcp`)
 
-### Step 1: Push your MCP server to GitHub
+### Step 1: Push your MCP server to a git repository
 
 Ensure your repository has a `Dockerfile` or follows a standard project layout that OSC's My Apps runtime can build.
 
@@ -218,7 +218,7 @@ Ensure your repository has a `Dockerfile` or follows a standard project layout t
 
 1. Go to [app.osaas.io/dashboard/my-apps](https://app.osaas.io/dashboard/my-apps)
 2. Click **Add application**
-3. Enter your GitHub repository URL
+3. Choose **I have a git repository** and enter your git repository URL (any HTTPS URL — GitHub, GitLab, Gitea, etc.), or choose **I need a git repository** to have OSC provision one for you
 4. Select the runtime (**Node.js**, **Python**, or **WebAssembly**)
 5. Give the app a name (alphanumeric only, e.g. `mymcpserver`)
 6. Click **Deploy**
