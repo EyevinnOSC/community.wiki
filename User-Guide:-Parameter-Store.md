@@ -281,7 +281,8 @@ If logs show `[CONFIG] Loaded 0 environment variable(s)` or `[CONFIG] WARNING: C
 
 1. Verify the parameter store has values: use `list-parameters` MCP tool or the App Config web UI
 2. Check if the config service authentication failed (look for error messages in the logs)
-3. If auth failed, recreate the app to get a fresh token
+3. If auth failed, rebuild the app (`restart-my-app` with `rebuild=true`) to migrate to a long-lived refresh token
+4. **Monorepo apps (subPath):** If your app uses both `subPath` and `configService`, the workspace's start command may bypass the root-level config loading. See [Monorepo Apps with subPath and configService](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html#monorepo-apps-with-subpath-and-configservice) for details
 
 ### Can't access the web UI
 

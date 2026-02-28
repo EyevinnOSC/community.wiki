@@ -137,6 +137,31 @@ To manage environment variables for your application, use a [Parameter Store](ht
 
 Changes to the parameter store take effect on the next restart or rebuild.
 
+### Monorepo Apps with subPath and configService
+
+When deploying a monorepo application using both `subPath` and `configService`, be aware that parameter store environment variables are loaded by the Web Runner's root-level startup script. If your workspace defines its own start command (e.g., `npm run start --workspace=backend`), the workspace script runs directly and may bypass the root-level config loading step.
+
+**Symptoms:** Your app starts but all parameter store values (`DATABASE_URL`, `SMTP_HOST`, etc.) are missing. Logs may show `[CONFIG] Loaded 0 environment variable(s)`.
+
+**Solution:** Ensure your workspace's entry point handles `APP_CONFIG_URL` loading. You can do this by adding a start script in your workspace that fetches parameters before starting the app:
+
+```javascript
+// backend/start.js
+const { loadConfig } = require('./config-loader');
+
+async function main() {
+  if (process.env.APP_CONFIG_URL) {
+    await loadConfig(process.env.APP_CONFIG_URL);
+  }
+  // Start your actual application
+  require('./index.js');
+}
+
+main();
+```
+
+Or reference the root-level start script if your project structure allows it. The key requirement is that `APP_CONFIG_URL` must be fetched and its values injected into `process.env` before your application code runs.
+
 ## Decision Matrix for AI Agents
 
 When a user asks about managing their app, use this guide. **The default action for deploying new code is always restart (without rebuild).** Restart uses the build cache and is significantly faster. Only use rebuild when caches are explicitly the problem.
