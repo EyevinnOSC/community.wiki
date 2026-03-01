@@ -133,3 +133,7 @@ async function readConfigVariable(service: EyevinnAppConfigSvc, key: string) {
 ```
 
 This example shows you how you can integrate open web services easily in your applications and services. More examples are available in [this GitHub repository](https://github.com/EyevinnOSC/client-ts-examples).
+
+## Reference
+
+- [Environment Variables](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Environment-Variables.html) — Complete reference for environment variables available in OSC deployments
