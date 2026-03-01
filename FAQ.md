@@ -1,3 +1,7 @@
+---
+description: Frequently asked questions about Eyevinn Open Source Cloud — pricing, tokens, services, deployment, and platform capabilities.
+---
+
 # Frequently Asked Questions
 
 ## What if I find a service from a repository that I am the owner of?

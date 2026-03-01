@@ -1,3 +1,7 @@
+---
+description: Open Source Cloud pricing plans, token consumption details, and cost comparison for deploying open source services.
+---
+
 The pricing model for Eyevinn Open Source Cloud is subscription based. A subscription depending on the plan grants you access to a number of active OSC services. An active OSC service is a service with one or more instances running.
 
 * Each service instance uses 10–160 tokens per day, depending on the type of service.

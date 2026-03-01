@@ -1,3 +1,7 @@
+---
+description: Complete documentation for Eyevinn Open Source Cloud. Service guides, tutorials, developer documentation, and API reference.
+---
+
 # What is Eyevinn Open Source Cloud?
 
 Eyevinn Open Source Cloud (OSC) reduces the barrier to get start with open source by reducing the barrier for an open source creator to offer their software as a service. Generated revenue is shared with the open source creator.
