@@ -1,6 +1,6 @@
 # Full Example Project
 
-This is an example of a VOD streaming platform built with open web services in Eyevinn Open Source Cloud*.
+This is an example of a VOD streaming platform built with open web services in [Eyevinn Open Source Cloud](https://app.osaas.io?utm_source=docs&utm_medium=cta&utm_campaign=example-vod-streaming)*.
 
 [Start building](https://github.com/EyevinnOSC/solutions/tree/main/vod-streaming-platform)
 
@@ -25,3 +25,5 @@ The orchestrator consumes events from the input bucket and creates a VOD prepara
 The web video application is a NextJS based web application that will fetch the available files from the database and enable playback using a web video player.
 
 *Requires 7 available services in your plan. If you have no available services in your plan you can purchase each service individually or upgrade your plan.
+
+Get started on [Open Source Cloud](https://app.osaas.io?utm_source=docs&utm_medium=cta&utm_campaign=example-vod-streaming) — sign up is free and you can have your first service running in minutes.

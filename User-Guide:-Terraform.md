@@ -6,7 +6,7 @@ A complete documentation for the OSC Terraform provider can be found at https://
 
 ## Prerequisites
 
- - An Open Source Cloud account
+ - An Open Source Cloud account — [sign up at app.osaas.io](https://app.osaas.io?utm_source=docs&utm_medium=cta&utm_campaign=terraform-guide) if you haven't already
  - Terraform or OpenTofu installed
 
 ## Terraform Configuration

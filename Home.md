@@ -30,7 +30,7 @@ A User is an individual that belongs to a team who can access and manage its ser
 
 Account/User Creation:
 
-User accounts are created at [https://app.osaas.io/](https://app.osaas.io/) by signing up with an email address. The log in link is emailed and the signed in session is token based and passwordless. 
+User accounts are created at [https://app.osaas.io/](https://app.osaas.io/?utm_source=docs&utm_medium=cta&utm_campaign=getting-started) by signing up with an email address. The log in link is emailed and the signed in session is token based and passwordless.
 
 ### Team 
 

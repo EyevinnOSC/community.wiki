@@ -1,10 +1,10 @@
 # Getting started
 
-The open source project [MariaDB](https://github.com/MariaDB/server) is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry. This tutorial walks you through how to setup a MariaDB server in Open Source Cloud.
+The open source project [MariaDB](https://github.com/MariaDB/server) is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry. This tutorial walks you through how to setup a [MariaDB server](https://app.osaas.io/dashboard/service/mariadb-mariadb) in Open Source Cloud.
 
 ## Prerequisites
 
-- If you have not already done so, sign up for an OSC account.
+- If you have not already done so, [sign up for an OSC account](https://app.osaas.io).
 
 ## Step 1: Setup secrets
 
