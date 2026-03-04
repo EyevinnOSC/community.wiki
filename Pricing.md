@@ -29,7 +29,7 @@ On this plan you can browse through the large catalog of open web services and t
 
 ## Personal plan
 
-The Personal plan costs only 29 EUR per month and includes 5 active services. With this plan you get 20 usage tokens added each day.
+The Personal plan costs only 15 EUR per month and includes 5 active services. With this plan you get 20 usage tokens added each day.
 
 This is the entry-level plan that is sufficient for personal projects where you only need at maximum 5 services active at a time. You can for example launch a Wordpress blog with an SQL database, create up to 50 virtual channels with a webhook provided by a Web Runner service.
 
