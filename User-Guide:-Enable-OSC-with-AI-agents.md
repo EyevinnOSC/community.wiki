@@ -51,52 +51,43 @@ Here are some things you might try to ask Claude:
 - Restart my eyevinn-subtitle-generator instance called mysubs
 - Create a service token for eyevinn-test-adserver so I can call its API
 - Create a delegate token for my service instance so I can share temporary access with a colleague
+- What service categories are available on OSC?
+- List all services in the database category
 
 As needed, Claude will call the relevant tools and seek your approval before taking an action.
 
 ## For Claude Code Users
 
-In your terminal run the following command.
+The easiest way to get the connection command with your personal access token pre-filled is to visit [Settings → MCP](https://app.osaas.io/dashboard/profile/mcp) in the OSC web console and copy the command from there.
+
+Alternatively, run the following command in your terminal. Replace `<your-personal-access-token>` with the token from [Settings/API](https://app.osaas.io/dashboard/settings/api):
 
 ```
-% Claude mcp add --transport http osc https://mcp.osaas.io/mcp
+% claude mcp add --transport http --header "Authorization: Bearer <your-personal-access-token>" osc https://mcp.osaas.io/mcp
 Added HTTP MCP server osc with URL: https://mcp.osaas.io/mcp to local config
 ```
 
-Then start Claude Code
+> **Note:** Do not share this command with others — it contains your personal access token.
+
+Then start Claude Code:
 
 ```
 % claude
-╭───────────────────────────────────────────────────╮
-│ ✻ Welcome to Claude Code!                         │
-│                                                   │
-│   /help for help, /status for your current setup  │
-│                                                   │
-│   cwd: /Users/birme/Code/eyevinn/infra-osaas      │
-╰───────────────────────────────────────────────────╯
-
- Tips for getting started:
-
-  Run /init to create a CLAUDE.md file with instructions for Claude
-  Use Claude to help with file analysis, editing, bash commands and git
-  Be as specific as you would with another engineer for the best results
-  ✔ Run /terminal-setup to set up terminal integration
 ```
 
-Now connect with OSC by entering this command.
-
-```
-> /mcp osc
- ⎿  Authentication successful. Reconnected to osc.
-```
+Claude Code is now connected to OSC and ready to use.
 
 ### Build a Full-Stack App with Claude Code and OSC
 
 Want to see a complete example? The [Build & Deploy a Full-Stack App with Claude Code](https://www.osaas.io/tutorials/claude-code-fullstack-deploy) tutorial walks through a 5-step workflow — from project setup to a live production deployment — using Claude Code with the OSC MCP integration.
 
+### Manage Services from a Service Page
+
+When you have active instances of a service, an **"Manage with AI Agent"** chip appears on the service's dashboard page. Clicking it opens the AI Agent panel with a pre-filled prompt to list your instances of that service — a quick way to jump into AI-assisted management.
+
 ### Troubleshooting
 
-If no web browser opens up you can use your personal access token instead. Navigate to Settings/API in the Open Source Cloud web console, and add this to your Claude configuration file `~/.claude.json`. Replace `<personal-access-token>` below with the token you find on the settings page.
+If the command above does not work, you can configure the connection manually by editing your Claude configuration file `~/.claude.json`. Replace `<personal-access-token>` with the token from [Settings/API](https://app.osaas.io/dashboard/settings/api):
 
 ```
 "mcpServers": {
@@ -185,3 +176,59 @@ If authentication via browser doesn't work, you can use your personal access tok
 ```
 
 Replace `<your-personal-access-token>` with your actual token.
+
+## For Windsurf Users
+
+Windsurf supports MCP through a JSON configuration file.
+
+### Step 1: Create or Edit the MCP Configuration File
+
+Create or edit the file at `~/.codeium/windsurf/mcp_config.json` with the following content:
+
+```json
+{
+  "mcpServers": {
+    "osc": {
+      "serverUrl": "https://mcp.osaas.io/mcp",
+      "headers": {
+        "Authorization": "Bearer <your-personal-access-token>"
+      }
+    }
+  }
+}
+```
+
+Replace `<your-personal-access-token>` with the token from [Settings/API](https://app.osaas.io/dashboard/settings/api) in the OSC web console.
+
+### Step 2: Restart Windsurf
+
+Close and reopen Windsurf for the configuration to take effect.
+
+## For Codex CLI Users
+
+OpenAI Codex CLI supports MCP through a TOML configuration file.
+
+### Step 1: Set Your Personal Access Token
+
+Export your OSC personal access token as an environment variable (add this to your shell profile for persistence):
+
+```bash
+export OSC_ACCESS_TOKEN=<your-personal-access-token>
+```
+
+Replace `<your-personal-access-token>` with the token from [Settings/API](https://app.osaas.io/dashboard/settings/api) in the OSC web console.
+
+### Step 2: Edit the Codex Configuration File
+
+Create or edit `~/.codex/config.toml` and add the following:
+
+```toml
+# ~/.codex/config.toml
+[mcp_servers.osc]
+url = "https://mcp.osaas.io/mcp"
+bearer_token_env_var = "OSC_ACCESS_TOKEN"
+```
+
+### Step 3: Use Codex with OSC
+
+Codex will now have access to OSC tools when you run it. The token is read from the `OSC_ACCESS_TOKEN` environment variable at runtime — avoid embedding the token directly in the config file.

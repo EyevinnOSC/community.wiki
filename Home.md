@@ -100,6 +100,8 @@ We support Model Context Protocol (MCP) for integrating with AI assistants and a
 
 Read this [user guide for instructions](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html) on how to enable Open Source Cloud with AI agents. Supported AI tools include Claude Desktop, Claude Code, VS Code, and Cursor.
 
+The My Apps section also includes a built-in AI assistant for deploying, configuring, and troubleshooting applications using natural language. See the [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html) guide to learn what it can do.
+
 ## Service Status
 
 You can check the current operational status of the Eyevinn Open Source Cloud platform and its services at [https://app.osaas.io/status](https://app.osaas.io/status). This page shows live uptime information for all OSC infrastructure components.

@@ -116,11 +116,15 @@ If you need a managed git repository first, ask your AI agent:
 
 > "Set up a git repository for my app called myapp"
 
-The `setup-git-repo` MCP tool provisions a Gitea repository under your account and returns clone URL and push instructions.
+The `setup-git-repo` MCP tool provisions a Gitea repository under your account and returns clone URL and push instructions. Repository names must be **alphanumeric only** (no hyphens, underscores, or special characters), matching the naming rules for `create-my-app`. You must push at least one commit to the repository before deploying — OSC validates that the repository is non-empty.
 
 ### Managing Your App After Deployment
 
 Once deployed, you can restart, rebuild, enable high-availability mode, and configure custom domains. See [Managing Custom Apps](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html) for the full guide.
+
+### Next.js Apps: NEXT_PUBLIC_* Variables
+
+If your Node.js app is a Next.js project, note that `NEXT_PUBLIC_*` variables are **baked in at build time** and cannot be supplied via the parameter store (which injects values at runtime). Place `NEXT_PUBLIC_*` values in a `.env.production` file committed to your repository instead. All other environment variables work normally through the parameter store.
 
 ### Connecting OSC Services
 

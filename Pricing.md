@@ -65,4 +65,21 @@ The OSC dashboard displays a warning banner at the top when your token balance i
 
 The banner takes into account your current token balance, your daily usage rate, and your daily token refill. You can dismiss it for the current session by clicking the ✕ button. It will reappear in new sessions until you upgrade your plan or your token situation improves.
 
-To address a low token balance, click **Upgrade Plan** in the banner or navigate to **Team Settings → Pricing**.
+To address a low token balance, click **Upgrade Plan** in the banner or navigate to **Team Settings → Pricing**. If you are on Stripe billing, the banner also shows a **Buy Token Pack** link to purchase a one-time top-up without changing your subscription.
+
+# Token Packs
+
+If you need extra tokens without changing your subscription plan, you can purchase a one-time **token pack**. Token packs are available for teams on Stripe billing and can be bought from **Team Settings → Usage**.
+
+| Pack | Tokens | Price |
+|------|--------|-------|
+| **Starter** | 150 tokens | €9.90 |
+| **Builder** | 375 tokens | €25.00 |
+
+Token packs are a one-time purchase (not a recurring subscription) and expire after **12 months**. Active token packs are listed in the Budget Summary card on the Usage page, each showing its expiry date.
+
+> **Tip:** If you run services regularly, a Personal subscription (600 tokens/month for €15) is more cost-effective from the first month than repeatedly buying token packs.
+
+# Downgrading Your Plan
+
+When you downgrade from a paid plan to Free on a Stripe-billed team, your paid subscription remains **active until the end of the current billing period**. You continue to receive your daily token refill and all plan benefits until the period ends. After that, the plan switches to Free automatically.

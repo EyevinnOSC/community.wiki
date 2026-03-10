@@ -40,6 +40,10 @@ https://<10-char-hash>.apps.osaas.io
 
 The 10-character hash is a stable identifier derived from your tenant ID and application name.
 
+## Custom Domain Reflected in App Listings
+
+Once a custom or managed domain is mapped to your application, the `url` field returned by `list-my-apps`, `get-my-app`, and the MCP tools reflects the mapped domain rather than the internal runner URL. This means callbacks, webhooks, OAuth redirect URIs, and CORS configurations that rely on the app URL will automatically point to the correct public-facing address after a domain is mapped.
+
 ## Prerequisites
 
 - A deployed application in OSC via the My Apps dashboard
@@ -80,6 +84,13 @@ create-my-domain
 ```
 
 Setting `isManaged: true` explicitly requests a platform-managed domain. When omitted, the platform infers the type from the domain pattern.
+
+> **Note on `serviceId`:** The `serviceId` identifies the runtime backing your app. For applications deployed via My Apps, use the correct service ID for your runtime:
+> - Node.js apps → `eyevinn-web-runner`
+> - Python apps → `eyevinn-python-runner`
+> - WebAssembly apps → `eyevinn-wasm-runner`
+>
+> For catalog services, use the service ID shown on the service page at [app.osaas.io](https://app.osaas.io). Each instance can only have one domain mapping — if the instance already has a domain, use `update-my-domain` instead.
 
 ## Setting Up a Custom Domain
 

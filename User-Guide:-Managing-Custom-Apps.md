@@ -25,7 +25,7 @@ A rebuild fully recreates the application instance from scratch. It deletes the 
 - You changed `package.json` (or equivalent) dependencies and the cached node_modules are stale
 - You need to pick up a new base image or runtime version
 - A restart did not resolve your issue (rebuild as a last resort)
-- Your app with a parameter store (ConfigService) fails to load environment variables with an expired token error (apps created before 2026-02-25 used short-lived tokens — a rebuild migrates them to a long-lived refresh token that auto-renews)
+- Your app with a parameter store (ConfigService) fails to load environment variables with an expired token error (apps created before 2026-02-25 used short-lived tokens — a rebuild migrates them to a long-lived refresh token). Note: you can also use the Config button or `update-my-app-config` MCP tool to re-bind the parameter store without a full rebuild.
 
 ### How to Restart or Rebuild
 
@@ -103,6 +103,28 @@ When HA is enabled, the standby instance receives an exact copy of the active in
 
 Any future configuration changes should be applied by updating the active instance and then restarting (which triggers the blue-green update flow).
 
+## Monitoring App Status
+
+The My Apps dashboard shows real-time build and runtime status for each deployed application in the URL column:
+
+| Status | Description |
+|--------|-------------|
+| **Building...** | The application is currently being built or deployed |
+| *(URL link)* | The application is running and accessible |
+| **Build failed** | The last build failed — check logs for details |
+
+When a build fails, the URL column shows a red **"Build failed"** message with a "Check logs for details" hint. Use the Viewing Logs tools below to diagnose the issue.
+
+After triggering a restart or rebuild, the dashboard shows a spinner with a **"Restarting..."** or **"Rebuilding..."** label. The status automatically refreshes every 5 seconds until the app reaches a terminal state (running or failed).
+
+**Via MCP (AI Agent):**
+
+The `list-my-apps`, `get-my-app`, and `create-my-app` MCP tools include a `buildStatus` field in their output (`building`, `running`, `failed`, or `unknown`). AI agents can check build status directly:
+
+> "What is the build status of my app called myapp?"
+
+> "List my apps and show me which ones have failed"
+
 ## Custom Domains
 
 You can assign a custom domain to your application so users access it at your own URL instead of the default `*.auto.prod.osaas.io` address. See [Custom Domains](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) for the full setup guide.
@@ -117,7 +139,7 @@ Application logs can be viewed via the MCP tools:
 
 > "Show me errors in the logs for myapp since 2026-02-24T10:00:00Z"
 
-When using the `get-logs-for-instance` MCP tool, you can narrow results with optional filter parameters:
+The `get-my-app-logs` MCP tool is the dedicated way to retrieve logs from custom apps deployed via My Apps. You only need the app name — the tool automatically determines the runtime type. You can narrow results with optional filter parameters:
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
@@ -136,6 +158,25 @@ npx @osaas/cli logs eyevinn-web-runner myapp
 To manage environment variables for your application, use a [Parameter Store](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Parameter-Store.html). Values in the parameter store are injected as environment variables when your application starts.
 
 Changes to the parameter store take effect on the next restart or rebuild.
+
+### Changing or Removing the Parameter Store Binding
+
+You can add, change, or remove a parameter store binding on an existing app **without deleting and recreating it**. The app is rolling-restarted automatically to pick up the new configuration.
+
+**Via the Web Console:**
+
+1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps)
+2. Click the **Config** button on your application row
+3. Select a parameter store from the dropdown, or choose **None** to remove the current binding
+4. Click **Save**
+
+**Via MCP (AI Agent):**
+
+> "Bind the parameter store called myconfig to my app called myapp"
+
+> "Remove the parameter store binding from my app called myapp"
+
+The AI agent uses the `update-my-app-config` MCP tool, which accepts the app ID and the name of the parameter store to bind (or `null` to remove the binding).
 
 ### Monorepo Apps with subPath and configService
 
@@ -174,15 +215,18 @@ When a user asks about managing their app, use this guide. **The default action 
 | Fix dependency or cache issues | Rebuild | Yes |
 | Pick up new base image / runtime | Rebuild | Yes |
 | Restart did not fix the issue | Rebuild (as last resort) | Yes |
-| Fix expired config token / env vars not loading | Rebuild (migrates to long-lived refresh token) | Yes |
 | Achieve zero-downtime updates | Enable HA, then restart | No |
 | Use a custom domain | See [Custom Domains guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) | N/A |
 | Change environment variables | Update parameter store, then restart | No |
+| Add, change, or remove parameter store binding | Use Config button (web) or `update-my-app-config` (MCP) | No |
+| Check if app built/deployed successfully | Check build status in My Apps dashboard or ask AI agent | N/A |
+| App shows "Build failed" | Check logs, fix the issue, push fix, then restart | No |
 
 **Important for AI agents:** When using the `restart-my-app` MCP tool, do NOT set `rebuild=true` unless the user specifically asks for a rebuild or the situation matches one of the "Yes" cases above. Omitting the `rebuild` parameter (or setting it to `false`) triggers a fast restart that reuses the build cache.
 
 ## Related Resources
 
+- [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html) — Deploy, configure, and troubleshoot apps using natural language
 - [Deploy or Publish Your Application](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Deploy-or-Publish-Your-Application.html) — How to deploy apps on OSC
 - [Custom Domains](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) — Setting up custom domain names
 - [Parameter Store](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Parameter-Store.html) — Managing application configuration
