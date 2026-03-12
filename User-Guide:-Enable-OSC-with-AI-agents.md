@@ -53,6 +53,11 @@ Here are some things you might try to ask Claude:
 - Create a delegate token for my service instance so I can share temporary access with a colleague
 - What service categories are available on OSC?
 - List all services in the database category
+- What's my current token usage and which services are consuming the most?
+- How long will my tokens last at my current usage rate?
+- Upgrade my plan to Professional
+
+When you ask about your plan or token usage, the AI agent provides a per-service breakdown showing which services consume the most tokens, your consumption trend, and an estimate of how long your balance will last. If you ask to upgrade your plan, the agent can generate a direct Stripe Checkout link — useful when working in a terminal-based agent like Claude Code.
 
 As needed, Claude will call the relevant tools and seek your approval before taking an action.
 

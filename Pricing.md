@@ -56,6 +56,15 @@ To estimate how many tokens different services consume and plan your usage, use 
 
 You can also access the calculator directly from the **Team Settings → Usage** page in the OSC dashboard — look for the "Estimate token costs per service" link below the Upgrade plan button.
 
+# Usage Breakdown
+
+The **Team Settings → Usage** page shows a detailed breakdown of your token consumption by service. For each active service, you can see how many instances are running and the daily token cost. The page also displays:
+
+* **Consumption trend** — whether your token usage is increasing, stable, or decreasing compared to the previous period.
+* **Days until zero** — an estimate of how many days your current token balance will last at your current usage rate, factoring in your daily refill.
+
+Use this information to identify which services consume the most tokens and plan your capacity accordingly.
+
 # Low Token Warning
 
 The OSC dashboard displays a warning banner at the top when your token balance is projected to run out soon:
