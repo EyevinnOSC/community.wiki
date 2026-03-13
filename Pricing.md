@@ -9,8 +9,8 @@ The pricing model for Eyevinn Open Source Cloud is subscription based. A subscri
 * If you upgrade to a paid plan, you get another 300 tokens right away.
 * On paid plans, your team also receives a daily refill of tokens:
 * * Personal plan: 20 tokens per day
-* * Professional plan: 50 tokens per day
-* * Business plan: 160 tokens per day
+* * Professional plan: 100 tokens per day
+* * Business plan: 400 tokens per day
 * If you run out of tokens, you can’t start new service instances until more tokens are available.
 
 <img width="1212" height="564" alt="Screenshot 2025-08-19 at 05 36 20" src="https://github.com/user-attachments/assets/cf4aa0ec-28aa-4640-ad43-35b71582e51d" />
@@ -19,7 +19,7 @@ You can activate and deactivate services within the plan as much as you like. Fo
 
 # What is included?
 
-We have four level of subscription plans from 0 EUR per month to 599 EUR per month. On these plans your instances are running on a shared infrastructure. All plans includes a number of active services, and an active service is a service where you have 1 or more instances running. All paid plans also include a number of usage tokens added each day. All plans include 300 usage tokens at signup for free.
+We have four level of subscription plans from 0 EUR per month to 199 EUR per month. On these plans your instances are running on a shared infrastructure. All plans includes a number of active services, and an active service is a service where you have 1 or more instances running. All paid plans also include a number of usage tokens added each day. All plans include 300 usage tokens at signup for free.
 
 For the need of reserved and dedicated compute nodes we have the Enterprise plan where we tailor a solution that fits your need.
 
@@ -35,13 +35,13 @@ This is the entry-level plan that is sufficient for personal projects where you 
 
 ## Professional plan
 
-The Professional plan costs 199 EUR per month and includes 5 active services. With this plan you get 50 usage tokens added each day.
+The Professional plan costs 69 EUR per month and includes 5 active services. With this plan you get 100 usage tokens added each day.
 
 This plan is the entry-level to more professional use cases. On this plan you can for example setup a VOD processing pipeline including transcoding, packaging and storage.
 
 ## Business plan
 
-The Business plan costs 599 EUR per month and includes 15 active services at a time. With this plan you get 160 usage tokens added each day.
+The Business plan costs 199 EUR per month and includes 15 active services at a time. With this plan you get 400 usage tokens added each day.
 
 
 This plan enables you to build larger solutions consisting of many open web services. For example a VOD processing pipeline combined with a virtual channel playout platform where the streams are continuously being monitored with the stream monitor service.
@@ -82,12 +82,12 @@ If you need extra tokens without changing your subscription plan, you can purcha
 
 | Pack | Tokens | Price |
 |------|--------|-------|
-| **Starter** | 150 tokens | €9.90 |
-| **Builder** | 375 tokens | €25.00 |
+| **Starter** | 100 tokens | €9.90 |
+| **Builder** | 300 tokens | €25.00 |
 
 Token packs are a one-time purchase (not a recurring subscription) and expire after **12 months**. Active token packs are listed in the Budget Summary card on the Usage page, each showing its expiry date.
 
-> **Tip:** If you run services regularly, a Personal subscription (600 tokens/month for €15) is more cost-effective from the first month than repeatedly buying token packs.
+> **Tip:** If you run services regularly, a Personal subscription (20 tokens/day for €15/month) is more cost-effective than repeatedly buying token packs.
 
 # Downgrading Your Plan
 
