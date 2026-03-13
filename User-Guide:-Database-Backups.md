@@ -1,0 +1,72 @@
+# Database Backups
+
+The Databases tab in [My Apps](https://app.osaas.io/dashboard/my-apps) lets you manage automatic and on-demand backups for database instances you run on OSC. Supported databases include PostgreSQL, MariaDB, Valkey, ClickHouse, and CouchDB.
+
+Backups are stored in OSC-managed object storage (MinIO). Automatic backups run on a schedule; you can also trigger a backup immediately at any time.
+
+## Prerequisites
+
+- An Eyevinn Open Source Cloud account on a **paid plan**. Automatic and on-demand backups are not available on the Free plan.
+- At least one database service instance running in your OSC account (PostgreSQL, MariaDB, Valkey, ClickHouse, or CouchDB).
+
+## Using the Databases Tab
+
+### View your databases
+
+1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps)
+2. Click the **Databases** tab
+3. All your database instances are listed with their type and creation date
+
+### Enable automatic backups
+
+1. Find the database instance you want to back up
+2. Toggle the **Auto Backup** switch to on
+3. OSC schedules periodic backups for that instance (approximately every 15 minutes when a backup is due based on policy)
+
+To disable automatic backups, toggle the switch back to off.
+
+> **Note:** The Auto Backup toggle is disabled on the Free plan. The text "Paid plan required" appears next to the toggle. [Upgrade your plan](https://app.osaas.io/dashboard/settings) to enable it.
+
+### Trigger a manual backup
+
+1. Find the database instance in the Databases tab
+2. Click **Backup Now**
+3. A confirmation message appears briefly once the backup is triggered
+
+The backup runs asynchronously. The "Backup Now" button shows a loading state while the request is in progress.
+
+## Using MCP (AI Agent)
+
+If you have [OSC connected to an AI agent](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html), you can manage database backups through natural language.
+
+### Trigger a backup
+
+```
+Back up my PostgreSQL database called mydb
+```
+
+The agent uses the `create-backup` tool and will confirm the backup name and status once triggered.
+
+### List existing backups
+
+```
+List backups for my CouchDB instance called nosql
+```
+
+The agent uses the `list-backups` tool and returns a table of backup records with name, status, and creation date.
+
+### Restore from a backup
+
+```
+Restore my database called mydb from the most recent backup
+```
+
+The agent uses the `restore-backup` tool. It will identify the correct backup record and trigger a restore job.
+
+> **Warning:** Restoring a database overwrites current data with the backup snapshot. Always verify you are restoring the right backup before confirming with the agent.
+
+## Related Resources
+
+- [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html) — Manage apps and databases using natural language
+- [Managing Custom Apps](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html) — Restart, rebuild, HA mode, and custom domains
+- [Developer Guide: Databases](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Databases.html) — Using databases in your applications

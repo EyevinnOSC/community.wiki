@@ -85,6 +85,24 @@ Create a PostgreSQL database for myapp and add the connection URL to its config
 
 The assistant will create the database instance, retrieve the connection URL, and either create or update a parameter store with the `DATABASE_URL` value, then bind it to your app.
 
+### Back Up and Restore Databases
+
+Trigger a manual backup or restore a database instance from a previous snapshot:
+
+```
+Back up my PostgreSQL database called mydb
+```
+
+```
+List backups for my CouchDB instance called nosql
+```
+
+```
+Restore my database called mydb from the most recent backup
+```
+
+The assistant uses the `create-backup`, `list-backups`, and `restore-backup` MCP tools. Backups require a paid plan. See [Database Backups](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Database-Backups.html) for the full guide.
+
 ### Restart and Rebuild
 
 Restart your app to pick up new commits, or rebuild to clear caches:
@@ -148,6 +166,7 @@ The assistant will update the parameter store binding on `myapp` and trigger a r
 
 - [Deploy or Publish Your Application](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Deploy-or-Publish-Your-Application.html) — How to deploy apps on OSC
 - [Managing Custom Apps](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html) — Restart, rebuild, HA mode, and custom domains
+- [Database Backups](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Database-Backups.html) — Managing database backups and restores
 - [Parameter Store](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Parameter-Store.html) — Managing application configuration
 - [Custom Domains](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) — Setting up domain names for your apps
 - [Enable OSC with AI Agents](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html) — Connect Claude Desktop, Claude Code, VS Code, or Cursor to OSC
