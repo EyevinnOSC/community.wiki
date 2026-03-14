@@ -127,7 +127,7 @@ The `list-my-apps`, `get-my-app`, and `create-my-app` MCP tools include a `build
 
 ## Custom Domains
 
-You can assign a custom domain to your application so users access it at your own URL instead of the default `*.auto.prod.osaas.io` address. See [Custom Domains](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) for the full setup guide.
+By default, when you deploy an app via My Apps it receives a URL like `https://<hash>.apps.osaas.io` — a stable but random-looking address. If you want a friendlier URL such as `mycoolapp.apps.osaas.io`, you can set up a **managed domain** (subject to availability at no extra cost) or bring your own custom domain (requires a paid plan). See [Custom Domains](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) for the full setup guide.
 
 ## Viewing Logs
 

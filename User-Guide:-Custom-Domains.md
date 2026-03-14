@@ -38,7 +38,7 @@ When you deploy an application via My Apps without configuring a domain, it rece
 https://<10-char-hash>.apps.osaas.io
 ```
 
-The 10-character hash is a stable identifier derived from your tenant ID and application name.
+The 10-character hash is a stable identifier derived from your tenant ID and application name. To get a friendlier URL like `mycoolapp.apps.osaas.io` instead, you can set up a managed domain — see "Setting Up a Managed Domain" below. Managed domain names are subject to availability; if your preferred subdomain is already taken, you will need to choose a different one.
 
 ## Custom Domain Reflected in App Listings
 
