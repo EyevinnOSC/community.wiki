@@ -196,6 +196,14 @@ See the [Web Runner documentation](https://docs.osaas.io/osaas.wiki/Service%3A-W
 - [Service: Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html) - Redis-compatible data store
 - [User Guide: Parameter Store](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Parameter-Store.html) - Automated setup via MCP
 
+## Important: Parameter Store Isolation
+
+The parameter store uses a Valkey (Redis-compatible) instance internally to store your app's configuration. **Do not point your app's `REDIS_URL` or `VALKEY_URL` to the same Valkey instance** that backs the parameter store.
+
+If your app writes non-string data types (sorted sets, hashes, lists) to this shared instance, it will cause `WRONGTYPE Operation against a key holding the wrong kind of value` errors, breaking both your app and the parameter store.
+
+**Solution:** Always create a separate Valkey instance for your app's own data storage needs. The parameter store's backing Valkey is managed internally and should not be shared.
+
 ## Source Code
 
 The App Config Service is open source and available on GitHub: [Eyevinn/app-config-svc](https://github.com/Eyevinn/app-config-svc)
