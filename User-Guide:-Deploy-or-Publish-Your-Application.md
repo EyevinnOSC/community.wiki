@@ -7,7 +7,7 @@ After building an application using open web services in Eyevinn Open Source Clo
 | Path | Best for | Requirement | Link |
 |------|----------|-------------|------|
 | **1. Open Source — Submit to OSC Catalog** | Sharing with the community, earning revenue | Public GitHub repo, MIT/Apache 2.0 license | [Builders Dashboard](https://app.osaas.io/dashboard/builders) |
-| **2. Private Deployment on OSC** | Running your app without open sourcing | Any HTTPS git repo (GitHub, GitLab, Gitea, etc.), Node.js/Python/WASM | [My Apps Dashboard](https://app.osaas.io/dashboard/my-apps) |
+| **2. Private Deployment on OSC** | Running your app without open sourcing | Any HTTPS git repo (GitHub, GitLab, Gitea, etc.), Node.js/Python/Go/WASM | [My Apps Dashboard](https://app.osaas.io/dashboard/my-apps) |
 | **3. External Deployment** | Deploying on your own infrastructure | None — zero lock-in | Use OSC service APIs from anywhere |
 
 ## Path 1: Submit to the OSC Catalog (Open Source)
@@ -69,6 +69,7 @@ Run your application on OSC infrastructure without open sourcing it. No public r
 
 - **Node.js** — npm-based projects with a `package.json`
 - **Python** — pip-based projects with a `requirements.txt`
+- **Go** — Go modules with standard project layouts (`main.go`, `cmd/server/main.go`, etc.). See [Deploy a Go App](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Deploy-a-Go-App.html) for the full guide.
 - **WebAssembly** — Compiled `.wasm` modules
 
 ### Requirements
@@ -89,7 +90,7 @@ Run your application on OSC infrastructure without open sourcing it. No public r
 5. Provide:
    - A unique application name (alphanumeric only, no hyphens or special characters)
    - Your git repository URL (e.g. `https://github.com/youruser/yourrepo` or `https://gitlab.com/youruser/yourrepo`)
-   - The runtime type (Node.js, Python, or WebAssembly)
+   - The runtime type (Node.js, Python, Go, or WebAssembly)
    - An access token (required for private repositories)
 6. Click **Deploy**
 
@@ -171,7 +172,7 @@ When helping a user decide which path to take, consider these factors:
 | Code is open source | Required | Not required | Not required |
 | Wants to earn revenue | Yes | No | No |
 | Needs managed hosting | Yes (via catalog) | Yes (via My Apps) | No (self-managed) |
-| Supported stacks | Any (with Dockerfile) | Node.js, Python, WASM | Any |
+| Supported stacks | Any (with Dockerfile) | Node.js, Python, Go, WASM | Any |
 | OSC services accessible | Yes | Yes | Yes |
 
 ### Recommended Flow

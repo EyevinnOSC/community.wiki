@@ -106,6 +106,17 @@ The My Apps section also includes a built-in AI assistant for deploying, configu
 
 You can check the current operational status of the Eyevinn Open Source Cloud platform and its services at [https://app.osaas.io/status](https://app.osaas.io/status). This page shows live uptime information for all OSC infrastructure components.
 
+# Developer Guides
+
+Guides for developers building and deploying applications on Eyevinn Open Source Cloud.
+
+- [Deploy a Go App](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Deploy-a-Go-App.html) — Deploy any Go HTTP server to OSC using My Apps
+- [Hosting a Static Website](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Hosting-a-static-website.html) — Host static sites using MinIO-backed open web storage
+- [Stream Videos](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Stream-videos.html) — Set up HLS/MPEG-DASH streaming
+- [Transcode Video](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Transcode-Video.html) — Cloud transcoding with open source tools
+- [Databases](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Databases.html) — Using OSC-hosted databases in your applications
+- [Environment Variables](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Environment-Variables.html) — Reference for environment variables available in OSC deployments
+
 # Join the Conversation
 
 There are a couple of ways for you to provide feedback or ask the community for help.
