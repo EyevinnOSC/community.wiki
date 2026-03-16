@@ -96,6 +96,8 @@ Run your application on OSC infrastructure without open sourcing it. No public r
 
 Your app will be built, deployed, and assigned a public URL.
 
+> **Tip:** To deploy a specific branch, append `#branch-name` to the repository URL (e.g. `https://github.com/youruser/yourrepo#develop`). If no branch is specified, the default branch is used.
+
 > **Tip:** If you don't have a git repository yet, select **"I need a git repository"** in the Create App dialog. OSC will provision a managed Gitea instance for your account and create a repository. You'll receive push instructions so you can push your code before the app is deployed.
 
 ### Using MCP or CLI
@@ -107,6 +109,11 @@ You can also deploy using the OSC MCP tool `create-my-app` or the CLI:
 npx @osaas/cli@latest app create myapp \
   --type nodejs \
   --github-url https://github.com/youruser/yourrepo
+
+# To deploy a specific branch, append #branch-name to the URL
+npx @osaas/cli@latest app create myapp \
+  --type nodejs \
+  --github-url https://github.com/youruser/yourrepo#develop
 
 # Using MCP (via AI agent — accepts any HTTPS git URL)
 # Ask your AI agent: "Deploy my app from https://github.com/youruser/yourrepo as a Node.js app called myapp"

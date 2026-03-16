@@ -36,8 +36,8 @@ Enter the URL to your source code. It can be an URL to a GitHub repository or an
     </tr>
     <tr>
       <td><strong>SourceUrl</strong></td>
-      <td>The S3 URL to your source code in a zip file or the URL to your GitHub repository containing the application code.</td>
-      <td><code>s3://code/my-app.zip</code></td>
+      <td>The S3 URL to your source code in a zip file or the URL to your GitHub repository containing the application code. To deploy a specific branch, append <code>#branch-name</code> to the repository URL (e.g. <code>https://github.com/user/repo#develop</code>). If no branch is specified, the default branch is used.</td>
+      <td><code>https://github.com/user/repo#develop</code></td>
     </tr>
     <tr>
       <td><strong>GitHubToken</strong></td>
