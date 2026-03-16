@@ -125,6 +125,26 @@ The `list-my-apps`, `get-my-app`, and `create-my-app` MCP tools include a `build
 
 > "List my apps and show me which ones have failed"
 
+## Analytics
+
+You can attach a Umami web analytics instance to your app to track pageviews and user behavior without cookies. When analytics is configured, you can view your Umami dashboard credentials directly from the My Apps page.
+
+### Viewing Analytics Credentials
+
+**Via the Web Console:**
+
+1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps)
+2. Click the analytics icon on your application row
+3. The modal shows your Umami dashboard URL, username, and password (with a show/hide toggle)
+
+**Via MCP (AI Agent):**
+
+> "Show me the analytics credentials for my app called myapp"
+
+### Setting Up Analytics
+
+See the [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html#set-up-analytics) guide for how to provision and bind an analytics instance using the AI assistant or MCP tools.
+
 ## Custom Domains
 
 By default, when you deploy an app via My Apps it receives a URL like `https://<hash>.apps.osaas.io` — a stable but random-looking address. If you want a friendlier URL such as `mycoolapp.apps.osaas.io`, you can set up a **managed domain** (subject to availability at no extra cost) or bring your own custom domain (requires a paid plan). See [Custom Domains](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) for the full setup guide.
@@ -221,6 +241,8 @@ When a user asks about managing their app, use this guide. **The default action 
 | Add, change, or remove parameter store binding | Use Config button (web) or `update-my-app-config` (MCP) | No |
 | Check if app built/deployed successfully | Check build status in My Apps dashboard or ask AI agent | N/A |
 | App shows "Build failed" | Check logs, fix the issue, push fix, then restart | No |
+| Set up web analytics | Ask AI agent or see [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html#set-up-analytics) | N/A |
+| View Umami analytics credentials | Click analytics icon in My Apps (web) or ask AI agent | N/A |
 
 **Important for AI agents:** When using the `restart-my-app` MCP tool, do NOT set `rebuild=true` unless the user specifically asks for a rebuild or the situation matches one of the "Yes" cases above. Omitting the `rebuild` parameter (or setting it to `false`) triggers a fast restart that reuses the build cache.
 

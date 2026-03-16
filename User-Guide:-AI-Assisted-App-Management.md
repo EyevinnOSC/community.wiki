@@ -85,6 +85,40 @@ Create a PostgreSQL database for myapp and add the connection URL to its config
 
 The assistant will create the database instance, retrieve the connection URL, and either create or update a parameter store with the `DATABASE_URL` value, then bind it to your app.
 
+### Set Up Analytics
+
+Add web analytics to a My App with a single request:
+
+```
+Set up analytics for my app called myapp
+```
+
+The assistant will provision a PostgreSQL database, create a Umami analytics instance, change the default admin credentials, and bind the analytics instance to your app. The tracking script is returned at the end — add it to the `<head>` of your HTML.
+
+You can also bind analytics when creating an app:
+
+```
+Deploy my app from https://github.com/youruser/myrepo as a Node.js app called myapp and set up analytics for it
+```
+
+To bind or unbind analytics on an existing app:
+
+```
+Bind analytics called myanalytics to my app called myapp
+```
+
+```
+Remove analytics from my app called myapp
+```
+
+To retrieve your Umami dashboard credentials at any time:
+
+```
+Show me the analytics credentials for my app called myapp
+```
+
+The assistant uses the `setup-analytics`, `update-my-app-analytics`, and `get-analytics-credentials` MCP tools. You can also view credentials directly in the web console by clicking the analytics icon on your app row in [My Apps](https://app.osaas.io/dashboard/my-apps).
+
 ### Back Up and Restore Databases
 
 Trigger a manual backup or restore a database instance from a previous snapshot:
