@@ -1,10 +1,10 @@
 # Custom Domains for Your Applications
 
-Eyevinn Open Source Cloud allows you to assign custom domain names to applications deployed via the "My Apps" feature. This guide explains the two types of domains available and how to configure each one.
+Eyevinn Open Source Cloud allows you to assign custom domain names to applications deployed via the "My Apps" feature. This guide explains the three types of domains available and how to configure each one.
 
-## Domain Types: Managed vs Custom
+## Domain Types
 
-OSC supports two distinct domain types. Understanding the difference is important before you begin.
+OSC supports three distinct domain types. Understanding the difference is important before you begin.
 
 ### Managed Domains
 
@@ -30,6 +30,16 @@ Custom domains are domain names you own and control (e.g., `myapp.example.com`).
 
 Custom domains are not available on the free plan. The option is disabled in the web console unless your account is on a paid plan.
 
+### Wildcard Domains
+
+Wildcard domains map an entire subdomain namespace (e.g., `*.pds.example.com`) to a single service instance. They require:
+
+- A paid OSC plan
+- A wildcard TLS certificate in PEM format that you supply
+- An A record in DNS pointing the wildcard entry to the platform's ingress IP (returned as `dnsTarget` after creation)
+
+Unlike custom domains, OSC does not provision certificates for wildcard domains automatically — you obtain the certificate from any certificate authority and upload it. The platform stores and serves it. When the certificate approaches expiry, you can rotate it via the web console without any downtime.
+
 ## Default Application URL
 
 When you deploy an application via My Apps without configuring a domain, it receives a default URL in this format:
@@ -49,6 +59,7 @@ Once a custom or managed domain is mapped to your application, the `url` field r
 - A deployed application in OSC via the My Apps dashboard
 - For managed domains: any plan
 - For custom domains: a paid OSC plan, a domain name you own, and access to your DNS provider's settings
+- For wildcard domains: a paid OSC plan, a wildcard TLS certificate (PEM format) from a certificate authority, and access to your DNS provider's settings
 
 ## Setting Up a Managed Domain
 
@@ -184,15 +195,15 @@ The browser should show a valid SSL certificate without warnings.
 
 ## Setting Up a Wildcard Domain
 
-Wildcard domains let you map an entire subdomain namespace (e.g., `*.pds.example.com`) to a single service instance. All requests matching the wildcard pattern are routed to that instance, regardless of the subdomain prefix. This is useful for multi-tenant applications where each tenant gets their own subdomain.
+Wildcard domains let you map an entire subdomain namespace (e.g., `*.pds.example.com`) to a single service instance. All requests matching the wildcard pattern are routed to that instance, regardless of the subdomain prefix. This is useful for multi-tenant applications where each tenant gets their own subdomain — for example, a Bluesky Personal Data Server where each user gets a handle under `*.pds.example.com`.
 
 Wildcard domains require:
 
 - A paid OSC plan
-- A wildcard TLS certificate (PEM format) that you supply — OSC does not issue wildcard certificates via Let's Encrypt
-- DNS configuration at your registrar (CNAME record pointing `*.yourdomain.com` to the OSC load balancer)
+- A wildcard TLS certificate (PEM format) that you supply — OSC does not issue wildcard certificates automatically
+- DNS configuration at your registrar (an **A record** pointing `*.yourdomain.com` to the platform's ingress IP)
 
-> **Note:** Wildcard domains differ from regular custom domains. For regular custom domains, OSC provisions a Let's Encrypt certificate automatically. For wildcard domains, you must provide your own certificate because Let's Encrypt wildcard certificates require DNS-01 challenge validation which OSC does not perform on your behalf.
+> **Note:** Wildcard domains differ from regular custom domains in two important ways. First, OSC provisions a Let's Encrypt certificate automatically for regular custom domains, but for wildcard domains you must provide your own certificate — Let's Encrypt wildcard certificates require DNS-01 challenge validation which OSC does not perform on your behalf. Second, wildcard domains require an **A record** in DNS (not a CNAME), because the platform returns an IP address as the `dnsTarget` for wildcard routing.
 
 ### Step 1: Obtain a Wildcard Certificate
 
@@ -206,51 +217,59 @@ Certificate authorities that issue wildcard certificates include Let's Encrypt (
 
 ### Step 2: Create the Wildcard Domain Mapping
 
-#### Via MCP (AI Agent)
+#### Via Web Console
 
-```
-create-wildcard-domain
-  domain: "*.pds.example.com"
-  instanceName: "mypdsapp"
-  serviceId: "eyevinn-web-runner"
-  certificate: "<PEM contents>"
-  privateKey: "<PEM contents>"
-```
+1. Navigate to [My Apps](https://app.osaas.io/dashboard/my-apps)
+2. Click the **Domains** tab
+3. Click **Add Domain**
+4. Select **Wildcard** as the domain type (requires a paid plan)
+5. Enter your wildcard domain pattern (e.g., `*.pds.example.com`)
+6. Select the target instance
+7. Paste your PEM certificate and PEM private key in the respective fields
+8. Click **Add Domain** to confirm
 
-The tool validates the certificate (checks that it covers the wildcard domain and that the key matches), stores the certificate as a Kubernetes TLS secret, and creates the ingress routing. It returns the `dnsTarget` value needed for DNS configuration, along with the certificate expiry date and Subject Alternative Names.
+After creation, the domain appears in the table with a purple **Wildcard** chip. The table also shows the certificate expiry date, with a warning indicator if expiry is within 30 days.
+
+#### Via Backend API
+
+Wildcard domain management is currently available via the web console. MCP tool support is planned for a future release.
+
+OSC returns a `dnsTarget` value (an IP address) after creation. Copy this value — you need it for the next step.
 
 ### Step 3: Configure DNS
 
-In your domain registrar's DNS management panel, create a wildcard CNAME record:
+In your domain registrar's DNS management panel, create a wildcard **A record** (not CNAME):
 
 | Type | Name | Value | TTL |
 |------|------|-------|-----|
-| CNAME | `*.pds` | `<dns-target-from-osc>` | 300 |
+| A | `*.pds` | `<ip-from-osc-dnsTarget>` | 300 |
 
-This routes all subdomains under `pds.example.com` to the OSC load balancer.
+This routes all subdomains under `pds.example.com` to the OSC ingress IP.
+
+> **Why an A record?** For wildcard domains, the platform returns an IP address as the DNS target. An A record maps a hostname to an IP address directly. Unlike regular custom domains (which use a CNAME to a hostname), wildcard A records are widely supported by DNS providers for wildcard entries.
 
 ### Rotating a Wildcard Certificate
 
-When your wildcard certificate approaches expiry, rotate it by uploading a new certificate:
+The web console shows each wildcard domain's certificate expiry date. When your certificate is approaching expiry, rotate it before it expires to avoid service interruption.
 
-#### Via MCP (AI Agent)
+#### Via Web Console
 
-```
-update-wildcard-cert
-  instanceName: "mypdsapp"
-  certificate: "<new PEM contents>"
-  privateKey: "<new PEM key>"
-```
+1. Navigate to [My Apps](https://app.osaas.io/dashboard/my-apps)
+2. Click the **Domains** tab
+3. Find the wildcard domain row and click **Rotate Cert**
+4. Paste the new PEM certificate and PEM private key
+5. Click **Update** to confirm
 
-The tool validates the new certificate before replacing the old one, ensuring continuity of service.
+The new certificate is validated before the old one is replaced, ensuring continuity of service.
 
 ### Removing a Wildcard Domain
 
-```
-delete-wildcard-domain
-  serviceId: "eyevinn-web-runner"
-  instanceName: "mypdsapp"
-```
+#### Via Web Console
+
+1. Navigate to [My Apps](https://app.osaas.io/dashboard/my-apps)
+2. Click the **Domains** tab
+3. Find the wildcard domain row and click **Delete**
+4. Confirm the deletion
 
 This removes the ingress, TLS secret, and domain record. After removal, also remove the wildcard DNS record from your registrar.
 
@@ -299,13 +318,19 @@ delete-my-domain
 
 ### Via Web Console
 
-All your domain mappings are listed in My Apps under the **Domains** tab. The table shows the domain name, instance name, service ID, and domain type (Managed or Custom).
+All your domain mappings are listed in My Apps under the **Domains** tab. The table shows the domain name, instance name, service ID, and domain type. Wildcard domains are shown with a purple **Wildcard** chip. For wildcard domains, the certificate expiry date is also shown, with a warning indicator if expiry is within 30 days.
 
 ### Via MCP
 
 ```
 list-my-domains
 ```
+
+Each domain entry in the output includes:
+
+- `isWildcard` — whether the domain is a wildcard mapping
+- `expiresAt` — certificate expiry date (for wildcard domains with tenant-supplied certificates)
+- `subjectAltNames` — the Subject Alternative Names covered by the certificate
 
 ## Checking Domain Availability
 
@@ -376,9 +401,25 @@ Steps to resolve:
    ```
 3. Test with a public DNS server (e.g., Google's 8.8.8.8) to confirm propagation
 
+### Wildcard domain not routing traffic
+
+Possible causes:
+- DNS A record not yet propagated
+- A record points to the wrong IP (use the `dnsTarget` value returned by OSC exactly)
+- Certificate does not cover the wildcard pattern (check `subjectAltNames` in the domain listing)
+
+Steps to resolve:
+1. Verify the A record using `dig *.pds.example.com A` (or a specific subdomain)
+2. Confirm the value matches the IP in the OSC web console
+3. Wait 5-15 minutes for DNS propagation
+
+### Wildcard certificate is about to expire
+
+The Domains tab shows a warning indicator next to the certificate expiry date when expiry is within 30 days. Use the **Rotate Cert** button to upload a new certificate before the current one expires. Service continues uninterrupted during rotation.
+
 ### Custom domain option is disabled in the web console
 
-Custom domains require a paid OSC plan. If the **Custom** option is greyed out in the Add Domain dialog, your current plan does not include custom domains.
+Custom and wildcard domains require a paid OSC plan. If the **Custom** or **Wildcard** option is greyed out in the Add Domain dialog, your current plan does not include custom domains.
 
 ## Best Practices
 
@@ -387,10 +428,12 @@ Custom domains require a paid OSC plan. If the **Custom** option is greyed out i
 - Once DNS is stable, you can increase TTL (e.g., 3600 seconds) for better caching.
 - If you delete an application in OSC, also remove the DNS record at your registrar.
 - Let's Encrypt certificates renew automatically. If a renewal fails, verify the DNS record still points to the correct target.
+- For wildcard domains, monitor the certificate expiry date shown in the Domains tab. Rotate the certificate before it expires — the platform shows a warning indicator when expiry is within 30 days.
 
 ## Security Notes
 
 - All custom domains receive SSL/TLS certificates via Let's Encrypt automatically.
+- Wildcard domains use the TLS certificate you provide. You are responsible for obtaining and renewing the certificate.
 - HTTP requests are automatically redirected to HTTPS.
 - The maximum request body size is 64MB.
 

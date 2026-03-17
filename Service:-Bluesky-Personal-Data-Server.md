@@ -48,9 +48,20 @@ The code returned in the response is the invitation code, in this case `demo-blo
 
 Download the Bluesky social app on your appstore. When registering a new account select a custom hosting provider and enter the URL to the PDS created. Use the invitation code and enter email and password. Now you will have an account created with a handle @.demo-blog.bluesky-social-pds.auto.prod.osaas.io and you are ready to go!
 
+## Advanced: Custom domain via OSC Wildcard Domains
+
+OSC now supports wildcard domain mappings natively. This is simpler than setting up a CDN — you upload your wildcard TLS certificate directly to OSC and configure a single DNS A record. No CDN account is needed.
+
+1. Obtain a wildcard TLS certificate for `*.pds.example.com` from a certificate authority (e.g., Let's Encrypt via `certbot --manual --preferred-challenges dns`)
+2. In OSC, go to My Apps → Domains → Add Domain, select **Wildcard**, and upload your certificate and private key
+3. Create a wildcard A record in your DNS pointing `*.pds.example.com` to the IP address returned by OSC
+4. Set `DnsName` to `pds.example.com` when creating or updating your PDS instance
+
+See the [Custom Domains guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html#setting-up-a-wildcard-domain) for full step-by-step instructions.
+
 ## Advanced: Custom domain and CDN
 
-To use a custom domain name for your service you need to be able to administer a DNS domain and CDN. What you need to setup is the following:
+If you prefer to front your PDS with a CDN (for caching, DDoS protection, or other reasons), you can use the CDN approach instead. To use a custom domain name for your service you need to be able to administer a DNS domain and CDN. What you need to setup is the following:
 
 1. Decide and register a root domain name, e.g. my.org
 2. Decide what domain name you will use for the PDS, e.g. pds.my.org
