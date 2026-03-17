@@ -27,6 +27,10 @@ To disable automatic backups, toggle the switch back to off.
 
 > **Note:** The Auto Backup toggle is disabled on the Free plan. The text "Paid plan required" appears next to the toggle. [Upgrade your plan](https://app.osaas.io/dashboard/settings) to enable it.
 
+### Last Backup Time
+
+The Databases tab shows a **Last Backup** column with the relative time of the most recent backup for each instance (e.g., "2 hours ago"). If no backup has been taken yet, the column shows "—". This helps you quickly verify that automatic backups are running as expected.
+
 ### Trigger a manual backup
 
 1. Find the database instance in the Databases tab

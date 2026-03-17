@@ -182,6 +182,78 @@ https://myapp.example.com
 
 The browser should show a valid SSL certificate without warnings.
 
+## Setting Up a Wildcard Domain
+
+Wildcard domains let you map an entire subdomain namespace (e.g., `*.pds.example.com`) to a single service instance. All requests matching the wildcard pattern are routed to that instance, regardless of the subdomain prefix. This is useful for multi-tenant applications where each tenant gets their own subdomain.
+
+Wildcard domains require:
+
+- A paid OSC plan
+- A wildcard TLS certificate (PEM format) that you supply — OSC does not issue wildcard certificates via Let's Encrypt
+- DNS configuration at your registrar (CNAME record pointing `*.yourdomain.com` to the OSC load balancer)
+
+> **Note:** Wildcard domains differ from regular custom domains. For regular custom domains, OSC provisions a Let's Encrypt certificate automatically. For wildcard domains, you must provide your own certificate because Let's Encrypt wildcard certificates require DNS-01 challenge validation which OSC does not perform on your behalf.
+
+### Step 1: Obtain a Wildcard Certificate
+
+Get a wildcard TLS certificate from a certificate authority of your choice. Your certificate must:
+
+- Cover the wildcard domain pattern (e.g., `*.pds.example.com`)
+- Be in PEM format (`.pem` file containing the full certificate chain)
+- Include a matching PEM-encoded private key
+
+Certificate authorities that issue wildcard certificates include Let's Encrypt (via manual DNS-01 challenge with `certbot --manual`), ZeroSSL, DigiCert, and others.
+
+### Step 2: Create the Wildcard Domain Mapping
+
+#### Via MCP (AI Agent)
+
+```
+create-wildcard-domain
+  domain: "*.pds.example.com"
+  instanceName: "mypdsapp"
+  serviceId: "eyevinn-web-runner"
+  certificate: "<PEM contents>"
+  privateKey: "<PEM contents>"
+```
+
+The tool validates the certificate (checks that it covers the wildcard domain and that the key matches), stores the certificate as a Kubernetes TLS secret, and creates the ingress routing. It returns the `dnsTarget` value needed for DNS configuration, along with the certificate expiry date and Subject Alternative Names.
+
+### Step 3: Configure DNS
+
+In your domain registrar's DNS management panel, create a wildcard CNAME record:
+
+| Type | Name | Value | TTL |
+|------|------|-------|-----|
+| CNAME | `*.pds` | `<dns-target-from-osc>` | 300 |
+
+This routes all subdomains under `pds.example.com` to the OSC load balancer.
+
+### Rotating a Wildcard Certificate
+
+When your wildcard certificate approaches expiry, rotate it by uploading a new certificate:
+
+#### Via MCP (AI Agent)
+
+```
+update-wildcard-cert
+  instanceName: "mypdsapp"
+  certificate: "<new PEM contents>"
+  privateKey: "<new PEM key>"
+```
+
+The tool validates the new certificate before replacing the old one, ensuring continuity of service.
+
+### Removing a Wildcard Domain
+
+```
+delete-wildcard-domain
+  serviceId: "eyevinn-web-runner"
+  instanceName: "mypdsapp"
+```
+
+This removes the ingress, TLS secret, and domain record. After removal, also remove the wildcard DNS record from your registrar.
+
 ## Updating a Domain
 
 To change the domain mapped to an existing instance:
