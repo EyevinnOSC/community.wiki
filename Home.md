@@ -34,14 +34,14 @@ A User is an individual that belongs to a team who can access and manage its ser
 
 Account/User Creation:
 
-User accounts are created at [https://app.osaas.io/](https://app.osaas.io/?utm_source=docs&utm_medium=cta&utm_campaign=getting-started). You can sign in using any of the following methods:
+User accounts are created at [https://app.osaas.io/](https://app.osaas.io/?utm_source=docs&utm_medium=cta&utm_campaign=getting-started) (or [https://app.se.osaas.io/](https://app.se.osaas.io/) for the Swedish region). You can sign in using any of the following methods:
 
-- **Email (magic link)** — enter your email address and a sign-in link is emailed to you. The session is token-based and passwordless.
-- **GitHub** — sign in with your GitHub account.
-- **Google** — sign in with your Google account.
-- **Apple** — sign in with your Apple ID.
+- **Email (magic link)** — enter your email address and a one-time sign-in link is sent to you. The session is token-based and passwordless.
+- **GitHub** — sign in with your GitHub account using OAuth.
+- **Google** — sign in with your Google account using OAuth.
+- **Apple** — sign in with your Apple ID using OAuth.
 
-If you have previously signed in with one method and then try a different one using the same email address, you will be prompted to use your original sign-in method. You can connect additional providers from your profile settings once signed in.
+> **Note:** Each sign-in method creates a separate account, even if the same email address is used across multiple methods. If you sign up with Email and later try to sign in with Google using the same email, you will get a different account — they are not automatically linked. Choose your preferred sign-in method when you first create your account and use the same method consistently.
 
 ### Team 
 
