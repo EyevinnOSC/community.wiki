@@ -34,7 +34,14 @@ A User is an individual that belongs to a team who can access and manage its ser
 
 Account/User Creation:
 
-User accounts are created at [https://app.osaas.io/](https://app.osaas.io/?utm_source=docs&utm_medium=cta&utm_campaign=getting-started) by signing up with an email address. The log in link is emailed and the signed in session is token based and passwordless.
+User accounts are created at [https://app.osaas.io/](https://app.osaas.io/?utm_source=docs&utm_medium=cta&utm_campaign=getting-started). You can sign in using any of the following methods:
+
+- **Email (magic link)** — enter your email address and a sign-in link is emailed to you. The session is token-based and passwordless.
+- **GitHub** — sign in with your GitHub account.
+- **Google** — sign in with your Google account.
+- **Apple** — sign in with your Apple ID.
+
+If you have previously signed in with one method and then try a different one using the same email address, you will be prompted to use your original sign-in method. You can connect additional providers from your profile settings once signed in.
 
 ### Team 
 
