@@ -137,6 +137,16 @@ Restore my database called mydb from the most recent backup
 
 The assistant uses the `create-backup`, `list-backups`, and `restore-backup` MCP tools. Backups require a paid plan. See [Database Backups](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Database-Backups.html) for the full guide.
 
+### Update a GitHub Token
+
+If your app was built from a private repository and the access token has expired, builds fail with a "Source repository is not reachable (404)" error. Ask the assistant to update the token:
+
+```
+Update the GitHub token for my app called myapp
+```
+
+The assistant will preserve all existing settings and recreate the app with the new token. The app will be briefly offline during the update.
+
 ### Restart and Rebuild
 
 Restart your app to pick up new commits, or rebuild to clear caches:

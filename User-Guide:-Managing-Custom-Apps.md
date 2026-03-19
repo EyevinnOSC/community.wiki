@@ -223,6 +223,18 @@ main();
 
 Or reference the root-level start script if your project structure allows it. The key requirement is that `APP_CONFIG_URL` must be fetched and its values injected into `process.env` before your application code runs.
 
+## Updating the GitHub Token
+
+If your app was built from a private repository and the access token expires, builds will fail with a "Source repository is not reachable (404)" error. You can update the token without losing your app configuration.
+
+**Via MCP (AI Agent):**
+
+> "Update the GitHub token for my app called myapp"
+
+The agent uses the `update-my-app-github-token` tool. It preserves all existing settings (git URL, runtime type, parameter store binding, analytics) and recreates the app with the new token. The app will be briefly offline during the update.
+
+> **Note:** Because the app is deleted and recreated, it will be temporarily unavailable. The URL remains the same.
+
 ## Decision Matrix for AI Agents
 
 When a user asks about managing their app, use this guide. **The default action for deploying new code is always restart (without rebuild).** Restart uses the build cache and is significantly faster. Only use rebuild when caches are explicitly the problem.
@@ -241,6 +253,7 @@ When a user asks about managing their app, use this guide. **The default action 
 | Add, change, or remove parameter store binding | Use Config button (web) or `update-my-app-config` (MCP) | No |
 | Check if app built/deployed successfully | Check build status in My Apps dashboard or ask AI agent | N/A |
 | App shows "Build failed" | Check logs, fix the issue, push fix, then restart | No |
+| App fails with "Source repository is not reachable (404)" | Update GitHub token using `update-my-app-github-token` MCP tool or ask AI agent | N/A |
 | Set up web analytics | Ask AI agent or see [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html#set-up-analytics) | N/A |
 | View Umami analytics credentials | Click analytics icon in My Apps (web) or ask AI agent | N/A |
 

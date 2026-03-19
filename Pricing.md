@@ -31,6 +31,8 @@ On this plan you can browse through the large catalog of open web services and t
 
 The Personal plan costs only 15 EUR per month and includes 5 active services. With this plan you get 20 usage tokens added each day.
 
+When you create a new team, you can opt in to a **14-day free trial** of the Personal plan. During sign-up you will see a "Start with Personal plan (14-day free trial)" option. If you select it, you are redirected to Stripe to enter your payment details. No charge is made until the trial ends, and you can cancel at any time.
+
 This is the entry-level plan that is sufficient for personal projects where you only need at maximum 5 services active at a time. You can for example launch a Wordpress blog with an SQL database, create up to 50 virtual channels with a webhook provided by a Web Runner service.
 
 ## Professional plan

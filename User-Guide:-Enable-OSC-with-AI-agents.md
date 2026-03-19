@@ -49,6 +49,8 @@ Here are some things you might try to ask Claude:
 - Can you check the status of my team email?
 - What is the status of my eyevinn-test-adserver instance?
 - Restart my eyevinn-subtitle-generator instance called mysubs
+- Update the configuration of my eyevinn-test-adserver instance called myadserver (e.g. change a setting without deleting and recreating it)
+- Estimate the cost of running eyevinn-test-adserver before I deploy it
 - Create a service token for eyevinn-test-adserver so I can call its API
 - Create a delegate token for my service instance so I can share temporary access with a colleague
 - What service categories are available on OSC?
@@ -58,6 +60,8 @@ Here are some things you might try to ask Claude:
 - Upgrade my plan to Professional
 
 When you ask about your plan or token usage, the AI agent provides a per-service breakdown showing which services consume the most tokens, your consumption trend, and an estimate of how long your balance will last. If you ask to upgrade your plan, the agent can generate a direct Stripe Checkout link — useful when working in a terminal-based agent like Claude Code.
+
+When you ask the agent to estimate the cost of a service before deploying it, the agent checks your current token balance, daily refill rate, and burn rate to project how many days your balance will last after adding the new service. It will suggest upgrading your plan if you are running low.
 
 As needed, Claude will call the relevant tools and seek your approval before taking an action.
 
