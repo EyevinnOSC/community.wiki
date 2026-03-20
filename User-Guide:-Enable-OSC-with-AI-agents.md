@@ -67,18 +67,7 @@ As needed, Claude will call the relevant tools and seek your approval before tak
 
 ## For Claude Code Users
 
-The easiest way to get the connection command with your personal access token pre-filled is to visit [Settings → MCP](https://app.osaas.io/dashboard/profile/mcp) in the OSC web console and copy the command from there.
-
-Alternatively, run the following command in your terminal. Replace `<your-personal-access-token>` with the token from [Settings/API](https://app.osaas.io/dashboard/settings/api):
-
-```
-% claude mcp add --transport http --header "Authorization: Bearer <your-personal-access-token>" osc https://mcp.osaas.io/mcp
-Added HTTP MCP server osc with URL: https://mcp.osaas.io/mcp to local config
-```
-
-> **Note:** Do not share this command with others — it contains your personal access token.
-
-Then start Claude Code:
+Visit [Settings → MCP](https://app.osaas.io/dashboard/profile/mcp) in the OSC web console and copy the connection command from there. The command includes your personal MCP URL with authentication pre-configured. Paste and run it in your terminal, then start Claude Code:
 
 ```
 % claude

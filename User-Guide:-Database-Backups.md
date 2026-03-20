@@ -39,6 +39,27 @@ The Databases tab shows a **Last Backup** column with the relative time of the m
 
 The backup runs asynchronously. The "Backup Now" button shows a loading state while the request is in progress.
 
+### View backup history
+
+1. Find the database instance in the Databases tab
+2. Click **View History**
+3. A panel expands below the database row showing all backups for that instance
+4. Each backup record shows the date and time it was taken and its status (Complete, Running, or Failed)
+5. Click **Close** to collapse the panel
+
+### Restore from the web console
+
+You can restore a database from any completed backup directly in the Databases tab.
+
+1. Open the backup history panel for the database you want to restore (click **View History**)
+2. Find the backup you want to restore from
+3. Click **Restore** next to that backup record
+4. A confirmation prompt appears: "Restore will create a new database instance. Continue?"
+5. Click **Yes, Restore** to proceed, or **Cancel** to go back
+6. A restore job starts asynchronously. A status message appears next to the backup record when the job is submitted
+
+> **Note:** Restore creates a **new** database instance rather than overwriting the existing one. The original instance and its data remain intact. You will need to update your application's connection string to point to the new instance once it is ready.
+
 ## Using MCP (AI Agent)
 
 If you have [OSC connected to an AI agent](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html), you can manage database backups through natural language.
