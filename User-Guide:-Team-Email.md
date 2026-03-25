@@ -1,6 +1,6 @@
 # Team Email
 
-Teams on **Professional** and **Business** plans can provision a dedicated team mailbox with IMAP/SMTP access. This gives your team a `{tenantId}@users.osaas.io` email address that can be used with any standard email client.
+Teams on **Professional** and **Business** plans can provision a dedicated workspace mailbox with IMAP/SMTP access. This gives your team a `{tenantId}@users.osaas.io` email address that can be used with any standard email client.
 
 ## Prerequisites
 
@@ -15,11 +15,11 @@ From the dashboard, click on your team name in the top navigation, then select *
 
 ### Step 2: Go to the Mail Tab
 
-In the left sidebar of Team Settings, click on **Mail**.
+In the left sidebar of Workspace Settings, click on **Mail**.
 
 ### Step 3: Create Mailbox
 
-On the Mail page, you'll see a form to create your team mailbox.
+On the Mail page, you'll see a form to create your workspace mailbox.
 
 1. Enter a password (minimum 12 characters)
 2. Confirm the password
@@ -49,7 +49,7 @@ Use your team's email address (`{tenantId}@users.osaas.io`) and the password you
 
 You can change your mailbox password at any time:
 
-1. Go to **Team Settings > Mail**
+1. Go to **Workspace Settings > Mail**
 2. Click **Change Password**
 3. Enter your new password (minimum 12 characters)
 4. Confirm the password
@@ -59,9 +59,9 @@ You can change your mailbox password at any time:
 
 ### Deleting Your Mailbox
 
-To remove your team mailbox:
+To remove your workspace mailbox:
 
-1. Go to **Team Settings > Mail**
+1. Go to **Workspace Settings > Mail**
 2. Click **Delete Mailbox**
 3. Confirm the deletion
 
@@ -69,7 +69,7 @@ To remove your team mailbox:
 
 ## Using the OSC CLI
 
-You can also manage your team mailbox using the [OSC CLI](User-Guide:-OSC-CLI):
+You can also manage your workspace mailbox using the [OSC CLI](User-Guide:-OSC-CLI):
 
 ### Check mailbox status
 ```bash
@@ -95,18 +95,18 @@ npx -y @osaas/cli mail delete
 
 If you have [OSC connected to AI agents via MCP](User-Guide:-Enable-OSC-with-AI-agents), you can ask your AI assistant to manage your mailbox using natural language:
 
-- "Check if I have a team mailbox"
-- "Create a team mailbox with a secure password"
+- "Check if I have a workspace mailbox"
+- "Create a workspace mailbox with a secure password"
 - "Change my mailbox password to something more secure"
-- "Delete my team mailbox"
+- "Delete my workspace mailbox"
 - "Show me my SMTP and IMAP connection details"
 
 The AI agent will use the following MCP tools to interact with the mail provisioning API on your behalf:
 
 - `get-mail-status` - Check mailbox status and get connection details
-- `create-mailbox` - Create a new team mailbox (requires paid plan)
+- `create-mailbox` - Create a new workspace mailbox (requires paid plan)
 - `change-mail-password` - Update mailbox password
-- `delete-mailbox` - Remove team mailbox
+- `delete-mailbox` - Remove workspace mailbox
 
 **Note**: Creating a mailbox requires a **Professional** or **Business** plan. If you're on the free tier, the AI agent will suggest upgrading your plan.
 

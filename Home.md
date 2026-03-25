@@ -16,7 +16,7 @@ Sign up and in only a few minutes you can set up a new linear test-channel (FAST
 Quick start guide to set up a hosted OSC service includes the following steps:
 
  1. Create an Eyevinn Open Source Cloud portal account (=user)
- 2. Create a team for you and your organization. You are now automatically assigned to the Basic plan with is for free.
+ 2. Create a workspace for you and your organization. You are now automatically assigned to the Basic plan with is for free.
  3. You can now browse to the desired service and click the service card to enter the detailed view.
  4. Create and start the OSC service, whether it is setting up a new FAST channel, starting a test tool, or setting up a transcoding queue. Each service has its own start process.
  5. On the Basic plan you are limited to be running only one OSC service and instance at the time. If you wish to be running more you need to enter upgrade to any of the paid plans.
@@ -50,7 +50,7 @@ A Team represents a logical and isolated tenant for an organization. This concep
 Each team includes:
 
 - **Users:** People who work together within the team. You can invite members and control who can do what.
-- **Services:** All services are created and used within the team.
+- **Services:** All services are created and used within the workspace.
 - **Billing:** Each team has its own billing setup. Usage and invoices are separated per team.
 
 Everything inside a team is isolated, no one outside the team can access its services or data.

@@ -5,9 +5,9 @@ description: Open Source Cloud pricing plans, token consumption details, and cos
 The pricing model for Eyevinn Open Source Cloud is subscription based. A subscription depending on the plan grants you access to a number of active OSC services. An active OSC service is a service with one or more instances running.
 
 * Each service instance uses 10–160 tokens per day, depending on the type of service.
-* When you sign up and create a team, you immediately get 300 free tokens to try things out.
+* When you sign up and create a workspace, you immediately get 300 free tokens to try things out.
 * If you upgrade to a paid plan, you get another 300 tokens right away.
-* On paid plans, your team also receives a daily refill of tokens:
+* On paid plans, your workspace also receives a daily refill of tokens:
 * * Personal plan: 20 tokens per day
 * * Professional plan: 100 tokens per day
 * * Business plan: 400 tokens per day
@@ -31,7 +31,7 @@ On this plan you can browse through the large catalog of open web services and t
 
 The Personal plan costs only 15 EUR per month and includes 5 active services. With this plan you get 20 usage tokens added each day.
 
-When you create a new team, you can opt in to a **14-day free trial** of the Personal plan. During sign-up you will see a "Start with Personal plan (14-day free trial)" option. If you select it, you are redirected to Stripe to enter your payment details. No charge is made until the trial ends, and you can cancel at any time.
+When you create a new workspace, you can opt in to a **14-day free trial** of the Personal plan. During sign-up you will see a "Start with Personal plan (14-day free trial)" option. If you select it, you are redirected to Stripe to enter your payment details. No charge is made until the trial ends, and you can cancel at any time.
 
 This is the entry-level plan that is sufficient for personal projects where you only need at maximum 5 services active at a time. You can for example launch a Wordpress blog with an SQL database, create up to 50 virtual channels with a webhook provided by a Web Runner service.
 
@@ -56,11 +56,11 @@ All self-service plans are running instances on shared resources. If you wish to
 
 To estimate how many tokens different services consume and plan your usage, use the **Token Cost Calculator** on the [pricing page](https://www.osaas.io/pricing#token-calculator).
 
-You can also access the calculator directly from the **Team Settings → Usage** page in the OSC dashboard — look for the "Estimate token costs per service" link below the Upgrade plan button.
+You can also access the calculator directly from the **Workspace Settings → Usage** page in the OSC dashboard — look for the "Estimate token costs per service" link below the Upgrade plan button.
 
 # Usage Breakdown
 
-The **Team Settings → Usage** page shows a detailed breakdown of your token consumption by service. For each active service, you can see how many instances are running and the daily token cost. The page also displays:
+The **Workspace Settings → Usage** page shows a detailed breakdown of your token consumption by service. For each active service, you can see how many instances are running and the daily token cost. The page also displays:
 
 * **Consumption trend** — whether your token usage is increasing, stable, or decreasing compared to the previous period.
 * **Days until zero** — an estimate of how many days your current token balance will last at your current usage rate, factoring in your daily refill.
@@ -76,11 +76,11 @@ The OSC dashboard displays a warning banner at the top when your token balance i
 
 The banner takes into account your current token balance, your daily usage rate, and your daily token refill. You can dismiss it for the current session by clicking the ✕ button. It will reappear in new sessions until you upgrade your plan or your token situation improves.
 
-To address a low token balance, click **Upgrade Plan** in the banner or navigate to **Team Settings → Pricing**. If you are on Stripe billing, the banner also shows a **Buy Token Pack** link to purchase a one-time top-up without changing your subscription.
+To address a low token balance, click **Upgrade Plan** in the banner or navigate to **Workspace Settings → Pricing**. If you are on Stripe billing, the banner also shows a **Buy Token Pack** link to purchase a one-time top-up without changing your subscription.
 
 # Token Packs
 
-If you need extra tokens without changing your subscription plan, you can purchase a one-time **token pack**. Token packs are available for teams on Stripe billing and can be bought from **Team Settings → Usage**.
+If you need extra tokens without changing your subscription plan, you can purchase a one-time **token pack**. Token packs are available for workspaces on Stripe billing and can be bought from **Workspace Settings → Usage**.
 
 | Pack | Tokens | Price |
 |------|--------|-------|
