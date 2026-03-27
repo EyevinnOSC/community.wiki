@@ -49,7 +49,8 @@ Here are some things you might try to ask Claude:
 - Can you check the status of my workspace email?
 - What is the status of my eyevinn-test-adserver instance?
 - Restart my eyevinn-subtitle-generator instance called mysubs
-- Update the configuration of my eyevinn-test-adserver instance called myadserver (e.g. change a setting without deleting and recreating it)
+- Pause my eyevinn-test-adserver instance called myadserver (or: suspend, stop, shut down, turn off, disable — all treated as a reversible pause)
+- Update the configuration of my eyevinn-test-adserver instance called myadserver (changes are merged with the existing config; unspecified settings are preserved)
 - Estimate the cost of running eyevinn-test-adserver before I deploy it
 - Create a service token for eyevinn-test-adserver so I can call its API
 - Create a delegate token for my service instance so I can share temporary access with a colleague

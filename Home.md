@@ -43,17 +43,17 @@ User accounts are created at [https://app.osaas.io/](https://app.osaas.io/?utm_s
 
 > **Note:** Each sign-in method creates a separate account, even if the same email address is used across multiple methods. If you sign up with Email and later try to sign in with Google using the same email, you will get a different account — they are not automatically linked. Choose your preferred sign-in method when you first create your account and use the same method consistently.
 
-### Team 
+### Workspace
 
-A Team represents a logical and isolated tenant for an organization. This concept provides a secure and structured environment where members of an organization can collaborate, manage services, and handle billing — all scoped to the specific team context.
+A Workspace represents a logical and isolated tenant for an organization. This concept provides a secure and structured environment where members of an organization can collaborate, manage services, and handle billing — all scoped to the specific workspace context.
 
-Each team includes:
+Each workspace includes:
 
-- **Users:** People who work together within the team. You can invite members and control who can do what.
+- **Users:** People who work together within the workspace. You can invite members and control who can do what.
 - **Services:** All services are created and used within the workspace.
-- **Billing:** Each team has its own billing setup. Usage and invoices are separated per team.
+- **Billing:** Each workspace has its own billing setup. Usage and invoices are separated per workspace.
 
-Everything inside a team is isolated, no one outside the team can access its services or data.
+Everything inside a workspace is isolated, no one outside the workspace can access its services or data.
 
 ### Payment
 Read more about the pricing under the [pricing](Pricing) section.
