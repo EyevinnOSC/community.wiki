@@ -2,6 +2,80 @@
 
 This guide covers common issues when connecting to Eyevinn Open Source Cloud via MCP (Model Context Protocol) in Claude Desktop or other MCP clients.
 
+## Verify Your Connection
+
+Once you have connected your AI assistant to OSC via MCP, run a quick sanity check before doing anything else.
+
+Ask your AI assistant:
+
+> "List all available OSC services"
+
+If the connection is working, you will see a list of services available on the platform (databases, media tools, storage services, and more). If you get an error or the assistant says it does not have any tools available, work through the troubleshooting steps below.
+
+## Finding Your API Token
+
+Several troubleshooting steps and manual configuration options require your personal access token. Here is how to find it:
+
+1. Sign in at [app.osaas.io](https://app.osaas.io)
+2. Click **Settings** in the left navigation menu
+3. Select the **API** tab at the top of the settings page
+4. Your personal access token is displayed on this page. Click the copy icon to copy it to your clipboard.
+
+> Keep your token private. Anyone with this token can access your OSC account. If you suspect it has been exposed, regenerate it from the same Settings/API page.
+
+## Troubleshooting Common Issues
+
+### Invalid or Expired Token
+
+**Symptom:** Tools stop responding, or you see authentication errors like `401 Unauthorized`.
+
+**Fix:**
+1. Go to [Settings/API](https://app.osaas.io/dashboard/settings/api) in the OSC web console
+2. If your token has expired, click **Regenerate** to create a new one
+3. Update your MCP client configuration with the new token (see the client-specific setup guides for where to paste it)
+4. For Claude Desktop, remove the MCP connector and re-add it to trigger a fresh OAuth flow
+
+### Wrong MCP Endpoint
+
+**Symptom:** The connection cannot be established, or you see a "server not found" error.
+
+**Fix:** Use the correct MCP endpoint for your environment:
+
+| Environment | MCP URL |
+|---|---|
+| Production (global) | `https://mcp.osaas.io/mcp` |
+| Production (Sweden) | `https://mcp.svc.prod-se.osaas.io/mcp` |
+
+Make sure the URL ends in `/mcp`, not `/sse` or just `/`.
+
+### Node.js Not Installed (Claude Code)
+
+**Symptom:** The `claude mcp add` command fails with "node: command not found" or similar.
+
+**Fix:** Claude Code requires Node.js 18 or later. Install it from [nodejs.org](https://nodejs.org/) or via your package manager:
+
+```bash
+# macOS with Homebrew
+brew install node
+
+# Ubuntu / Debian
+sudo apt install nodejs npm
+
+# Windows: download the LTS installer from https://nodejs.org/
+```
+
+After installing Node.js, run the MCP connection command again from the [Settings/MCP](https://app.osaas.io/dashboard/profile/mcp) page in the OSC web console.
+
+### Firewall or Proxy Environments
+
+**Symptom:** Connection times out, or authentication redirects never complete in corporate environments.
+
+**Fix:**
+1. Ensure outbound HTTPS (port 443) is allowed to `mcp.osaas.io`
+2. If your proxy intercepts HTTPS traffic, add `mcp.osaas.io` and `app.osaas.io` to your proxy bypass list
+3. Try disconnecting from your VPN temporarily to confirm whether it is blocking the connection
+4. If the OAuth browser flow is blocked, use a personal access token for direct authentication instead (see the manual configuration instructions in the [AI agents guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html))
+
 ## Auth Window Doesn't Open
 
 When you add the OSC MCP server to Claude Desktop and the OAuth authentication window doesn't appear:

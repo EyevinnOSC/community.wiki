@@ -124,6 +124,12 @@ Guides for developers building and deploying applications on Eyevinn Open Source
 - [Databases](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Databases.html) — Using OSC-hosted databases in your applications
 - [Environment Variables](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Environment-Variables.html) — Reference for environment variables available in OSC deployments
 
+# Tutorials
+
+Step-by-step tutorials for common use cases on Eyevinn Open Source Cloud.
+
+- [Build Your Mobile App Backend in 15 Minutes](https://docs.osaas.io/osaas.wiki/Tutorial%3A-BaaS-Quickstart-PostgreSQL-Valkey-MinIO.html) — Deploy PostgreSQL, Valkey, and MinIO as a Firebase alternative for mobile apps
+
 # Join the Conversation
 
 There are a couple of ways for you to provide feedback or ask the community for help.
