@@ -9,30 +9,28 @@ Instructions on how to use Intercom in Open Source Cloud.
 
 ## Login and Open Intercom app
 
-Log on to https://app.osaas.io/ and browse for the service called Intercom. When selected, click the three dots next to your running service and click “Open application” or click on the service card.
-
-This step needs to be done each time because the application can’t be saved as a bookmark for safety reasons.
+Log on to https://app.osaas.io/ and browse for the service called Intercom. When selected, click “Open application” on the service card.
 
 <p align="center">
-<img width="1700" alt="launch-application" src="https://github.com/Eyevinn/osaas/assets/109201562/2a5a0f48-0e85-4548-a9eb-2fc525e8604a">
+  <img width="327" alt="launch-app" src="https://github.com/user-attachments/assets/7aa5afd4-1d47-4595-b95b-9582e125763f" />
 </p>
  
 ## Enter your Settings
 
-When entering the Intercom application for the first time, you will be prompted to enter a username and your input and output device. These can be changed later. If your device does not show in the list, try to refresh the devices by clicking the ‘Refresh Devices’ button. Once you have entered your information, press 'Next' to continue.
+When entering the Intercom application for the first time, you will be prompted to enter a username and your input and output device. These can be changed later. If your device does not show in the list, try to refresh the devices by clicking the refresh button next to Devices. Once you have entered your information, press 'Save' to continue.
 
 **Note:** On some devices, you are not able to change the input device or output device and instead the device’s main settings will be used.
 
 <p align="center">
-<img src="https://github.com/user-attachments/assets/2e27830e-c7be-40c2-9ee7-abc237929e5e" width="600" alt="enter-user-settings">
+  <img width="550" alt="enter-user-settings" src="https://github.com/user-attachments/assets/ec97343b-069c-4ae4-91e0-47b7e8767456" />
 </p>
 
 ## Overview
 
-You will then be redirected to the landing page. On this page, you will be able to view all productions you have access to and also manage or create new productions. If you wish to change your user settings, you can click on the settings icon in the top right corner.
+You will then be redirected to the landing page. On this page, you will be able to view all productions and saved configurations you have access to and also manage or create new ones. If you wish to change your user settings, you can click on the settings icon in the top right corner.
 
 <p align="center">
-<img src="https://github.com/user-attachments/assets/645cc408-e14e-4589-b9eb-2c60d8e51585" width="1700" alt="landing-page" />
+  <img width="1916" alt="landing-page" src="https://github.com/user-attachments/assets/7fa8207b-4b34-4c22-be82-cd97b871927d" />
 </p>
 
 ## Creating a Production
@@ -43,24 +41,8 @@ If you wish to use the line you are creating for an audio feed, for example, if 
 
 Press ‘Create Production’ when you have created all the lines you want. You can add more lines to the production later.
 
-<table align="center">
-  <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/b7b2061b-9c0c-41c3-9b67-7e0f2f0947cc" width="700" alt="create-production">
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/5a5035ce-0699-4f9c-992a-3a524e9156a0" width="700" alt="add-line">
-    </td>
-  </tr>
-</table>
-
-When you have created your production you should have received a confirmation message and can return to the landing page by pressing the blue back arrow.
-
-If you wish to copy the links to the production’s lines, you can press the ‘Copy Links’ button to do so.
-
 <p align="center">
-<img src="https://github.com/user-attachments/assets/17bacd6f-f56b-4aac-a648-edbf27472232" width="500" alt="copy-production-links" />
-
+  <img width="687" alt="create-productions" src="https://github.com/user-attachments/assets/d2fa3bef-7a22-413c-ac32-d58d9380c174" />
 </p>
 
 ## Joining a Production Line
@@ -68,25 +50,16 @@ If you wish to copy the links to the production’s lines, you can press the ‘
 To join a production, click on a production on the landing page to expand it. From there you can choose what line to join. You will be able to join more lines in the production later.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/7303528b-9262-45b2-83b7-fdea7693d510" width="600" alt="join-line" />
+  <img width="1469" alt="join-line" src="https://github.com/user-attachments/assets/287f3e86-2866-4b81-b718-677ed3d9ba84" />
 </p>
 
 ### Joining a Line with an Audio Feed
 
-If you wish to join a line marked for an audio feed, you will have two options when joining the line. You can choose to join the line either as a listener or as the audio feed. By default, the option to join the line as a listener is selected. By joining the line as a listener, you will be able to listen on the line but not speak. By joining as the audio feed, you will only be able to have an input, but not listen. For example, you might want to have a program audio as the input on an audio feed line.
+If you wish to join a line marked for an audio feed (purple background and TV icon), you will have two options when joining the line. You can choose to join the line either as a listener or as the audio feed. By default, the option to join the line as a listener is selected. By joining the line as a listener, you will be able to listen on the line but not speak. By joining as the audio feed, you will only be able to have an input, but not listen. For example, you might want to have a program audio as the input on an audio feed line.
 
-On the landing page, a line for a program feed has a blue color and a TV icon.
-
-<table align="center">
-  <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/8335b722-9321-454f-b9ea-476ce1b59e38" width="300" alt="join-audio-feed-line" />
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/a9a3ec51-e096-4632-b27e-1de2279485fa" width="400" alt="audio-feed-join-options">
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img width="461" alt="join-audio-feed" src="https://github.com/user-attachments/assets/f807728d-821a-41cc-8de2-ea3ff4f3e34a" />
+</p>
 
 ## View and Manage Calls
 
@@ -96,87 +69,47 @@ If you have joined a line for an audio feed, your control buttons will look diff
 
 **Note:** Managing volume on individual calls is not available as a feature on iOS devices including iPhones and iPads. This is due to constraints on these devices.
 
-<table align="center">
-  <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/b69da53d-21d3-4e96-a9e5-7b8fb4188686" width="300" alt="call">
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/ff5c0b78-2b3b-4eee-8cb9-d71dd9b68918" width="300" alt="audio-feed-listener">
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/5681e75d-1db6-4ea2-8a22-aff835787c16" width="300" alt="audio-feed-input">
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img width="1405" alt="line-types" src="https://github.com/user-attachments/assets/434ecbe5-b7ad-46b9-a4d1-3c50c46aa4de" />
+</p>
 
-You also have shortcuts to the keyboard that you can connect to an external device like an Elgato Stream Deck, these are listed under “Hotkeys”. You can change what hotkeys are used by pressing the settings icon at the bottom right in the hotkey list.
-
-You can also view the participants of the call.
+There are keyboard shortcuts to handle the calls which can be configured in the "Hotkeys" section. Clicking on the Kebab Menu on the top of the call card will display a dropdown with several options like "Hotkeys".
 
 <table align="center">
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/13c9e4d5-28b5-4055-8c42-3ad918194205" width="300" alt="call-devices">
+      <img width="491" alt="hotkeys" src="https://github.com/user-attachments/assets/6a3a8e9e-e738-4268-a61e-340bbb7b40b3" /> 
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/63588bf7-2e54-47f8-a1fb-149c5db45d69" width="300" alt="call-hotkeys">
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/2ccad259-81fb-4a8b-9201-3fbaa69b8ecb" width="300" alt="call-participants">
+      <img width="479" alt="hotkeys-kebab" src="https://github.com/user-attachments/assets/b88d6311-6588-4200-a477-4f6aa3e55b75" />
     </td>
   </tr>
 </table>
 
-When there is activity on a call you are in, that call will have a red pulsation for a few seconds so you can easily see which call someone is speaking on. You will not see the pulsation if you are the one speaking.
+When there is activity on a call you are in, that call will have a red border for a few seconds so you can easily see which call someone is speaking on. You will not see the border if you are the one speaking.
 
 <p align="center">
- <img src="https://github.com/user-attachments/assets/738e4142-785d-402a-8b7f-283e2b8ca9bc" width="300" height="500" alt="call-feedback">
+ <img width="470" alt="call-feedback" src="https://github.com/user-attachments/assets/469b9bff-61e3-4072-b959-d904dab76f27" />
 </p>
 
 ### Changing input and output device for your calls
 
-If you are using Firefox as your browser you will be able to have different devices for each call in the same browser window.
+The device you have chosen in your settings will be the device used for all your calls, in the same browser window. If you wish to change what device is used while you are in one or more calls, press the settings icon on the top right of the screen. If you want to have different devices for your calls, you can work around this by having each call in a separate browser window.
 
 <p align="center">
-<img src="https://github.com/user-attachments/assets/10038f1e-c7be-411c-b876-e99924dd42bc" width="700" alt="firefox-devices">
- <p align="center">Image shows page with calls and device settings in Firefox.</p>
-</p>
-
-For users of Google Chrome, Microsoft Edge or Safari, you are not able to use different devices on each call, the device you have chosen in your settings will be the device used for all your calls, in the same browser window. If you wish to change what device is used while you are in one or more calls, press the settings icon. If you want to have different devices for your calls, you can work around this by having each call in a separate browser window.
-
+  <img width="1915" alt="user-settings-calls" src="https://github.com/user-attachments/assets/1878a59e-cc20-48f3-a5cd-d35c0c7d227a" />
+  </p>
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/b7059a51-2045-496d-8ad5-17a07bbbc22f" align="center">
-</p>
-
-<br/>
-
-<table align="center">
- <tr>
-  <td align="center">
-   <img src="https://github.com/user-attachments/assets/a3782df4-a968-4c7b-920b-621a37e6d8d6" width="300">
-  </td>
-  <td align="center">
-   <img src="https://github.com/user-attachments/assets/39efe8ce-88a0-465c-81cc-be8edafe537b" width="300">
-  </td>
- </tr>
-</table>
-
- <p align="center">Images show the page with calls and device settings in Google Chrome.
+  <img width="1916" alt="calls-page" src="https://github.com/user-attachments/assets/f8cb19f3-a2a4-4196-9771-52b9a80f5d7c" />
 </p>
 
 **Note:** If you are using Safari, you will only be able to change your input device. Your output device will be the same as the system's output device.
-
-<p align="center">
-<img src="https://github.com/user-attachments/assets/ec4292d7-92dc-457e-bdb4-3e42070bbab2" width="300">
- <p align="center">Image shows device settings in Safari.</p>
-</p>
 
 ### Sharing a line with someone who is not logged into Open Source Cloud
 
 If you want to share a line with someone who is not logged into Eyevinn Open Source Cloud, you can do that from both a call and from the main page.
 
-Pressing the link-button on the main page will show unique URLs to all lines in that production. 
+Pressing the link-button on the main page will show unique URLs to all lines in that production.
 
 **Note:** Each URL can only be used once. If you want to invite multiple people who are not logged in, you’ll need to refresh the URL for each recipient.
 
@@ -346,7 +279,6 @@ You should then be able to control your Eyevinn Open Intercom calls from your St
   <img src="https://github.com/user-attachments/assets/ab417350-b16e-4c70-8f89-bff6db32c638" width="800">
 </p>
 
-
 ### Hotkeys
 
 If you want to control the calls using hotkeys, you can personalize the keys in the hotkey-settings. For the hotkeys to work the intercom-window needs to be active, so you are not able to use the hotkeys if you are working in another program-window or another browser-tab. If you need to be able to do that then you need to install the companion-module in the example above.
@@ -364,10 +296,9 @@ You will get a warning if you are trying to add the same hotkey to several calls
   </tr>
 </table>
 
-
 ## Send a WHIP stream to your Intercom calls
 
-It is possible to stream from a WHIP (WebRTC HTTP Ingest Protocol) client to calls in Open Intercom. The following section will guide you through how to do so using OBS, Eyevinn's web WHIP client, and Eyevinn whip-mpegts client. 
+It is possible to stream from a WHIP (WebRTC HTTP Ingest Protocol) client to calls in Open Intercom. The following section will guide you through how to do so using OBS, Eyevinn's web WHIP client, and Eyevinn whip-mpegts client.
 
 Join a call in the Intercom UI as per previous instructions. Press the 'Get WHIP URL'-button located at the bottom left on each call.
 Then, enter a descriptive username for the WHIP session. The username will be shown in the participant list of the call. Then, copy the generated URL. In this example, I have decided to call my WHIP session 'pgm'.
@@ -393,14 +324,14 @@ Set up your audio input capture in OBS as desired and when ready, navigate to 'S
 <img width="1000" height="280" alt="image" src="https://github.com/user-attachments/assets/a2acac33-b14e-448b-a3c4-d5eada730cf6" />
 </p>
 
-From there, select 'Stream' in the navigation menu on the left side. Then, in the dropdown labelled 'Service', select WHIP. 
+From there, select 'Stream' in the navigation menu on the left side. Then, in the dropdown labelled 'Service', select WHIP.
 In the 'Server' input field, paste the WHIP URL you copied in the Open Intercom UI. Press 'Apply' followed by 'OK' to apply your settings.
 
 <p align="center">
   <img width="1000" height="750" alt="image" src="https://github.com/user-attachments/assets/a4b5a0f0-11db-4fd7-abf9-2b36266f5942" />
 </p>
 
-When ready, press 'Start Streaming'. 
+When ready, press 'Start Streaming'.
 
 <p align="center">
   <img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/8a2c3979-176c-4f8b-8729-f7ca92577108" />
@@ -443,17 +374,24 @@ To stop streaming from the client, you can press 'Delete' under Resources.
 The whip-mpegts client ingests an mpeg-ts unicast, multicast or SRT stream and sends it to the WHIP endpoint. This tutorial will go through the steps needed to run the whip-mpegts 'Quick Start' tutorial on MacOS with Z shell.
 
 **Prerequisites**
+
 1. Make sure to have homebrew installed
 2. Download GStreamer installers from their (both runtime and development) [website](https://gstreamer.freedesktop.org/download/#macos). Once downloaded, install them.
 3. Add the following environment variables to your `~/.zshrc` file and add the following environment variables.
 <pre>
-# Gstreamer-related environmental variables to be added.                                                                                                                                 
-# Tell pkg-config where to find the .pc files                                                                                              
-export PKG_CONFIG_PATH=/Library/Frameworks/GStreamer.framework/Versions/Current/lib/pkgconfig                                               
-# We will use the pkg-config provided by the GStreamer.framework                                                                            
+
+# Gstreamer-related environmental variables to be added.
+
+# Tell pkg-config where to find the .pc files
+
+export PKG_CONFIG_PATH=/Library/Frameworks/GStreamer.framework/Versions/Current/lib/pkgconfig
+
+# We will use the pkg-config provided by the GStreamer.framework
+
 export PATH=/Library/Frameworks/GStreamer.framework/Versions/Current/bin:$PATH                                                              
-export GST_PLUGIN_PATH=/Library/Frameworks/GStreamer.framework/Versions/Current/lib:$GST_PLUGIN_PATH                                        
+export GST_PLUGIN_PATH=/Library/Frameworks/GStreamer.framework/Versions/Current/lib:$GST_PLUGIN_PATH  
 export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:$GST_PLUGIN_PATH
+
 </pre>
 
 4. Run `source ~/.zshrc` to apply the changes.
@@ -463,7 +401,7 @@ export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:$GST_PLUGIN_PATH
 6. Download other dependencies: `brew install libsoup@2 sqlite3`
 
 7. Clone the [Eyevinn whip-mpegts repository](https://github.com/Eyevinn/whip-mpegts). Navigate to the file CMakeLists.txt and find this line:
-`set(ENV{PKG_CONFIG_PATH} "/opt/homebrew/opt/libsoup@2/lib/pkgconfig:/opt/homebrew/opt/icu4c/lib/pkgconfig/"`
+   `set(ENV{PKG_CONFIG_PATH} "/opt/homebrew/opt/libsoup@2/lib/pkgconfig:/opt/homebrew/opt/icu4c/lib/pkgconfig/"`
 
 and add `:/usr/local/opt/sqlite/bin` to the path, so that the full, new path would be:
 `"/opt/homebrew/opt/libsoup@2/lib/pkgconfig:/opt/homebrew/opt/icu4c/lib/pkgconfig/:/usr/local/opt/sqlite/bin"`
@@ -475,6 +413,7 @@ and add `:/usr/local/opt/sqlite/bin` to the path, so that the full, new path wou
 For this tutorial, we will set up a test stream and stream to our Open Intercom call using the 'Quick Start' instructions as described in the project's README.md file.
 
 To create a test stream on port 9998, run:
+
 <pre>
 gst-launch-1.0 -v \
     videotestsrc ! clockoverlay ! video/x-raw, height=360, width=640 ! videoconvert ! x264enc tune=zerolatency ! video/x-h264, profile=constrained-baseline ! mux. \
@@ -542,3 +481,36 @@ When pressing the pen next to the production-name or the line-name, the field be
   </tr>
 </table>
 
+## Configurations
+
+Configurations let you save your current set of calls as a named configuration and rejoin all lines with a single click, without having to navigate to each production and line individually.
+
+### Saving a Configuration
+
+While you are in one or more calls, press the **Save Configuration** button. You will be asked to:
+
+1. Enter a **name** for the configuration
+2. Choose a **storage type**:
+   - **Public** — stored on the Intercom server and visible to all users on the same instance
+   - **Local** — stored in your browser only, private to your device
+3. Optionally enter a **Companion address** (`host:port`) — if provided, loading this configuration will automatically attempt to connect to Bitfocus Companion at that address
+
+For any program output (Audio Feed) lines in your current calls, the configuration records your chosen role — listener or audio feed source — so that when you load the configuration later you rejoin in the same role without being prompted again.
+
+### Using Configurations
+
+On the landing page, a **Configurations** section lists all available configurations (both public ones and your local ones). Each configuration shows its name and how many lines it includes, with badges indicating if it is local-only or has a Companion address saved.
+
+Click **Join** on any configuration to go directly to the calls page and join all saved lines at once. If the configuration has a Companion address, the connection to Companion is attempted automatically.
+
+### Sharing a Configuration
+
+Click the **Share** button on any configuration to generate a shareable URL. Anyone with the link can load the same configuration — which lines to join and, for program output lines, which role to join as.
+
+> **Note:** The recipient does not need to be logged in to OSC to use a shared configuration URL, but they do need access to the Intercom application.
+
+### Managing Configurations
+
+From the landing page, press **Manage** on any configuration to rename it, edit the Companion address, or delete it.
+
+> **Note:** Deleting a local configuration removes it only from your browser. Deleting a public configuration removes it for all users on the instance.

@@ -121,11 +121,11 @@ Click the **Create** button in the top-right corner of the productions list page
 
 Enter a **Production Name** and a name for your first **line**. You can add additional lines by clicking **+ Add Line**.
 
-<img width="1913" alt="Create production form with two lines" src="https://github.com/user-attachments/assets/8cb5736e-627f-4e30-84c0-bb48fc22e286" />
+<img width="673" alt="Image" src="https://github.com/user-attachments/assets/3aa281c6-399f-4bc4-a3da-c47ed3f648ec" />
 
 Each line has an **Audio Feed** checkbox. Check this for listen-only monitoring lines (e.g., a program output feed from a mixer). In an Audio Feed line, listeners cannot talk — only the audio source is heard.
 
-<img width="1912" alt="Create production with Audio Feed line" src="https://github.com/user-attachments/assets/f96034aa-95a3-4649-8444-3651545e210f" />
+<img width="696" alt="Create production with Audio Feed line" src="https://github.com/user-attachments/assets/d143f4c0-260f-4dcf-aab4-dc12dc7d2c0a" />
 
 Click **Create Production** when ready.
 
@@ -139,7 +139,7 @@ Click **Create Production** when ready.
 
 Click the **Manage** button on the production list page to open the management view. Here you can modify your existing productions.
 
-<img width="501" alt="Manage productions page with expanded productio" src="https://github.com/user-attachments/assets/af3ff2a8-2720-434c-9f9e-2fac0d86dc50" />
+<img width="486" alt="Manage productions page with expanded productio" src="https://github.com/user-attachments/assets/a7280f7f-fb81-496c-af93-4a520c724ebb" />
 
 From the management view you can:
 
@@ -148,7 +148,7 @@ From the management view you can:
 - **Delete a production** by clicking **Delete Production** at the bottom of the expanded card (only available when no lines have active participants)
 - **Add a new line** by clicking **Add Line**, entering a name, and optionally checking **Audio Feed**
 
-<img width="495" alt="Add line form with line name and Audio Feed checkbox" src="https://github.com/user-attachments/assets/d8e98027-0bbd-4c8e-b441-6eee371088c6" />
+<img width="487" alt="Add line form with line name and Audio Feed checkbox" src="https://github.com/user-attachments/assets/9b3e76fc-d710-4fb6-bc47-719156c1760a" />
 
 > **Note:** You can only delete lines or productions that have no active participants. If participants are connected, the delete buttons will be disabled.
 
@@ -158,7 +158,7 @@ After creating a production, click the back arrow to return to the production li
 
 Click the card to expand it and see all lines with their current participants. Click **Join** on any line to enter the call.
 
-<img width="1910" alt="Production list with expanded lines and Join buttons" src="https://github.com/user-attachments/assets/29fc53b1-7769-427d-b55f-95fb8fa3832a" />
+<img width="488" alt="Production list with expanded lines and Join buttons" src="https://github.com/user-attachments/assets/84b0bb28-a5fe-4fad-bf82-9d3ab9d1e185" />
 
 Once joined, you will see the call view with:
 
@@ -168,7 +168,7 @@ Once joined, you will see the call view with:
 - **Hotkey configuration** for keyboard shortcuts (mute, speaker, PTT, volume)
 - A **kebab menu** (⋮) for sharing the line or viewing WHIP/WHEP URLs
 
-<img width="489" alt="Call view with participants and controls" src="https://github.com/user-attachments/assets/1b81883b-2b5f-4068-9a74-528a3d6cbae1" />
+<img width="481" alt="Call view with participants and controls" src="https://github.com/user-attachments/assets/495e0992-a95d-44b4-8c7b-0c0962d3174e" />
 
 ## Step 8: Invite others to the production
 
@@ -178,14 +178,42 @@ Invite users to your OSC tenant (team) and ask them to navigate to the Intercom 
 
 ### External users (single-use links)
 
-If you want to share a line with someone **not logged in** to OSC, you can generate single-use invite URLs.
+If you want to share a line with someone **not logged in** to OSC, you can generate single-use invite URLs. Send the URL to the recipient via email, chat, or any other channel — they click it and join directly in their browser, no account required.
 
 **From the production list:** Click the share icon (🔗) on any production card. This shows unique URLs for all lines in that production.
 **From inside a call:** Click the kebab menu (⋮) and select **Share Line** to generate a URL for the current line.
 
-<img width="1914" alt="Image" src="https://github.com/user-attachments/assets/5f30e72a-4db8-4652-b509-0f362aee5630" />
+<img width="1912" alt="Image" src="https://github.com/user-attachments/assets/20752752-f1e0-4797-8cad-9840257bf6e5" />
 
 > **Note:** Each generated URL can only be used **once**. Generate a new URL for each recipient. If you used the manual setup, external sharing requires the `OscAccessToken` to be set (Step 3).
+
+### Sharing your current setup
+
+If you are already in calls and want to invite someone to join the same set of lines, simply click on the share icon next to "Lines" at the top left of your screen. Alternatively, save your current configuration (see [Step 9](#step-9-save-and-reuse-your-configuration)) and click **Share** on it from the landing page. This generates a URL that opens all the same lines at once — useful for handing off a full communication setup to a colleague or a remote contributor.
+
+## Step 9: Save and reuse your configuration
+
+Once you have joined the lines you need, you can save that configuration so you can rejoin everything with a single click next time.
+
+While in one or more calls, click **Save Configuration**. Give it a name and choose a storage type:
+
+- **Public** — stored on the server, visible to all users on the same Intercom instance
+- **Local** — stored in your browser only, not shared with others
+
+Optionally enter a **Companion address** (`host:port`) to have Bitfocus Companion connect automatically whenever the configuration is loaded.
+
+For any program output (Audio Feed) lines in your calls, the configuration records your chosen role — listener or audio feed source — so you rejoin in the same role automatically, without being prompted again.
+
+<img width="1914" alt="Image" src="https://github.com/user-attachments/assets/a021d438-b9aa-44eb-b709-b69c77dfdc5d" />
+<img width="487" height="604" alt="Image" src="https://github.com/user-attachments/assets/eca2733a-5505-4729-8f9f-19c07ed09ba9" />
+
+**Using a configuration:** On the landing page, the Configurations section lists all available configurations. Click **Join** to re-enter all saved lines at once.
+
+**Sharing a configuration:** Click **Share** on any configuration to get a URL. Anyone with the link can load the same configuration, including line roles for program output lines.
+
+**Managing configurations:** Edit or delete configurations from the landing page management view.
+
+<img width="489" alt="Manage Your Configuration" src="https://github.com/user-attachments/assets/e03ef6ce-bf2c-4a08-ae7b-98a23ba9b74f" />
 
 ## Additional features
 
