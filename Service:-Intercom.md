@@ -9,6 +9,7 @@ This guide walks you through deploying Open Intercom on [Eyevinn Open Source Clo
 > - A **production** is a communication session — typically one per show or event
 > - A **line** is an audio channel within a production — participants on the same line hear each other
 > - An **Audio Feed** line is a listen-only monitoring channel (e.g., program output from a mixer)
+> - A **Saved Configuration** is a named set of lines you can rejoin with a single click, optionally with a Bitfocus Companion address
 
 ## Prerequisites
 
