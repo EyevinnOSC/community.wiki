@@ -37,7 +37,9 @@ The Intercom system uses [Symphony Media Bridge](https://github.com/finos/Sympho
 
 Navigate to the [Symphony Media Bridge open web service](https://app.osaas.io/dashboard/service/eyevinn-docker-wrtc-sfu) and click **Create docker-wrtc-sfu**.
 
-<img width="573" alt="Create Symphony Media Bridge form" src="https://github.com/user-attachments/assets/34e9b4e1-95b4-466b-a3c7-94b580a90198" />
+<p align="center">
+  <img width="573" alt="Create Symphony Media Bridge form" src="https://github.com/user-attachments/assets/34e9b4e1-95b4-466b-a3c7-94b580a90198" />
+</p>
 
 Fill in the following values:
 
@@ -48,7 +50,9 @@ Fill in the following values:
 
 When the instance is running, click on its card to see the URL. Take note of both the **URL** and the **API key** you chose — you will need them in Step 3.
 
-<img width="501" alt="Running SMB instance card with URL" src="https://github.com/user-attachments/assets/5ef63415-aba5-4ef8-bab2-e1fe17475bfe" />
+<p align="center"> 
+  <img width="501" alt="Running SMB instance card with URL" src="https://github.com/user-attachments/assets/5ef63415-aba5-4ef8-bab2-e1fe17475bfe" />
+</p>
 
 ## Step 2: Create a database for the Intercom system (Manual)
 
@@ -56,7 +60,9 @@ The Intercom system stores production and session data in a CouchDB database. Yo
 
 Navigate to the [CouchDB open web service](https://app.osaas.io/dashboard/service/apache-couchdb) and click **Create couchdb**.
 
-<img width="458" alt="Create CouchDB instance" src="https://github.com/user-attachments/assets/240ddb63-fea2-4b3f-916e-b88844d3d86f" />
+<p align="center"> 
+  <img width="458" alt="Create CouchDB instance" src="https://github.com/user-attachments/assets/240ddb63-fea2-4b3f-916e-b88844d3d86f" />
+</p>
 
 Give the instance the name `intercom` and choose an admin password.
 
@@ -64,21 +70,27 @@ Give the instance the name `intercom` and choose an admin password.
 
 When the instance is running, click on its card to see the URL. Take note of this URL — you will need it in Step 3.
 
-<img width="425" alt="CouchDB instance card with URL" src="https://github.com/user-attachments/assets/3fc9450a-997d-4600-b0f0-851bce340420" />
+<p align="center"> 
+  <img width="425" alt="CouchDB instance card with URL" src="https://github.com/user-attachments/assets/3fc9450a-997d-4600-b0f0-851bce340420" />
+</p>
 
 Click the URL to open the CouchDB admin panel (Fauxton). Log in with the admin password you set.
 
-<img width="728" alt="CouchDB Fauxton login" src="https://github.com/user-attachments/assets/04953521-294f-43af-9145-e01058d41e61" />
-
+<p align="center">
+  <img width="728" alt="CouchDB Fauxton login" src="https://github.com/user-attachments/assets/04953521-294f-43af-9145-e01058d41e61" />
+</p>
 Click **Create Database** in the top-right corner. Name the database `intercom` and press Create.
 
-<img width="614" alt="Create intercom database in Fauxton" src="https://github.com/user-attachments/assets/bf9d2499-9a1a-4882-aa63-8ab17a5d6c3f" />
-
+<p align="center">
+  <img width="614" alt="Create intercom database in Fauxton" src="https://github.com/user-attachments/assets/bf9d2499-9a1a-4882-aa63-8ab17a5d6c3f" />
+</p>
 ## Step 3: Create the Intercom system (Manual)
 
 Go back to the OSC web console and navigate to the [Intercom open web service](https://app.osaas.io/dashboard/service/eyevinn-intercom-manager). Click **Create system**.
 
-<img width="467" alt="Create Intercom system form" src="https://github.com/user-attachments/assets/75b70cee-de38-4d78-8940-627dae86fe20" />
+<p align="center"> 
+  <img width="467" alt="Create Intercom system form" src="https://github.com/user-attachments/assets/75b70cee-de38-4d78-8940-627dae86fe20" />
+</p>
 
 Fill in the following values:
 
@@ -113,7 +125,9 @@ Your browser will ask for **microphone permission**. Click **Allow** to proceed.
 
 You will see the **User Settings** page. Enter a display name — this is the name other participants will see — then select your audio input and output devices, and press **Next**.
 
-<img width="1911" alt="User settings page with username and device selection" src="https://github.com/user-attachments/assets/16cd699a-5092-481a-9304-6351b45b48e1" />
+<p align="center"> 
+  <img width="1911" alt="User settings page with username and device selection" src="https://github.com/user-attachments/assets/16cd699a-5092-481a-9304-6351b45b48e1" />
+</p>
 
 ## Step 5: Create a production
 
@@ -121,11 +135,15 @@ Click the **Create** button in the top-right corner of the productions list page
 
 Enter a **Production Name** and a name for your first **line**. You can add additional lines by clicking **+ Add Line**.
 
-<img width="673" alt="Image" src="https://github.com/user-attachments/assets/3aa281c6-399f-4bc4-a3da-c47ed3f648ec" />
+<p align="center"> 
+  <img width="673" alt="Image" src="https://github.com/user-attachments/assets/3aa281c6-399f-4bc4-a3da-c47ed3f648ec" />
+</p>
 
 Each line has an **Audio Feed** checkbox. Check this for listen-only monitoring lines (e.g., a program output feed from a mixer). In an Audio Feed line, listeners cannot talk — only the audio source is heard.
 
-<img width="696" alt="Create production with Audio Feed line" src="https://github.com/user-attachments/assets/d143f4c0-260f-4dcf-aab4-dc12dc7d2c0a" />
+<p align="center"> 
+  <img width="696" alt="Create production with Audio Feed line" src="https://github.com/user-attachments/assets/d143f4c0-260f-4dcf-aab4-dc12dc7d2c0a" />
+</p>
 
 Click **Create Production** when ready.
 
@@ -139,7 +157,9 @@ Click **Create Production** when ready.
 
 Click the **Manage** button on the production list page to open the management view. Here you can modify your existing productions.
 
-<img width="486" alt="Manage productions page with expanded productio" src="https://github.com/user-attachments/assets/a7280f7f-fb81-496c-af93-4a520c724ebb" />
+<p align="center"> 
+  <img width="486" alt="Manage productions page with expanded productio" src="https://github.com/user-attachments/assets/a7280f7f-fb81-496c-af93-4a520c724ebb" />
+</p>
 
 From the management view you can:
 
@@ -148,7 +168,9 @@ From the management view you can:
 - **Delete a production** by clicking **Delete Production** at the bottom of the expanded card (only available when no lines have active participants)
 - **Add a new line** by clicking **Add Line**, entering a name, and optionally checking **Audio Feed**
 
-<img width="487" alt="Add line form with line name and Audio Feed checkbox" src="https://github.com/user-attachments/assets/9b3e76fc-d710-4fb6-bc47-719156c1760a" />
+<p align="center"> 
+  <img width="487" alt="Add line form with line name and Audio Feed checkbox" src="https://github.com/user-attachments/assets/9b3e76fc-d710-4fb6-bc47-719156c1760a" />
+</p>
 
 > **Note:** You can only delete lines or productions that have no active participants. If participants are connected, the delete buttons will be disabled.
 
@@ -158,7 +180,9 @@ After creating a production, click the back arrow to return to the production li
 
 Click the card to expand it and see all lines with their current participants. Click **Join** on any line to enter the call.
 
-<img width="488" alt="Production list with expanded lines and Join buttons" src="https://github.com/user-attachments/assets/84b0bb28-a5fe-4fad-bf82-9d3ab9d1e185" />
+<p align="center"> 
+  <img width="488" alt="Production list with expanded lines and Join buttons" src="https://github.com/user-attachments/assets/84b0bb28-a5fe-4fad-bf82-9d3ab9d1e185" />
+</p>
 
 Once joined, you will see the call view with:
 
@@ -168,7 +192,9 @@ Once joined, you will see the call view with:
 - **Hotkey configuration** for keyboard shortcuts (mute, speaker, PTT, volume)
 - A **kebab menu** (⋮) for sharing the line or viewing WHIP/WHEP URLs
 
-<img width="481" alt="Call view with participants and controls" src="https://github.com/user-attachments/assets/495e0992-a95d-44b4-8c7b-0c0962d3174e" />
+<p align="center"> 
+  <img width="481" alt="Call view with participants and controls" src="https://github.com/user-attachments/assets/495e0992-a95d-44b4-8c7b-0c0962d3174e" />
+</p>
 
 ## Step 8: Invite others to the production
 
@@ -183,7 +209,9 @@ If you want to share a line with someone **not logged in** to OSC, you can gener
 **From the production list:** Click the share icon (🔗) on any production card. This shows unique URLs for all lines in that production.
 **From inside a call:** Click the kebab menu (⋮) and select **Share Line** to generate a URL for the current line.
 
-<img width="1912" alt="Image" src="https://github.com/user-attachments/assets/20752752-f1e0-4797-8cad-9840257bf6e5" />
+<p align="center"> 
+  <img width="1912" alt="Image" src="https://github.com/user-attachments/assets/20752752-f1e0-4797-8cad-9840257bf6e5" />
+</p>
 
 > **Note:** Each generated URL can only be used **once**. Generate a new URL for each recipient. If you used the manual setup, external sharing requires the `OscAccessToken` to be set (Step 3).
 
@@ -204,8 +232,12 @@ Optionally enter a **Companion address** (`host:port`) to have Bitfocus Companio
 
 For any program output (Audio Feed) lines in your calls, the configuration records your chosen role — listener or audio feed source — so you rejoin in the same role automatically, without being prompted again.
 
-<img width="1914" alt="Image" src="https://github.com/user-attachments/assets/a021d438-b9aa-44eb-b709-b69c77dfdc5d" />
-<img width="487" height="604" alt="Image" src="https://github.com/user-attachments/assets/eca2733a-5505-4729-8f9f-19c07ed09ba9" />
+<p align="center"> 
+  <img width="1914" alt="Image" src="https://github.com/user-attachments/assets/a021d438-b9aa-44eb-b709-b69c77dfdc5d" />
+</p>
+<p align="center"> 
+  <img width="487" height="604" alt="Image" src="https://github.com/user-attachments/assets/eca2733a-5505-4729-8f9f-19c07ed09ba9" />
+</p>
 
 **Using a configuration:** On the landing page, the Configurations section lists all available configurations. Click **Join** to re-enter all saved lines at once.
 
@@ -213,7 +245,9 @@ For any program output (Audio Feed) lines in your calls, the configuration recor
 
 **Managing configurations:** Edit or delete configurations from the landing page management view.
 
-<img width="489" alt="Manage Your Configuration" src="https://github.com/user-attachments/assets/e03ef6ce-bf2c-4a08-ae7b-98a23ba9b74f" />
+<p align="center"> 
+  <img width="489" alt="Manage Your Configuration" src="https://github.com/user-attachments/assets/e03ef6ce-bf2c-4a08-ae7b-98a23ba9b74f" />
+</p>
 
 ## Additional features
 

@@ -111,53 +111,153 @@ If you want to share a line with someone who is not logged into Eyevinn Open Sou
 
 Pressing the link-button on the main page will show unique URLs to all lines in that production.
 
-**Note:** Each URL can only be used once. If you want to invite multiple people who are not logged in, you’ll need to refresh the URL for each recipient.
+**Note:** Each URL can only be used once. If you want to invite multiple people who are not logged in, you’ll need to click on "Copy Link" for each recipient.
 
-<p align="center">
- <img src="https://github.com/user-attachments/assets/1fb52f9f-b0cc-402b-9993-9758513862a7" width="800" alt="share-production-links">
-</p>
-
-<br/>
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/7fcc5346-b135-40ca-85fd-50464aefa8d5" width="800" alt="production-links">
-</p>
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/1fb52f9f-b0cc-402b-9993-9758513862a7" width="800" alt="share-production-links">
+    </td>
+    <td align="center">
+      <img width="471" alt="production-link" src="https://github.com/user-attachments/assets/cb581f73-d76e-4d13-a1da-3f37d6436b5f" />
+    </td>
+  </tr>
+</table>
 
 If you are in a call you can click the 'Share Line' button to generate the unique URL.
 
 <table align="center">
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/2883568f-40dc-4b99-a319-d0f8623268ce" width="500" alt="call-hotkeys">
+      <img width="494" alt="call-sharing" src="https://github.com/user-attachments/assets/ff753beb-f212-4c6b-889b-0977f28939ec" />
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/221991ed-8cba-4ef2-90d4-1ca6648bc2d2" width="300" alt="call-participants">
+      <img width="471" alt="call-sharing-modal" src="https://github.com/user-attachments/assets/d9b3f7e8-67af-479f-9dc0-5e73a7ae1c2a" />
     </td>
   </tr>
 </table>
+
+**Note:** To share a line with someone who is logged in to Open Source Cloud simply copy the URL and send it. You can of course also use the share links as shown above.
 
 ### Adding Several Calls
 
 If you wish to join another call, press the ‘Add Call’ button in the top right corner and enter the needed information.
 
 <p align="center">
- <img src="https://github.com/user-attachments/assets/8313e3d0-991a-495e-989f-cf8243aa9bab" width="1000" alt="add-call">
+ <img width="1913" alt="add-call" src="https://github.com/user-attachments/assets/c6270e6f-abbb-446e-80f7-91285f3078e4" />
 </p>
 
-<br/>
+You can also mute and unmute yourself on all calls by pressing the ‘Unmute/Mute all’ button in the top right corner.
+
+### Leaving a Call
+
+You can choose to leave one call by pressing the ‘Leave Call’ button or to leave all calls by either pressing the blue back arrow or the Intercom logo in the top left corner of the page.
+
+<p align="center">
+  <img width="1901" alt="leave-call" src="https://github.com/user-attachments/assets/ba368843-2003-4e94-9b6a-6135511cfcc7" />
+</p>
+
+## Managing Productions
+
+To manage your production, press the ‘Manage’ button to be redirected to the ‘Manage Productions’ page.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/991f1a48-1026-4030-ad2f-f17a507c31b9" width="1400" alt="manage-productions">
+</p>
+
+On this page, you can add new lines to a production, delete lines from the production, and also delete the production. You can also change the name of a production or a line.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ec786165-0fa8-43db-880f-42946cf8f651" width="900" alt="manage-page">
+</p>
+
+**Note:** You are only able to delete a line if there are no participants on that line, and you are only able to delete a production if there are no participants on any of its lines.
 
 <table align="center">
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/2e5b8cf7-f2b9-4dc0-8150-032e547a6827" width="400" alt="join-call">
+      <img src="https://github.com/user-attachments/assets/07acf51c-09be-4d99-8161-44d11e44a21c" height="400" alt="manage-production">
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/88611b99-1ce6-4b6c-982a-a0b40fc820ea" width="400" alt="production-list">
+      <img src="https://github.com/user-attachments/assets/c26d6c5c-3362-44e6-bde7-482b0cecbb06" height="400" alt="delete-production">
     </td>
   </tr>
 </table>
 
-You can also mute and unmute yourself on all calls by pressing the ‘Unmute/Mute all’ button in the top right corner.
+When pressing the pen next to the production-name or the line-name, the field becomes editable and when pressing the save-icon the old name is replaced.
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/4eff6055-d61e-4646-af5b-b2a7e6d6a8ac" height="170" alt="manage-production">
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/da027278-e3f6-4f68-b32f-24a0a42763eb" height=170" alt="edit-name">
+    </td>
+  </tr>
+</table>
+
+## Configurations
+
+Configurations let you save your current set of calls as a named configuration and rejoin all lines with a single click, without having to navigate to each production and line individually.
+
+<p align="center">
+  <img width="1908" alt="configuration-listing" src="https://github.com/user-attachments/assets/a54bac2d-30b5-475f-a6d0-945a6dcf1e6f" />
+</p>
+
+### Saving/Creating a Configuration
+
+While you are in one or more calls, press the **Save Configuration** button. You will be asked to:
+
+1. Enter a **name** for the configuration
+2. Choose a **storage type**:
+   - **Public** — stored on the Intercom server and visible to all users on the same instance
+   - **Local** — stored in your browser only, private to your device
+3. Optionally enter a **Companion address** (`host:port`) — if provided, loading this configuration will automatically attempt to connect to Bitfocus Companion at that address
+
+<p align="center">
+  <img width="1907" alt="save-configuration" src="https://github.com/user-attachments/assets/84e73be2-0c57-4881-ade0-f2abd236f664" />
+</p>
+
+For any program output (Audio Feed) lines in your current calls, the configuration records your chosen role — listener or audio feed source — so that when you load the configuration later you rejoin in the same role without being prompted again.
+
+From the landing page you can also click on the "Create" button, which will redirect you to a page where you can create new configurations by selecting a set of lines.
+
+<p align="center">
+  <img width="697" alt="create-configuration" src="https://github.com/user-attachments/assets/e6fb1f5b-c692-4051-a85c-0a76797b80db" />
+</p>
+
+### Using Configurations
+
+On the landing page, a **Configurations** section lists all available configurations (both public ones and your local ones). Each configuration shows its name and how many lines it includes, with badges indicating if it is local-only or has a Companion address saved.
+
+Click **Join** on any configuration to go directly to the calls page and join all saved lines at once. If the configuration has a Companion address, the connection to Companion is attempted automatically.
+
+<p align="center">
+  <img width="484" alt="configuration-join" src="https://github.com/user-attachments/assets/59084f0d-0364-4916-a169-23c8e871cb31" />
+</p>
+
+### Sharing a Configuration
+
+Click the **Share** button on any configuration to generate a shareable URL. Anyone with the link can load the same configuration — which lines to join and, for program output lines, which role to join as.
+
+> **Note:** The recipient does not need to be logged in to OSC to use a shared configuration URL.
+
+You can also share a current configuration of calls that isn't saved by simply clicking on the **Share** icon on the top left of the calls page.
+
+<p align="center">
+  <img width="943" alt="sharing-configuration-from-calls-page" src="https://github.com/user-attachments/assets/e9fd5b7f-385f-4273-8376-04ad634beb94" />
+</p>
+
+### Managing Configurations
+
+From the landing page, press **Manage** on the top right to be redirected to the Manage page. Here you can edit your **Saved Configurations**, rename them, edit the Companion address, remove or add lines, or delete them.
+
+<p align="center">
+  <img width="475" height="476" alt="configuration-managing" src="https://github.com/user-attachments/assets/bbbc0c6f-e0ff-477f-8690-f814fc9c1908" />
+</p>
+
+> **Note:** Deleting a local configuration removes it only from your browser. Deleting a public configuration removes it for all users on the instance.
 
 ### IFB Functionality
 
@@ -254,65 +354,27 @@ In the Open Intercom UI, join one or more calls. On the page with your calls, pr
  </tr>
 </table>
 
-When you are connected, the button that previously said 'Connect to Companion' will instead say 'Connected' and be green. If you wish to deconnect to Companion, press the same button again.
+When you are connected, the button that previously said 'Connect to Companion' will instead say 'Connected' and be green. You should then be able to control your Eyevinn Open Intercom calls from your Stream Deck. If you wish to disconnect to Companion, press the same button again.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/c160ee0f-83bc-47cb-8d83-527ea329e082" width="700">
+  <img width="965" alt="companion-connected" src="https://github.com/user-attachments/assets/76ade49c-d155-436d-8945-af450cd26193" />
 </p>
-
-<table align="center">
- <tr>
-  <td align="center">
-   <img src="https://github.com/user-attachments/assets/af64cd67-8c7c-4144-959e-e41585a1b29f" width="400">
-  </td>
-  <td align="center">
-   <img src="https://github.com/user-attachments/assets/a63e1a6b-7769-4089-bda2-aa559f2584c6" width="400">
-  </td>
- </tr>
-</table>
-
-<br><br>
-
-You should then be able to control your Eyevinn Open Intercom calls from your Stream Deck.
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/ab417350-b16e-4c70-8f89-bff6db32c638" width="800">
-</p>
-
-### Hotkeys
-
-If you want to control the calls using hotkeys, you can personalize the keys in the hotkey-settings. For the hotkeys to work the intercom-window needs to be active, so you are not able to use the hotkeys if you are working in another program-window or another browser-tab. If you need to be able to do that then you need to install the companion-module in the example above.
-
-You will get a warning if you are trying to add the same hotkey to several calls and the global mute will always be the same on all calls.
-
-<table align="center">
-  <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/f202592e-5bcd-4372-b982-b3d579855763" width="400" alt="open-hotkeys-settings">
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/c7eec2ec-0289-4340-b57a-1e850fcdcc27" width="600" alt="hotkeys-settings">
-    </td>
-  </tr>
-</table>
 
 ## Send a WHIP stream to your Intercom calls
 
 It is possible to stream from a WHIP (WebRTC HTTP Ingest Protocol) client to calls in Open Intercom. The following section will guide you through how to do so using OBS, Eyevinn's web WHIP client, and Eyevinn whip-mpegts client.
 
-Join a call in the Intercom UI as per previous instructions. Press the 'Get WHIP URL'-button located at the bottom left on each call.
-Then, enter a descriptive username for the WHIP session. The username will be shown in the participant list of the call. Then, copy the generated URL. In this example, I have decided to call my WHIP session 'pgm'.
+Join a call in the Intercom UI as per previous instructions. Press the 'WebRTC' option in the kebab menu located at the bottom top on each call.
 
-<table align="center">
-  <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/2287d9a7-c11f-4a36-b6bd-cc5d4f173d90" width="400">
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/b8b5939a-8b1a-4bfd-94bb-bb5866f4ed7c" width="600">
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img width="506" alt="webrtc-kebab" src="https://github.com/user-attachments/assets/61768213-d93b-4bad-abc8-c926a77dc889" />
+</p>
+
+Then, enter a descriptive username for the WHIP session. The username will be shown in the participant list of the call. Then, copy the generated URL.
+
+<p align="center">
+  <img width="1903" alt="whip-url" src="https://github.com/user-attachments/assets/95887789-fbb6-4327-9fa7-d050f4bb2366" />
+</p>
 
 Now, navigate to your WHIP client of choice. For this guide, we will cover three WHIP clients - OBS, [Eyevinn Web WHIP Client](https://web.whip.eyevinn.technology/), and the [Eyevinn WHIP-MPEGTS Client](https://github.com/Eyevinn/whip-mpegts).
 
@@ -337,13 +399,7 @@ When ready, press 'Start Streaming'.
   <img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/8a2c3979-176c-4f8b-8729-f7ca92577108" />
 </p>
 
-You should see the WHIP session show in the participant list of the call you are in shortly. It will show up with the name you previously entered in the 'username' field when generating the WHIP URL.
-
-<p align="center">
-  <img width="409" height="600" alt="image" src="https://github.com/user-attachments/assets/8d301fca-78b6-479f-8771-4d01b4cda6a9" />
-</p>
-
-If you press 'Stop Streaming' in the OBS UI, the WHIP session will disappear from the call's participant list.
+You should see the WHIP session show in the participant list of the call you are in shortly. It will show up with the name you previously entered in the 'username' field when generating the WHIP URL. If you press 'Stop Streaming' in the OBS UI, the WHIP session will disappear from the call's participant list.
 
 ### Eyevinn Web WHIP Client
 
@@ -358,11 +414,6 @@ Then press the 'Camera'-button to start streaming.
 </p>
 
 You should then be able to see the WHIP session in the call's participant list.
-
-<p align="center">
-  <img width="350" height="680" alt="image" src="https://github.com/user-attachments/assets/a772325a-db1b-40d9-93ed-e164ad7f05a4" />
-</p>
-
 To stop streaming from the client, you can press 'Delete' under Resources.
 
 <p align="center">
@@ -428,89 +479,3 @@ For example, the command for the WHIP URL in this tutorial would be:
 `./whip-mpegts -a "127.0.0.1" -p 9998 -u "https://eyevinnlab-beta.eyevinn-intercom-manager.auto.prod.osaas.io/api/v1/whip/16/1/pgm" -s`
 
 The WHIP Session should now show up on the call's participant list.
-
-<p align="center">
-<img width="350" height="650" alt="image" src="https://github.com/user-attachments/assets/aae868fa-fe71-4b05-a045-76310b1a4e4f" />
-</p>
-
-### Leaving a Call
-
-You can choose to leave one call by pressing the ‘Leave Call’ button or to leave all calls by either pressing the blue back arrow or the Intercom logo in the top left corner of the page.
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/56527569-b777-424a-bd5d-b3c980188287" width="800" alt="leave-call">
-</p>
-
-## Managing Productions
-
-To manage your production, press the ‘Manage’ button to be redirected to the ‘Manage Productions’ page.
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/991f1a48-1026-4030-ad2f-f17a507c31b9" width="1400" alt="manage-productions">
-</p>
-
-On this page, you can add new lines to a production, delete lines from the production, and also delete the production. You can also change the name of a production or a line.
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/ec786165-0fa8-43db-880f-42946cf8f651" width="900" alt="manage-page">
-</p>
-
-**Note:** You are only able to delete a line if there are no participants on that line, and you are only able to delete a production if there are no participants on any of its lines.
-
-<table align="center">
-  <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/07acf51c-09be-4d99-8161-44d11e44a21c" height="400" alt="manage-production">
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/c26d6c5c-3362-44e6-bde7-482b0cecbb06" height="400" alt="delete-production">
-    </td>
-  </tr>
-</table>
-
-When pressing the pen next to the production-name or the line-name, the field becomes editable and when pressing the save-icon the old name is replaced.
-
-<table align="center">
-  <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/4eff6055-d61e-4646-af5b-b2a7e6d6a8ac" height="170" alt="manage-production">
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/da027278-e3f6-4f68-b32f-24a0a42763eb" height=170" alt="edit-name">
-    </td>
-  </tr>
-</table>
-
-## Configurations
-
-Configurations let you save your current set of calls as a named configuration and rejoin all lines with a single click, without having to navigate to each production and line individually.
-
-### Saving a Configuration
-
-While you are in one or more calls, press the **Save Configuration** button. You will be asked to:
-
-1. Enter a **name** for the configuration
-2. Choose a **storage type**:
-   - **Public** — stored on the Intercom server and visible to all users on the same instance
-   - **Local** — stored in your browser only, private to your device
-3. Optionally enter a **Companion address** (`host:port`) — if provided, loading this configuration will automatically attempt to connect to Bitfocus Companion at that address
-
-For any program output (Audio Feed) lines in your current calls, the configuration records your chosen role — listener or audio feed source — so that when you load the configuration later you rejoin in the same role without being prompted again.
-
-### Using Configurations
-
-On the landing page, a **Configurations** section lists all available configurations (both public ones and your local ones). Each configuration shows its name and how many lines it includes, with badges indicating if it is local-only or has a Companion address saved.
-
-Click **Join** on any configuration to go directly to the calls page and join all saved lines at once. If the configuration has a Companion address, the connection to Companion is attempted automatically.
-
-### Sharing a Configuration
-
-Click the **Share** button on any configuration to generate a shareable URL. Anyone with the link can load the same configuration — which lines to join and, for program output lines, which role to join as.
-
-> **Note:** The recipient does not need to be logged in to OSC to use a shared configuration URL, but they do need access to the Intercom application.
-
-### Managing Configurations
-
-From the landing page, press **Manage** on any configuration to rename it, edit the Companion address, or delete it.
-
-> **Note:** Deleting a local configuration removes it only from your browser. Deleting a public configuration removes it for all users on the instance.
