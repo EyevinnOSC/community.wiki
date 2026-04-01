@@ -93,6 +93,39 @@ We can open the video file and the generated subtitle file in VLC to check the r
 
 ![Skärmavbild 2025-06-07 kl  23 01 36](https://github.com/user-attachments/assets/41da87e3-0116-4423-998c-2b65c0bbfdd3)
 
+## Using the API programmatically
+
+The steps above show how to use the API through the Swagger docs UI in your browser. To call the API from your own application or from the command line (e.g., with `curl`), you need to provide a Service Access Token (SAT).
+
+### Generate a Service Access Token
+
+Go to the Eyevinn OSC web console Settings/API page and copy your Personal Access Token. Store it in your terminal:
+
+```bash
+% export OSC_ACCESS_TOKEN=<personal-access-token>
+```
+
+Generate a Service Access Token using the OSC CLI:
+
+```bash
+% npx @osaas/cli service-access-token eyevinn-auto-subtitles
+<service-token>
+```
+
+### Call the API with curl
+
+Use the service token in the `Authorization` header:
+
+```bash
+% curl -X POST \
+  -H 'Authorization: Bearer <service-token>' \
+  -H 'Content-Type: application/json' \
+  -d '{"url": "s3://input/osc-reel.mp4", "language": "en", "format": "srt", "bucket": "subs", "key": "osc-reel_en1"}' \
+  "https://<your-instance>.eyevinn-auto-subtitles.auto.prod.osaas.io/transcribe/s3"
+```
+
+All API endpoints are protected by an authentication gate. Without a valid Bearer token, requests will be rejected with an authentication error.
+
 ## Include subtitle in VOD package
 
 We can now take this generated subtitle file and include it when we create a VOD package. For example using [Shaka Packager in Open Source Cloud and the Open Source Cloud CLI](https://docs.osaas.io/osaas.wiki/Service%3A-Shaka-Packager.html). For Shaka Packager we need to have the subtitles in the VTT format. Let us run a subtitle generation job again but with `vtt` as subtitle format.
