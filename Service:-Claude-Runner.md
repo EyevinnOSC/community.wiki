@@ -44,6 +44,33 @@ Recommended secrets to create before running jobs:
 
 Once created, reference a secret in any option value using the `{{secrets.secretname}}` syntax.
 
+## Inject Environment Variables with a Parameter Store
+
+For jobs that need additional configuration such as API keys for Slack, webhook URLs, database credentials, or any other environment variables, use an OSC [Application Config Service](https://docs.osaas.io/osaas.wiki/Service%3A-Application-Config-Service.html) (parameter store) together with the `ConfigSvc` option.
+
+When `ConfigSvc` is set (along with `OscAccessToken`), Claude Runner loads all key-value pairs from the parameter store and injects them as environment variables before the Claude session starts. This means your `CLAUDE.md` or skills can reference these variables, and any tools Claude runs (such as Bash commands or scripts) will have access to them.
+
+### Setting up a parameter store
+
+1. Create a parameter store using the OSC CLI or web console:
+
+```bash
+npx -y @osaas/cli create eyevinn-app-config-svc myagentconfig \
+  -o RedisUrl="<valkey-url>"
+```
+
+Or use the [setup-parameter-store](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) helper which creates both the Valkey instance and the config service in one step.
+
+2. Set the environment variables your job needs:
+
+```bash
+curl -X PUT "https://<tenant>-myagentconfig.eyevinn-app-config-svc.auto.prod.osaas.io/api/v1/config/SLACK_WEBHOOK_URL" \
+  -H "Content-Type: application/json" \
+  -d '{"value": "https://hooks.slack.com/services/T00/B00/xxxx"}'
+```
+
+3. Reference the parameter store name in `ConfigSvc` when creating a Claude Runner job (see the example below).
+
 ## Examples
 
 Here are some examples of use cases that Claude Runner can handle and how to create jobs with the Open Source Cloud CLI. Before running any of the examples, set your personal access token in the environment variable `OSC_ACCESS_TOKEN`.
@@ -109,6 +136,22 @@ Supply `OscAccessToken` to give Claude Runner access to the OSC MCP server at `m
   -o Prompt="Check the health of all my OSC service instances and create a status report in status.md." \
   -o MaxTurns="20"
 ```
+
+### Inject Environment Variables from a Parameter Store
+
+Use `ConfigSvc` to load environment variables (such as API keys for Slack or other services) from an OSC parameter store into the job. This requires `OscAccessToken` to be set as well.
+
+```bash
+% npx -y @osaas/cli create birme-claude-runner slackreport \
+  -o ClaudeCodeOauthToken="{{secrets.claudeoauthtoken}}" \
+  -o OscAccessToken="{{secrets.oscaccesstoken}}" \
+  -o ConfigSvc="myagentconfig" \
+  -o SourceUrl="https://github.com/myorg/agent-tasks" \
+  -o Prompt="Generate the weekly status report and post it to Slack using the SLACK_WEBHOOK_URL environment variable." \
+  -o MaxTurns="15"
+```
+
+In this example, the parameter store `myagentconfig` contains a key `SLACK_WEBHOOK_URL`. Claude Runner loads it as an environment variable before starting, so Claude can use it in Bash commands or scripts.
 
 ### Private Repository with Git Token
 
@@ -182,6 +225,7 @@ Common patterns:
 | `DisallowedTools` | No | No | Comma-separated blacklist of tools to block |
 | `SubPath` | No | No | Working subdirectory within the repo, for monorepos |
 | `OscAccessToken` | No | Yes | OSC personal access token; auto-configures the OSC MCP server |
+| `ConfigSvc` | No | No | Name of an OSC parameter store instance; loads its keys as env vars |
 
 ## Troubleshooting
 
