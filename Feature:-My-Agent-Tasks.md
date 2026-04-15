@@ -108,6 +108,7 @@ Click **Create Task** and fill in:
 | **Allowed Tools** | Comma-separated tool allowlist (e.g., `Read,Write,Edit`, Claude Runner only) |
 | **Disallowed Tools** | Comma-separated tool blocklist (e.g., `Bash`, Claude Runner only) |
 | **Sub Path** | Subdirectory within the source repository to use as the working directory |
+| **Parameter Store** | Name of a Parameter Store service instance to inject env vars into the task (optional) |
 
 **Schedule presets:**
 
@@ -182,6 +183,10 @@ Run my "sync-report" task now.
 Delete the agent task called "old-task".
 ```
 
+```
+Update the "sync-report" task to run every Monday at 9am instead of every weekday.
+```
+
 ### Available MCP tools
 
 | Tool | Description |
@@ -190,6 +195,7 @@ Delete the agent task called "old-task".
 | `create-agent-task` | Create a scheduled agent task; accepts `agentType` to select the runtime |
 | `list-agent-tasks` | List all tasks with schedule and last/next run timestamps |
 | `run-agent-task` | Manually trigger an immediate task run |
+| `update-agent-task` | Update fields of an existing task (prompt, schedule, agentType, etc.) |
 | `delete-agent-task` | Permanently remove a task |
 
 ## Prompt Tips
