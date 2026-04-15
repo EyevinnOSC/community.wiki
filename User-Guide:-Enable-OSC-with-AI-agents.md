@@ -4,6 +4,8 @@ The integration of Model Context Protocol (MCP) into Eyevinn Open Source Cloud (
 
 In this guide we describe how you enable this in your favorite AI agent.
 
+> **Want OSC to run your agent tasks automatically?** Check out [My Agent Tasks](Feature:-My-Agent-Tasks) to schedule Claude Code tasks that run in the cloud on your behalf — no local machine required.
+
 ## For Claude Desktop Users
 
 Configure and extend your Claude for Desktop so that it can get access to all the tools provided by Open Source Cloud. Don't worry it will ask for your permissions before executing any actions.
