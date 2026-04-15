@@ -30,7 +30,10 @@ The first time you open the page you are prompted to configure your agent creden
 
 Enter the credential and click **Save**. The credentials are stored securely and used to run your tasks.
 
-You can reconfigure or remove credentials at any time from the credentials bar at the top of the page.
+Once credentials are configured, a status bar at the top of the page shows the credential type (Anthropic API Key or Claude OAuth Token). From there you can:
+
+- **Reconfigure** — click to expand the setup form inline and enter new credentials
+- **Remove** — opens a confirmation modal to delete stored credentials
 
 ### Step 3: Create a Task
 
@@ -43,7 +46,18 @@ Click **Create Task** and fill in:
 | **Prompt** | The instruction Claude Code will execute |
 | **Source URL** | Git repository URL to give the agent code context (optional) |
 | **Git Token** | Personal access token for private repositories (optional, write-only) |
+| **OSC Access Token** | Short-lived OSC API token for tasks that call OSC services (optional, write-only) |
 | **Schedule** | When to run the task (choose a preset or enter a cron expression) |
+
+**Advanced Settings** (click "Advanced Settings" to expand):
+
+| Field | Description |
+|---|---|
+| **Model** | Claude model to use (default: `claude-sonnet-4-5-20250514`) |
+| **Max Turns** | Maximum agent turns per run (default: `25`) |
+| **Allowed Tools** | Comma-separated tool allowlist (e.g., `Read,Write,Edit`) |
+| **Disallowed Tools** | Comma-separated tool blocklist (e.g., `Bash`) |
+| **Sub Path** | Subdirectory within the source repository to use as the working directory |
 
 **Schedule presets:**
 
