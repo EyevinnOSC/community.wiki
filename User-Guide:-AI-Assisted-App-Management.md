@@ -159,6 +159,12 @@ Restart myapp
 Rebuild myapp
 ```
 
+The assistant performs the restart and then checks whether the app has been restarted multiple times recently. If it detects three or more restarts within the past hour, it appends a crash loop warning and recommends running a diagnostic before trying again:
+
+```
+Diagnose why myapp keeps crashing
+```
+
 See [Managing Custom Apps](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html) for when to use restart versus rebuild.
 
 ## Example Conversations
