@@ -109,6 +109,8 @@ Read this [user guide for instructions](https://docs.osaas.io/osaas.wiki/User-Gu
 
 The My Apps section also includes a built-in AI assistant for deploying, configuring, and troubleshooting applications using natural language. See the [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html) guide to learn what it can do.
 
+To move an app and its connected services from one workspace to another, see [Moving an App Between Workspaces](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Moving-an-App-Between-Workspaces.html).
+
 ## Service Status
 
 You can check the current operational status of the Eyevinn Open Source Cloud platform and its services at [https://app.osaas.io/status](https://app.osaas.io/status). This page shows live uptime information for all OSC infrastructure components.
