@@ -108,17 +108,19 @@ Click **Create Task** and fill in:
 | **Allowed Tools** | Comma-separated tool allowlist (e.g., `Read,Write,Edit`, Claude Runner only) |
 | **Disallowed Tools** | Comma-separated tool blocklist (e.g., `Bash`, Claude Runner only) |
 | **Sub Path** | Subdirectory within the source repository to use as the working directory |
-| **Parameter Store** | Name of a Parameter Store service instance to inject env vars into the task (optional) |
+| **Parameter Store** | Name of a Parameter Store service instance to inject env vars into the task. The field shows an autocomplete list of your existing Parameter Store instances. You can also type a name directly. (optional) |
 
 **Schedule presets:**
 
-| Preset | Cron expression |
+| Preset | UTC cron expression |
 |---|---|
 | Every 15 minutes | `*/15 * * * *` |
 | Hourly | `0 * * * *` |
-| Daily at 9am | `0 9 * * *` |
-| Weekdays at 9am | `0 9 * * 1-5` |
-| Weekly Mon at 9am | `0 9 * * 1` |
+| Daily at 9am UTC | `0 9 * * *` |
+| Weekdays at 9am UTC | `0 9 * * 1-5` |
+| Weekly Mon at 9am UTC | `0 9 * * 1` |
+
+Schedule times are stored in UTC but displayed in your local timezone. When you select a preset or enter a custom cron expression, the modal shows a live preview of the human-readable schedule and the next scheduled run time in your local timezone.
 
 Click **Create** to save the task.
 
@@ -128,7 +130,20 @@ Tasks run automatically on their schedule. You can also:
 
 - Click the **Run Now** button on any task to trigger it immediately
 - Check the **Last Run** and **Next Run** timestamps in the task table
+- Click the **Last Run** status chip to open the run history for that task
 - Edit or delete a task from the actions column
+
+### Step 5: View Run History and Logs
+
+To see the execution history for a task, open the actions menu and click **View Runs**. Alternatively, click the **Last Run** status chip in the task table.
+
+The run history modal shows each recorded execution with:
+
+- **Status** (completed, failed, or running)
+- **Started At** timestamp in your local timezone
+- A **View Logs** button for each run
+
+Clicking **View Logs** opens the log viewer for that run. Logs are paginated (10 entries per page) and can be downloaded as a plain text file. If a run's logs have expired (typically 2-7 days after completion), the log viewer shows an expiry notice instead.
 
 ## Using MCP Tools
 
@@ -187,6 +202,22 @@ Delete the agent task called "old-task".
 Update the "sync-report" task to run every Monday at 9am instead of every weekday.
 ```
 
+### Viewing run history and logs
+
+```
+Show me the recent runs for my "sync-report" task.
+```
+
+```
+Get the logs from the latest run of my "daily-report" task.
+```
+
+```
+Show me the logs for run run-abc123 of task task-xyz.
+```
+
+The `get-agent-task-logs` tool automatically fetches the most recent run if you omit the `runId`. Logs are truncated to the last 200 lines for very long outputs, with a note indicating how many lines were omitted. If logs have expired the tool returns a friendly message explaining this.
+
 ### Available MCP tools
 
 | Tool | Description |
@@ -197,6 +228,8 @@ Update the "sync-report" task to run every Monday at 9am instead of every weekda
 | `run-agent-task` | Manually trigger an immediate task run |
 | `update-agent-task` | Update fields of an existing task (prompt, schedule, agentType, etc.) |
 | `delete-agent-task` | Permanently remove a task |
+| `get-agent-task-runs` | List all recorded runs for a task with status and start time |
+| `get-agent-task-logs` | Retrieve log output for a specific run (or the most recent run if `runId` is omitted) |
 
 ## Prompt Tips
 
