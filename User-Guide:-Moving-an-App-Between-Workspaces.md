@@ -56,6 +56,8 @@ After removing the mapping in OSC, delete the corresponding CNAME record from yo
 
 ### Via MCP (AI Agent)
 
+The agent uses the `delete-my-domain` tool. Provide the service ID for your app's runtime and the instance name:
+
 ```
 delete-my-domain
   serviceId: "eyevinn-web-runner"
@@ -64,40 +66,64 @@ delete-my-domain
 
 ## Step 3: Remove the App and Its Connected Services
 
-Ask your AI agent to delete the app and any service instances that were created for it in the source workspace. Do this while the agent is still connected to the source workspace.
+Do this while the agent is still connected to the source workspace.
 
-Example prompt:
+### Identify what to remove
 
-```
-Remove my app called myapp and its connected services from this workspace.
-The connected services are: a PostgreSQL database called mydb and a Valkey instance called mycache.
-```
-
-The agent will use the relevant MCP tools to delete each instance. If you are unsure which services are connected, ask first:
+If you are unsure which apps and service instances are running, ask the agent to list them:
 
 ```
-What services are connected to my app called myapp?
+List my apps
 ```
 
-The agent can list your active instances and help you identify the ones to remove.
+The agent uses `list-my-apps` (no arguments) and returns each app with its `appId`. For connected services such as databases, queues, and storage:
 
-> **Note:** Deletion is not reversible through the platform. Confirm your backup is complete and your domain mapping is detached before proceeding.
+```
+List my service instances for eyevinn-postgresql
+```
+
+The agent uses `list-service-instances` and returns instance names along with the `serviceId` for each.
+
+Note the `appId` values and the `serviceId` plus `name` of each connected service instance before proceeding.
+
+### Delete the app
+
+Ask the agent to delete the app by its `appId`:
+
+```
+Delete my app called myapp
+```
+
+The agent uses the `delete-my-app` tool, which takes the `appId`. This removes the deployment and all resources associated with that app. **This action is irreversible.** The agent will confirm the app name with you before executing.
+
+> **Prefer suspend over delete if you want a safety net.** If you want to keep the source app running temporarily while you verify the destination setup, ask the agent to "suspend" rather than "delete". Suspension is reversible; deletion is not. Once you have confirmed the destination workspace is working correctly, you can return and delete the suspended source instances.
+
+### Delete the connected service instances
+
+Ask the agent to delete each connected service instance by name:
+
+```
+Delete my PostgreSQL instance called mydb
+Delete my Valkey instance called mycache
+```
+
+The agent uses the `delete-service-instance` tool, which takes `{ serviceId, name }`. It will confirm each instance name before deleting. As with the app, you can ask to "suspend" rather than "delete" if you want to preserve the source data temporarily.
+
+> **Note:** Deletion of service instances is irreversible through the platform. Confirm your backups are complete and your domain mapping is detached before proceeding.
 
 ## Step 4: Switch to the Destination Workspace
 
-Once the source instances are removed, switch the AI agent's active workspace to the destination. In OSC, the active workspace is determined by the credentials used when authenticating the MCP connection. To switch:
+Once the source instances are removed (or suspended), switch the AI agent's active workspace to the destination. In OSC, the active workspace is determined by the credentials used when authenticating the MCP connection.
 
-1. Disconnect the current MCP connection in your AI client
-2. Reconnect to `https://mcp.osaas.io/mcp`
-3. During the OAuth flow, select the **destination workspace** when prompted
+Disconnect the current MCP connection in your AI client, then reconnect. During the OAuth flow you will be presented with a workspace picker. Select the destination workspace.
 
 The agent now operates against the destination workspace for all subsequent actions.
 
 ### Client-specific instructions
 
-**Claude Desktop:** Open Settings, go to Connectors, click on the OSC connector, click **Disconnect**, then click **Connect** again and authenticate selecting the destination workspace.
+**Claude Desktop:** Open Settings, go to Connectors, click on the OSC connector, click **Disconnect**, then click **Connect** again. The OAuth flow will show the workspace picker; select the destination workspace.
 
-**Claude Code:** Run the MCP add command again with the connection URL from the destination workspace's [Settings/MCP](https://app.osaas.io/dashboard/profile/mcp) page. The URL includes workspace-scoped credentials.
+**Claude Code:** Run the MCP add command again with the connection URL from the destination workspace's [Settings/MCP](https://app.osaas.io/dashboard/profile/mcp) page. The URL includes workspace-scoped credentials, so no OAuth picker is needed.
 
 **Cursor:** Update `~/.cursor/mcp.json` with the personal access token from the destination workspace's [Settings/API](https://app.osaas.io/dashboard/settings/api) page, then restart Cursor.
 
@@ -105,15 +131,53 @@ The agent now operates against the destination workspace for all subsequent acti
 
 ## Step 5: Recreate the App and Its Connected Services
 
-With the agent now active in the destination workspace, ask it to set up the same stack:
+With the agent now active in the destination workspace, provision the stack in the correct order: create any dependent services first, then create the app.
+
+### Why order matters
+
+The `create-my-app` tool accepts optional arguments for a parameter store (`configService`) and an analytics instance (`analyticsService`). These must already exist in the destination workspace at the time you call `create-my-app`, because their names are passed as arguments during creation. Set up your databases and parameter store before deploying the app.
+
+### Create the connected services
+
+Ask the agent to create each service instance in the destination workspace:
+
+```
+Create a PostgreSQL database called mydb
+Create a Valkey instance called mycache
+```
+
+The agent uses `create-service-instance` for catalog services. Once the instances are running, retrieve their connection details so you can wire them into the app configuration.
+
+### Set up the parameter store
+
+If your app uses a parameter store (App Config Service), create it in the destination workspace and populate it with the connection strings from the new instances:
+
+```
+Set up a parameter store for myapp with DATABASE_URL and CACHE_URL
+```
+
+The agent uses `setup-parameter-store` to provision a Valkey-backed App Config Service and bind the keys you specify.
+
+### Deploy the app
+
+Once dependent services are in place, ask the agent to deploy the app:
 
 ```
 Deploy my app from https://github.com/youruser/yourrepo as a Node.js app called myapp,
-create a PostgreSQL database called mydb and a Valkey instance called mycache,
-and wire the connection URLs into the app config.
+using the parameter store called myapp-config
 ```
 
-The agent will provision fresh instances in the destination workspace using the same source repository. All instance names, runtime type, and configuration are set during this step.
+The agent uses `create-my-app`, which takes the repository URL, runtime type, and optional `configService` and `analyticsService` bindings.
+
+### Set up analytics (if applicable)
+
+If the source app had analytics attached, set it up in the destination workspace:
+
+```
+Set up analytics for my app called myapp
+```
+
+The agent uses `setup-analytics` to provision a Umami instance and bind it to the app.
 
 ### Restore your data
 
