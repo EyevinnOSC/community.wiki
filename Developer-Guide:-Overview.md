@@ -137,3 +137,4 @@ This example shows you how you can integrate open web services easily in your ap
 ## Reference
 
 - [Environment Variables](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Environment-Variables.html) — Complete reference for environment variables available in OSC deployments
+- [Act on Behalf of a User (OAuth)](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Act-on-Behalf-of-a-User.html) — Build apps that authenticate OSC users and call platform APIs in their own workspace
