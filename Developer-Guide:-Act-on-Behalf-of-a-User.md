@@ -14,8 +14,8 @@ The OAuth flow is the right choice when you are building an application, such as
 
 Two live examples use this pattern:
 
-- **Open Intercom Site** ([source](https://github.com/Eyevinn/open-intercom-site), [live](https://intercom.apps.osaas.io)) — lets visitors deploy and manage cloud intercom systems in their own workspace.
-- **Open Media Convert** ([source](https://github.com/Eyevinn/open-media-convert), [live](https://mediaconvert.apps.osaas.io)) — lets visitors transcode video using OSC services provisioned in their own workspace.
+- **Open Intercom Site** ([live demo](https://intercom.apps.osaas.io)) — lets visitors deploy and manage cloud intercom systems in their own workspace.
+- **Open Media Convert** ([live demo](https://mediaconvert.apps.osaas.io)) — lets visitors transcode video using OSC services provisioned in their own workspace.
 
 ## The OAuth Flow End-to-End
 
@@ -64,7 +64,7 @@ Your `client_id` identifies your application on the consent page. Your `client_s
 
 ### Dynamic Client Registration (alternative)
 
-If you prefer not to pre-register, your app can register itself at runtime by calling `POST /api/connect/register`. The example applications use this approach as a fallback when `CLIENT_ID` and `CLIENT_SECRET` environment variables are not set. The registration endpoint returns a `client_id` and `client_secret` that are valid for the duration of the session. Well-known MCP clients (`claude`, `chatgpt`, `mcp`, `cli`) and UUID-format client IDs do not require registration.
+If you prefer not to pre-register, your app can register itself at runtime by calling `POST /api/connect/register`. The registration endpoint returns a `client_id` and `client_secret` that are valid for the duration of the session. Well-known MCP clients (`claude`, `chatgpt`, `mcp`, `cli`) and UUID-format client IDs do not require registration.
 
 ## Implementing the Authorize Redirect
 
@@ -301,63 +301,102 @@ req.session.tokenExpiresAt = Date.now() + (tokenResponse.expires_in - 60) * 1000
 
 There is no separate revocation endpoint. Tokens are automatically invalidated when they expire. To sign a user out, delete the tokens from your server-side session and redirect the user to your home page.
 
-## Walkthrough: Open Intercom Site
+## Example: Full Express.js Sign-In Handler
 
-[Open Intercom Site](https://github.com/Eyevinn/open-intercom-site) is an Express.js application that lets visitors deploy cloud intercom systems in their own OSC workspace. The OAuth flow is handled in [`src/auth.ts`](https://github.com/Eyevinn/open-intercom-site/blob/main/src/auth.ts) and the session management in [`src/server.ts`](https://github.com/Eyevinn/open-intercom-site/blob/main/src/server.ts).
-
-On sign-in, the app checks for pre-configured credentials or registers dynamically, generates PKCE, and redirects:
+The following is a self-contained example of a minimal Express.js application that implements the complete OAuth flow. It uses dynamic client registration as a fallback when `CLIENT_ID` and `CLIENT_SECRET` environment variables are not set.
 
 ```typescript
-// From src/server.ts
+import express from "express";
+import session from "express-session";
+import crypto from "node:crypto";
+
+const app = express();
+app.use(session({ secret: process.env.SESSION_SECRET!, resave: false, saveUninitialized: false }));
+
+const OSC_BASE = "https://app.osaas.io";
+
+// --- helpers ---
+
+function generatePKCE() {
+  const codeVerifier = crypto.randomBytes(32).toString("base64url");
+  const codeChallenge = crypto.createHash("sha256").update(codeVerifier).digest("base64url");
+  return { codeVerifier, codeChallenge };
+}
+
+function getRedirectUri(req: express.Request): string {
+  const proto = req.headers["x-forwarded-proto"] || req.protocol;
+  const host = req.headers["x-forwarded-host"] || req.get("host");
+  return `${proto}://${host}/auth/callback`;
+}
+
+async function registerDynamicClient(redirectUri: string) {
+  const res = await fetch(`${OSC_BASE}/api/connect/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ redirect_uris: [redirectUri] }),
+  });
+  return res.json(); // { client_id, client_secret }
+}
+
+// --- routes ---
+
 app.get("/auth/signin", async (req, res) => {
   const redirectUri = getRedirectUri(req);
 
+  // Use pre-registered credentials when available, otherwise register dynamically
   if (process.env.CLIENT_ID && process.env.CLIENT_SECRET) {
     req.session.clientId = process.env.CLIENT_ID;
     req.session.clientSecret = process.env.CLIENT_SECRET;
   } else {
-    const client = await registerClient(redirectUri);
+    const client = await registerDynamicClient(redirectUri);
     req.session.clientId = client.client_id;
     req.session.clientSecret = client.client_secret;
   }
 
   const { codeVerifier, codeChallenge } = generatePKCE();
-  const state = generateState();
+  const state = crypto.randomBytes(16).toString("base64url");
 
   req.session.codeVerifier = codeVerifier;
   req.session.oauthState = state;
 
-  const authUrl = await buildAuthorizationUrl(
-    req.session.clientId!,
-    redirectUri,
-    codeChallenge,
+  const params = new URLSearchParams({
+    response_type: "code",
+    client_id: req.session.clientId!,
+    redirect_uri: redirectUri,
+    code_challenge: codeChallenge,
+    code_challenge_method: "S256",
     state,
-  );
+  });
 
-  req.session.save(() => res.redirect(authUrl));
+  req.session.save(() => res.redirect(`${OSC_BASE}/api/connect/authorize?${params}`));
 });
-```
 
-After the user approves, the callback exchanges the code and stores the token:
-
-```typescript
 app.get("/auth/callback", async (req, res) => {
-  const { code, state } = req.query;
+  const { code, state, error } = req.query as Record<string, string>;
 
-  if (state !== req.session.oauthState) {
-    res.status(400).send("Invalid state parameter");
-    return;
-  }
+  if (error) { res.status(400).send("Authorization denied"); return; }
+  if (state !== req.session.oauthState) { res.status(400).send("Invalid state"); return; }
 
-  const tokenResponse = await exchangeCode(
-    code as string,
-    req.session.codeVerifier!,
-    req.session.clientId!,
-    req.session.clientSecret,
-    getRedirectUri(req),
-  );
+  const redirectUri = getRedirectUri(req);
+  const body = new URLSearchParams({
+    grant_type: "authorization_code",
+    code,
+    redirect_uri: redirectUri,
+    client_id: req.session.clientId!,
+    code_verifier: req.session.codeVerifier!,
+    ...(req.session.clientSecret ? { client_secret: req.session.clientSecret } : {}),
+  });
 
-  req.session.accessToken = tokenResponse.access_token;
+  const tokenRes = await fetch(`${OSC_BASE}/api/connect/token`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: body.toString(),
+  });
+  const tokens = await tokenRes.json();
+
+  req.session.accessToken = tokens.access_token;
+  req.session.refreshToken = tokens.refresh_token;
+  req.session.tokenExpiresAt = Date.now() + (tokens.expires_in - 60) * 1000;
   delete req.session.codeVerifier;
   delete req.session.oauthState;
 
@@ -365,78 +404,33 @@ app.get("/auth/callback", async (req, res) => {
 });
 ```
 
-The PAT is then used to provision intercom instances in the user's workspace via the `@osaas/client-core` SDK:
+## Example: Token Refresh Middleware
+
+For long-running sessions (for example, when a user triggers a background job that may outlast the 3600-second token lifetime), check and refresh the access token before each API call:
 
 ```typescript
-// From src/server.ts — listing intercom instances in the user's workspace
-const ctx = new Context({ personalAccessToken: req.session.accessToken });
-const sat = await ctx.getServiceAccessToken(SERVICE_ID);
-const instances = await listInstances(ctx, SERVICE_ID, sat);
-```
-
-## Walkthrough: Open Media Convert
-
-[Open Media Convert](https://github.com/Eyevinn/open-media-convert) is also an Express.js application. It adds token refresh logic, since media transcoding jobs can take longer than the 3600-second access token lifetime.
-
-The `auth.ts` module includes a `refreshAccessToken` function that makes a `refresh_token` grant call:
-
-```typescript
-// From src/auth.ts
-export async function refreshAccessToken(
-  refreshToken: string,
-  clientId: string,
-  clientSecret: string | undefined,
-): Promise<TokenResponse> {
-  const body: Record<string, string> = {
-    grant_type: "refresh_token",
-    refresh_token: refreshToken,
-    client_id: clientId,
-  };
-
-  if (clientSecret) {
-    body.client_secret = clientSecret;
-  }
-
-  const res = await fetch(metadata.token_endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams(body).toString(),
-  });
-
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Token refresh failed (${res.status}): ${text}`);
-  }
-
-  return res.json();
-}
-```
-
-An `ensureValidToken` middleware runs before every API route. It checks whether the access token is expired and refreshes it transparently so the user does not need to sign in again mid-session:
-
-```typescript
-// From src/server.ts
 async function ensureValidToken(req: express.Request): Promise<boolean> {
   if (!req.session.accessToken) return false;
 
   const now = Date.now();
-  const expiresAt = req.session.tokenExpiresAt;
-
-  if (expiresAt && now >= expiresAt) {
+  if (req.session.tokenExpiresAt && now >= req.session.tokenExpiresAt) {
     try {
-      const tokenResponse = await refreshAccessToken(
-        req.session.refreshToken!,
-        req.session.clientId!,
-        req.session.clientSecret,
-      );
+      const body = new URLSearchParams({
+        grant_type: "refresh_token",
+        refresh_token: req.session.refreshToken!,
+      });
+      const res = await fetch(`${OSC_BASE}/api/connect/token`, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
+      });
+      if (!res.ok) throw new Error(`${res.status}`);
+      const tokens = await res.json();
 
-      req.session.accessToken = tokenResponse.access_token;
-      if (tokenResponse.refresh_token) {
-        req.session.refreshToken = tokenResponse.refresh_token;
-      }
-      if (tokenResponse.expires_in) {
-        req.session.tokenExpiresAt =
-          Date.now() + (tokenResponse.expires_in - 60) * 1000;
+      req.session.accessToken = tokens.access_token;
+      if (tokens.refresh_token) req.session.refreshToken = tokens.refresh_token;
+      if (tokens.expires_in) {
+        req.session.tokenExpiresAt = Date.now() + (tokens.expires_in - 60) * 1000;
       }
       return true;
     } catch {
@@ -449,17 +443,20 @@ async function ensureValidToken(req: express.Request): Promise<boolean> {
 
   return true;
 }
+
+// Example usage in an API route
+app.get("/api/my-instances", async (req, res) => {
+  const valid = await ensureValidToken(req);
+  if (!valid) { res.status(401).json({ error: "Not authenticated" }); return; }
+
+  // Use req.session.accessToken to call OSC APIs
+  const { Context, listInstances } = await import("@osaas/client-core");
+  const ctx = new Context({ personalAccessToken: req.session.accessToken });
+  const sat = await ctx.getServiceAccessToken("eyevinn-intercom-manager");
+  const instances = await listInstances(ctx, "eyevinn-intercom-manager", sat);
+  res.json(instances);
+});
 ```
-
-The token is then passed to the OSC client SDK when provisioning MinIO, SVT Encore, and Valkey instances for the transcoding pipeline:
-
-```typescript
-const ctx = new Context({ personalAccessToken: req.session.accessToken });
-const minioInstance = await createInstance(ctx, MINIO_SERVICE_ID, { name: SHARED_STORAGE_NAME });
-await waitForInstanceReady(ctx, MINIO_SERVICE_ID, SHARED_STORAGE_NAME);
-```
-
-All provisioned services appear in the user's own OSC workspace and consume tokens from their own plan.
 
 ## Security Considerations
 
@@ -495,8 +492,21 @@ Use a session store with encryption at rest (such as Redis with a signed session
 
 ### Open redirect protection
 
-If your app redirects users to URLs derived from parameters (for example, redirecting to an intercom site URL after authentication), validate that the destination belongs to an expected domain before redirecting. Open Intercom Site enforces this with an `osaas.io` domain check before setting the service access token cookie.
+If your app redirects users to URLs derived from parameters, validate that the destination belongs to an expected domain before redirecting. Accepting arbitrary redirect targets after authentication is an open redirect vulnerability.
 
 ### HTTPS
 
 All OSC API endpoints are HTTPS only. Ensure your own `redirect_uri` also uses HTTPS in production. On OSC My Apps deployments, HTTPS is provided automatically.
+
+## Live Examples
+
+Two applications running on OSC demonstrate this pattern in production:
+
+- **Open Intercom Site** ([live](https://intercom.apps.osaas.io)) — visitors sign in with their OSC account and deploy a personal cloud intercom system. All provisioned services are created in the visitor's own workspace.
+- **Open Media Convert** ([live](https://mediaconvert.apps.osaas.io)) — visitors sign in and submit video transcoding jobs. OSC services (MinIO, SVT Encore, Valkey) are provisioned in the visitor's own workspace and deprovisioned after the job completes.
+
+Both apps are built with Express.js and follow the patterns described in this guide.
+
+## Getting Started
+
+Register your OAuth app on the [OSC dashboard](https://app.osaas.io) under My Apps and OAuth Apps. The examples above assume a Node.js server with `express` and `express-session` installed. The `@osaas/client-core` package is available on npm for TypeScript SDK access.
