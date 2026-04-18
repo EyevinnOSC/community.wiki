@@ -64,6 +64,8 @@ A newer runtime that runs tasks using [OpenAI Codex CLI](https://github.com/open
 
 Go to [My Agent Tasks](https://app.osaas.io/dashboard/agent-tasks) in the OSC web console.
 
+The page includes an **AI prompt bar** at the top. You can type a natural language question or request (e.g. "Create a daily task that posts a Slack summary") and the inline AI assistant will help you manage your tasks without leaving the page. Suggested prompts based on your existing tasks are shown as clickable chips below the input.
+
 ### Step 2: Configure Credentials
 
 The first time you open the page you are prompted to configure your agent credentials.
@@ -96,7 +98,7 @@ Click **Create Task** and fill in:
 | **Agent Type** | Runtime to use: `birme-claude-runner` (default) or `birme-codex-runner` |
 | **Source URL** | Git repository URL to give the agent code context (optional) |
 | **Git Token** | Personal access token for private repositories (optional, write-only) |
-| **OSC Access Token** | Short-lived OSC API token for tasks that call OSC services (optional, write-only) |
+| **OSC Access Token** | Short-lived OSC API token for tasks that call OSC services (optional, write-only). When creating a new task the field is automatically pre-filled with your current OSC PAT — you can leave it as-is or clear and enter a different token. |
 | **Schedule** | When to run the task (choose a preset or enter a cron expression) |
 
 **Advanced Settings** (click "Advanced Settings" to expand):
@@ -123,6 +125,8 @@ Click **Create Task** and fill in:
 Schedule times are stored in UTC but displayed in your local timezone. When you select a preset or enter a custom cron expression, the modal shows a live preview of the human-readable schedule and the next scheduled run time in your local timezone.
 
 Click **Create** to save the task.
+
+> **Scheduling note:** New tasks do not fire immediately on creation. The first execution occurs at the first scheduled cron slot that falls *after* the task was created. For example, a task created at 9:05 UTC with a daily `0 9 * * *` schedule will first run the following day at 9:00 UTC.
 
 ### Step 4: Run or Monitor Tasks
 
@@ -202,6 +206,14 @@ Delete the agent task called "old-task".
 Update the "sync-report" task to run every Monday at 9am instead of every weekday.
 ```
 
+To inspect all settings of a specific task before editing it:
+
+```
+Get the full definition of task task-abc123.
+```
+
+The `get-agent-task` tool returns the complete task definition including prompt, schedule, model, allowed tools, and credential status. This is especially useful before calling `update-agent-task` so you can read, merge your changes, and write back safely.
+
 ### Viewing run history and logs
 
 ```
@@ -225,6 +237,7 @@ The `get-agent-task-logs` tool automatically fetches the most recent run if you 
 | `setup-agent` | Store agent credentials; accepts `agentType` (`birme-claude-runner` or `birme-codex-runner`) |
 | `create-agent-task` | Create a scheduled agent task; accepts `agentType` to select the runtime |
 | `list-agent-tasks` | List all tasks with schedule and last/next run timestamps |
+| `get-agent-task` | Return the full definition of a single task by ID. Use this before `update-agent-task` to read current settings, merge changes, and write back — enables a safe read-modify-write flow. |
 | `run-agent-task` | Manually trigger an immediate task run |
 | `update-agent-task` | Update fields of an existing task (prompt, schedule, agentType, etc.) |
 | `delete-agent-task` | Permanently remove a task |
