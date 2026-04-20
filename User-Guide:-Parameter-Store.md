@@ -55,6 +55,18 @@ The AI agent will use the `setup-parameter-store` MCP tool which:
 
 The entire process takes about 30 seconds.
 
+### Setting Multiple Parameters at Once
+
+Instead of setting parameters one by one, you can use `bulk-set-parameters` to configure several keys in a single call:
+
+> "Set the following parameters in my configstore: DATABASE_URL=postgres://..., SMTP_HOST=mail.example.com, APP_ENV=production"
+
+The agent will call `bulk-set-parameters` which writes all keys in parallel and reports any that failed while continuing with the rest.
+
+You can also retrieve all parameters at once with `bulk-get-parameters`:
+
+> "Show me all parameters in my configstore"
+
 ## Manual Setup via Web Console
 
 If you prefer to set up manually:

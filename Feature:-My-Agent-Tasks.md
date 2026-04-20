@@ -112,7 +112,18 @@ Click **Create Task** and fill in:
 | **Sub Path** | Subdirectory within the source repository to use as the working directory |
 | **Parameter Store** | Name of a Parameter Store service instance to inject env vars into the task. The field shows an autocomplete list of your existing Parameter Store instances. You can also type a name directly. (optional) |
 
-**Schedule presets:**
+**Schedule type:**
+
+Tasks have two scheduling modes, controlled by the **Schedule Type** field:
+
+| Schedule Type | Behaviour |
+|---|---|
+| **Cron** (default) | Fired automatically by the scheduler according to the cron expression |
+| **Manual** | Never auto-fired. Run it on demand using **Run Now** or the `run-agent-task` MCP tool |
+
+Use the **Manual** type for tasks that should only run when explicitly triggered — for example, one-off data migrations, on-demand reports, or tasks that need human review before each run.
+
+**Schedule presets (cron tasks):**
 
 | Preset | UTC cron expression |
 |---|---|
@@ -126,7 +137,7 @@ Schedule times are stored in UTC but displayed in your local timezone. When you 
 
 Click **Create** to save the task.
 
-> **Scheduling note:** New tasks do not fire immediately on creation. The first execution occurs at the first scheduled cron slot that falls *after* the task was created. For example, a task created at 9:05 UTC with a daily `0 9 * * *` schedule will first run the following day at 9:00 UTC.
+> **Scheduling note:** New cron tasks do not fire immediately on creation. The first execution occurs at the first scheduled cron slot that falls *after* the task was created. For example, a task created at 9:05 UTC with a daily `0 9 * * *` schedule will first run the following day at 9:00 UTC.
 
 ### Step 4: Run or Monitor Tasks
 
@@ -188,6 +199,15 @@ Use https://github.com/myorg/myrepo as the source URL.
 Set agentType to birme-codex-runner.
 ```
 
+Create a manual (on-demand) task:
+
+```
+Create a manual task called "data-migration" that I can trigger myself.
+The prompt should be: Run the database migration script in scripts/migrate.js.
+Use https://github.com/myorg/myrepo as the source URL.
+Set scheduleType to manual.
+```
+
 ### Managing tasks
 
 ```
@@ -235,11 +255,11 @@ The `get-agent-task-logs` tool automatically fetches the most recent run if you 
 | Tool | Description |
 |---|---|
 | `setup-agent` | Store agent credentials; accepts `agentType` (`birme-claude-runner` or `birme-codex-runner`) |
-| `create-agent-task` | Create a scheduled agent task; accepts `agentType` to select the runtime |
+| `create-agent-task` | Create a scheduled agent task; accepts `agentType` to select the runtime and `scheduleType` (`cron` or `manual`) |
 | `list-agent-tasks` | List all tasks with schedule and last/next run timestamps |
 | `get-agent-task` | Return the full definition of a single task by ID. Use this before `update-agent-task` to read current settings, merge changes, and write back — enables a safe read-modify-write flow. |
 | `run-agent-task` | Manually trigger an immediate task run |
-| `update-agent-task` | Update fields of an existing task (prompt, schedule, agentType, etc.) |
+| `update-agent-task` | Update fields of an existing task (prompt, schedule, agentType, scheduleType, etc.) |
 | `delete-agent-task` | Permanently remove a task |
 | `get-agent-task-runs` | List all recorded runs for a task with status and start time |
 | `get-agent-task-logs` | Retrieve log output for a specific run (or the most recent run if `runId` is omitted) |
