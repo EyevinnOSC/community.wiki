@@ -18,7 +18,7 @@ Deploy an application directly from a git repository:
 Deploy my app from https://github.com/youruser/yourrepo
 ```
 
-The assistant will ask for the app name and runtime type (Node.js, Python, or WebAssembly) if you have not specified them. If the repository is private, it will ask for an access token. It will also warn you about common issues before deploying:
+The assistant will ask for the app name and runtime type (Node.js, Python, or WebAssembly) if you have not specified them. After the app is created, the assistant automatically waits for it to become ready and returns the live URL once it is serving traffic — you do not need to poll manually. If the repository is private, it will ask for an access token. It will also warn you about common issues before deploying:
 
 - If your app reads `PORT`, it must use `8080` — the assistant will remind you of this if it detects a Node.js app
 - If your Next.js app uses `NEXT_PUBLIC_*` variables, those must be committed to the repo in `.env.production` rather than supplied via the parameter store, because they are baked in at build time
@@ -212,10 +212,21 @@ The assistant will update the parameter store binding on `myapp` and trigger a r
 
 **Use the health banner.** When an app has a problem, the health banner at the top of My Apps provides a one-click path to start a diagnostic conversation with the context of your specific app already loaded.
 
+## Agentic SDLC
+
+You can attach a persistent AI agent to any My App that has a git source URL. The agent bootstraps a `CLAUDE.md` context file in your repository and then runs on a regular schedule to perform autonomous software development lifecycle tasks.
+
+```
+Enable Agentic SDLC for my app called myapp
+```
+
+See [Agentic SDLC](User-Guide:-Agentic-SDLC) for the full guide, including how to enable from the My Apps UI and how to monitor bootstrap and scheduled runs.
+
 ## Related Resources
 
 - [Deploy or Publish Your Application](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Deploy-or-Publish-Your-Application.html) — How to deploy apps on OSC
 - [Managing Custom Apps](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html) — Restart, rebuild, HA mode, and custom domains
+- [Agentic SDLC](User-Guide:-Agentic-SDLC) — AI-powered autonomous development lifecycle for My Apps
 - [Database Backups](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Database-Backups.html) — Managing database backups and restores
 - [Parameter Store](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Parameter-Store.html) — Managing application configuration
 - [Custom Domains](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) — Setting up domain names for your apps
