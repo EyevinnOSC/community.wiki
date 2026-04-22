@@ -21,8 +21,8 @@ You can monitor both tasks from the [My Agent Tasks](https://app.osaas.io/dashbo
 ## Enable from My Apps
 
 1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps) and click on your application to open the detail panel.
-2. Locate the **Agentic SDLC** column (or cell) in the app row. If agent credentials are not yet configured, a **Set up credentials** link appears — click it and follow the [My Agent Tasks](Feature:-My-Agent-Tasks) setup guide first.
-3. Once credentials are configured, the cell shows a toggle switch. Click the toggle to enable Agentic SDLC.
+2. Locate the **Agentic SDLC** column (or cell) in the app row. If agent credentials are not yet configured, the toggle switch appears **disabled** with a tooltip: "Configure agent credentials first". Click the disabled switch to open the enable dialog, which will guide you through setting up credentials as a first step.
+3. Once credentials are configured, the toggle is enabled. Click it to open the **Enable Agentic SDLC** dialog.
 4. A dialog appears asking for a **git token** with write access to your repository. Enter the token and click **Enable**.
 5. The cell changes to **Setting up…** with a spinner while the bootstrap task runs. Once the bootstrap task completes successfully, the status changes to **Active**.
 

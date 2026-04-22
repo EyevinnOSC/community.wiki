@@ -8,7 +8,7 @@ The pricing model for Eyevinn Open Source Cloud is subscription based. A subscri
 * When you sign up and create a workspace, you immediately get 300 free tokens to try things out.
 * If you upgrade to a paid plan, you get another 300 tokens right away.
 * On paid plans, your workspace also receives a daily refill of tokens:
-* * Personal plan: 20 tokens per day
+* * Personal plan: 40 tokens per day
 * * Professional plan: 100 tokens per day
 * * Business plan: 400 tokens per day
 * If you run out of tokens, you can’t start new service instances until more tokens are available.
@@ -19,38 +19,55 @@ You can activate and deactivate services within the plan as much as you like. Fo
 
 # What is included?
 
-We have four level of subscription plans from 0 EUR per month to 199 EUR per month. On these plans your instances are running on a shared infrastructure. All plans includes a number of active services, and an active service is a service where you have 1 or more instances running. All paid plans also include a number of usage tokens added each day. All plans include 300 usage tokens at signup for free.
+We have four self-service subscription plans from 0 EUR per month to 199 EUR per month. On these plans your instances are running on a shared infrastructure. Plans differ in both daily token allowance and the features available. All plans include 300 usage tokens at signup for free.
 
 For the need of reserved and dedicated compute nodes we have the Enterprise plan where we tailor a solution that fits your need.
 
+| Feature | Basic | Personal | Professional | Business |
+|---|---|---|---|---|
+| Price | Free | €15/mo | €69/mo | €199/mo |
+| Tokens | 100 (one-time) | 40/day | 100/day | 400/day |
+| Full service catalog | ✓ | ✓ | ✓ | ✓ |
+| MCP server access | ✓ | ✓ | ✓ | ✓ |
+| Database backups | — | ✓ | ✓ | ✓ |
+| Custom domains (BYOD) | — | — | ✓ | ✓ |
+| IMAP/SMTP mail server | — | — | ✓ | ✓ |
+| Connect your apps with OSC | — | — | ✓ | ✓ |
+| 14-day free trial | — | ✓ | ✓ | ✓ |
+
 ## Basic plan
 
-On this plan you can browse through the large catalog of open web services and try them all out with the only limitation that you can only have 5 service active at a time. 
+The Basic plan is free with no time limit. You get 100 tokens (one-time) to explore the full catalog of 180+ open source services. No credit card required.
+
+The Basic plan does not include custom domains, database backups, or the IMAP/SMTP mail server. These features are available on paid plans.
 
 ## Personal plan
 
-The Personal plan costs only 15 EUR per month and includes 5 active services. With this plan you get 20 usage tokens added each day.
+The Personal plan costs 15 EUR per month. With this plan you get 40 usage tokens added each day, plus database backups for your running service instances.
 
 When you create a new workspace, you can opt in to a **14-day free trial** of the Personal plan. During sign-up you will see a "Start with Personal plan (14-day free trial)" option. If you select it, you are redirected to Stripe to enter your payment details. No charge is made until the trial ends, and you can cancel at any time.
 
-This is the entry-level plan that is sufficient for personal projects where you only need at maximum 5 services active at a time. You can for example launch a Wordpress blog with an SQL database, create up to 50 virtual channels with a webhook provided by a Web Runner service.
+This plan is sufficient for personal projects. You can for example launch a Wordpress blog with an SQL database, create virtual channels with a Web Runner service, and keep your databases backed up automatically.
+
+Custom domains (BYOD) require the Professional plan or higher.
 
 ## Professional plan
 
-The Professional plan costs 69 EUR per month and includes 5 active services. With this plan you get 100 usage tokens added each day.
+The Professional plan costs 69 EUR per month. With this plan you get 100 usage tokens added each day.
 
-This plan is the entry-level to more professional use cases. On this plan you can for example setup a VOD processing pipeline including transcoding, packaging and storage.
+This plan adds custom domains (bring your own domain), IMAP/SMTP mail server access, and the ability to connect your own applications with OSC services. It includes database backups and a 14-day free trial.
+
+This is the entry-level plan for professional use cases such as a VOD processing pipeline including transcoding, packaging and storage, or hosting services with your own custom domain names.
 
 ## Business plan
 
-The Business plan costs 199 EUR per month and includes 15 active services at a time. With this plan you get 400 usage tokens added each day.
+The Business plan costs 199 EUR per month. With this plan you get 400 usage tokens added each day. All features are included: custom domains (BYOD), IMAP/SMTP mail server, connect apps, and database backups.
 
-
-This plan enables you to build larger solutions consisting of many open web services. For example a VOD processing pipeline combined with a virtual channel playout platform where the streams are continuously being monitored with the stream monitor service.
+This plan enables you to build larger solutions consisting of many open source services — for example a VOD processing pipeline combined with a virtual channel playout platform where the streams are continuously being monitored with the stream monitor service.
 
 ## Enterprise plan
 
-All self-service plans are running instances on shared resources. If you wish to have reserved processing nodes contact us at osc@eyevinn.se and we will provide you with a quote for the Enterprise plan that is tailored to your needs.
+All self-service plans run instances on shared resources. If you wish to have reserved processing nodes contact us at osc@eyevinn.se and we will provide you with a quote for the Enterprise plan that is tailored to your needs.
 
 # Estimating Token Costs
 
@@ -89,7 +106,7 @@ If you need extra tokens without changing your subscription plan, you can purcha
 
 Token packs are a one-time purchase (not a recurring subscription) and expire after **12 months**. Active token packs are listed in the Budget Summary card on the Usage page, each showing its expiry date.
 
-> **Tip:** If you run services regularly, a Personal subscription (20 tokens/day for €15/month) is more cost-effective than repeatedly buying token packs.
+> **Tip:** If you run services regularly, a Personal subscription (40 tokens/day for €15/month) is more cost-effective than repeatedly buying token packs.
 
 # AI Chat Usage Limits
 
