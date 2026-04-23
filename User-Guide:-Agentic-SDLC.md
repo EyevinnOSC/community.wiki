@@ -1,6 +1,6 @@
 # Agentic SDLC
 
-Agentic SDLC is a feature that attaches an AI agent to a [My Apps](https://app.osaas.io/dashboard/my-apps) custom application. Once enabled, the agent bootstraps a `CLAUDE.md` (or equivalent context file) in your repository and then runs on a regular schedule to perform autonomous software development lifecycle tasks — reviewing code, creating PRs, triaging issues, and keeping the project moving between human sessions.
+Agentic SDLC is a feature that attaches an AI agent to a [My Apps](https://app.osaas.io/dashboard/my-apps) custom application. Once enabled, the agent bootstraps a `CLAUDE.md` (or equivalent context file) in your repository and then runs on a regular schedule to perform autonomous software development lifecycle tasks: reviewing code, creating PRs, triaging issues, and keeping the project moving between human sessions.
 
 ## What It Does
 
@@ -24,9 +24,44 @@ You can monitor both tasks from the [My Agent Tasks](https://app.osaas.io/dashbo
 2. Locate the **Agentic SDLC** column (or cell) in the app row. If agent credentials are not yet configured, the toggle switch appears **disabled** with a tooltip: "Configure agent credentials first". Click the disabled switch to open the enable dialog, which will guide you through setting up credentials as a first step.
 3. Once credentials are configured, the toggle is enabled. Click it to open the **Enable Agentic SDLC** dialog.
 4. A dialog appears asking for a **git token** with write access to your repository. Enter the token and click **Enable**.
-5. The cell changes to **Setting up…** with a spinner while the bootstrap task runs. Once the bootstrap task completes successfully, the status changes to **Active**.
+5. The cell changes to **Setting up...** with a spinner while the bootstrap task runs. Once the bootstrap task completes successfully, the status changes to **Active**.
 
 > If the bootstrap task fails, the cell shows a **Failed** chip. You can re-enable after fixing the underlying issue (typically a missing or invalid git token, or a git push failure).
+
+## Reviewing and Acting on Requests
+
+Once Agentic SDLC is active, the agent creates tickets in a Gitea repository that OSC manages on your behalf. You can review and act on those tickets directly from the OSC dashboard without needing to open Gitea.
+
+### The Requests Tab
+
+Open the detail panel for your app in [My Apps](https://app.osaas.io/dashboard/my-apps) and switch to the **Requests** tab. Each row represents one SDLC request submitted by you or the agent.
+
+Click any row to open the **Request Detail Drawer**, which shows:
+
+- The request title and current status badge
+- A link to open the ticket directly in Gitea
+- Comments left by the agent (rendered as Markdown), including the agent's implementation plan
+- Sub-tasks with their individual statuses and links to the pull requests created by the agent
+
+### Approving, Revising, or Cancelling a Planned Request
+
+After the triage agent analyses a new request it sets the status to **planned** and posts a detailed implementation plan as a comment. At this point the drawer shows three action buttons:
+
+| Button | What it does |
+|---|---|
+| **Approve** | Gives the agent the go-ahead to implement the plan. The agent starts creating sub-tasks and opening pull requests immediately. |
+| **Revise** | Opens a text field where you can explain what you want changed in the plan. The agent re-triages with your feedback and produces a revised plan for you to review again. |
+| **Cancel** | Cancels the request. The agent closes the ticket without taking any further action. |
+
+> You only see these buttons when the request is in the **planned** state. Requests that are already in-progress, completed, or cancelled do not show action buttons.
+
+### Submitting a New Request
+
+To submit a new feature request or bug report, click **New Request** above the Requests table. Fill in a title and description, then click **Submit**. The triage agent picks up the ticket and creates a plan within minutes.
+
+### Viewing Pull Requests
+
+When the implementation agent finishes work on a sub-task, it opens a pull request. For apps hosted on GitHub, the PR link points to the GitHub pull request. For Gitea-hosted apps, the link goes to the Gitea pull request. Both appear in the sub-task accordion inside the Request Detail Drawer.
 
 ## Enable via MCP
 
@@ -69,7 +104,7 @@ To stop autonomous SDLC activity for an app, toggle the switch off in the My App
 Disable Agentic SDLC for my app called myapp
 ```
 
-Disabling removes both the bootstrap task and the scheduled task. The `CLAUDE.md` (or `AGENTS.md`) that was written to your repository is not removed — it stays in the repo as a useful context file for future manual or automated agent sessions.
+Disabling removes both the bootstrap task and the scheduled task. The `CLAUDE.md` (or `AGENTS.md`) that was written to your repository is not removed; it stays in the repo as a useful context file for future manual or automated agent sessions.
 
 ## Available MCP Tools
 
