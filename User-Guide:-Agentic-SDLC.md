@@ -126,8 +126,15 @@ Disabling removes both the bootstrap task and the scheduled task. The `CLAUDE.md
 | `failed` | Bootstrap task failed; check logs in My Agent Tasks |
 | `disabled` | Agentic SDLC is not enabled for this app |
 
+## Security Audit Add-On
+
+The Agentic SDLC has an optional weekly security audit add-on. When enabled, it runs a set of automated security scanners against your app's source every Monday and converts each new finding into a standard SDLC ticket that flows through the same triage, approve, and implement pipeline.
+
+See [Agentic SDLC Security Audit](User-Guide:-Agentic-SDLC-Security-Audit) for setup and details.
+
 ## Related Resources
 
+- [Agentic SDLC Security Audit](User-Guide:-Agentic-SDLC-Security-Audit) — Weekly automated CVE, secret, and Dockerfile scanning
 - [My Agent Tasks](Feature:-My-Agent-Tasks) — Create and manage AI agent tasks
 - [Managing Custom Apps](User-Guide:-Managing-Custom-Apps) — Restart, rebuild, HA, and domain settings
 - [AI-Assisted App Management](User-Guide:-AI-Assisted-App-Management) — Full list of AI capabilities for My Apps
