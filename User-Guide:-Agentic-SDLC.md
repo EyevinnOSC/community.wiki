@@ -35,7 +35,9 @@ Once Agentic SDLC is active, the agent creates tickets in a Gitea repository tha
 
 ### The Requests Tab
 
-Open the detail panel for your app in [My Apps](https://app.osaas.io/dashboard/my-apps) and switch to the **Requests** tab. Each row represents one SDLC request submitted by you or the agent.
+When Agentic SDLC is active for an app, a **View SDLC requests** shortcut button (git pull-request icon) appears directly in the My Apps list row for that app. Clicking it navigates straight to the requests view without opening the detail panel first.
+
+You can also open the detail panel for your app in [My Apps](https://app.osaas.io/dashboard/my-apps) and switch to the **Requests** tab. Each row represents one SDLC request submitted by you or the agent.
 
 Click any row to open the **Request Detail Drawer**, which shows:
 

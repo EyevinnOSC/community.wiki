@@ -124,6 +124,22 @@ The **AI Chat Usage** widget on your dashboard home shows how many messages you 
 
 When the monthly limit is reached, the AI assistant returns a "Monthly AI chat limit reached" error. To continue using AI chat, upgrade your plan from the [billing page](https://app.osaas.io/dashboard/billing).
 
+# Invoice Bill History
+
+Enterprise accounts on invoice billing can view a full history of past billing periods from **Workspace Settings → Billing → Bills**.
+
+The Bills table shows one row per billing period and includes:
+
+| Column | Description |
+|--------|-------------|
+| **Period** | Start and end date of the billing period |
+| **Plan** | Service(s) billed during the period (hover for line-item breakdown) |
+| **Items** | Number of line items on the bill |
+| **Total** | Total amount due for the period |
+| **Status** | `OPEN` (current period), `INVOICED` (invoice sent), `PAID` (payment received), or `CLOSED` |
+
+To request a formal invoice copy, contact billing@eyevinn.se.
+
 # Downgrading Your Plan
 
 When you downgrade from a paid plan to Free on a Stripe-billed team, your paid subscription remains **active until the end of the current billing period**. You continue to receive your daily token refill and all plan benefits until the period ends. After that, the plan switches to Free automatically.
