@@ -23,8 +23,9 @@ You can monitor both tasks from the [My Agent Tasks](https://app.osaas.io/dashbo
 1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps) and click on your application to open the detail panel.
 2. Locate the **Agentic SDLC** column (or cell) in the app row. If agent credentials are not yet configured, the toggle switch appears **disabled** with a tooltip: "Configure agent credentials first". Click the disabled switch to open the enable dialog, which will guide you through setting up credentials as a first step.
 3. Once credentials are configured, the toggle is enabled. Click it to open the **Enable Agentic SDLC** dialog.
-4. A dialog appears asking for a **git token** with write access to your repository. Enter the token and click **Enable**.
-5. The cell changes to **Setting up...** with a spinner while the bootstrap task runs. Once the bootstrap task completes successfully, the status changes to **Active**.
+4. If you have configured credentials for both Claude (Anthropic) and Codex (OpenAI) in [My Agent Tasks](https://app.osaas.io/dashboard/agent-tasks), the dialog shows a radio group to select the **agent runtime**: "Claude (Anthropic)" or "Codex (OpenAI)". Choose the runtime you want to use. If only one credential type is configured, the runtime is selected automatically and no radio group appears.
+5. A dialog field asks for a **git token** with write access to your repository. Enter the token and click **Enable**.
+6. The cell changes to **Setting up...** with a spinner while the bootstrap task runs. Once the bootstrap task completes successfully, the status changes to **Active**.
 
 > If the bootstrap task fails, the cell shows a **Failed** chip. You can re-enable after fixing the underlying issue (typically a missing or invalid git token, or a git push failure).
 
