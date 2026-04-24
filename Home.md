@@ -19,7 +19,7 @@ Quick start guide to set up a hosted OSC service includes the following steps:
  2. Create a workspace for you and your organization. You are now automatically assigned to the Basic plan with is for free.
  3. You can now browse to the desired service and click the service card to enter the detailed view.
  4. Create and start the OSC service, whether it is setting up a new FAST channel, starting a test tool, or setting up a transcoding queue. Each service has its own start process.
- 5. On the Basic plan you are limited to be running only one OSC service and instance at the time. If you wish to be running more you need to enter upgrade to any of the paid plans.
+ 5. On the Basic plan you get 100 tokens (one-time) to explore the full catalog of services. Tokens are consumed as services run. If you wish to get a daily token refill, upgrade to any of the paid plans. See the [Pricing](Pricing) page for details.
 
 # User Guide
 
