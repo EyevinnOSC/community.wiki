@@ -154,9 +154,10 @@ To see the execution history for a task, open the actions menu and click **View 
 
 The run history modal shows each recorded execution with:
 
-- **Status** (completed, failed, or running)
+- **Status** (Completed, Failed, Running, or Cancelled)
 - **Started At** timestamp in your local timezone
 - A **View Logs** button for each run
+- A **Cancel** button for runs that are currently Running — click Cancel to stop the agent mid-execution. A confirmation dialog appears before the run is cancelled.
 
 Clicking **View Logs** opens the log viewer for that run. Logs are paginated (10 entries per page) and can be downloaded as a plain text file. If a run's logs have expired (typically 2-7 days after completion), the log viewer shows an expiry notice instead.
 

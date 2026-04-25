@@ -146,6 +146,24 @@ You can attach a Umami web analytics instance to your app to track pageviews and
 
 See the [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html#set-up-analytics) guide for how to provision and bind an analytics instance using the AI assistant or MCP tools.
 
+## Accessing Gitea Credentials
+
+When [Agentic SDLC](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Agentic-SDLC.html) is enabled for an app, OSC provisions a private Gitea instance where SDLC tickets and activity are stored. You can retrieve the admin credentials to log into the Gitea web UI directly.
+
+**Via MCP (AI Agent):**
+
+> "Get the Gitea credentials for my app called myapp"
+
+The `get-myapp-git-credentials` tool returns the Gitea URL, admin username (`oscadmin`), password, and a direct link to the login page.
+
+To rotate the admin password:
+
+> "Rotate the Gitea credentials for my app called myapp"
+
+The `rotate-myapp-git-credentials` tool generates a new password, updates it in Gitea, and returns the new credentials.
+
+> **Note:** Gitea credentials are only available for apps with Agentic SDLC enabled. Apps provisioned before the credential-storage feature was introduced may return a "credentials not available" response — use the rotate tool once to generate and store a new password.
+
 ## Custom Domains
 
 By default, when you deploy an app via My Apps it receives a URL like `https://<hash>.apps.osaas.io` — a stable but random-looking address. If you want a friendlier URL such as `mycoolapp.apps.osaas.io`, you can set up a **managed domain** (subject to availability at no extra cost) or bring your own custom domain (requires a paid plan). See [Custom Domains](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) for the full setup guide.
@@ -257,6 +275,8 @@ When a user asks about managing their app, use this guide. **The default action 
 | App fails with "Source repository is not reachable (404)" | Update GitHub token using `update-my-app-github-token` MCP tool or ask AI agent | N/A |
 | Set up web analytics | Ask AI agent or see [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html#set-up-analytics) | N/A |
 | View Umami analytics credentials | Click analytics icon in My Apps (web) or ask AI agent | N/A |
+| Access Gitea web UI for SDLC tickets | Ask AI agent (`get-myapp-git-credentials`) or see [Accessing Gitea Credentials](#accessing-gitea-credentials) | N/A |
+| Rotate Gitea admin password | Ask AI agent (`rotate-myapp-git-credentials`) | N/A |
 
 **Important for AI agents:** When using the `restart-my-app` MCP tool, do NOT set `rebuild=true` unless the user specifically asks for a rebuild or the situation matches one of the "Yes" cases above. Omitting the `rebuild` parameter (or setting it to `false`) triggers a fast restart that reuses the build cache.
 

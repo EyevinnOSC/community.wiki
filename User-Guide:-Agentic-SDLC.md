@@ -66,6 +66,28 @@ To submit a new feature request or bug report, click **New Request** above the R
 
 When the implementation agent finishes work on a sub-task, it opens a pull request. For apps hosted on GitHub, the PR link points to the GitHub pull request. For Gitea-hosted apps, the link goes to the Gitea pull request. Both appear in the sub-task accordion inside the Request Detail Drawer.
 
+### Accessing the Gitea Web UI
+
+OSC manages a private Gitea instance for your app where SDLC tickets, labels, and activity are stored. You can log into the Gitea web UI directly to browse issues, manage labels, or review the full history.
+
+**Via MCP (AI Agent):**
+
+```
+Get the Gitea credentials for my app called myapp
+```
+
+The `get-myapp-git-credentials` tool returns the Gitea URL, admin username, password, and a direct link to the login page.
+
+If you need to rotate the admin password (for example, after sharing credentials or as a routine security measure):
+
+```
+Rotate the Gitea credentials for my app called myapp
+```
+
+The `rotate-myapp-git-credentials` tool generates a new password, updates it in Gitea, and returns the new credentials.
+
+> **Note:** Gitea credential retrieval is only available for apps where Agentic SDLC has been enabled. Apps provisioned before this feature was introduced may need to rotate credentials once to generate the stored password.
+
 ## Enable via MCP
 
 If you have an AI agent connected to OSC via MCP, you can enable Agentic SDLC with a natural language request:
@@ -116,6 +138,8 @@ Disabling removes both the bootstrap task and the scheduled task. The `CLAUDE.md
 | `enable-agentic-sdlc` | Enable autonomous SDLC for a My App; accepts `appId`, optional `sourceUrl`, `gitToken`, `agentType`, and `model` |
 | `disable-agentic-sdlc` | Disable Agentic SDLC and remove the associated agent tasks |
 | `get-agentic-sdlc-status` | Get current status, task IDs, and last-run results for a given app |
+| `get-myapp-git-credentials` | Retrieve Gitea admin credentials (URL, username, password, login URL) for an app's managed git repository |
+| `rotate-myapp-git-credentials` | Rotate the Gitea admin password and return fresh credentials |
 
 ## Status Reference
 
