@@ -69,6 +69,17 @@ The Security Audit add-on inherits all the safety mechanisms of the base Agentic
 - **Monthly run cap**: Security audit sub-tasks count toward the same monthly implementation-run cap as user-filed tickets.
 - **Triage and approve gate**: Every finding requires your explicit approval before any implementation work begins. No finding is ever auto-approved regardless of severity.
 
+## Programmatic Ingest via MCP
+
+The security scan pipeline uses the `create-myapp-sdlc-issue` MCP tool to submit findings to the Agentic SDLC pipeline. This tool is available to any MCP-connected AI agent or custom tooling that wants to inject security findings (or other categorised issues) into the SDLC queue for a specific app.
+
+```
+Create an SDLC security issue for my app called myapp with these findings:
+- ruleId: CVE-2024-1234, title: "Critical in express 4.18.1", body: "Upgrade to 4.19.0"
+```
+
+The tool accepts a `category` parameter (`security`) along with a `findings` array, each finding containing `ruleId`, `title`, `body`, and an optional `fingerprint` for deduplication. Findings submitted this way go through the same triage, approve, and implement pipeline as scan-generated tickets.
+
 ## Disable
 
 To stop the weekly scan, return to the **Settings** tab of your app's detail panel and toggle **Security Audit** off.

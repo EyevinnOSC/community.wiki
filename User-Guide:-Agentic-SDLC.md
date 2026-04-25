@@ -20,6 +20,8 @@ You can monitor both tasks from the [My Agent Tasks](https://app.osaas.io/dashbo
 
 ## Enable from My Apps
 
+For apps that have a Source URL configured (GitHub or Gitea) but Agentic SDLC not yet enabled, the My Apps list row shows a small **Enable Agentic SDLC** link (with a sparkle icon) directly beneath the SDLC status cell. Clicking this link opens the app detail panel to the enable dialog so you can activate the feature without first navigating into the app.
+
 1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps) and click on your application to open the detail panel.
 2. Locate the **Agentic SDLC** column (or cell) in the app row. If agent credentials are not yet configured, the toggle switch appears **disabled** with a tooltip: "Configure agent credentials first". Click the disabled switch to open the enable dialog, which will guide you through setting up credentials as a first step.
 3. Once credentials are configured, the toggle is enabled. Click it to open the **Enable Agentic SDLC** dialog.
@@ -140,6 +142,7 @@ Disabling removes both the bootstrap task and the scheduled task. The `CLAUDE.md
 | `get-agentic-sdlc-status` | Get current status, task IDs, and last-run results for a given app |
 | `get-myapp-git-credentials` | Retrieve Gitea admin credentials (URL, username, password, login URL) for an app's managed git repository |
 | `rotate-myapp-git-credentials` | Rotate the Gitea admin password and return fresh credentials |
+| `create-myapp-sdlc-issue` | Programmatically ingest SDLC issues for an app; used internally by the Security Audit scanner to report findings and available for custom tooling integrations |
 
 ## Status Reference
 
