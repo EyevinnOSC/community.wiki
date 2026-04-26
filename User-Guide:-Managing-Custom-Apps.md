@@ -150,6 +150,15 @@ See the [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide
 
 When [Agentic SDLC](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Agentic-SDLC.html) is enabled for an app, OSC provisions a private Gitea instance where SDLC tickets and activity are stored. You can retrieve the admin credentials to log into the Gitea web UI directly.
 
+**Via the Web Console:**
+
+1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps)
+2. Click the app row to expand it, then click the app name or the settings icon to open the app detail page
+3. Click the **Git access** tab (only visible for apps with a managed Gitea repository)
+4. The tab shows the git repository URL with a copy button and an **Open in Gitea** link
+5. Click **Show login credentials** to reveal the admin username and password. A confirmation dialog warns that this resets the existing password. Click **Continue** to proceed.
+6. Copy and save the displayed credentials immediately. The password is shown only once.
+
 **Via MCP (AI Agent):**
 
 > "Get the Gitea credentials for my app called myapp"
@@ -162,7 +171,7 @@ To rotate the admin password:
 
 The `rotate-myapp-git-credentials` tool generates a new password, updates it in Gitea, and returns the new credentials.
 
-> **Note:** Gitea credentials are only available for apps with Agentic SDLC enabled. Apps provisioned before the credential-storage feature was introduced may return a "credentials not available" response — use the rotate tool once to generate and store a new password.
+> **Note:** Gitea credentials are only available for apps with a managed Gitea repository (apps not using a GitHub URL as the source). Apps provisioned before the credential-storage feature was introduced may return a "credentials not available" response. Use "Show login credentials" in the web console or the `rotate-myapp-git-credentials` MCP tool once to generate and store a fresh password.
 
 ## Custom Domains
 
