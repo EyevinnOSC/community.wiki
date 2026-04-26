@@ -143,3 +143,5 @@ To request a formal invoice copy, contact billing@eyevinn.se.
 # Downgrading Your Plan
 
 When you downgrade from a paid plan to Free on a Stripe-billed team, your paid subscription remains **active until the end of the current billing period**. You continue to receive your daily token refill and all plan benefits until the period ends. After that, the plan switches to Free automatically.
+
+**If you have running service instances when you initiate the downgrade**, a confirmation dialog appears before the downgrade is submitted. The dialog lists all your currently running instances and explains that the Free plan has no daily token refill, meaning those instances will eventually be suspended once your token balance runs out, and any data that has not been backed up will be lost. You must check a confirmation checkbox before the downgrade button becomes active. If you have no running instances, the downgrade proceeds without this extra step.
