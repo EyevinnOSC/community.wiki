@@ -50,3 +50,14 @@ When using the Open Source Cloud CLI you can also refer to a secret when creatin
 
 ```
 % npx -y @osaas/cli create apache-couchdb mydb -o AdminPassword="{{secrets.mysecret}}"
+```
+
+## MCP Auto-Vault
+
+When you use OSC MCP tools to create service instances, sensitive parameters (such as passwords and API keys) are automatically stored as secrets and referenced via `{{secrets.name}}` rather than being stored in plaintext. This happens without any extra steps on your part.
+
+For example, if you ask an AI agent connected to OSC to create a CouchDB instance and provide an admin password, the MCP tool vaults the password as a Service Secret and stores the `{{secrets.name}}` reference in the instance configuration. The plaintext value is never written to instance parameters directly.
+
+This means you do not need to manually create secrets before deploying services with sensitive configuration via MCP. The auto-vault behaviour applies to fields that OSC identifies as sensitive (passwords, API keys, tokens, and similar credential fields). Non-sensitive parameters such as port numbers, region selections, and display names are stored as plain values as before.
+
+If you later need to rotate the secret value, use the **Edit** button on the Service Secrets tab for that service as described above in [Modify a secret](#modify-a-secret).

@@ -48,7 +48,7 @@ Click any row to open the **Request Detail Drawer**, which shows:
 - The request title and current status badge
 - A link to open the ticket directly in Gitea
 - Comments left by the agent (rendered as Markdown), including the agent's implementation plan
-- Sub-tasks with their individual statuses and links to the pull requests created by the agent
+- Sub-tasks with their individual statuses and links to the pull requests created by the agent. Each sub-task also shows a **View task in My Agent Tasks** link that opens the corresponding agent task run directly in the [My Agent Tasks](https://app.osaas.io/dashboard/agent-tasks) page.
 
 ### Approving, Revising, or Cancelling a Planned Request
 
@@ -148,7 +148,7 @@ Auto-Deploy requires:
 **Via the web console:**
 
 1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps) and open the app detail page.
-2. In the **Agentic SDLC** section, toggle **Auto-Deploy** on.
+2. In the **Agentic SDLC** section, toggle **Automatic deployment to prod** on.
 
 **Via MCP (AI Agent):**
 
@@ -160,7 +160,7 @@ When enabled, OSC creates a `manual` schedule-type agent task that redeploys the
 
 ### Disabling Auto-Deploy
 
-Toggle **Auto-Deploy** off in the app detail panel or ask your AI agent to disable it. The underlying task is deleted and the `autoDeployEnabled` flag is cleared.
+Toggle **Automatic deployment to prod** off in the app detail panel or ask your AI agent to disable it. The underlying task is deleted and the `autoDeployEnabled` flag is cleared.
 
 ## Available MCP Tools
 
