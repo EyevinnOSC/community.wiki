@@ -29,6 +29,7 @@ For the need of reserved and dedicated compute nodes we have the Enterprise plan
 | Tokens | 100 (one-time) | 40/day | 100/day | 400/day |
 | Full service catalog | ✓ | ✓ | ✓ | ✓ |
 | MCP server access | ✓ | ✓ | ✓ | ✓ |
+| Scheduled AI agent tasks | — | ✓ | ✓ | ✓ |
 | Database backups | — | ✓ | ✓ | ✓ |
 | Custom domains (BYOD) | — | — | ✓ | ✓ |
 | IMAP/SMTP mail server | — | — | ✓ | ✓ |
@@ -43,7 +44,7 @@ The Basic plan does not include custom domains, database backups, or the IMAP/SM
 
 ## Personal plan
 
-The Personal plan costs 15 EUR per month. With this plan you get 40 usage tokens added each day, plus database backups for your running service instances.
+The Personal plan costs 15 EUR per month. With this plan you get 40 usage tokens added each day, plus scheduled AI agent tasks and database backups for your running service instances.
 
 When you create a new workspace, you can opt in to a **14-day free trial** of the Personal plan. During sign-up you will see a "Start with Personal plan (14-day free trial)" option. If you select it, you are redirected to Stripe to enter your payment details. No charge is made until the trial ends, and you can cancel at any time.
 
@@ -55,7 +56,7 @@ Custom domains (BYOD) require the Professional plan or higher.
 
 The Professional plan costs 69 EUR per month. With this plan you get 100 usage tokens added each day.
 
-This plan adds custom domains (bring your own domain), IMAP/SMTP mail server access, and the ability to connect your own applications with OSC services. It includes database backups and a 14-day free trial.
+This plan adds custom domains (bring your own domain), IMAP/SMTP mail server access, the ability to connect your own applications with OSC services, scheduled AI agent tasks, and database backups. It includes a 14-day free trial.
 
 This is the entry-level plan for professional use cases such as a VOD processing pipeline including transcoding, packaging and storage, or hosting services with your own custom domain names.
 

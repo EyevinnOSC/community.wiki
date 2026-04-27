@@ -98,7 +98,7 @@ Click **Create Task** and fill in:
 | **Agent Type** | Runtime to use: `birme-claude-runner` (default) or `birme-codex-runner` |
 | **Source URL** | Git repository URL to give the agent code context (optional) |
 | **Git Token** | Personal access token for private repositories (optional, write-only) |
-| **OSC Access Token** | Short-lived OSC API token for tasks that call OSC services (optional, write-only). When creating a new task the field is automatically pre-filled with your current OSC PAT — you can leave it as-is or clear and enter a different token. |
+| **OSC Access Token** | OSC API token for tasks that call OSC services via MCP. Choose from three modes: **Managed** (default) — OSC mints and stores a scoped token on your behalf; **Paste** — enter a token manually; **Reference** — select an existing Service Secret by name. Managed is recommended for most users. |
 | **Schedule** | When to run the task (choose a preset or enter a cron expression) |
 
 **Advanced Settings** (click "Advanced Settings" to expand):
@@ -148,6 +148,8 @@ Tasks run automatically on their schedule. You can also:
 - Click the **Last Run** status chip to open the run history for that task
 - Edit or delete a task from the actions column
 
+> **Auto-disable on repeated failures:** If a task fails 5 times in a row, OSC automatically disables it to prevent runaway costs. The task shows an **Auto-disabled** reason in the table. To resume it, edit the task and re-enable it (which also resets the failure counter).
+
 ### Step 5: View Run History and Logs
 
 To see the execution history for a task, open the actions menu and click **View Runs**. Alternatively, click the **Last Run** status chip in the task table.
@@ -159,7 +161,35 @@ The run history modal shows each recorded execution with:
 - A **View Logs** button for each run
 - A **Cancel** button for runs that are currently Running — click Cancel to stop the agent mid-execution. A confirmation dialog appears before the run is cancelled.
 
-Clicking **View Logs** opens the log viewer for that run. Logs are paginated (10 entries per page) and can be downloaded as a plain text file. If a run's logs have expired (typically 2-7 days after completion), the log viewer shows an expiry notice instead.
+OSC stores up to **50 run history entries** per task. Older entries are pruned automatically when the limit is reached.
+
+Clicking **View Logs** opens the log viewer for that run. Logs are paginated and can be downloaded as a plain text file. If a run's logs have expired (typically 2-7 days after completion), the log viewer shows an expiry notice instead.
+
+## Importing an App from GitHub
+
+The **Import** button on the [My Apps](https://app.osaas.io/dashboard/my-apps) page lets you bring an existing GitHub repository into OSC as a managed My App. The import runs an AI agent that inspects the repository, creates a managed Gitea repository in your OSC workspace, pushes the code there, and then deploys the app.
+
+### How to Import
+
+1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps).
+2. Click **Import** in the top-right corner of the page.
+   - If you have not yet configured agent credentials, clicking Import opens a setup modal so you can enter your Anthropic or OpenAI API key before proceeding. Once saved, the Import dialog opens automatically.
+3. Enter the **GitHub Repository URL** (e.g. `https://github.com/owner/repo`).
+4. Optionally provide a **GitHub Token** if the repository is private.
+5. If you have credentials configured for both Claude and Codex, select the **Runner** to use.
+6. Click **Import**. OSC creates an agent task and triggers it immediately.
+
+After the import starts, a success banner with a "View progress" link appears. Click it to open the [My Agent Tasks](https://app.osaas.io/dashboard/agent-tasks) page where you can follow the run logs.
+
+### What the Import Agent Does
+
+1. Inspects the repository to determine the runtime (Node.js, Python, Go, or WASM).
+2. Creates a managed Gitea repository in your OSC workspace.
+3. Pushes the source code to that Gitea repository.
+4. Deploys the app from the Gitea URL (not from GitHub directly) using `create-my-app`.
+5. Reports the public URL and Gitea repository link when complete.
+
+After a successful import, all future code changes and Agentic SDLC activity flow through your OSC-managed Gitea repository, not the original GitHub source.
 
 ## Using MCP Tools
 

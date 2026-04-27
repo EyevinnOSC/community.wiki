@@ -18,6 +18,8 @@ You can monitor both tasks from the [My Agent Tasks](https://app.osaas.io/dashbo
 - A **git token** with write access to that repository (needed for the bootstrap commit and subsequent PR creation)
 - Agent credentials configured in [My Agent Tasks](https://app.osaas.io/dashboard/agent-tasks) (an Anthropic API key or Claude OAuth token)
 
+> **Bring your own AI subscription:** Agentic SDLC runs agents using your own Anthropic or OpenAI subscription directly. OSC charges zero on AI tokens. You pay the provider (Anthropic or OpenAI) at their standard rates.
+
 ## Enable from My Apps
 
 For apps that have a Source URL configured (GitHub or Gitea) but Agentic SDLC not yet enabled, the My Apps list row shows a small **Enable Agentic SDLC** link (with a sparkle icon) directly beneath the SDLC status cell. Clicking this link opens the app detail panel to the enable dialog so you can activate the feature without first navigating into the app.
@@ -133,6 +135,33 @@ Disable Agentic SDLC for my app called myapp
 
 Disabling removes both the bootstrap task and the scheduled task. The `CLAUDE.md` (or `AGENTS.md`) that was written to your repository is not removed; it stays in the repo as a useful context file for future manual or automated agent sessions.
 
+## Auto-Deploy
+
+The **Auto-Deploy** add-on automatically redeploys your My App whenever a pull request is merged to the main branch. It creates a manual-trigger agent task that calls the `restart-my-app` MCP tool on your behalf.
+
+Auto-Deploy requires:
+- Agentic SDLC already enabled for the app
+- A paid plan (Personal, Professional, or Business)
+
+### Enabling Auto-Deploy
+
+**Via the web console:**
+
+1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps) and open the app detail page.
+2. In the **Agentic SDLC** section, toggle **Auto-Deploy** on.
+
+**Via MCP (AI Agent):**
+
+```
+Enable auto-deploy for my app called myapp
+```
+
+When enabled, OSC creates a `manual` schedule-type agent task that redeploys the app. The task waits for a "running" build status and reports the public URL on completion.
+
+### Disabling Auto-Deploy
+
+Toggle **Auto-Deploy** off in the app detail panel or ask your AI agent to disable it. The underlying task is deleted and the `autoDeployEnabled` flag is cleared.
+
 ## Available MCP Tools
 
 | Tool | Description |
@@ -143,6 +172,8 @@ Disabling removes both the bootstrap task and the scheduled task. The `CLAUDE.md
 | `get-myapp-git-credentials` | Retrieve Gitea admin credentials (URL, username, password, login URL) for an app's managed git repository |
 | `rotate-myapp-git-credentials` | Rotate the Gitea admin password and return fresh credentials |
 | `create-myapp-sdlc-issue` | Programmatically ingest SDLC issues for an app; used internally by the Security Audit scanner to report findings and available for custom tooling integrations |
+| `enable-auto-deploy` | Enable auto-deploy for a My App (requires Agentic SDLC to be active and a paid plan) |
+| `disable-auto-deploy` | Disable auto-deploy and remove the associated agent task |
 
 ## Status Reference
 
