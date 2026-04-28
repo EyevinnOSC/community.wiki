@@ -162,13 +162,80 @@ When enabled, OSC creates a `manual` schedule-type agent task that redeploys the
 
 Toggle **Automatic deployment to prod** off in the app detail panel or ask your AI agent to disable it. The underlying task is deleted and the `autoDeployEnabled` flag is cleared.
 
+## Stage/Prod Pipeline
+
+The Stage/Prod Pipeline extends Agentic SDLC with a formal two-environment promotion model. OSC manages two additional apps alongside your development app:
+
+- **Stage app** — tracks the `main` branch and always reflects the latest merged changes
+- **Prod app** — pinned to a specific version tag; only advances when you explicitly release
+
+When the agent merges a pull request, the stage app updates automatically. You call **Release to Prod** when you are ready to cut a new production version. The agent tags the repository at the current stage HEAD, bumps the patch version, and pins the prod app to that tag.
+
+Both GitHub-hosted and Gitea-hosted apps are supported.
+
+### Initialising Stage and Prod Apps
+
+**Via the web console:**
+
+1. Open the detail page for your app in [My Apps](https://app.osaas.io/dashboard/my-apps).
+2. Go to the **Settings** tab.
+3. In the **Agentic SDLC** section, click **Initialise Stage/Prod Pipeline**.
+4. OSC creates a stage app (tracking `main`) and a prod app (pinned to the current HEAD as `v0.1.0`).
+
+**Via MCP:**
+
+```
+Initialise the stage/prod pipeline for my app called myapp
+```
+
+Once initialised, `get-agentic-sdlc-status` returns the `stageAppId` and `prodAppId` fields alongside the existing status fields.
+
+### Releasing to Production
+
+When the stage app is stable and you are ready to promote it to production:
+
+**Via the web console:**
+
+1. Open the **Settings** tab for your app.
+2. Click **Release to Prod**. Optionally enter a version string to override the auto-incremented patch version.
+
+**Via MCP:**
+
+```
+Release the current stage to production for my app called myapp
+```
+
+The agent creates a git tag at the stage HEAD (e.g. `v1.4.0`), pins the prod app to that tag, and updates `currentProdVersion` in the SDLC state.
+
+### Pinning an App to a Specific Source Ref
+
+You can manually pin any My App to a specific branch, tag, or commit SHA using the `PATCH /myapps/:appId/source-ref` endpoint or via MCP:
+
+```
+Pin my app called myapp to the tag v1.3.0
+```
+
+Pass `null` as the `sourceRef` to unpin the app and revert to tracking `HEAD` on the default branch.
+
+### Stage/Prod State Fields
+
+`get-agentic-sdlc-status` returns additional fields when the pipeline is active:
+
+| Field | Description |
+|---|---|
+| `stageAppId` | ID of the managed stage app |
+| `prodAppId` | ID of the managed prod app |
+| `currentStageVersion` | Git ref the stage app is currently tracking |
+| `currentProdVersion` | Version tag the prod app is pinned to |
+| `releaseProdRunId` | Agent task ID for the most recent release-to-prod run |
+
 ## Available MCP Tools
 
 | Tool | Description |
 |---|---|
 | `enable-agentic-sdlc` | Enable autonomous SDLC for a My App; accepts `appId`, optional `sourceUrl`, `gitToken`, `agentType`, and `model` |
 | `disable-agentic-sdlc` | Disable Agentic SDLC and remove the associated agent tasks |
-| `get-agentic-sdlc-status` | Get current status, task IDs, and last-run results for a given app |
+| `get-agentic-sdlc-status` | Get current status, task IDs, last-run results, and stage/prod state for a given app |
 | `get-myapp-git-credentials` | Retrieve Gitea admin credentials (URL, username, password, login URL) for an app's managed git repository |
 | `rotate-myapp-git-credentials` | Rotate the Gitea admin password and return fresh credentials |
 | `create-myapp-sdlc-issue` | Programmatically ingest SDLC issues for an app; used internally by the Security Audit scanner to report findings and available for custom tooling integrations |
