@@ -68,7 +68,7 @@ The page includes an **AI prompt bar** at the top. You can type a natural langua
 
 ### Step 2: Configure Credentials
 
-The first time you open the page you are prompted to configure your agent credentials.
+The first time you open the page you are prompted to configure your agent credentials. The page shows an **onboarding hero** with starter template cards below the setup form, so you can pick a common task type before you even enter your credentials.
 
 **For Claude Runner**, choose one of:
 
@@ -87,6 +87,17 @@ Once credentials are configured, a status bar at the top of the page shows the c
 - **Remove** — opens a confirmation modal to delete stored credentials
 
 ### Step 3: Create a Task
+
+**Starter templates:** When you have no tasks yet, the page shows four built-in starter template cards. Click any card to open the Create Task modal with the prompt field pre-filled:
+
+| Template | What it does |
+|---|---|
+| **Code review assistant** | Reviews open pull requests and flags issues with best practices, potential bugs, and security concerns |
+| **Dependency updater** | Scans for outdated packages and opens update PRs after verifying tests pass |
+| **Test writer** | Generates unit tests for recently changed code, covering happy path, edge cases, and error conditions |
+| **Documentation generator** | Keeps README and API docs up to date with the current implementation |
+
+You can edit the pre-filled prompt before saving. Starter templates appear until you have created at least one task.
 
 Click **Create Task** and fill in:
 
