@@ -58,11 +58,29 @@ Here are some things you might try to ask Claude:
 - Create a delegate token for my service instance so I can share temporary access with a colleague
 - What service categories are available on OSC?
 - List all services in the database category
+- What OSC tools and capabilities are available? (uses `list-osc-capabilities`)
 - What's my current token usage and which services are consuming the most?
 - How long will my tokens last at my current usage rate?
 - Upgrade my plan to Professional
 
 When you ask about your plan or token usage, the AI agent provides a per-service breakdown showing which services consume the most tokens, your consumption trend, and an estimate of how long your balance will last. If you ask to upgrade your plan, the agent can generate a direct Stripe Checkout link — useful when working in a terminal-based agent like Claude Code.
+
+### Discovering All Capabilities
+
+The default MCP connection exposes a curated set of essential tools. To discover the full capability surface, ask the agent to run `list-osc-capabilities`. It returns all available tool categories and workflow skills (prompts).
+
+Each category can also be accessed directly by appending `?category=<name>` to your MCP server URL:
+
+| Category | URL |
+|---|---|
+| Storage (databases, object storage) | `https://mcp.osaas.io/mcp?category=storage` |
+| Compute (web runners, backend services) | `https://mcp.osaas.io/mcp?category=compute` |
+| Media (video, streaming, transcoding) | `https://mcp.osaas.io/mcp?category=media` |
+| AI (agent tools, LLM-powered features) | `https://mcp.osaas.io/mcp?category=ai` |
+| Data (analytics, metrics, pipelines) | `https://mcp.osaas.io/mcp?category=data` |
+| DevOps (CI/CD, deployment, infra) | `https://mcp.osaas.io/mcp?category=devops` |
+
+For example, to work with databases and object storage only, configure your MCP client with `https://mcp.osaas.io/mcp?category=storage`.
 
 When you ask the agent to estimate the cost of a service before deploying it, the agent checks your current token balance, daily refill rate, and burn rate to project how many days your balance will last after adding the new service. It will suggest upgrading your plan if you are running low.
 
