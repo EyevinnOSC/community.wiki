@@ -110,6 +110,7 @@ Click **Create Task** and fill in:
 | **Source URL** | Git repository URL to give the agent code context (optional) |
 | **Git Token** | Personal access token for private repositories (optional, write-only) |
 | **OSC Access Token** | OSC API token for tasks that call OSC services via MCP. Choose from three modes: **Managed** (default) — OSC mints and stores a scoped token on your behalf; **Paste** — enter a token manually; **Reference** — select an existing Service Secret by name. Managed is recommended for most users. |
+| **Notification Email** | Email address to notify when the task completes or fails (optional) |
 | **Schedule** | When to run the task (choose a preset or enter a cron expression) |
 
 **Advanced Settings** (click "Advanced Settings" to expand):
@@ -158,6 +159,8 @@ Tasks run automatically on their schedule. You can also:
 - Check the **Last Run** and **Next Run** timestamps in the task table
 - Click the **Last Run** status chip to open the run history for that task
 - Edit or delete a task from the actions column
+
+The home dashboard shows a warning indicator on the **Agent Tasks** stat tile when one or more tasks have a failed last run status. The badge displays the count of failing tasks and links directly to the Agent Tasks page so you can investigate quickly.
 
 > **Auto-disable on repeated failures:** If a task fails 5 times in a row, OSC automatically disables it to prevent runaway costs. The task shows an **Auto-disabled** reason in the table. To resume it, edit the task and re-enable it (which also resets the failure counter).
 
@@ -297,11 +300,11 @@ The `get-agent-task-logs` tool automatically fetches the most recent run if you 
 | Tool | Description |
 |---|---|
 | `setup-agent` | Store agent credentials; accepts `agentType` (`birme-claude-runner` or `birme-codex-runner`) |
-| `create-agent-task` | Create a scheduled agent task; accepts `agentType` to select the runtime and `scheduleType` (`cron` or `manual`) |
+| `create-agent-task` | Create a scheduled agent task; accepts `agentType` to select the runtime, `scheduleType` (`cron` or `manual`), and optional `notificationEmail` |
 | `list-agent-tasks` | List all tasks with schedule and last/next run timestamps |
 | `get-agent-task` | Return the full definition of a single task by ID. Use this before `update-agent-task` to read current settings, merge changes, and write back — enables a safe read-modify-write flow. |
 | `run-agent-task` | Manually trigger an immediate task run |
-| `update-agent-task` | Update fields of an existing task (prompt, schedule, agentType, scheduleType, etc.) |
+| `update-agent-task` | Update fields of an existing task (prompt, schedule, agentType, scheduleType, notificationEmail, etc.) |
 | `delete-agent-task` | Permanently remove a task |
 | `get-agent-task-runs` | List all recorded runs for a task with status and start time |
 | `get-agent-task-logs` | Retrieve log output for a specific run (or the most recent run if `runId` is omitted) |

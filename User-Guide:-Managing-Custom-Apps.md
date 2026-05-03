@@ -104,6 +104,36 @@ When HA is enabled, the standby instance receives an exact copy of the active in
 
 Any future configuration changes should be applied by updating the active instance and then restarting (which triggers the blue-green update flow).
 
+## Collaborators
+
+You can grant other OSC users read access to your app's Gitea repository by inviting them as collaborators. Collaborators get their own Gitea account scoped to your repository — they can clone, browse, and open issues without sharing your admin credentials.
+
+### Inviting a Collaborator
+
+**Via the Web Console:**
+
+1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps) and open the detail page for your app.
+2. Click the **Collaborators** tab (last tab on the detail page).
+3. Click **Invite collaborator**.
+4. Enter the collaborator's email address and click **Invite**.
+5. The modal shows a copyable invite URL. Send this URL to the collaborator — they use it to set up their Gitea account.
+
+After an invite is sent, the collaborator appears in the table with status **Pending** until they accept. Once accepted the status changes to **Active**.
+
+### Collaborator Statuses
+
+| Status | Meaning |
+|--------|---------|
+| **Active** | Collaborator has accepted the invite and their Gitea account is active |
+| **Pending** | Invite sent but not yet accepted |
+| **Revoked** | Access has been removed |
+
+### Revoking a Collaborator
+
+Click the **Revoke** button next to an active or pending collaborator. Confirming the revocation deactivates their Gitea account and removes their repository access immediately.
+
+> **Note:** Collaborator access requires [Agentic SDLC](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Agentic-SDLC.html) to be enabled for the app, which provisions the managed Gitea repository that collaborators access.
+
 ## Monitoring App Status
 
 The My Apps dashboard shows real-time build and runtime status for each deployed application in the URL column:
@@ -286,6 +316,8 @@ When a user asks about managing their app, use this guide. **The default action 
 | View Umami analytics credentials | Click analytics icon in My Apps (web) or ask AI agent | N/A |
 | Access Gitea web UI for SDLC tickets | Ask AI agent (`get-myapp-git-credentials`) or see [Accessing Gitea Credentials](#accessing-gitea-credentials) | N/A |
 | Rotate Gitea admin password | Ask AI agent (`rotate-myapp-git-credentials`) | N/A |
+| Invite a collaborator to the Gitea repo | Open app detail → Collaborators tab → Invite collaborator | N/A |
+| Revoke collaborator access | Open app detail → Collaborators tab → Revoke | N/A |
 
 **Important for AI agents:** When using the `restart-my-app` MCP tool, do NOT set `rebuild=true` unless the user specifically asks for a rebuild or the situation matches one of the "Yes" cases above. Omitting the `rebuild` parameter (or setting it to `false`) triggers a fast restart that reuses the build cache.
 
