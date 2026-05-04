@@ -1,21 +1,21 @@
 # Database Backups
 
-The Databases tab in [My Apps](https://app.osaas.io/dashboard/my-apps) lets you manage automatic and on-demand backups for database instances you run on OSC. Supported databases include PostgreSQL, MariaDB, Valkey, ClickHouse, and CouchDB.
+The **Databases & Gitea** tab in [My Apps](https://app.osaas.io/dashboard/my-apps) lets you manage automatic and on-demand backups for database instances and Gitea instances you run on OSC. Supported databases include PostgreSQL, MariaDB, Valkey, ClickHouse, and CouchDB. Gitea instances are also supported.
 
 Backups are stored in OSC-managed object storage (MinIO). Automatic backups run on a schedule; you can also trigger a backup immediately at any time.
 
 ## Prerequisites
 
 - An Eyevinn Open Source Cloud account on a **paid plan**. Automatic and on-demand backups are not available on the Free plan.
-- At least one database service instance running in your OSC account (PostgreSQL, MariaDB, Valkey, ClickHouse, or CouchDB).
+- At least one database or Gitea service instance running in your OSC account.
 
-## Using the Databases Tab
+## Using the Databases & Gitea Tab
 
-### View your databases
+### View your databases and Gitea instances
 
 1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps)
-2. Click the **Databases** tab
-3. All your database instances are listed with their type and creation date
+2. Click the **Databases & Gitea** tab
+3. All your database and Gitea instances are listed with their type and creation date
 
 ### Enable automatic backups
 
@@ -49,16 +49,16 @@ The backup runs asynchronously. The "Backup Now" button shows a loading state wh
 
 ### Restore from the web console
 
-You can restore a database from any completed backup directly in the Databases tab.
+You can restore a database or Gitea instance from any completed backup directly in the Databases & Gitea tab.
 
-1. Open the backup history panel for the database you want to restore (click **View History**)
+1. Open the backup history panel for the instance you want to restore (click **View History**)
 2. Find the backup you want to restore from
 3. Click **Restore** next to that backup record
-4. A confirmation prompt appears: "Restore will create a new database instance. Continue?"
+4. A confirmation prompt appears: "Restore will create a new database or Gitea instance. Continue?"
 5. Click **Yes, Restore** to proceed, or **Cancel** to go back
 6. A restore job starts asynchronously. A status message appears next to the backup record when the job is submitted
 
-> **Note:** Restore creates a **new** database instance rather than overwriting the existing one. The original instance and its data remain intact. You will need to update your application's connection string to point to the new instance once it is ready.
+> **Note:** Restore creates a **new** database or Gitea instance rather than overwriting the existing one. The original instance and its data remain intact. You will need to update your application's connection string to point to the new instance once it is ready.
 
 ## Using MCP (AI Agent)
 

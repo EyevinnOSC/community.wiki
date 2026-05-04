@@ -251,3 +251,97 @@ bearer_token_env_var = "OSC_ACCESS_TOKEN"
 ### Step 3: Use Codex with OSC
 
 Codex will now have access to OSC tools when you run it. The token is read from the `OSC_ACCESS_TOKEN` environment variable at runtime — avoid embedding the token directly in the config file.
+
+## For ChatGPT Desktop Users
+
+ChatGPT Desktop (macOS and Windows) supports custom MCP connectors.
+
+1. Open ChatGPT Desktop and go to **Settings**.
+2. Click **Connectors** in the left sidebar.
+3. Click **Add custom connector**.
+4. Set the type to **Streamable HTTP**, name it **OSC**, and paste `https://mcp.osaas.io/mcp` as the URL.
+5. Save and return to chat. OSC tools are now available in your conversations.
+
+For more information, see the [OpenAI MCP documentation](https://platform.openai.com/docs/mcp).
+
+## For Amazon Q CLI Users
+
+Amazon Q CLI supports MCP servers through a JSON configuration file.
+
+### Step 1: Install Amazon Q CLI
+
+```bash
+brew install amazon-q
+```
+
+### Step 2: Configure the MCP Server
+
+Create or edit `~/.aws/amazonq/mcp.json` and add:
+
+```json
+{
+  "mcpServers": {
+    "osc": {
+      "command": "npx",
+      "args": ["-y", "@osaas/mcp-server"],
+      "env": { "OSC_ACCESS_TOKEN": "<replace_with_your_personal_access_token>" }
+    }
+  }
+}
+```
+
+Replace `<replace_with_your_personal_access_token>` with the token from [Settings/API](https://app.osaas.io/dashboard/settings/api).
+
+### Step 3: Use Amazon Q with OSC
+
+Start a chat session with `q chat` and try: "list services on OSC".
+
+For more information, see the [Amazon Q MCP documentation](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-in-IDE-mcp.html).
+
+## For JetBrains Users
+
+JetBrains IDEs (IntelliJ, WebStorm, GoLand, and others) support MCP through the AI Assistant settings.
+
+1. Open your JetBrains IDE and go to **Settings > Tools > AI Assistant > Model Context Protocol**.
+2. Click the **+** button to add a new MCP server.
+3. Set the type to **Streamable HTTP**, name it **osc**, and paste `https://mcp.osaas.io/mcp` as the URL.
+4. Click **OK** and restart the AI assistant. OSC tools appear in the AI chat.
+
+You can also add the server manually by editing `~/.config/JetBrains/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "osc": {
+      "url": "https://mcp.osaas.io/mcp",
+      "transportType": "streamable-http"
+    }
+  }
+}
+```
+
+For more information, see the [JetBrains AI Assistant documentation](https://www.jetbrains.com/help/idea/ai-assistant.html).
+
+## For Cline Users
+
+Cline is an autonomous coding agent extension for VS Code.
+
+1. Install the Cline extension from the VS Code marketplace.
+2. Open the Cline sidebar and click the **MCP servers** icon (grid icon) at the top.
+3. Click **Add MCP Server** and choose **Streamable HTTP**.
+4. Name it **osc** and paste `https://mcp.osaas.io/mcp` as the URL.
+5. Save. Cline lists connected tools automatically in each new task.
+
+For more information, see the [Cline MCP documentation](https://docs.cline.bot/mcp-servers/connecting-to-a-remote-server).
+
+## For Warp Users
+
+Warp is an AI-native terminal that supports MCP agent actions.
+
+1. Open Warp and click the **AI** icon in the toolbar to open Warp AI.
+2. Go to **Settings > AI > MCP Servers**.
+3. Click **Add MCP Server**.
+4. Set transport to **Streamable HTTP**, name it **osc**, and paste `https://mcp.osaas.io/mcp` as the URL.
+5. Save. Warp AI now has access to all OSC tools in agent sessions.
+
+For more information, see the [Warp MCP documentation](https://docs.warp.dev/features/warp-ai/mcp).

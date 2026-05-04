@@ -57,6 +57,10 @@ osc create go-gitea-gitea mygitea \
   -o DatabaseUrl="postgres://postgres:password@172.0.0.1:10505/postgres"
 ```
 
+## Backups
+
+Gitea instances on paid OSC plans can be backed up and restored through the [My Apps](https://app.osaas.io/dashboard/my-apps) interface. Go to **My Apps** and open the **Databases & Gitea** tab to see your Gitea instances alongside your database instances. From there you can enable automatic backups, trigger manual backups, view backup history, and restore from a previous snapshot. See [Database Backups](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Database-Backups.html) for a step-by-step guide.
+
 ## Resources
 
 - [Gitea documentation](https://docs.gitea.com/)
