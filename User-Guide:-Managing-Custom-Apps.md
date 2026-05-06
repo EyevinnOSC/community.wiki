@@ -106,7 +106,7 @@ Any future configuration changes should be applied by updating the active instan
 
 ## Collaborators
 
-You can grant other OSC users read access to your app's Gitea repository by inviting them as collaborators. Collaborators get their own Gitea account scoped to your repository — they can clone, browse, and open issues without sharing your admin credentials.
+You can invite external collaborators to your app. Collaborators get their own Gitea account scoped to your repository — they can clone, browse, and open issues without sharing your admin credentials. They also have access to the **Collaborator Portal**, a lightweight web interface where they can submit feature requests and bug reports and track the status of their submissions.
 
 ### Inviting a Collaborator
 
@@ -116,9 +116,24 @@ You can grant other OSC users read access to your app's Gitea repository by invi
 2. Click the **Collaborators** tab (last tab on the detail page).
 3. Click **Invite collaborator**.
 4. Enter the collaborator's email address and click **Invite**.
-5. The modal shows a copyable invite URL. Send this URL to the collaborator — they use it to set up their Gitea account.
+5. The modal shows a copyable invite URL. Send this URL to the collaborator — it includes their email address so the portal login form is pre-filled when they follow the link.
 
 After an invite is sent, the collaborator appears in the table with status **Pending** until they accept. Once accepted the status changes to **Active**.
+
+### Collaborator Portal
+
+The Collaborator Portal is a self-contained web UI at `https://app.osaas.io/collab/{appId}` that lets external contributors interact with your app's SDLC without an OSC account.
+
+Collaborators log in with the **email address** their invite was sent to. Once logged in they can:
+
+- Submit new feature requests and bug reports
+- Browse their own previously submitted requests and track status updates
+
+Submissions appear in your app's **Requests** tab (in the Agentic SDLC view) alongside requests created by the agent, labelled as `sdlc/source:collaborator`.
+
+### Resetting an Invite
+
+If a collaborator loses their invite link, or if the invite has expired, you can issue a fresh one without revoking and re-inviting. Click the **Reset invite** button next to the collaborator in the table. A new invite URL is generated and displayed — copy it and send it to the collaborator. The old link is invalidated automatically.
 
 ### Collaborator Statuses
 
