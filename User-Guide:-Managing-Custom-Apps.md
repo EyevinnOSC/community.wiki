@@ -127,13 +127,18 @@ The Collaborator Portal is a self-contained web UI at `https://app.osaas.io/coll
 Collaborators log in with the **email address** their invite was sent to. Once logged in they can:
 
 - Submit new feature requests and bug reports
-- Browse their own previously submitted requests and track status updates
+- View a live list of their submitted tickets with status labels (Queued, Planning, Working on it, In review, Shipped, Needs your input)
 
-Submissions appear in your app's **Requests** tab (in the Agentic SDLC view) alongside requests created by the agent, labelled as `sdlc/source:collaborator`.
+The ticket list polls for updates every 5 seconds while the tab is visible, so collaborators see progress in real time without refreshing. Submissions also appear in your app's **Requests** tab (in the Agentic SDLC view) alongside requests created by the agent, labelled as `sdlc/source:collaborator`.
 
-### Resetting an Invite
+### Resetting or Resending Access
 
-If a collaborator loses their invite link, or if the invite has expired, you can issue a fresh one without revoking and re-inviting. Click the **Reset invite** button next to the collaborator in the table. A new invite URL is generated and displayed — copy it and send it to the collaborator. The old link is invalidated automatically.
+The icon button next to each collaborator in the table adapts based on their status:
+
+- **Pending** collaborators show a **Resend invite** button (envelope icon). Use this if the collaborator never received or lost their original invite link. A new invite URL is generated and shown — copy it and send it to them.
+- **Active** collaborators show a **Reset access link** button (key icon). Use this to rotate the collaborator's portal access link, for example after a suspected compromise. A fresh URL is generated; the old one is invalidated immediately.
+
+In both cases the new URL is displayed in a modal after the action completes.
 
 ### Collaborator Statuses
 

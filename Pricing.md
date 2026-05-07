@@ -111,19 +111,19 @@ Token packs are a one-time purchase (not a recurring subscription) and expire af
 
 # AI Chat Usage Limits
 
-The built-in AI assistant (available in My Apps and the dashboard) has a monthly message limit that varies by plan:
+The built-in AI assistant (available in My Apps and the dashboard) has a weekly message limit that varies by plan:
 
-| Plan | Messages per Month |
-|------|--------------------|
+| Plan | Messages per Week |
+|------|-------------------|
 | Free | 10 |
 | Personal | 50 |
 | Professional | 200 |
 | Business | Unlimited |
 | Enterprise | Unlimited |
 
-The **AI Chat Usage** widget on your dashboard home shows how many messages you have used this month, how many remain, and when the counter resets. The progress bar turns yellow when you are approaching the limit (80% used) and red when you have reached it.
+The **AI Chat Usage** widget on your dashboard home shows how many messages you have used this week, how many remain, and when the counter resets. The progress bar turns yellow when you are approaching the limit (80% used) and red when you have reached it.
 
-When the monthly limit is reached, the AI assistant returns a "Monthly AI chat limit reached" error. To continue using AI chat, upgrade your plan from the [billing page](https://app.osaas.io/dashboard/billing).
+When the weekly limit is reached, the AI assistant returns a "Weekly AI chat limit reached" error. To continue using AI chat, upgrade your plan from the [billing page](https://app.osaas.io/dashboard/billing).
 
 # Invoice Bill History
 
