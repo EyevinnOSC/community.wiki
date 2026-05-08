@@ -134,6 +134,51 @@ async function readConfigVariable(service: EyevinnAppConfigSvc, key: string) {
 
 This example shows you how you can integrate open web services easily in your applications and services. More examples are available in [this GitHub repository](https://github.com/EyevinnOSC/client-ts-examples).
 
+## Build with AI Agents
+
+If you have the OSC MCP server connected to Claude Code or Cursor, you can use the `setup-project` tool to scaffold a complete project in one step. The tool generates a project brief (`CLAUDE.md` / `AGENTS.md`), creates a Gitea repository on OSC, bootstraps an agent team, and returns sync instructions so you can start working immediately.
+
+Before using this feature, connect Claude Code or Cursor to the OSC MCP server. See [Enable OSC with AI Agents](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html) for setup instructions, and [MCP Connection Troubleshooting](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html) if you run into issues.
+
+### Example prompts
+
+Once the MCP server is connected, paste one of these prompts into Claude Code or Cursor to get started.
+
+**Task management API with a database and cache:**
+
+```
+Help me build a task management API with PostgreSQL and Valkey using OSC services
+```
+
+This will scaffold a project with a PostgreSQL instance for persistence and a Valkey instance for caching or session storage. The generated brief includes the OSC service IDs, connection details, and suggested project structure.
+
+**Video processing pipeline:**
+
+```
+Set up a video processing pipeline with FFmpeg and S3 sync on OSC
+```
+
+This will scaffold a project around the FFmpeg service for transcoding and the S3 Sync service for moving output files to object storage. The generated brief describes the pipeline stages and how the services connect.
+
+**REST API with a relational database:**
+
+```
+Create a REST API with a MariaDB database and deploy it to OSC
+```
+
+This will scaffold a project with a MariaDB instance and provide a project brief covering the database connection, suggested API structure, and deployment steps for My Apps.
+
+### What the tool sets up
+
+After running any of these prompts, the agent will:
+
+1. Generate a `CLAUDE.md` or `AGENTS.md` project brief tailored to the services you described
+2. Create a Gitea repository in your OSC account to host the project
+3. Bootstrap an agent team configured for the project
+4. Return sync instructions so you can clone the repo and start building
+
+You can then continue the conversation to refine the project structure, add more services, or ask the agent to begin implementation.
+
 ## Reference
 
 - [Environment Variables](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Environment-Variables.html) — Complete reference for environment variables available in OSC deployments
