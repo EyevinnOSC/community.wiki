@@ -313,6 +313,39 @@ The agent uses the `update-my-app-github-token` tool. It preserves all existing 
 
 > **Note:** Because the app is deleted and recreated, it will be temporarily unavailable. The URL remains the same.
 
+## Import an Existing App
+
+If you already have a GitHub repository you want to host on OSC, you can import it directly rather than starting from scratch. The import flow provisions the app in OSC and sets up a managed Gitea repository for it.
+
+### Prerequisites
+
+- An OSC account
+- A GitHub repository URL (public or private)
+- GitHub credentials (Personal Access Token) configured in your OSC profile. If they are not set up yet, OSC will prompt you during the import flow.
+
+### How to Import
+
+1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps)
+2. Click the **Import** button
+3. Enter your GitHub repository URL in the import dialog
+4. If GitHub credentials are not configured in your profile, a credential setup prompt appears. Add your Personal Access Token there, then continue.
+5. OSC provisions the app and sets up a Gitea repository. A progress indicator is shown during this process.
+6. When the import completes, the app appears in your My Apps list.
+
+### What Happens During Import
+
+- OSC creates a service instance for your app
+- A managed Gitea repository is provisioned and linked to the app
+- If GitHub credentials were missing, OSC stores them in your Profile settings (Profile > Git credentials) for future use
+
+### What to Do Next
+
+After importing, the app is provisioned but not yet deployed. Your next steps are:
+
+- **Deploy the app** — see the [Deploy or Publish Your Application](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Deploy-or-Publish-Your-Application.html) guide
+- **Enable Agentic SDLC** — set up automated CI/CD and AI-assisted development via the [Agentic SDLC](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Agentic-SDLC.html) guide
+- **Add backend services** — connect databases, caches, and other services from the OSC catalog
+
 ## Decision Matrix for AI Agents
 
 When a user asks about managing their app, use this guide. **The default action for deploying new code is always restart (without rebuild).** Restart uses the build cache and is significantly faster. Only use rebuild when caches are explicitly the problem.
