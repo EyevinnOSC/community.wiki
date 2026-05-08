@@ -63,9 +63,23 @@ Instead of setting parameters one by one, you can use `bulk-set-parameters` to c
 
 The agent will call `bulk-set-parameters` which writes all keys in parallel and reports any that failed while continuing with the rest.
 
-You can also retrieve all parameters at once with `bulk-get-parameters`:
+You can list the keys in a parameter store to check which parameters are configured:
+
+> "List the parameters in my configstore"
+
+The agent will call `list-parameters`, which returns each key name along with a presence indicator (`set` with a coarse size hint, or `empty`) — it does not return the stored values. To retrieve a specific value, ask:
+
+> "Get the value of DATABASE_URL from my configstore"
+
+To retrieve all values at once, use `bulk-get-parameters`:
 
 > "Show me all parameters in my configstore"
+
+Note that `bulk-get-parameters` returns plaintext values. Use it only when you need to inspect the actual stored values, not just confirm which keys exist.
+
+### Fuzzy Store Name Resolution
+
+If you mistype a store name, the AI agent automatically resolves it to the closest match. For example, if your store is called `altravoconf` and you ask for `altravo`, the agent will find the correct store via prefix match and note the correction in its response. Auto-resolve applies to read-only operations (`list-parameters`, `get-parameter`, `bulk-get-parameters`). Write operations (`set-parameter`, `delete-parameter`) require the exact store name to avoid accidental writes to the wrong store.
 
 ## Manual Setup via Web Console
 
@@ -291,7 +305,7 @@ This ensures the value is preserved faithfully through the environment variable 
 
 If logs show `[CONFIG] Loaded 0 environment variable(s)` or `[CONFIG] WARNING: Config service returned no valid environment variables`:
 
-1. Verify the parameter store has values: use `list-parameters` MCP tool or the App Config web UI
+1. Verify the parameter store has keys set: use `list-parameters` MCP tool or the App Config web UI. The tool shows each key name with a presence indicator (`set` or `empty`) so you can quickly check whether values have been written without exposing the raw values.
 2. Check if the config service authentication failed (look for error messages in the logs)
 3. If auth failed, rebuild the app (`restart-my-app` with `rebuild=true`) to migrate to a long-lived refresh token
 4. **Monorepo apps (subPath):** If your app uses both `subPath` and `configService`, the workspace's start command may bypass the root-level config loading. See [Monorepo Apps with subPath and configService](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html#monorepo-apps-with-subpath-and-configservice) for details

@@ -46,7 +46,7 @@ If you want a user to be able to provide configurations when creating an instanc
 When your repository is ready to be submitted you follow these steps to submit your repository:
 
 1. Login or signup to [Eyevinn Open Source Cloud](https://app.osaas.io).
-2. Go to your tenant page by clicking on the item "Tenant" in the navigation menu on the left.
+2. Go to your workspace page by clicking on the item "Workspace" in the navigation menu on the left.
 3. Click on the tab "My service inbox"
 4. Enter the public URL to your GitHub repository
 5. If your service expects additional environment variables toggle the "Enable env variables" option and enter the environment variables needed. It can for example be a database connection string or URL.
@@ -72,6 +72,6 @@ If you find that one of the open source projects that we have made available as 
 
 ![Skärmavbild 2024-07-05 kl  13 32 36](https://github.com/Eyevinn/osaas/assets/7220788/ccf90e66-d032-480c-bbc3-5a483dad5085)
 
-If everything checks out you will get a notification that the open source project is now claimed by you. To show what projects you own you go to the tab My services on the Tenant page.
+If everything checks out you will get a notification that the open source project is now claimed by you. To show what projects you own you go to the tab My services on the Workspace page.
 
 ![Skärmavbild 2024-07-05 kl  13 39 30](https://github.com/Eyevinn/osaas/assets/7220788/4390ad2d-8267-4a18-b26a-9b26a67b46bc)

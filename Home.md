@@ -62,7 +62,7 @@ Read more about the pricing under the [pricing](Pricing) section.
 Using Eyevinn Open Source Cloud portal is very straightforward. Access OSC services from the left menu bar.  
  - “Dashboard” lists the components you are currently having active. 
  - “Browse” gives access to all OSaaS components available on the Eyevinn OSC portal. From here you can search for new components to subscribe to. 
- - “Management” for Tenant owners and administrators. Here you manage users and subscription plans.
+ - “Management” for Workspace owners and administrators. Here you manage users and subscription plans.
  
 ![Skärmavbild 2024-11-12 kl  17 47 49](https://github.com/user-attachments/assets/4a8eb8d6-78d9-4995-84ec-bcc4a8a28e81)
 
@@ -88,7 +88,7 @@ The dashboard home page offers several ways to discover services:
 On the Browse page, the **All** tab shows Most Subscribed services, followed by Trending (new services sorted by usage), a Solutions banner, and the full Available Services catalog.
 
 ## Requesting a service
-Users with the "member" role now have the ability to request activation for services that have not yet been enabled. To submit a request, navigate to a service that has not been activated and click the "Request Activation" button located in the top right corner. A popup will appear prompting you to provide a reason for the request. Once a request is submitted, the tenant owner or an administrator will review the request and determine whether to approve or deny it. You will be notified of the decision. 
+Users with the "member" role now have the ability to request activation for services that have not yet been enabled. To submit a request, navigate to a service that has not been activated and click the "Request Activation" button located in the top right corner. A popup will appear prompting you to provide a reason for the request. Once a request is submitted, the workspace owner or an administrator will review the request and determine whether to approve or deny it. You will be notified of the decision. 
 
 
 <img width="1443" alt="Screenshot 2025-03-24 at 16 58 52" src="https://github.com/user-attachments/assets/f91746d1-079d-4cf1-9dc6-fe76f14e71e7" />
