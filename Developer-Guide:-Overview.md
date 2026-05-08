@@ -134,6 +134,32 @@ async function readConfigVariable(service: EyevinnAppConfigSvc, key: string) {
 
 This example shows you how you can integrate open web services easily in your applications and services. More examples are available in [this GitHub repository](https://github.com/EyevinnOSC/client-ts-examples).
 
+## AI-Assisted Project Setup
+
+You can use Claude Code or Cursor with the OSC MCP server to scaffold a complete project from a plain-text description. Describe your idea in natural language and the `setup-project` tool creates a Gitea-hosted repository with a structured project brief and agent-team configuration. From there, Claude guides you through syncing the repo to your local working directory so you can start building immediately.
+
+### Quick start
+
+**Step 1:** Connect Claude Code or Cursor to the OSC MCP server at `mcp.osaas.io`. See [Enable OSC with AI agents](https://docs.osaas.io/osaas.wiki/User-Guide:-Enable-OSC-with-AI-agents.html) for setup instructions.
+
+**Step 2:** Describe your project to Claude using one of the example prompts below. Claude will call `setup-project` on your behalf, scaffold the repository, and return instructions for syncing it locally.
+
+### Example prompts
+
+```
+Help me build a task management API with a PostgreSQL database and Valkey for caching using OSC services. Set up the project and scaffold the repository.
+```
+
+```
+I want to create a carpool matching web app. Use OSC services to provision the database and deploy the app. Set up the project for me.
+```
+
+```
+Create a blog platform with a NoSQL database and an S3-compatible object store for media uploads using OSC services.
+```
+
+The `setup-project` tool creates a Gitea-hosted repository with a project brief and agent team configuration. Claude will guide you through the sync process to get started locally.
+
 ## Reference
 
 - [Environment Variables](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Environment-Variables.html) — Complete reference for environment variables available in OSC deployments
