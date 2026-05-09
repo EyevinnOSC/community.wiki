@@ -77,6 +77,49 @@ To retrieve all values at once, use `bulk-get-parameters`:
 
 Note that `bulk-get-parameters` returns plaintext values. Use it only when you need to inspect the actual stored values, not just confirm which keys exist.
 
+### Encrypted Secrets (Optional)
+
+By default all parameter values are stored in plaintext. To store sensitive credentials (API keys, passwords, tokens) with encryption at rest, enable the encrypted secrets option when creating the parameter store.
+
+> Encrypted secrets can only be enabled at creation time. You cannot add encryption to an existing store — delete and recreate it to enable encryption.
+
+Ask your AI agent:
+
+> "Set up a parameter store called myconfig with encrypted secrets enabled"
+
+The agent calls `setup-parameter-store` with `enableSecrets: true`, which:
+
+1. Generates a `PARAMETER_ENCRYPTION_KEY` stored server-side in the App Config Service instance
+2. Generates a `CONFIG_API_KEY` — **shown once, cannot be retrieved later**. Copy it before the conversation continues and store it as an OSC Service Secret.
+3. Creates the App Config Service with both keys configured
+
+Callers use `CONFIG_API_KEY` as a bearer token to read decrypted values:
+
+```bash
+curl https://myconfig.eyevinn-app-config-svc.auto.prod.osaas.io/api/v1/config/API_KEY \
+  -H "Authorization: Bearer <CONFIG_API_KEY>"
+```
+
+Without the header, secret values are returned as `***`.
+
+**Marking parameters as secrets**
+
+Once your store has encrypted secrets enabled, mark individual values as secrets when writing them:
+
+> "Set the parameter API_KEY to sk-abc123 as a secret in my configstore"
+
+The agent calls `set-parameter` with `secret: true`. Secret values are stored encrypted and shown as `***` in the web UI.
+
+To set multiple secrets at once:
+
+> "Set DATABASE_URL, STRIPE_KEY, and WEBHOOK_SECRET in myconfig as secrets"
+
+The agent calls `bulk-set-parameters` with those keys listed in `secretKeys`.
+
+**Creating via the web console**
+
+When creating a new parameter store from the My Apps dashboard, toggle **Enable Encrypted Secrets** before clicking **Create**. The modal shows the `CONFIG_API_KEY` once on success — copy it before clicking **Done**.
+
 ### Fuzzy Store Name Resolution
 
 If you mistype a store name, the AI agent automatically resolves it to the closest match. For example, if your store is called `altravoconf` and you ask for `altravo`, the agent will find the correct store via prefix match and note the correction in its response. Auto-resolve applies to read-only operations (`list-parameters`, `get-parameter`, `bulk-get-parameters`). Write operations (`set-parameter`, `delete-parameter`) require the exact store name to avoid accidental writes to the wrong store.
@@ -226,13 +269,20 @@ const apiKey = await getConfig('API_KEY');
 
 ### Sensitive Values
 
-For sensitive values like API keys and passwords, combine parameter store with OSC Service Secrets:
+For sensitive values like API keys and passwords, use **encrypted secrets** (the recommended approach):
+
+1. Create the parameter store with `enableSecrets: true` (see [Encrypted Secrets](#encrypted-secrets-optional) above)
+2. Mark sensitive parameters with `secret: true` when writing them
+
+The values are stored encrypted at rest and masked in the UI. See the Encrypted Secrets section above for details.
+
+Alternatively, you can combine plaintext parameter store values with OSC Service Secrets:
 
 1. Store the sensitive value as a Service Secret
 2. Reference it in your parameter store value using `{{secrets.secretname}}`
 3. The secret value will be injected when the configuration is loaded
 
-See [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for details.
+See [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for the second approach.
 
 ### Configuration Naming
 

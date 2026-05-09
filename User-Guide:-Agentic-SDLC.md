@@ -188,7 +188,7 @@ Both GitHub-hosted and Gitea-hosted apps are supported.
 Initialise the stage/prod pipeline for my app called myapp
 ```
 
-Once initialised, `get-agentic-sdlc-status` returns the `stageAppId` and `prodAppId` fields alongside the existing status fields.
+The agent calls `enable-app-stage-prod`, which requires Agentic SDLC to be enabled first. The tool returns `initStageTaskId` and `initStageRunId` for tracking pipeline initialisation. Once initialised, `get-agentic-sdlc-status` returns the `stageAppId` and `prodAppId` fields alongside the existing status fields.
 
 ### Releasing to Production
 
@@ -239,6 +239,7 @@ Pass `null` as the `sourceRef` to unpin the app and revert to tracking `HEAD` on
 | `get-myapp-git-credentials` | Retrieve Gitea admin credentials (URL, username, password, login URL) for an app's managed git repository |
 | `rotate-myapp-git-credentials` | Rotate the Gitea admin password and return fresh credentials |
 | `create-myapp-sdlc-issue` | Programmatically ingest SDLC issues for an app; used internally by the Security Audit scanner to report findings and available for custom tooling integrations |
+| `enable-app-stage-prod` | Enable the stage/prod pipeline for a My App; requires Agentic SDLC to be active first. Returns `initStageTaskId` and `initStageRunId` for monitoring initialisation. Once enabled, use `release-myapp-to-prod` and `rollback-myapp-prod`. |
 | `enable-auto-deploy` | Enable auto-deploy for a My App (requires Agentic SDLC to be active and a paid plan) |
 | `disable-auto-deploy` | Disable auto-deploy and remove the associated agent task |
 
