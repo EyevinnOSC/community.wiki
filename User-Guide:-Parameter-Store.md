@@ -77,17 +77,23 @@ To retrieve all values at once, use `bulk-get-parameters`:
 
 Note that `bulk-get-parameters` returns plaintext values. Use it only when you need to inspect the actual stored values, not just confirm which keys exist.
 
-### Encrypted Secrets (Optional)
+### Encrypted Secrets
 
-By default all parameter values are stored in plaintext. To store sensitive credentials (API keys, passwords, tokens) with encryption at rest, enable the encrypted secrets option when creating the parameter store.
+When you create a parameter store via the `setup-parameter-store` MCP tool, encrypted secrets are enabled by default. Values marked as secrets are stored encrypted at rest, and a `CONFIG_API_KEY` is generated automatically. You do not need to pass any extra options.
+
+To create a plaintext-only store (not recommended for production), explicitly opt out:
+
+> "Set up a parameter store called myconfig without encrypted secrets"
+
+The agent then calls `setup-parameter-store` with `enableSecrets: false`.
 
 > Encrypted secrets can only be enabled at creation time. You cannot add encryption to an existing store — delete and recreate it to enable encryption.
 
-Ask your AI agent:
+Ask your AI agent to create a store with encryption (the default):
 
-> "Set up a parameter store called myconfig with encrypted secrets enabled"
+> "Set up a parameter store called myconfig"
 
-The agent calls `setup-parameter-store` with `enableSecrets: true`, which:
+The agent calls `setup-parameter-store`, which:
 
 1. Generates a `PARAMETER_ENCRYPTION_KEY` stored server-side in the App Config Service instance
 2. Generates a `CONFIG_API_KEY` — **shown once, cannot be retrieved later**. Copy it before the conversation continues and store it as an OSC Service Secret.

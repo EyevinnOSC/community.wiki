@@ -318,7 +318,7 @@ delete-my-domain
 
 ### Via Web Console
 
-All your domain mappings are listed in My Apps under the **Domains** tab. The table shows the domain name, instance name, service ID, and domain type. Wildcard domains are shown with a purple **Wildcard** chip. For wildcard domains, the certificate expiry date is also shown, with a warning indicator if expiry is within 30 days.
+All your domain mappings are listed in My Apps under the **Domains** tab. The table shows the domain name, instance name, service ID, and domain type. Wildcard domains are shown with a purple **Wildcard** chip. For non-managed domains (custom Let's Encrypt domains and wildcard domains), the certificate expiry date is shown in the table, with a warning indicator if expiry is within 30 days.
 
 ### Via MCP
 
@@ -329,7 +329,7 @@ list-my-domains
 Each domain entry in the output includes:
 
 - `isWildcard` — whether the domain is a wildcard mapping
-- `expiresAt` — certificate expiry date (for wildcard domains with tenant-supplied certificates)
+- `expiresAt` — certificate expiry date (shown for custom and wildcard domains; for wildcard domains this reflects the tenant-supplied certificate)
 - `subjectAltNames` — the Subject Alternative Names covered by the certificate
 
 ## Checking Domain Availability
@@ -429,6 +429,7 @@ Custom and wildcard domains require a paid OSC plan. If the **Custom** or **Wild
 - If you delete an application in OSC, also remove the DNS record at your registrar.
 - Let's Encrypt certificates renew automatically. If a renewal fails, verify the DNS record still points to the correct target.
 - For wildcard domains, monitor the certificate expiry date shown in the Domains tab. Rotate the certificate before it expires — the platform shows a warning indicator when expiry is within 30 days.
+- For custom Let's Encrypt domains, the Domains tab also shows the certificate expiry date. Let's Encrypt certificates renew automatically, but if DNS is broken or the cert-manager challenge fails, renewal will not complete. The expiry chip lets you catch this early.
 
 ## Security Notes
 

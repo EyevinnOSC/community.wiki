@@ -123,6 +123,7 @@ Click **Create Task** and fill in:
 | **Disallowed Tools** | Comma-separated tool blocklist (e.g., `Bash`, Claude Runner only) |
 | **Sub Path** | Subdirectory within the source repository to use as the working directory |
 | **Parameter Store** | Name of a Parameter Store service instance to inject env vars into the task. The field shows an autocomplete list of your existing Parameter Store instances. You can also type a name directly. (optional) |
+| **Parameter store API key** | The `CONFIG_API_KEY` for an encrypted parameter store. Appears only when a Parameter Store is selected. This field is write-only — it is never pre-filled when editing an existing task. Required if the store was created with encrypted secrets enabled (the default). |
 
 **Schedule type:**
 
