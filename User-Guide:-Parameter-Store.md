@@ -89,6 +89,15 @@ The agent then calls `setup-parameter-store` with `enableSecrets: false`.
 
 > Encrypted secrets can only be enabled at creation time. You cannot add encryption to an existing store — delete and recreate it to enable encryption.
 
+### Unencrypted Secrets Warning
+
+If your account has parameter stores whose key names look sensitive (containing words such as `KEY`, `SECRET`, `TOKEN`, `PASSWORD`, or `CREDENTIAL`) but were created without encryption enabled, the OSC dashboard shows a warning in two places:
+
+- **Dashboard banner** — a yellow advisory bar at the top of any dashboard page, with a link directly to the parameter stores list. The banner is dismissible for the current browser session.
+- **Parameter stores table chip** — a warning chip on the affected row in the My Apps → Stores tab.
+
+To resolve the warning, recreate the affected stores with encryption enabled (encryption cannot be added to an existing store). See the [Encrypted Secrets](#encrypted-secrets) section above for the creation steps.
+
 Ask your AI agent to create a store with encryption (the default):
 
 > "Set up a parameter store called myconfig"

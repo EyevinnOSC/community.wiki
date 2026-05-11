@@ -52,6 +52,40 @@ When using the Open Source Cloud CLI you can also refer to a secret when creatin
 % npx -y @osaas/cli create apache-couchdb mydb -o AdminPassword="{{secrets.mysecret}}"
 ```
 
+## Credential Safety Safeguards
+
+OSC includes several layers of protection to prevent credentials from being accidentally stored in plaintext or leaked through conversation history.
+
+### Credential Indicator on Form Fields
+
+Form fields that accept sensitive values (such as Git tokens, OSC access tokens, and parameter store API keys) display a **K8s Secret** badge. This confirms the value you enter will be stored in a Kubernetes Secret rather than as a plain parameter — never written to the OSC database.
+
+### Unencrypted Parameter Store Warning
+
+If you have parameter stores whose key names look sensitive (containing words like `KEY`, `SECRET`, `TOKEN`, `PASSWORD`, or `CREDENTIAL`) but the store was created without encryption enabled, the OSC dashboard shows a warning banner at the top of the page and a warning chip on the affected row in the parameter stores table. Clicking **Review parameter stores** takes you directly to the Stores tab where you can identify and recreate them with encryption enabled.
+
+Encrypted secrets can only be enabled at creation time — you cannot add encryption to an existing store. See [Parameter Store](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Parameter-Store.html) for instructions on creating a store with encryption enabled.
+
+### Credential Detection in AI Chat
+
+The OSC AI chat interface (both the My Apps chat and the AI agent feature) includes multi-layer credential detection to keep secrets out of conversation history.
+
+**Client-side check:** Before a message is sent, the browser scans it for patterns that look like credentials — GitHub Personal Access Tokens (`ghp_`, `github_pat_`, `gho_`, `ghu_`, `ghs_` prefixes), OpenAI and Anthropic API keys (`sk-` prefixes), JWTs, database connection strings with embedded passwords, and high-entropy strings. If a match is found you are warned and can edit the message before it leaves your browser.
+
+**Server-side scanner:** Even if a credential-shaped value reaches the server, it is redacted before being stored in conversation history or forwarded to the LLM. The system logs an audit entry recording that redaction occurred (type of credential detected, tenant ID) without storing the value itself.
+
+**MCP tool argument scanner:** When OSC MCP tools are called through the AI chat, tool arguments are scanned for credential-shaped content. If a secret is detected in an argument to a non-allowlisted tool, the call is rejected with an error message directing you to store the value in the parameter store instead.
+
+If you have already shared a credential in chat, rotate it immediately in the issuing system (GitHub settings, OpenAI dashboard, your database console) before doing anything else.
+
+### Secrets Guidance from the AI Agent
+
+When you ask the OSC AI agent how to store a credential, or when it detects credential-shaped content in your message, it automatically calls the `get-secrets-guide` tool to provide a complete, authoritative reference on safe secret storage. The guide covers the parameter store approach for My App and Agent Tasks, service secrets for catalog services, and step-by-step instructions.
+
+### Security Hints from describe-service-instance
+
+When you use the `describe-service-instance` MCP tool to inspect a running instance, any sensitive fields (API keys, passwords, tokens) that are stored as plaintext — rather than as `{{secrets.name}}` references — are flagged with a **Security Recommendation** in the response. The recommendation names the specific fields and explains how to use `create-service-secret` and the `{{secrets.NAME}}` syntax to move them to secure storage.
+
 ## MCP Auto-Vault
 
 When you use OSC MCP tools to create service instances, sensitive parameters (such as passwords and API keys) are automatically stored as secrets and referenced via `{{secrets.name}}` rather than being stored in plaintext. This happens without any extra steps on your part.
