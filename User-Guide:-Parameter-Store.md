@@ -2,6 +2,8 @@
 
 A parameter store provides a centralized way to manage configuration values for your applications running on Eyevinn Open Source Cloud. This guide shows you how to set up a parameter store using the App Config Service backed by Valkey.
 
+> **Storing credentials?** See [Secrets vs Parameter Store](./User-Guide:-Secrets-vs-Parameter-Store) to choose the right primitive.
+
 ## What is a Parameter Store?
 
 A parameter store is a key-value storage system for managing application configuration. It consists of two components:
@@ -388,6 +390,7 @@ If logs show `[CONFIG] Loaded 0 environment variable(s)` or `[CONFIG] WARNING: C
 - [Service: Web Runner](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html) - Using parameter store with Web Runner
 - [Service: WASM Runner](https://docs.osaas.io/osaas.wiki/Service%3A-WASM-Runner.html) - Using parameter store with WASM Runner
 - [User Guide: Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) - Managing sensitive configuration
+- [User Guide: Secrets vs Parameter Store](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Secrets-vs-Parameter-Store.html) - Choosing the right primitive for credentials
 - [User Guide: Enable OSC with AI agents](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html) - MCP setup for automated parameter store creation
 - [Developer Guide: Overview](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Overview.html) - Example code using parameter store
 

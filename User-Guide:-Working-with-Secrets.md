@@ -2,6 +2,8 @@
 
 When creating an instance of a service in [Open Source Cloud](https://app.osaas.io) you can provide the instance with parameters. What type of parameters you provide is specific to the service. If a parameter contains sensitive information such as access keys or passwords you don't want to enter them in clear text, and to avoid this we provide the possibility to enter a reference to a Service Secret instead.
 
+> **Storing credentials?** See [Secrets vs Parameter Store](./User-Guide:-Secrets-vs-Parameter-Store) to choose the right primitive.
+
 ## What is a Service Secret?
 
 A Service Secret is specific to each service and cannot be shared among the services. You can create and update a secret but once created there is no way to see that the secret contains. To provide the contents of a secret to an instance parameter you refer to it using double curly brackets. For example a secret named `mysecret` is referenced as `{{secrets.mysecret}}`.
@@ -95,3 +97,8 @@ For example, if you ask an AI agent connected to OSC to create a CouchDB instanc
 This means you do not need to manually create secrets before deploying services with sensitive configuration via MCP. The auto-vault behaviour applies to fields that OSC identifies as sensitive (passwords, API keys, tokens, and similar credential fields). Non-sensitive parameters such as port numbers, region selections, and display names are stored as plain values as before.
 
 If you later need to rotate the secret value, use the **Edit** button on the Service Secrets tab for that service as described above in [Modify a secret](#modify-a-secret).
+
+## Related Resources
+
+- [User Guide: Secrets vs Parameter Store](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Secrets-vs-Parameter-Store.html) - Choosing the right primitive for credentials
+- [User Guide: Parameter Store](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Parameter-Store.html) - Setting up and managing a parameter store for runner workloads
