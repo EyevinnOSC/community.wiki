@@ -24,9 +24,23 @@ The **Workspaces** tab lists all sub workspaces under your account. Each row sho
 1. Go to [Sub Workspaces](https://app.osaas.io/dashboard/managed-tenants).
 2. Click **Create sub workspace**.
 3. Enter a **Workspace ID**. IDs must be lowercase letters and numbers only, with a maximum of 10 characters.
-4. Click **Create** to confirm.
+4. Optionally enter a **Name** for the workspace (a human-readable label).
+5. Optionally enter an **Owner Email**:
+   - Leave empty to become the workspace owner yourself.
+   - Enter an email address to invite that person as the workspace owner. An invitation is sent to the address and your account is assigned the **Enterprise Admin** role for that workspace instead of owner.
+6. Select a **Plan** (defaults to FREE).
+7. Click **Create** to confirm.
 
 The new workspace appears in the list once it is ready.
+
+### Workspace Roles
+
+| Role | Description |
+|---|---|
+| **owner** | Full control of the workspace. Created automatically when no owner email is specified. |
+| **admin** | Can manage services and users within the workspace. |
+| **member** | Standard access to workspace resources. |
+| **Enterprise Admin** | Assigned to the ENTERPRISE account holder when a sub workspace is created with an owner email. Has oversight of the workspace without being its primary owner. This role is read-only — it cannot be changed via the role selector. |
 
 ### Switching to a Workspace
 
