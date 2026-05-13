@@ -36,9 +36,17 @@ There is no way to actually see the secret but you can modify and change it. Cli
 
 The same dialog is opened with the difference is that you cannot change the name of the secret. Enter the new value and click on Update Secret to save.
 
+## Workspace Secrets
+
+Workspace Secrets are encrypted key-value pairs that are shared across all services in your workspace. Unlike Service Secrets (which are bound to a single service instance), a Workspace Secret can be referenced in any service's configuration form.
+
+Workspace Secrets are managed under **Workspace Settings → Workspace Secrets** (navigate to [app.osaas.io/dashboard/team-settings/secrets](https://app.osaas.io/dashboard/team-settings/secrets)).
+
+Use Workspace Secrets when the same credential — for example an API key used by multiple services — needs to be referenced in more than one service instance. The value is stored encrypted and never readable after creation, just like Service Secrets.
+
 ## Refer to a secret
 
-Now when you want to provide the instance parameters you can refer to the secrets you created. Either manually by entering the curly brackets or pressing the key button and get a list of secrets to choose from.
+Now when you want to provide the instance parameters you can refer to the secrets you created. Either manually by entering the curly brackets or pressing the key button and get a list of secrets to choose from. The dropdown shows both **Service Secrets** (specific to the current service) and **Workspace Secrets** (shared across your workspace), so you can pick either type from the same picker.
 
 ![Skärmavbild 2025-05-26 kl  17 20 53](https://github.com/user-attachments/assets/d03e7f40-53a2-4205-b2cb-ac2a404a429f)
 

@@ -55,7 +55,7 @@ The AI agent will use the `setup-parameter-store` MCP tool which:
 4. Configures the App Config Service to use the Valkey instance
 5. Verifies the setup is working
 
-The entire process takes about 30 seconds.
+The entire process takes about 30–120 seconds. For a faster approach that returns the `CONFIG_API_KEY` immediately, see [Two-step setup](#two-step-setup-create-parameter-store--wait-for-parameter-store) below.
 
 ### Setting Multiple Parameters at Once
 
@@ -79,9 +79,27 @@ To retrieve all values at once, use `bulk-get-parameters`:
 
 Note that `bulk-get-parameters` returns plaintext values. Use it only when you need to inspect the actual stored values, not just confirm which keys exist.
 
+### Two-step setup: `create-parameter-store` + `wait-for-parameter-store`
+
+For workflows where you need the `CONFIG_API_KEY` immediately and want to continue other work while the store comes online, use the two-step approach:
+
+**Step 1 — create (fast, ~2–5 s):** Ask your agent to create the store without waiting:
+
+> "Create a parameter store called myconfig"
+
+The agent calls `create-parameter-store`, which generates the encryption key and `CONFIG_API_KEY`, fires off Valkey and App Config Service creation, and returns the `CONFIG_API_KEY` right away — before the instances are fully running. Save this key as an OSC Service Secret immediately; it is shown only once.
+
+**Step 2 — wait (up to ~120 s):** Once you are ready to use the store, ask:
+
+> "Wait for the parameter store myconfig to be ready"
+
+The agent calls `wait-for-parameter-store`, which polls Valkey health (up to 40 checks) and then waits for the App Config Service to respond, returning the `APP_CONFIG_URL` when both are ready.
+
+> **Note:** `setup-parameter-store` (the original all-in-one tool) still works and is kept for compatibility. It creates the store and waits in a single call. Use `create-parameter-store` + `wait-for-parameter-store` when your workflow benefits from saving the `CONFIG_API_KEY` before the polling begins.
+
 ### Encrypted Secrets
 
-When you create a parameter store via the `setup-parameter-store` MCP tool, encrypted secrets are enabled by default. Values marked as secrets are stored encrypted at rest, and a `CONFIG_API_KEY` is generated automatically. You do not need to pass any extra options.
+When you create a parameter store via the `setup-parameter-store` or `create-parameter-store` MCP tool, encrypted secrets are enabled by default. Values marked as secrets are stored encrypted at rest, and a `CONFIG_API_KEY` is generated automatically. You do not need to pass any extra options.
 
 To create a plaintext-only store (not recommended for production), explicitly opt out:
 
