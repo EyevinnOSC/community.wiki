@@ -8,8 +8,8 @@ A parameter store provides a centralized way to manage configuration values for 
 
 A parameter store is a key-value storage system for managing application configuration. It consists of two components:
 
-1. **Valkey** - A Redis-compatible in-memory data store that holds the configuration values
-2. **App Config Service** - A web UI and REST API for managing the configuration
+1. **App Config Service** - A web UI and REST API for managing the configuration
+2. **Valkey** - A Redis-compatible in-memory data store that holds the configuration values (provisioned automatically when using MCP or the web console)
 
 ## Why Use a Parameter Store?
 
@@ -47,15 +47,12 @@ Or be more specific:
 
 > "Create a parameter store called myconfig"
 
-The AI agent will use the `setup-parameter-store` MCP tool which:
+The AI agent will use the `setup-parameter-store` MCP tool which kicks off provisioning and returns immediately. The tool response includes `{ ready: false, nextStep: "wait-for-parameter-store" }` so the agent knows to follow up automatically. The full sequence:
 
-1. Creates a Valkey instance for data storage
-2. Retrieves the Valkey connection details
-3. Creates an App Config Service instance
-4. Configures the App Config Service to use the Valkey instance
-5. Verifies the setup is working
+1. `setup-parameter-store` triggers creation of Valkey and App Config Service (provisioned together by the platform)
+2. `wait-for-parameter-store` polls until both services are healthy (up to 120 seconds), then returns the `CONFIG_API_KEY`
 
-The entire process takes about 30–120 seconds. For a faster approach that returns the `CONFIG_API_KEY` immediately, see [Two-step setup](#two-step-setup-create-parameter-store--wait-for-parameter-store) below.
+The entire process takes about 30 to 120 seconds.
 
 ### Setting Multiple Parameters at Once
 
@@ -79,23 +76,21 @@ To retrieve all values at once, use `bulk-get-parameters`:
 
 Note that `bulk-get-parameters` returns plaintext values. Use it only when you need to inspect the actual stored values, not just confirm which keys exist.
 
-### Two-step setup: `create-parameter-store` + `wait-for-parameter-store`
+### Two-step setup: `setup-parameter-store` + `wait-for-parameter-store`
 
-For workflows where you need the `CONFIG_API_KEY` immediately and want to continue other work while the store comes online, use the two-step approach:
+For workflows where you want to kick off store creation and then check back when ready, use the two-step approach directly:
 
-**Step 1 — create (fast, ~2–5 s):** Ask your agent to create the store without waiting:
+**Step 1 — start (fast, returns immediately):** Ask your agent to set up the store:
 
-> "Create a parameter store called myconfig"
+> "Set up a parameter store called myconfig"
 
-The agent calls `create-parameter-store`, which generates the encryption key and `CONFIG_API_KEY`, fires off Valkey and App Config Service creation, and returns the `CONFIG_API_KEY` right away — before the instances are fully running. Save this key as an OSC Service Secret immediately; it is shown only once.
+The agent calls `setup-parameter-store`, which triggers Valkey and App Config Service provisioning and returns right away with `{ ready: false, nextStep: "wait-for-parameter-store" }`.
 
 **Step 2 — wait (up to ~120 s):** Once you are ready to use the store, ask:
 
 > "Wait for the parameter store myconfig to be ready"
 
-The agent calls `wait-for-parameter-store`, which polls Valkey health (up to 40 checks) and then waits for the App Config Service to respond, returning the `APP_CONFIG_URL` when both are ready.
-
-> **Note:** `setup-parameter-store` (the original all-in-one tool) still works and is kept for compatibility. It creates the store and waits in a single call. Use `create-parameter-store` + `wait-for-parameter-store` when your workflow benefits from saving the `CONFIG_API_KEY` before the polling begins.
+The agent calls `wait-for-parameter-store`, which polls the platform status endpoint (up to 40 checks, 3 seconds apart) until both Valkey and App Config Service are healthy, then returns the `CONFIG_API_KEY`. Save this key as an OSC Service Secret immediately; it is shown only once.
 
 ### Encrypted Secrets
 
@@ -154,6 +149,16 @@ The agent calls `bulk-set-parameters` with those keys listed in `secretKeys`.
 **Creating via the web console**
 
 When creating a new parameter store from the My Apps dashboard, toggle **Enable Encrypted Secrets** before clicking **Create**. The modal shows the `CONFIG_API_KEY` once on success — copy it before clicking **Done**.
+
+### Deleting a Parameter Store
+
+To remove a parameter store and all its associated resources, ask your AI agent:
+
+> "Delete the parameter store myconfig"
+
+The agent calls `delete-parameter-store`, which removes the App Config Service instance, the Valkey instance, and the associated encryption secrets in a single operation. The deletion is best-effort and idempotent, so you can retry safely if a partial failure occurs.
+
+> **Warning:** Deleting a parameter store is permanent. Any application that depends on the store will lose access to its configuration values.
 
 ### Fuzzy Store Name Resolution
 

@@ -1,6 +1,8 @@
 # Getting Started
 
-The [App Config Service](https://app.osaas.io/dashboard/service/eyevinn-app-config-svc) provides a simple key-value configuration management system for your applications. It's backed by Valkey (Redis-compatible) and provides both a web UI for managing configuration values and a REST API for programmatic access.
+The [App Config Service](https://app.osaas.io/dashboard/service/eyevinn-app-config-svc) provides a simple key-value configuration management system for your applications. It is backed by Valkey (Redis-compatible) and provides both a web UI for managing configuration values and a REST API for programmatic access.
+
+For the easiest setup, use the [Parameter Store guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Parameter-Store.html), which sets up both the App Config Service and its Valkey backing store automatically via MCP or the web console.
 
 ## Prerequisites
 
