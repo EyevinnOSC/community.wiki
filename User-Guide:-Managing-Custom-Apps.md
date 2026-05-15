@@ -44,6 +44,41 @@ A rebuild fully recreates the application instance from scratch. It deletes the 
 
 The MCP `create-my-app` tool and CLI support both operations.
 
+## Pinning to a Specific Git Ref
+
+By default, restarts and rebuilds pull the latest commits from your repository's default branch. You can pin your app to a specific branch, tag, or commit SHA to lock deployments to a known-good version or to deploy from a feature branch.
+
+### How to Pin
+
+**Via the Web Console:**
+
+1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps)
+2. Click on your application to open the detail page
+3. Click the **Settings** tab
+4. Scroll to the **Git ref** section
+5. Enter a branch name, tag, or commit SHA in the input field (e.g. `v1.2.3`, `feature/my-branch`, `abc1234`)
+6. Click **Pin to ref**
+
+The Settings tab shows "Pinned to `<ref>`" once saved. Future restarts and rebuilds pull from that ref instead of the default branch head.
+
+### How to Unpin
+
+1. Open the **Settings** tab for your app
+2. Clear the **Git ref** input field
+3. Click **Unpin**
+
+The app returns to following the latest commits on the default branch.
+
+### Supported Ref Formats
+
+| Type | Examples |
+|------|---------|
+| Branch | `main`, `develop`, `feature/my-feature` |
+| Tag | `v1.2.3`, `release-2025-01` |
+| Commit SHA | `abc1234`, full 40-character SHA |
+
+The field accepts letters, numbers, dots, hyphens, underscores, and slashes. Spaces and special characters are not allowed.
+
 ## High Availability (HA) Mode
 
 HA mode provides zero-downtime deployments by running two instances of your application in a blue-green configuration.
@@ -360,6 +395,7 @@ When a user asks about managing their app, use this guide. **The default action 
 | Restart did not fix the issue | Rebuild (as last resort) | Yes |
 | Achieve zero-downtime updates | Enable HA (requires paid plan), then restart | No |
 | Use a custom domain | See [Custom Domains guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) | N/A |
+| Deploy from a specific branch, tag, or commit SHA | Pin to the ref via Settings tab | No |
 | Change environment variables | Update parameter store, then restart | No |
 | Add, change, or remove parameter store binding | Use Config button (web) or `update-my-app-config` (MCP) | No |
 | Check if app built/deployed successfully | Check build status in My Apps dashboard or ask AI agent | N/A |

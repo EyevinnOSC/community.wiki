@@ -156,6 +156,7 @@ Click **Create** to save the task.
 
 Tasks run automatically on their schedule. You can also:
 
+- Click the **Refresh** button at the top of the tasks table to reload the task list and see the latest run statuses
 - Click the **Run Now** button on any task to trigger it immediately
 - Check the **Last Run** and **Next Run** timestamps in the task table
 - Click the **Last Run** status chip to open the run history for that task
