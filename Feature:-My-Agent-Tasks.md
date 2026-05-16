@@ -162,6 +162,8 @@ Tasks run automatically on their schedule. You can also:
 - Click the **Last Run** status chip to open the run history for that task
 - Edit or delete a task from the actions column
 
+**Token expiry warning:** If the OSC Access Token used by one or more of your tasks is expiring within 7 days, a warning banner appears at the top of the Agent Tasks page listing the affected task names. Click **Rotate token** in the banner to go to your API settings and regenerate the token before it expires. Keeping the token current prevents future runs from failing with authentication errors.
+
 The home dashboard shows a warning indicator on the **Agent Tasks** stat tile when one or more tasks have a failed last run status. The badge displays the count of failing tasks and links directly to the Agent Tasks page so you can investigate quickly.
 
 > **Auto-disable on repeated failures:** If a task fails 5 times in a row, OSC automatically disables it to prevent runaway costs. The task shows an **Auto-disabled** reason in the table. To resume it, edit the task and re-enable it (which also resets the failure counter).
@@ -180,6 +182,12 @@ The run history modal shows each recorded execution with:
 OSC stores up to **50 run history entries** per task. Older entries are pruned automatically when the limit is reached.
 
 Clicking **View Logs** opens the log viewer for that run. Logs are paginated and can be downloaded as a plain text file. If a run's logs have expired (typically 2-7 days after completion), the log viewer shows an expiry notice instead.
+
+**Authentication failure callout:** If a run failed because the OSC Access Token could not authenticate (e.g. it expired or was rotated without updating the task), the log viewer shows a warning banner above the raw logs:
+
+> OSC Access Token expired or invalid. This run failed because the OSC Access Token could not be authenticated. Rotate the token to fix future runs. [Manage tokens]
+
+Click **Manage tokens** to go directly to your API settings page and rotate the token.
 
 ## Importing an App from GitHub
 
