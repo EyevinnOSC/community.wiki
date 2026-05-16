@@ -150,3 +150,5 @@ When you downgrade from a paid plan to Free on a Stripe-billed workspace, your p
 ## Cancelling a Scheduled Downgrade
 
 If you change your mind after submitting a downgrade request, you can cancel it before the billing period ends. Open **Workspace Settings → Pricing** — if a scheduled downgrade is pending, a notice appears showing the effective date and a **Cancel scheduled downgrade** button. Clicking the button cancels the schedule and keeps your current plan active. No prorated charges or credits are applied; your next renewal date remains unchanged.
+
+For information on admin-granted free months for BD purposes, see [Admin: Grant Free Months](Admin:-Grant-Free-Months.md).
