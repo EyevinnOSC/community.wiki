@@ -21,11 +21,28 @@ Backups are stored in OSC-managed object storage (MinIO). Automatic backups run 
 
 1. Find the database instance you want to back up
 2. Toggle the **Auto Backup** switch to on
-3. OSC schedules periodic backups for that instance (approximately every 15 minutes when a backup is due based on policy)
+3. OSC schedules backups according to the configured policy (default: daily at 02:00 UTC)
 
 To disable automatic backups, toggle the switch back to off.
 
 > **Note:** The Auto Backup toggle is disabled on the Free plan. The text "Paid plan required" appears next to the toggle. [Upgrade your plan](https://app.osaas.io/dashboard/settings) to enable it.
+
+### Configure backup schedule and retention
+
+Once automatic backups are enabled, you can control when backups run and how long they are kept.
+
+1. Find the database instance in the Databases tab
+2. Click the **gear icon** next to the Auto Backup toggle
+3. The **Backup Schedule & Retention** modal opens, pre-filled with the current policy
+4. Choose a schedule preset or enter a custom cron expression:
+   - **Daily at 02:00 UTC** (default)
+   - **Weekly on Sunday at 02:00 UTC**
+   - **Monthly on the 1st at 02:00 UTC**
+   - **Custom cron expression** — enter any standard 5-field cron expression (e.g. `0 3 * * 1-5` for weekdays at 03:00 UTC). All times are in UTC.
+5. Optionally set a **Retention (days)** value. Backups older than this number of days are deleted automatically. Leave blank to keep backups indefinitely.
+6. Click **Save**
+
+> **Note:** The gear icon is only visible on paid plans. Custom schedule and retention require the Auto Backup toggle to be enabled.
 
 ### Last Backup Time
 
