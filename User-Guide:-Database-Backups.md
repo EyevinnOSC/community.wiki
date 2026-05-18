@@ -107,6 +107,52 @@ The agent uses the `restore-backup` tool. It will identify the correct backup re
 
 > **Warning:** Restoring a database overwrites current data with the backup snapshot. Always verify you are restoring the right backup before confirming with the agent.
 
+### Configure scheduled backups
+
+Scheduled backups let you automate recurring backup runs on a cron expression of your choosing, entirely through the AI chat assistant. Supported databases are PostgreSQL, MariaDB, Valkey, ClickHouse, and CouchDB.
+
+**Plan requirement.** Scheduled backups require a paid OSC plan. Free-tier accounts receive an error when attempting to enable a schedule.
+
+#### Create a schedule
+
+Tell the agent what you want in plain language:
+
+```
+Schedule daily backups for my PostgreSQL instance prod-db and keep 14 days
+```
+
+```
+Set up weekly backups for my MariaDB instance mydb, retaining 30 days
+```
+
+The agent uses the `schedule-backup` tool, which takes the instance name, a retention period in days, and a cron expression. If you do not specify a cron expression, the agent will ask or apply a sensible default.
+
+Cron expressions use the standard five-field format: `minute hour day-of-month month day-of-week`. For example, `0 2 * * *` runs at 02:00 UTC every day, and `0 3 * * 0` runs at 03:00 UTC every Sunday. All times are in UTC. Use [crontab.guru](https://crontab.guru) to build and verify expressions.
+
+#### How retention works
+
+When a scheduled backup run completes, the platform prunes backups beyond the configured `retentionDays` limit. The pruning is not source-aware: it counts all backups sharing the same instance prefix, including ones you triggered manually with "Back up my database...". If you have manual backups you want to keep long-term, set `retentionDays` conservatively or avoid mixing manual and scheduled backups for the same instance.
+
+#### List active schedules
+
+```
+List my backup schedules for prod-db
+```
+
+The agent uses the `list-backup-schedules` tool and returns the schedule details, including the cron expression and retention period.
+
+#### Remove a schedule
+
+```
+Delete the backup schedule for prod-db
+```
+
+The agent uses the `delete-backup-schedule` tool. Existing backups are not affected; only the schedule is removed. Future automated runs will no longer occur for that instance.
+
+#### Restore from a scheduled backup
+
+Restoring works the same way whether the backup was triggered manually or by a schedule. See [Restore from a backup](#restore-from-a-backup) above.
+
 ## Related Resources
 
 - [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html) — Manage apps and databases using natural language
