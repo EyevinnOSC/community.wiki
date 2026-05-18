@@ -119,6 +119,8 @@ npx @osaas/cli@latest app create myapp \
 # Using MCP (via AI agent — accepts any HTTPS git URL)
 # Ask your AI agent: "Deploy my app from https://github.com/youruser/yourrepo as a Node.js app called myapp"
 # Or with GitLab: "Deploy my app from https://gitlab.com/youruser/yourrepo as a Node.js app called myapp"
+# To deploy a specific branch, include #branch-name in the URL:
+# "Deploy my app from https://github.com/youruser/yourrepo#develop as a Node.js app called myapp"
 ```
 
 If you need a managed git repository first, ask your AI agent:
