@@ -331,6 +331,8 @@ Each domain entry in the output includes:
 - `isWildcard` — whether the domain is a wildcard mapping
 - `expiresAt` — certificate expiry date (shown for custom and wildcard domains; for wildcard domains this reflects the tenant-supplied certificate)
 - `subjectAltNames` — the Subject Alternative Names covered by the certificate
+- `certStatus` — cert-manager provisioning status for custom Let's Encrypt domains: `valid`, `pending`, `failed`, or `unknown`. Not present for managed or wildcard domains.
+- `certMessage` — human-readable status message from cert-manager when `certStatus` is `pending` or `failed`. Useful for diagnosing why a certificate has not been issued yet (e.g. DNS propagation in progress, ACME challenge failed).
 
 ## Checking Domain Availability
 

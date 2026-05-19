@@ -225,21 +225,26 @@ Close and reopen Windsurf for the configuration to take effect.
 
 ## For Codex CLI Users
 
-OpenAI Codex CLI supports MCP through a TOML configuration file.
+OpenAI Codex CLI supports MCP with a built-in OAuth flow.
 
-### Step 1: Set Your Personal Access Token
+### Step 1: Register the OSC MCP Server
 
-Export your OSC personal access token as an environment variable (add this to your shell profile for persistence):
+Run the following commands in your terminal:
 
 ```bash
-export OSC_ACCESS_TOKEN=<your-personal-access-token>
+codex mcp add osc --url https://mcp.osaas.io/mcp
+codex mcp login osc
 ```
 
-Replace `<your-personal-access-token>` with the token from [Settings/API](https://app.osaas.io/dashboard/settings/api) in the OSC web console.
+The second command opens a browser window for OAuth — sign in with your OSC account and grant access.
 
-### Step 2: Edit the Codex Configuration File
+### Step 2: Use Codex with OSC
 
-Create or edit `~/.codex/config.toml` and add the following:
+Codex now has access to OSC tools in every session. Start a chat and try: "list available services on OSC".
+
+### Troubleshooting
+
+If your Codex version does not support the `mcp add` command, you can fall back to the manual TOML configuration. Create or edit `~/.codex/config.toml`:
 
 ```toml
 # ~/.codex/config.toml
@@ -248,9 +253,7 @@ url = "https://mcp.osaas.io/mcp"
 bearer_token_env_var = "OSC_ACCESS_TOKEN"
 ```
 
-### Step 3: Use Codex with OSC
-
-Codex will now have access to OSC tools when you run it. The token is read from the `OSC_ACCESS_TOKEN` environment variable at runtime — avoid embedding the token directly in the config file.
+Export your token first: `export OSC_ACCESS_TOKEN=<your-personal-access-token>`. Replace the placeholder with the token from [Settings/API](https://app.osaas.io/dashboard/settings/api).
 
 ## For ChatGPT Desktop Users
 

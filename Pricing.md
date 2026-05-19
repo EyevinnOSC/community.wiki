@@ -9,8 +9,8 @@ The pricing model for Eyevinn Open Source Cloud is subscription based. A subscri
 * If you upgrade to a paid plan, you get another 300 tokens right away.
 * On paid plans, your workspace also receives a daily refill of tokens:
 * * Personal plan: 40 tokens per day
-* * Professional plan: 100 tokens per day
-* * Business plan: 400 tokens per day
+* * Professional plan: 300 tokens per day
+* * Business plan: 1000 tokens per day
 * If you run out of tokens, you can’t start new service instances until more tokens are available.
 
 <img width="1212" height="564" alt="Screenshot 2025-08-19 at 05 36 20" src="https://github.com/user-attachments/assets/cf4aa0ec-28aa-4640-ad43-35b71582e51d" />
@@ -26,7 +26,7 @@ For the need of reserved and dedicated compute nodes we have the Enterprise plan
 | Feature | Basic | Personal | Professional | Business |
 |---|---|---|---|---|
 | Price | Free | €15/mo | €69/mo | €199/mo |
-| Tokens | 100 (one-time) | 40/day | 100/day | 400/day |
+| Tokens | 100 (one-time) | 40/day | 300/day | 1000/day |
 | Full service catalog | ✓ | ✓ | ✓ | ✓ |
 | MCP server access | ✓ | ✓ | ✓ | ✓ |
 | Scheduled AI agent tasks | — | ✓ | ✓ | ✓ |
@@ -54,7 +54,7 @@ Custom domains (BYOD) require the Professional plan or higher.
 
 ## Professional plan
 
-The Professional plan costs 69 EUR per month. With this plan you get 100 usage tokens added each day.
+The Professional plan costs 69 EUR per month. With this plan you get 300 usage tokens added each day.
 
 This plan adds custom domains (bring your own domain), IMAP/SMTP mail server access, the ability to connect your own applications with OSC services, scheduled AI agent tasks, and database backups. It includes a 14-day free trial.
 
@@ -62,7 +62,7 @@ This is the entry-level plan for professional use cases such as a VOD processing
 
 ## Business plan
 
-The Business plan costs 199 EUR per month. With this plan you get 400 usage tokens added each day. All features are included: custom domains (BYOD), IMAP/SMTP mail server, connect apps, and database backups.
+The Business plan costs 199 EUR per month. With this plan you get 1000 usage tokens added each day. All features are included: custom domains (BYOD), IMAP/SMTP mail server, connect apps, and database backups.
 
 This plan enables you to build larger solutions consisting of many open source services — for example a VOD processing pipeline combined with a virtual channel playout platform where the streams are continuously being monitored with the stream monitor service.
 
