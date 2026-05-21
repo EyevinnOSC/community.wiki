@@ -6,7 +6,7 @@
 
 - An OSC account. [Sign up here](https://app.osaas.io/).
 - A Python web application in a GitHub repository (public or private) or packaged as a zip file in an S3 bucket.
-- Your application must listen on port `8000` (the default port OSC exposes).
+- Your application must listen on port `8080` (the default port used by the Python runner).
 
 ## Create a Python Runner instance
 
@@ -26,18 +26,38 @@ Navigate to [Python Runner](https://app.osaas.io/dashboard/service/eyevinn-pytho
 
 Click **Create**. OSC clones the repository, installs dependencies, and starts your application. Once the status shows **Running**, click the generated URL to reach your app.
 
-## Application requirements
+## How auto-detection works
 
-OSC expects your Python application to:
+The Python runner automatically detects your application type and starts it without any configuration file. The following table describes what happens for each detected pattern:
 
-1. Include a `requirements.txt` at the repository root listing all dependencies.
-2. Start a web server listening on port `8000`. OSC starts the app with `python app.py` — if your entry point has a different name, ensure `app.py` exists or use a `Procfile`.
+| Detected condition | What the runner does |
+|---|---|
+| `requirements.txt` present | Runs `pip install -r requirements.txt` before startup |
+| `gunicorn` in `requirements.txt` AND `app.py` or `wsgi.py` present | Runs `python -m gunicorn <module>:app --bind 0.0.0.0:${PORT}` |
+| `uvicorn` in `requirements.txt` AND `app.py` or `main.py` present | Runs `python -m uvicorn <module>:app --host 0.0.0.0 --port ${PORT}` |
+| None of the above | Runs `python app.py` (falls back to direct script execution) |
 
-A minimal Flask example:
+**Important: Procfile is NOT supported.** The Python runner does not parse or honor a `Procfile`. If your repository contains a `Procfile`, it is silently ignored. Use the auto-detection patterns above instead.
+
+**Port**: the runner uses port `8080` by default (`ENV PORT=8080` in the runner Dockerfile). Your application must listen on `$PORT` (or hardcode `8080`).
+
+**Custom Dockerfile**: a custom `Dockerfile.osc` is only needed when auto-detection cannot handle your startup requirements (for example, a non-standard entry point name or a multi-stage build). For standard Flask and FastAPI apps, auto-detection works without any extra files.
+
+## Minimal Flask example
+
+This example requires no Procfile, no Dockerfile, and no extra configuration:
+
+```
+myapp/
+├── app.py
+└── requirements.txt
+```
 
 ```python
 # app.py
+import os
 from flask import Flask
+
 app = Flask(__name__)
 
 @app.route('/')
@@ -45,13 +65,54 @@ def index():
     return 'Hello from Python Runner!'
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=8000)
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 8080)))
 ```
 
 ```
 # requirements.txt
 flask
+gunicorn
 ```
+
+The runner detects `gunicorn` in `requirements.txt` and `app.py`, then starts the app with `python -m gunicorn app:app --bind 0.0.0.0:8080`.
+
+## Minimal FastAPI example
+
+```
+myapi/
+├── main.py
+└── requirements.txt
+```
+
+```python
+# main.py
+import os
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get('/')
+def root():
+    return {'message': 'Hello from Python Runner!'}
+```
+
+```
+# requirements.txt
+fastapi
+uvicorn[standard]
+```
+
+The runner detects `uvicorn` in `requirements.txt` and `main.py`, then starts the app with `python -m uvicorn main:app --host 0.0.0.0 --port 8080`.
+
+## Application requirements
+
+To summarise, OSC expects your Python application to:
+
+1. Include a `requirements.txt` at the repository root listing all dependencies.
+2. Listen on port `8080` (or read from the `PORT` environment variable).
+3. Use a supported entry point name (`app.py`, `wsgi.py`, or `main.py`) so auto-detection can locate your app object.
+
+**Do not add a Procfile** — it will be silently ignored by the runner.
 
 ## Using a private GitHub repository
 
