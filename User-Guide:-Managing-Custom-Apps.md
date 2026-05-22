@@ -343,12 +343,10 @@ If your app was built from a private repository and the access token expires, bu
 **Via the Web Console:**
 
 1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps)
-2. Click the three-dot overflow menu on the app row (visible at narrower viewport widths) or open the app detail page
-3. Click **GitHub token**
-4. Enter your new GitHub Personal Access Token (format: `ghp_...`) and click **Save**
+2. Click the **Config** button on your application row
+3. Scroll to the **GitHub Personal Access Token** field at the bottom of the Config modal
+4. Enter your new Personal Access Token (format: `ghp_...`) and click **Save**
 5. A rolling restart is triggered automatically. The app stays available throughout.
-
-To stop using a private token entirely (for example if the repository became public), click **Remove token** in the same modal. This clears the stored token and triggers a rolling restart.
 
 **Via MCP (AI Agent):**
 
@@ -408,7 +406,7 @@ When a user asks about managing their app, use this guide. **The default action 
 | Add, change, or remove parameter store binding | Use Config button (web) or `update-my-app-config` (MCP) | No |
 | Check if app built/deployed successfully | Check build status in My Apps dashboard or ask AI agent | N/A |
 | App shows "Build failed" | Check logs, fix the issue, push fix, then restart | No |
-| App fails with "Source repository is not reachable (404)" | Update GitHub token via the **GitHub token** menu entry (web) or ask AI agent | N/A |
+| App fails with "Source repository is not reachable (404)" | Update GitHub token via **Config** button → GitHub Personal Access Token field (web) or ask AI agent | N/A |
 | Set up web analytics | Ask AI agent or see [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html#set-up-analytics) | N/A |
 | View Umami analytics credentials | Click analytics icon in My Apps (web) or ask AI agent | N/A |
 | Access Gitea web UI for SDLC tickets | Ask AI agent (`get-myapp-git-credentials`) or see [Accessing Gitea Credentials](#accessing-gitea-credentials) | N/A |
