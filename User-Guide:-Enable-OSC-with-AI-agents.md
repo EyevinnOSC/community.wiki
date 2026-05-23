@@ -56,6 +56,8 @@ Here are some things you might try to ask Claude:
 - Estimate the cost of running eyevinn-test-adserver before I deploy it
 - Create a service token for eyevinn-test-adserver so I can call its API
 - Create a delegate token for my service instance so I can share temporary access with a colleague
+- Set the IP allowlist on my eyevinn-test-adserver instance called myadserver to 203.0.113.0/24 (restrict access to a specific network)
+- Clear the IP allowlist on my myadserver instance so it is reachable from any IP
 - What service categories are available on OSC?
 - List all services in the database category
 - What OSC tools and capabilities are available? (uses `list-osc-capabilities`)
