@@ -12,6 +12,8 @@ Free-month grants are appropriate in the following situations:
 
 Free-month grants are a business development tool. They are not available to customers through self-service and cannot be requested from within the OSC dashboard.
 
+> **Distributing discounts at scale?** Use [Voucher Codes](#voucher-codes) instead of individual grants — vouchers allow customers to self-redeem and can be shared in campaigns, at events, or in emails without requiring admin action per redemption.
+
 ## Step-by-Step Workflow
 
 1. Open the admin tenant page at `app.osaas.io/admin/tenant/[id]/`, replacing `[id]` with the target tenant's ID.
@@ -52,6 +54,71 @@ From the tenant's perspective:
 - When the grant period ends, Stripe charges the listed plan price automatically using the payment method on file
 
 Tenants do not receive a separate notification that a grant has been applied unless the admin communicates it directly.
+
+## Voucher Codes
+
+Voucher codes provide a self-service alternative to individual admin grants. A voucher is a reusable code that any tenant with a paid Stripe subscription can redeem to extend their trial period. Vouchers are useful for conferences, marketing campaigns, referral programs, and any scenario where you want to distribute free months without manually granting them one at a time.
+
+### Creating a Voucher (Admin)
+
+Vouchers are created via the money-manager admin API. You need a service API key to call this endpoint.
+
+```bash
+curl -X POST https://money.svc.prod.osaas.io/admin/vouchers \
+  -H "x-api-key: $OSC_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "code": "WELCOME3",
+    "months": 3,
+    "max_redemptions": 100,
+    "expires_at": "2026-12-31T23:59:59Z",
+    "first_time_only": true
+  }'
+```
+
+Fields:
+
+| Field | Required | Description |
+|---|---|---|
+| `code` | Yes | Voucher code (uppercased automatically). Use short memorable strings. |
+| `months` | Yes | Free months granted per redemption (1–12). |
+| `max_redemptions` | Yes | Total number of times the code can be redeemed. |
+| `expires_at` | No | ISO 8601 expiry date. After this date the code returns `410 voucher_expired`. |
+| `first_time_only` | No | If `true`, each tenant can only redeem this code once. |
+| `metadata` | No | Arbitrary JSON for channel attribution tracking. |
+
+### Redeeming a Voucher (Customer)
+
+Customers redeem vouchers via their PAT-authenticated session. The redemption call is typically triggered by a UI action or by sharing the API call in campaign materials.
+
+```bash
+curl -X POST https://money.svc.prod.osaas.io/vouchers/redeem \
+  -H "x-pat-jwt: Bearer $OSC_PAT" \
+  -H "Content-Type: application/json" \
+  -d '{ "code": "WELCOME3" }'
+```
+
+On success the response includes `trialEnd` (new trial end timestamp), `subscriptionId`, and `grantId`.
+
+### Redemption Rules
+
+- **Card on file required**: the tenant must have an active Stripe subscription with a payment method attached.
+- **Invoice-billed tenants excluded**: tenants on invoice billing cannot redeem vouchers.
+- **Rate limit**: each tenant can redeem at most one voucher per 30-day rolling window.
+- **first_time_only check**: if the voucher was created with `first_time_only: true`, a tenant who has already redeemed it receives `409 already_redeemed_by_tenant`.
+- **Max redemptions**: atomic increment ensures the cap is respected under concurrent requests.
+
+### Error Responses
+
+| HTTP | `reason` | Meaning |
+|---|---|---|
+| 404 | `voucher_not_found` | Code does not exist |
+| 409 | `max_redemptions_reached` | Voucher is fully redeemed |
+| 409 | `already_redeemed_by_tenant` | Tenant already used this first-time-only code |
+| 410 | `voucher_expired` | Code is past its expiry date |
+| 429 | `rate_limited` | Tenant redeemed a voucher within the last 30 days |
+| 400 | `no_subscription` | Tenant has no active Stripe subscription |
+| 400 | `invoice_billed_tenant` | Tenant is on invoice billing |
 
 ## Comp MRR Accounting
 

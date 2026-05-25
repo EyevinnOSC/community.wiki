@@ -36,6 +36,22 @@ There is no way to actually see the secret but you can modify and change it. Cli
 
 The same dialog is opened with the difference is that you cannot change the name of the secret. Enter the new value and click on Update Secret to save.
 
+## Change a secret from the instance parameters view
+
+If an instance parameter was set using a `{{secrets.NAME}}` reference, the parameters view now shows a chip with the secret name instead of the raw reference text. You can update the secret value directly from this view without navigating to the Service Secrets tab.
+
+To change a secret value from the instance parameters view:
+
+1. Navigate to the service page and click on the running instance card
+2. Click **Parameters** to open the instance parameters panel
+3. Locate the parameter that shows a secret name chip (e.g. `mysecret`)
+4. Click the chip to open the **Change Secret Value** dialog
+5. Enter the new value and click **Save**
+
+The change updates the underlying Service Secret immediately. Because the secret value is write-only, the current value is never shown — only the secret name is displayed.
+
+This is equivalent to using the **Edit** button on the Service Secrets tab (see [Modify a secret](#modify-a-secret)) and provides a convenient shortcut when you are already viewing an instance's parameters.
+
 ## Workspace Secrets
 
 Workspace Secrets are encrypted key-value pairs that are shared across all services in your workspace. Unlike Service Secrets (which are bound to a single service instance), a Workspace Secret can be referenced in any service's configuration form.

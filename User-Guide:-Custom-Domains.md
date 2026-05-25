@@ -101,7 +101,7 @@ Setting `isManaged: true` explicitly requests a platform-managed domain. When om
 > - Python apps → `eyevinn-python-runner`
 > - WebAssembly apps → `eyevinn-wasm-runner`
 >
-> For catalog services, use the service ID shown on the service page at [app.osaas.io](https://app.osaas.io). Each instance can only have one domain mapping — if the instance already has a domain, use `update-my-domain` instead.
+> For catalog services, use the service ID shown on the service page at [app.osaas.io](https://app.osaas.io). An instance can have multiple custom domain mappings — see [Multiple Custom Domains](#multiple-custom-domains) below. To update an existing single domain mapping, use `update-my-domain`.
 
 ## Setting Up a Custom Domain
 
@@ -273,9 +273,17 @@ The new certificate is validated before the old one is replaced, ensuring contin
 
 This removes the ingress, TLS secret, and domain record. After removal, also remove the wildcard DNS record from your registrar.
 
+## Multiple Custom Domains
+
+An instance can have more than one custom domain mapped to it. This is useful when you want to serve the same application under multiple hostnames — for example, both `app.example.com` and `www.example.com`.
+
+To add a second (or further) custom domain, use the same flow as adding the first: navigate to the **Domains** tab, click **Add Domain**, and enter the additional domain. Each domain gets its own DNS target and Let's Encrypt certificate.
+
+**Updating when multiple domains exist:** The `update-my-domain` MCP tool and the web console **Edit** action only work when an instance has a single domain mapping. If an instance already has two or more custom domains, you must remove the one you want to replace first using the per-domain delete, then add the new domain.
+
 ## Updating a Domain
 
-To change the domain mapped to an existing instance:
+To change the domain mapped to an existing instance (single-domain instances only):
 
 ### Via Web Console
 
@@ -294,6 +302,8 @@ update-my-domain
 
 If switching to a custom domain, a new DNS target will be returned — update your DNS accordingly.
 
+If the instance has more than one domain, this call returns a `409 multi_domain_ambiguous` error with the list of all currently mapped domains. Delete the specific domain you want to replace first, then add the new one.
+
 ## Removing a Domain
 
 To remove a domain mapping from your application:
@@ -308,11 +318,24 @@ After removing the domain in OSC, also delete the corresponding DNS record from 
 
 ### Via MCP
 
+When an instance has a single domain:
+
 ```
 delete-my-domain
   serviceId: "eyevinn-web-runner"
   instanceName: "myapp"
 ```
+
+When an instance has multiple domains, specify which domain to remove:
+
+```
+delete-my-domain
+  serviceId: "eyevinn-web-runner"
+  instanceName: "myapp"
+  domain: "app.example.com"
+```
+
+Sibling domains remain intact — only the specified domain is removed.
 
 ## Listing Your Domains
 
