@@ -89,7 +89,18 @@ Fields:
 
 ### Redeeming a Voucher (Customer)
 
-Customers redeem vouchers via their PAT-authenticated session. The redemption call is typically triggered by a UI action or by sharing the API call in campaign materials.
+Customers can redeem vouchers via the OSC dashboard or via API.
+
+#### Via the Web Console
+
+1. Navigate to **Workspace Settings → Subscriptions** (or go to [app.osaas.io/dashboard/team-settings/subscriptions](https://app.osaas.io/dashboard/team-settings/subscriptions))
+2. Click the **Have a voucher code?** tab
+3. Enter the voucher code in the input field (codes are case-insensitive; the field uppercases automatically)
+4. Click **Redeem**
+
+On success, the dashboard confirms how many subscription months were added to the account.
+
+#### Via API
 
 ```bash
 curl -X POST https://money.svc.prod.osaas.io/vouchers/redeem \

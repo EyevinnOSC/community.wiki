@@ -121,6 +121,8 @@ Custom domains require DNS configuration in addition to the steps above.
 
 After creation, the domain appears in the table with a **Custom** badge. Click the info icon next to it to see the DNS target you need to use.
 
+> **Companion domain prompt:** After adding a custom domain, the dialog automatically suggests adding the corresponding companion domain. If you add `www.example.com`, it offers to also create `example.com` (and vice versa). Click **Add** to create both domains at once, or **Dismiss** to skip. This saves a separate trip through the Add Domain flow when you want both apex and `www` variants pointing to the same instance.
+
 #### Via MCP (AI Agent)
 
 > "Create a custom domain `myapp.example.com` for instance `myapp` of service `eyevinn-web-runner`"
