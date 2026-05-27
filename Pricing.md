@@ -152,3 +152,9 @@ When you downgrade from a paid plan to Free on a Stripe-billed workspace, your p
 If you change your mind after submitting a downgrade request, you can cancel it before the billing period ends. Open **Workspace Settings → Pricing** — if a scheduled downgrade is pending, a notice appears showing the effective date and a **Cancel scheduled downgrade** button. Clicking the button cancels the schedule and keeps your current plan active. No prorated charges or credits are applied; your next renewal date remains unchanged.
 
 For information on admin-granted free months for BD purposes, see [Admin: Grant Free Months](Admin:-Grant-Free-Months.md).
+
+# Voucher Codes
+
+If you have a voucher code, you can redeem it when activating a subscription. During the plan activation flow (for invoice-billed workspaces), a **Have a voucher code?** toggle appears below the payment options. Expand it, enter your code, and the free months are applied automatically after the subscription is activated.
+
+Voucher codes are not available for PayPal or Stripe checkout flows — only for invoice billing. If you have a code but are not on invoice billing, contact support at osc@eyevinn.se.

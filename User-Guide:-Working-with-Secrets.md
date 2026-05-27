@@ -60,6 +60,24 @@ Workspace Secrets are managed under **Workspace Settings → Workspace Secrets**
 
 Use Workspace Secrets when the same credential — for example an API key used by multiple services — needs to be referenced in more than one service instance. The value is stored encrypted and never readable after creation, just like Service Secrets.
 
+### Creating a Workspace Secret
+
+1. Navigate to **Workspace Settings → Workspace Secrets**
+2. Click **Add secret**
+3. Enter a key name in the **Key Name** field. Key names may only contain letters, numbers, dots, and hyphens; the `user.` prefix is added automatically (e.g. entering `github-token` stores the secret as `user.github-token`)
+4. Enter the secret value. Use the eye icon to reveal what you have typed
+5. Click **Add** to save
+
+Once saved, the value is never shown again. You can reference the secret in any service's configuration using `{{secrets.user.github-token}}` (or whatever name you chose).
+
+### Deleting a Workspace Secret
+
+1. Navigate to **Workspace Settings → Workspace Secrets**
+2. Find the secret in the table and click **Delete**
+3. Confirm the deletion in the confirmation dialog
+
+Deleting a Workspace Secret is permanent. Any service instance that references the deleted secret via `{{secrets.NAME}}` will fail to start until the reference is updated or the secret is recreated.
+
 ## Refer to a secret
 
 Now when you want to provide the instance parameters you can refer to the secrets you created. Either manually by entering the curly brackets or pressing the key button and get a list of secrets to choose from. The dropdown shows both **Service Secrets** (specific to the current service) and **Workspace Secrets** (shared across your workspace), so you can pick either type from the same picker.

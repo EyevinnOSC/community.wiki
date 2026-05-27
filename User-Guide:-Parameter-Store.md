@@ -132,6 +132,14 @@ curl https://myconfig.eyevinn-app-config-svc.auto.prod.osaas.io/api/v1/config/AP
 
 Without the header, secret values are returned as `***`.
 
+### What `***` means
+
+`***` is not an error. It means the value is stored intact, encrypted at rest, and will be decrypted and injected correctly into your app at startup. The mask is a read-time guard applied when no `CONFIG_API_KEY` is present in the request.
+
+When a Web Runner, WASM Runner, or Agent Task starts up, the platform connects to your parameter store **with** the `CONFIG_API_KEY`, decrypts every secret parameter, and injects each one as an environment variable before your code runs. Your code reads the real decrypted value via `process.env.MY_KEY` or `$MY_KEY` — the secret is never exposed in the task definition or conversation history.
+
+If you need to verify that a secret was stored correctly, call `get-parameter` with your `configApiKey` from the chat or a separate API call — not from inside a running task. Once the task is running, trust the environment variable injected at startup rather than trying to re-read the store.
+
 **Marking parameters as secrets**
 
 Once your store has encrypted secrets enabled, mark individual values as secrets when writing them:
