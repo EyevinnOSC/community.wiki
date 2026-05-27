@@ -106,6 +106,34 @@ Want to see a complete example? The [Build & Deploy a Full-Stack App with Claude
 
 When you have active instances of a service, an **"Manage with AI Agent"** chip appears on the service's dashboard page. Clicking it opens the AI Agent panel with a pre-filled prompt to list your instances of that service — a quick way to jump into AI-assisted management.
 
+### Spawning Subagents with OSC MCP Access
+
+When Claude Code spawns a subagent using the `Agent` tool, the subagent does **not** inherit the parent session's MCP connections. If your subagent needs to call OSC tools, you must pass the MCP configuration to it explicitly.
+
+The `get-mcp-config` OSC tool returns a ready-to-paste `.claude/settings.json` block with your credentials pre-filled:
+
+1. Ask Claude Code: **"Give me the OSC MCP config for a subagent"** (or call `get-mcp-config` directly)
+2. Claude returns a JSON snippet with your token embedded
+3. Write the snippet to `.claude/settings.json` in the subagent's working directory before spawning it, or paste the block directly into the subagent's prompt so it can write the file itself
+
+The returned configuration looks like this:
+
+```json
+{
+  "mcpServers": {
+    "osc": {
+      "type": "http",
+      "url": "https://mcp.osaas.io/mcp",
+      "headers": {
+        "Authorization": "Bearer <your-token>"
+      }
+    }
+  }
+}
+```
+
+This is especially useful when you use [My Agent Tasks](Feature:-My-Agent-Tasks) to run orchestrator tasks that spawn their own specialist subagents — each subagent needs this configuration to call OSC tools independently.
+
 ### Troubleshooting
 
 If the command above does not work, you can configure the connection manually by editing your Claude configuration file `~/.claude.json`. Replace `<personal-access-token>` with the token from [Settings/API](https://app.osaas.io/dashboard/settings/api):

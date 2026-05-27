@@ -38,7 +38,7 @@ For the need of reserved and dedicated compute nodes we have the Enterprise plan
 
 ## Basic plan
 
-The Basic plan is free with no time limit. You get 100 tokens (one-time) to explore the full catalog of 180+ open source services. No credit card required.
+The Basic plan is free with no time limit. You get 100 tokens (one-time) to explore the full catalog of 183+ open source services. No credit card required.
 
 The Basic plan does not include custom domains, database backups, or the IMAP/SMTP mail server. These features are available on paid plans.
 
@@ -47,6 +47,8 @@ The Basic plan does not include custom domains, database backups, or the IMAP/SM
 The Personal plan costs 15 EUR per month. With this plan you get 40 usage tokens added each day, plus scheduled AI agent tasks and database backups for your running service instances.
 
 When you create a new workspace, you can opt in to a **14-day free trial** of the Personal plan. During sign-up you will see a "Start with Personal plan (14-day free trial)" option. If you select it, you are redirected to Stripe to enter your payment details. No charge is made until the trial ends, and you can cancel at any time.
+
+While your trial is active, the **Token Usage** card on your dashboard home page shows the exact trial end date — for example, "Free trial ends Jun 10, 2026 — full plan access at no charge until then". The message disappears automatically once the trial has expired.
 
 This plan is sufficient for personal projects. You can for example launch a Wordpress blog with an SQL database, create virtual channels with a Web Runner service, and keep your databases backed up automatically.
 
@@ -155,6 +157,9 @@ For information on admin-granted free months for BD purposes, see [Admin: Grant 
 
 # Voucher Codes
 
-If you have a voucher code, you can redeem it when activating a subscription. During the plan activation flow (for invoice-billed workspaces), a **Have a voucher code?** toggle appears below the payment options. Expand it, enter your code, and the free months are applied automatically after the subscription is activated.
+If you have a voucher code, you can redeem it when activating a subscription:
 
-Voucher codes are not available for PayPal or Stripe checkout flows — only for invoice billing. If you have a code but are not on invoice billing, contact support at osc@eyevinn.se.
+- **Stripe billing**: Enter your voucher code in the **Have a voucher code?** field inside the plan activation modal before clicking the Stripe Checkout button. The code is passed through the checkout flow and applied automatically after your payment is confirmed.
+- **Invoice billing**: The same **Have a voucher code?** toggle appears in the invoice activation flow. Expand it, enter your code, and the free months are applied after the subscription is activated.
+
+Voucher codes grant free months on eligible self-serve subscriptions. If your code is not accepted, contact support at osc@eyevinn.se.
