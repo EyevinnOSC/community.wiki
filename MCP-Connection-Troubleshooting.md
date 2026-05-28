@@ -114,6 +114,41 @@ MCP authentication tokens expire periodically. If tools stop working:
 2. Re-add it with the URL `https://mcp.osaas.io/mcp`
 3. Complete the OAuth flow again
 
+## Using OSC MCP Tools in Spawned Subagents (Claude Code)
+
+When you use the OSC MCP tools inside a Claude Code session that spawns subagents (via the `Agent` tool), those subagents do **not** inherit the parent session's MCP connection. Each spawned agent runs as an independent Claude API call with no MCP servers configured by default.
+
+### Giving a subagent OSC MCP access
+
+Use the `get-mcp-config` MCP tool in your parent session to retrieve a ready-to-paste `.claude/settings.json` block containing your current authentication token and the correct MCP endpoint:
+
+```
+Ask your AI assistant: "Use get-mcp-config to get the settings block for subagents"
+```
+
+The tool returns a JSON snippet like:
+
+```json
+{
+  "mcpServers": {
+    "osc": {
+      "type": "http",
+      "url": "https://mcp.osaas.io/mcp",
+      "headers": {
+        "Authorization": "Bearer <your-token>"
+      }
+    }
+  }
+}
+```
+
+You can then give the subagent OSC access in one of two ways:
+
+1. **Write the file before spawning**: Save the JSON to `.claude/settings.json` in the subagent's working directory, then spawn the subagent.
+2. **Include in the agent prompt**: Paste the JSON into the agent prompt and instruct the subagent to write it to `.claude/settings.json` as its first step.
+
+> The `Authorization` header contains your personal access token. Treat the resulting `.claude/settings.json` file as a secret — do not commit it to version control.
+
 ## Still Having Issues?
 
 Join the community Slack at https://slack.osaas.io for help from the OSC team.

@@ -6,7 +6,7 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ## 2026-05-27
 
-### osaas-app v7.58.0
+### osaas-app v7.59.0
 - Surface My Apps as equal activation path in dashboard empty-state
 - Add Pro plan first-session value walkthrough after subscription activation
 - Add voucher code input to activate-subscription modal
@@ -14,8 +14,10 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Add voucher promo code toggle to day-0 FirstDeployCard footer
 - Prevent secret name chip from overflowing modal edge
 - Show trial end date in Token Usage card
+- Apply voucher code during Stripe checkout via successUrl redirect
+- Hide trial end banner for users on paid plans
 
-### osaas-ai v7.42.1
+### osaas-ai v7.43.0
 - Use port 8080 fallback in Node.js and Python skill examples
 - Add MCP subagent guidance and get-mcp-config tool
 - Strengthen service ID anti-patterns and add circuit-breaker
@@ -24,8 +26,9 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ### osaas-deploy-manager v7.49.1
 - Add backfill-secrets entry point and fix K8s job manifest
+- Surface K8s failure condition message in backup records
 
-### osaas-landing-app v3.15.4
+### osaas-landing-app v3.16.0
 - Add AI Agentic Engineer MCP block above the fold
 - Pre-render service list in SSR for SEO/AEO
 - Bump service-count refs from 180 to 183

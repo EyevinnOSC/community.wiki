@@ -73,6 +73,19 @@ osc create eyevinn-db-backuper pgrestore20260425 \
   -o S3SecretKey="{{secrets.miniocreds}}"
 ```
 
+## Troubleshooting failed backups
+
+When a Database Backuper job fails, the platform now surfaces the Kubernetes failure condition message directly in the backup record. You can retrieve this via the backup list API or the [My Backups](https://app.osaas.io/dashboard/my-backups) dashboard.
+
+The `error` field in the backup record contains the raw failure message from the K8s job (truncated to 1000 characters). Common causes include:
+
+- **Database connection refused** — the database instance URL is wrong or the instance is stopped
+- **S3 credentials rejected** — mismatched access key or secret key
+- **Bucket not found** — the S3 bucket does not exist or the access key lacks `PutObject` permission
+- **Out of disk space** — the ephemeral job volume ran out of space during the dump
+
+The error message is redacted to remove any embedded credentials before being stored.
+
 ## Backup scheduling via My Agent Tasks
 
 Database Backuper is a one-shot job, not a long-running service. To run backups on a schedule, create a [My Agent Task](Feature:-My-Agent-Tasks) with a prompt that calls the OSC CLI or MCP tool to launch a new Database Backuper instance at the desired interval.
