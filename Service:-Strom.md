@@ -57,3 +57,4 @@ osc create eyevinn-strom mystrom \
 ## Resources
 * [Strom on GitHub](https://github.com/Eyevinn/strom)
 * [GStreamer Documentation](https://gstreamer.freedesktop.org/documentation/)
+* [Strom Local Setup Guide](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Strom-Local-Setup) — self-hosted deployment with Docker, GPU, and authentication
