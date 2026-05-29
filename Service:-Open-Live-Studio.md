@@ -2,7 +2,7 @@
 
 [Open Live Studio](https://app.osaas.io/dashboard/service/eyevinn-open-live-studio) is the browser-based production controller for the Open Live platform. It provides a collaborative interface for managing live productions, controlling sources, switching video, mixing audio, and coordinating broadcast workflows entirely from the browser.
 
-Open Live Studio is the frontend component of the Open Live stack. It connects to an [Open Live](https://docs.osaas.io/osaas.wiki/Service%3A-Open-Live.html) backend instance and must be deployed as a separate service. If you are setting up Open Live from scratch, follow the [Open Live Setup Guide](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Setup) which walks through deploying all components in the right order.
+Open Live Studio is the frontend component of the Open Live stack. It connects to an [Open Live](https://github.com/EyevinnOSC/community/wiki/Service:-Open-Live) backend instance and must be deployed as a separate service. If you are setting up Open Live from scratch, follow the [Open Live Setup Guide](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Setup) which walks through deploying all components in the right order.
 
 ## Prerequisites
 
@@ -47,5 +47,5 @@ If you run into issues, the [OSC AI assistant](https://app.osaas.io) can help di
 
 - [Open Live Setup Guide](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Setup) — full setup walkthrough including local development
 - [Open Live Companion Module](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Companion-Module) — control productions from a Stream Deck via Bitfocus Companion
-- [Open Live on OSC](https://docs.osaas.io/osaas.wiki/Service%3A-Open-Live.html) — full stack setup including CouchDB and Strom
+- [Open Live on OSC](https://github.com/EyevinnOSC/community/wiki/Service:-Open-Live) — full stack setup including CouchDB and Strom
 - [GitHub: eyevinn/open-live-studio](https://github.com/eyevinn/open-live-studio)
