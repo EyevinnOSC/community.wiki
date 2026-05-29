@@ -175,6 +175,27 @@ Authenticate in Open Source Cloud and give VS Code access to your account. Once 
 
 <img width="612" height="194" alt="Skärmavbild 2025-09-15 kl  20 55 20" src="https://github.com/user-attachments/assets/a2a75c20-b796-404a-a18a-e705711427d4" />
 
+### Alternative: Bearer token via .vscode/mcp.json
+
+If the OAuth flow does not work or you prefer direct token authentication, you can use a project-level configuration file instead.
+
+1. Get your Bearer token from [Settings → API](https://app.osaas.io/dashboard/profile/api) in the OSC web console.
+2. Create `.vscode/mcp.json` in your project root and add:
+
+```json
+{
+  "servers": {
+    "osc": {
+      "type": "http",
+      "url": "https://mcp.osaas.io/mcp",
+      "headers": { "Authorization": "Bearer <your-token>" }
+    }
+  }
+}
+```
+
+Replace `<your-token>` with your actual token. Do not commit this file to version control — it contains your personal access token.
+
 ## For Cursor Users
 
 Cursor supports MCP through a configuration file.

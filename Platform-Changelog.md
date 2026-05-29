@@ -4,6 +4,32 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-05-29
+
+### osaas-deploy-manager v7.51.0
+- Make /enable endpoint async, returning 202 Accepted immediately
+
+---
+
+## 2026-05-28
+
+### osaas-app v7.60.0
+- Use per-domain delete to handle secondary-slot custom domains
+- Show tenant and user names in feedback list
+- Show confirmation modal after plan downgrade
+- Show workspace name in feedback table Tenant/User column
+- Close restart modal immediately for HA apps
+
+### osaas-ai v7.44.0
+- Emit DAU by product attribution (liivo/osc)
+- Add stop-condition to get-parameter to prevent exhaustive store search
+- Add Gitea repo recovery workflow to system prompt
+
+### osaas-deploy-manager v7.50.0
+- Correct off-by-one in secondary proxy slot length check
+
+---
+
 ## 2026-05-27
 
 ### osaas-app v7.59.0
