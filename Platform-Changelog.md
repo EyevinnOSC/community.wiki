@@ -6,8 +6,22 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ## 2026-05-29
 
+### osaas-app v7.61.0
+- Show platform build status (building/running/failed) in the My Apps logs modal
+- Context-aware empty-state message in logs modal when app is still building
+
+### osaas-ai v7.44.1
+- Paginate list-parameters to return all keys when a store has more than one page
+- Steer create-my-app to wait-for-app-ready instead of get-my-app after creation
+- Add required-field guard to create-service-instance to catch missing mandatory fields early
+- Require list-service-instances preflight before bulk delete to prevent stale-name failures
+
 ### osaas-deploy-manager v7.51.0
 - Make /enable endpoint async, returning 202 Accepted immediately
+
+### osaas-landing-app v3.17.0
+- Add VS Code Bearer token auth header option to /mcp setup page
+- Add Windsurf setup tab to /mcp page with mcp_config.json snippet
 
 ---
 
