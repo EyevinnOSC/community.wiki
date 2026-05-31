@@ -4,6 +4,21 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-05-30
+
+### osaas-app v7.62.0
+- Show sign-in code confirmation message and enable OTP autofill on magic-link login
+- Pre-populate feedback drawer fields from the list item to fix empty linked issue URL
+- Close plan downgrade warning modal immediately on API success
+
+### osaas-ai v7.44.2
+- Add list-service-instances preflight and terminal-error guidance for bulk delete operations
+
+### osaas-deploy-manager v7.51.1
+- Automatically probe and refresh stale Gitea tokens in Agentic SDLC workflows
+
+---
+
 ## 2026-05-29
 
 ### osaas-app v7.61.0
