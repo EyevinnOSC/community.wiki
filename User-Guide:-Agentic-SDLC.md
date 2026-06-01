@@ -240,6 +240,9 @@ Pass `null` as the `sourceRef` to unpin the app and revert to tracking `HEAD` on
 | `rotate-myapp-git-credentials` | Rotate the Gitea admin password and return fresh credentials |
 | `create-myapp-sdlc-issue` | Programmatically ingest SDLC issues for an app; used internally by the Security Audit scanner to report findings and available for custom tooling integrations |
 | `enable-app-stage-prod` | Enable the stage/prod pipeline for a My App; requires Agentic SDLC to be active first. Returns `initStageTaskId` and `initStageRunId` for monitoring initialisation. Once enabled, use `release-myapp-to-prod` and `rollback-myapp-prod`. |
+| `release-myapp-to-prod` | Tag the current stage HEAD and promote it to the production app; accepts an optional version string to override the auto-incremented patch version |
+| `rollback-myapp-prod` | Revert the production app to a previously released version tag; stage is unaffected |
+| `get-myapp-versions` | List all version tags released to production for a My App, with commit references and release timestamps |
 | `enable-auto-deploy` | Enable auto-deploy for a My App (requires Agentic SDLC to be active and a paid plan) |
 | `disable-auto-deploy` | Disable auto-deploy and remove the associated agent task |
 

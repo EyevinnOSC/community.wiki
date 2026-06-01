@@ -192,6 +192,12 @@ When helping a user decide which path to take, consider these factors:
 3. If private and wants OSC hosting → Path 2 (my-apps dashboard)
 4. If private and has own hosting → Path 3 (external deployment)
 
+## Staged Deployments and Rollback
+
+For AI-built apps that need an extra safety net, OSC supports a staged deploy workflow where every change goes to a staging environment first. You can then promote to production when ready, or roll back in one command if something goes wrong.
+
+See [Rollback and Versions](User-Guide:-Rollback-and-Versions) to set this up.
+
 ## Related Resources
 
 - [Managing Custom Apps](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html) — Restart, rebuild, high-availability, and custom domains

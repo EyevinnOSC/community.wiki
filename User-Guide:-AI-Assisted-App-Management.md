@@ -147,6 +147,26 @@ Update the GitHub token for my app called myapp
 
 The assistant will preserve all existing settings and recreate the app with the new token. The app will be briefly offline during the update.
 
+### Roll Back to a Previous Version
+
+If a release causes problems, revert production to a previous version without touching any other state:
+
+```
+Roll back myapp to the previous version
+```
+
+```
+Roll back myapp to v1.1.0
+```
+
+You can also inspect which versions have been released and which is currently live:
+
+```
+List available versions for my app myapp
+```
+
+The assistant uses the `rollback-myapp-prod` and `get-myapp-versions` MCP tools. These tools require the [stage/prod pipeline](User-Guide:-Agentic-SDLC#stageprod-pipeline) to be active for the app. See [Rollback and Versions](User-Guide:-Rollback-and-Versions) for the full guide.
+
 ### Restart and Rebuild
 
 Restart your app to pick up new commits, or rebuild to clear caches:
@@ -227,6 +247,8 @@ See [Agentic SDLC](User-Guide:-Agentic-SDLC) for the full guide, including how t
 - [Deploy or Publish Your Application](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Deploy-or-Publish-Your-Application.html) — How to deploy apps on OSC
 - [Managing Custom Apps](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html) — Restart, rebuild, HA mode, and custom domains
 - [Agentic SDLC](User-Guide:-Agentic-SDLC) — AI-powered autonomous development lifecycle for My Apps
+- [Rollback and Versions](User-Guide:-Rollback-and-Versions) — Roll back production to a previous version using rollback-myapp-prod and get-myapp-versions
+- [AI Builder Safety Net Walkthrough](User-Guide:-AI-Builder-Safety-Net-Walkthrough) — End-to-end guide from deploy through HA, SDLC, and rollback
 - [Database Backups](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Database-Backups.html) — Managing database backups and restores
 - [Parameter Store](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Parameter-Store.html) — Managing application configuration
 - [Custom Domains](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) — Setting up domain names for your apps
