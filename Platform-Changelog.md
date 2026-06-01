@@ -4,6 +4,21 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-05-31
+
+### osaas-app v7.63.0
+- Auto-trigger Trivy security scan after every rebuild
+- Fix linked issue URL input invisible in dark mode
+- Add 10s timeout to deleteMyApp with clear abort error
+
+### osaas-deploy-manager v7.52.0
+- Fix agent task completion tracking: route syncRunningTaskStatus through updateRunInHistory
+
+### osaas-landing-app v3.18.0
+- Add MCP integration guide link to Codex tutorial What's Next section
+
+---
+
 ## 2026-05-30
 
 ### osaas-app v7.62.0

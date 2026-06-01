@@ -52,6 +52,30 @@ https://<appname>.auto.prod.osaas.io
 
 If your .NET application lives in a subdirectory (e.g. `src/Api`), enter the subdirectory path in the **Sub Path** field. The build runs from that directory instead of the repository root.
 
+### Specifying the entrypoint DLL
+
+OSC auto-detects the entrypoint DLL from your build output. If your solution contains multiple projects (e.g. a web API alongside a worker or test assembly), OSC may pick the wrong DLL. Set the **Entrypoint DLL** field during creation to pin it explicitly:
+
+| Field | Description |
+|---|---|
+| **Entrypoint DLL** | Filename of the DLL to use as the application entry point (e.g. `MyApp.Api.dll`). Leave blank to use auto-detection. Only applies to `.NET` apps. |
+
+**Via MCP (AI Agent):**
+
+> "Deploy my .NET app from https://github.com/myorg/myapp with entrypoint MyApp.Api.dll"
+
+The `create-my-app` MCP tool accepts an `oscEntry` parameter for this purpose.
+
+### Updating the entrypoint after deployment
+
+To change or clear the entrypoint DLL on an existing app, use the AI agent:
+
+> "Set the entrypoint DLL for my app called myapp to MyApp.Api.dll"
+
+> "Clear the entrypoint DLL override for my app called myapp"
+
+The new value takes effect on the next rebuild — triggering a restart alone is not sufficient.
+
 ## Deploy via MCP or AI Agent
 
 If you have the [OSC MCP server](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html) configured in your AI tool (Claude Desktop, Claude Code, Cursor, etc.), you can deploy with a natural language prompt:
@@ -85,6 +109,10 @@ Check the build logs via the AI agent ("Show me the logs for my app called mydot
 ### App works locally but fails on OSC
 
 Ensure your app does not depend on local files or development-only configuration. All runtime configuration should come from environment variables, ideally via the parameter store.
+
+### App starts with wrong behaviour or wrong endpoints
+
+If your solution has multiple projects and OSC starts the wrong one, set the entrypoint DLL explicitly. During creation, fill in the **Entrypoint DLL** field (e.g. `MyApp.Api.dll`). For an existing app, ask the AI agent: "Set the entrypoint DLL for my app called myapp to MyApp.Api.dll", then trigger a rebuild.
 
 ## Related Resources
 

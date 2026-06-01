@@ -27,6 +27,8 @@ A rebuild fully recreates the application instance from scratch. It deletes the 
 - A restart did not resolve your issue (rebuild as a last resort)
 - Your app with a parameter store (ConfigService) fails to load environment variables with an expired token error (apps created before 2026-02-25 used short-lived tokens — a rebuild migrates them to a long-lived refresh token). Note: you can also use the Config button or `update-my-app-config` MCP tool to re-bind the parameter store without a full rebuild.
 
+> **Security scan on rebuild:** Every rebuild automatically triggers a Trivy vulnerability scan of your application image. The scan result appears in the **Security** tab of your app detail page. This happens in the background and does not delay the restart flow.
+
 ### How to Restart or Rebuild
 
 **Via the Web Console:**
