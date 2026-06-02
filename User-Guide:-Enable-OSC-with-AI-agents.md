@@ -64,8 +64,31 @@ Here are some things you might try to ask Claude:
 - What's my current token usage and which services are consuming the most?
 - How long will my tokens last at my current usage rate?
 - Upgrade my plan to Professional
+- Create a personal access token called "ci-pipeline" for CI use, valid for 30 days
+- List all my personal access tokens
+- Revoke my personal access token with ID pat-abc123
 
 When you ask about your plan or token usage, the AI agent provides a per-service breakdown showing which services consume the most tokens, your consumption trend, and an estimate of how long your balance will last. If you ask to upgrade your plan, the agent can generate a direct Stripe Checkout link — useful when working in a terminal-based agent like Claude Code.
+
+### Managing Personal Access Tokens via AI Agent
+
+You can create, list, and revoke Personal Access Tokens (PATs) directly from your AI agent. This is useful for provisioning automation credentials without opening the web console.
+
+**Create a PAT for a CI pipeline:**
+
+> "Create a personal access token named 'ci-deploy' with purpose 'github-actions', expiring in 30 days"
+
+The agent returns the token value and its metadata. **The raw token is shown only once — copy it immediately and store it in your secrets manager.**
+
+The expiry is capped at the remaining lifetime of the PAT you used to authenticate the MCP session, so you cannot mint tokens that outlive your own.
+
+**List existing tokens:**
+
+> "List all my personal access tokens"
+
+**Revoke a token:**
+
+> "Revoke my personal access token with ID pat-abc123"
 
 ### Discovering All Capabilities
 

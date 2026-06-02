@@ -119,6 +119,20 @@ To ensure the security of your MinIO deployment, consider the following best pra
 * **Regularly Rotate Access Keys:** Rotate the AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY periodically to reduce the risk of credential leaks.
 
 
+## Using MinIO with AI Agents (MCP)
+
+When you connect an AI agent to OSC via MCP, it can create buckets and list objects in your MinIO instances. By default the agent uses a shared instance named `mcpstorage`. You can target a specific named instance instead.
+
+**Create a bucket in a specific MinIO instance:**
+
+> "Create a bucket called 'my-data' in my MinIO instance called 'production-storage'"
+
+**List objects from a specific MinIO instance:**
+
+> "List objects in the 'my-data' bucket in my MinIO instance named 'production-storage'"
+
+This is useful when you have separate MinIO instances for different environments or projects and want the agent to interact with the right one.
+
 # Additional documentation
 
 - [Guide to setup a Web user interface for your storage](https://docs.osaas.io/osaas.wiki/Service%3A-Filestash.html)

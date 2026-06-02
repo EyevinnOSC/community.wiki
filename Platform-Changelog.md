@@ -4,6 +4,17 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-01
+
+### osaas-app v7.63.1
+- Fix `/api/auth/login` to redirect correctly to `/api/auth/signin` (308)
+
+### osaas-deploy-manager v7.53.0
+- Add OscEntry DLL field to dotnet MyApp — pin the entry DLL at creation or update it later in Settings
+- Faster app deletion with parallelized runtime probing
+
+---
+
 ## 2026-05-31
 
 ### osaas-app v7.63.0
