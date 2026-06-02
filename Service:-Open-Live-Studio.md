@@ -33,9 +33,21 @@ When the instance status turns green, click on its card to open the production c
 From the studio interface you can:
 
 - View and activate live productions
-- Switch video sources and control transitions
-- Mix and monitor audio with per-channel faders and metering
+- Switch video sources and control transitions (PGM/PVW bus, T-bar, FTB, DSK)
+- Mix and monitor audio with per-channel faders, aux sends, groups, and metering
+- Configure Picture-in-Picture (PiP) slots and zones
+- Set a program start time and monitor on-air elapsed time
 - Collaborate with other producers connected to the same backend
+
+### Production limits
+
+| Resource | Maximum |
+|----------|---------|
+| Sources (video inputs) | 16 |
+| Outputs | 8 |
+| AUX buses | 8 |
+| Group buses | 8 |
+| PiP slots | 4 |
 
 All state is persisted via the Open Live backend API — the studio itself is stateless and multiple producers can connect simultaneously.
 
