@@ -4,6 +4,40 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-02
+
+### osaas-app v7.65.0
+- Add Git Credentials tab to My Apps dashboard for private repository access without sharing raw tokens
+- Add browser-based PAT registration page for secure git credential setup (PAT never passes through MCP or chat)
+- Add rate limit and client-side cooldown to magic link login flow
+- Fix overlapping labels in Add Git Credential modal
+- Fix submit button not disabled while create-team form is pending
+- Fix: show service instances without requiring a subscription record
+
+### osaas-ai v7.46.0
+- Add `start-git-credential-registration` MCP tool: initiates browser-based PAT registration, returns a one-time URL (valid 10 min)
+- Add `get-git-credential-setup-instructions` MCP tool: returns a ready-to-run curl command for headless/CI credential registration
+- Add `list-git-credentials` MCP tool: list registered credential names and timestamps (PAT values never returned)
+- `create-my-app` and `update-my-app-github-token` now accept `gitCredential` parameter; inline token args deprecated
+- `get-service-schema` uses structured fuzzy matching for improved service discovery
+- Auto-diagnose on `update-service-instance` Unknown reason failures
+- Add `list-all-feedback` admin tool
+- Add `create-personal-access-token`, `list-personal-access-tokens`, `revoke-personal-access-token` MCP tools
+- Expose OscEntry DLL field on dotnet My App via MCP
+
+### osaas-deploy-manager v7.54.0
+- Support private repository git credentials — store a named PAT, reference it by name at app creation and git-token rotation
+- Add git-credential-session mint and redeem endpoints backing the browser-based PAT registration flow
+
+### osaas-landing-app v3.20.0
+- Add AI agent safety section to homepage
+- Add lifecycle tools section to /mcp page
+
+### osaas-token-service v7.0.4
+- Widen SAT cookie domain to .osaas.io for cross-cluster authentication
+
+---
+
 ## 2026-06-01
 
 ### osaas-app v7.63.1
