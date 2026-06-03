@@ -190,6 +190,26 @@ Initialise the stage/prod pipeline for my app called myapp
 
 The agent calls `enable-app-stage-prod`, which requires Agentic SDLC to be enabled first. The tool returns `initStageTaskId` and `initStageRunId` for tracking pipeline initialisation. Once initialised, `get-agentic-sdlc-status` returns the `stageAppId` and `prodAppId` fields alongside the existing status fields.
 
+#### Monitoring Initialisation (important)
+
+Pipeline initialisation is **asynchronous** and typically takes a few minutes. The success response from `enable-app-stage-prod` means OSC accepted the request — it does **not** mean the stage and prod apps are ready yet.
+
+**Common confusion:** `get-myapp-versions` returns an empty list immediately after enabling the stage/prod pipeline. This is expected — it will remain empty until the initialisation task completes and the initial version tag is created.
+
+To track progress, poll `get-agent-task` with the returned `initStageTaskId`:
+
+```
+Check the status of agent task sdlcinitstliivoplay
+```
+
+Or directly:
+
+```
+get-agent-task with taskId = <initStageTaskId>
+```
+
+Wait until the task status is `completed` before calling `get-myapp-versions` or `release-myapp-to-prod`.
+
 ### Releasing to Production
 
 When the stage app is stable and you are ready to promote it to production:
