@@ -4,6 +4,29 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-03
+
+### osaas-ai v7.47.1
+- Add `start-git-credential-registration` MCP tool: initiates browser-based PAT registration, returns a one-time URL valid for 10 min
+- Add `get-git-credential-setup-instructions` MCP tool: returns a ready-to-run curl command for headless/CI environments
+- Add `list-git-credentials` MCP tool: list registered credential names and timestamps (PAT values are never returned)
+- `create-my-app` now accepts a `gitCredential` parameter — pass a pre-registered credential name instead of a raw PAT
+- `update-my-app-github-token` now accepts `gitCredential` for rolling token rotation with no downtime
+- Return structured error from `restart-my-app` when the app is still in creating state
+- Return structured 409 from `update-my-app-github-token` on conflict
+- Return structured error for non-managed buckets in `list-objects-on-bucket`
+- `enable-app-stage-prod` response now includes async-init guidance for apps initialising after first enable
+
+### osaas-deploy-manager v7.54.2
+- Consolidated tenant instance list now aggregates across primary and secondary hosting sites (multi-region support)
+- Return 404/503 instead of generic 500 when version listing fails during Agentic SDLC operations
+- Propagate subPath and analyticsService to stage app provisioner in Agentic SDLC
+
+### osaas-landing-app v3.20.2
+- Replace PayPal with Stripe as payment provider on purchase pages
+
+---
+
 ## 2026-06-02
 
 ### osaas-app v7.65.0
