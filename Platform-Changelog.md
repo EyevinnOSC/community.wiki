@@ -4,6 +4,20 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-05
+
+### osaas-deploy-manager v7.54.7
+- Make ACME issuer configurable (LE default, GTS optional)
+
+---
+
+## 2026-06-04
+
+### osaas-token-service v7.0.5
+- Remove cache bypass workaround now that fast-jwt v6 is safe
+
+---
+
 ## 2026-06-03
 
 ### osaas-ai v7.47.1
