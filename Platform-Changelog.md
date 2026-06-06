@@ -6,7 +6,10 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ## 2026-06-05
 
-### osaas-deploy-manager v7.54.7
+### osaas-app v7.68.0
+- Show Swedish flag badge on service cards and detail page for prod-se instances
+
+### osaas-deploy-manager v7.54.8
 - Make ACME issuer configurable (LE default, GTS optional)
 
 ---
