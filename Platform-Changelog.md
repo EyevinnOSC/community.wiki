@@ -4,6 +4,14 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-07
+
+### osaas-lib-orchestrator v4.6.0
+- Fix wildcard TLS cert host binding to use stable API domain
+- Fix orphaned ReplicaSets after service instance deletion
+
+---
+
 ## 2026-06-05
 
 ### osaas-app v7.68.0

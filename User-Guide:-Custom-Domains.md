@@ -387,6 +387,21 @@ Some DNS providers (Cloudflare, DNSimple, NS1) support ALIAS or ANAME records th
 
 ## Troubleshooting
 
+### "Domain proxy name too long" error when adding a custom domain
+
+This error occurs when the proxy service name the platform generates from your workspace ID, app name, and service ID exceeds 63 characters — the DNS-1035 label limit for Kubernetes Service resources.
+
+**Error message:** `domain_proxy_name_too_long: proxy-{name} must be no more than 63 characters`
+
+**Resolution:** Delete the application and recreate it with a shorter name.
+
+1. Note the configuration you want to preserve (environment variables, git URL, etc.)
+2. Delete the current application via My Apps
+3. Recreate it with a shorter name (fewer characters in the App Name field)
+4. Re-add the custom domain mapping
+
+When using the MCP tool, the error response includes the maximum allowed name length for your specific workspace and service combination, so you know exactly how many characters are available.
+
 ### Certificate error on custom domain
 
 Possible causes:
