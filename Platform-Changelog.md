@@ -4,11 +4,19 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-08
+
+### osaas-lib-orchestrator v4.6.2
+- Use serviceId as stable DNS label for TCP ingress hostnames instead of per-tenant appName
+
+---
+
 ## 2026-06-07
 
-### osaas-lib-orchestrator v4.6.0
+### osaas-lib-orchestrator v4.6.1
 - Fix wildcard TLS cert host binding to use stable API domain
 - Fix orphaned ReplicaSets after service instance deletion
+- Fix port-name suffix incorrectly appended to TCP ingress hostname
 
 ---
 

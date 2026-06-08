@@ -26,6 +26,22 @@ Apps deployed via My Apps use the web-runner service:
 
 You can also configure a custom domain for your app.
 
+## TCP Service Endpoints
+
+Services that expose raw TCP ports (databases such as PostgreSQL, Valkey, MariaDB, and ClickHouse) can be made reachable outside the cluster using `set-instance-public-access`. When public access is enabled, the service gets a NodePort allocation and is reachable at:
+
+```
+{serviceId}.{tcpDomain}:{port}
+```
+
+**Example:** `eyevinn-postgresql.tcp.prod.osaas.io:31742`
+
+The `serviceId` component is the stable service identifier (e.g. `eyevinn-postgresql`), not the per-tenant instance name. This means the hostname is consistent across all tenants running the same service.
+
+> **Note:** `set-instance-public-access` controls TCP-level (NodePort) exposure only. Services with an HTTP web UI (Keycloak, catalog UIs, identity providers) are routed through a shared ingress with the OSC SSO auth gate — HTTP access and the auth gate cannot be toggled per-instance with this tool.
+
+Use `get-instance-status` to see the allocated TCP endpoint after enabling public access.
+
 ## Platform Service URLs
 
 Internal platform services (not user-facing) use:
