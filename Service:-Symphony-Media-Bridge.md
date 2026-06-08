@@ -21,40 +21,42 @@ Click the instance card once the status turns green and **running**.
 
 ## Step 2: Verify the instance is running
 
-The SFU exposes a health endpoint:
+The SFU health endpoint is at the root path:
 
 ```bash
-curl https://<your-instance-url>/api/health
+curl https://<your-instance-url>/
 ```
 
 A `200 OK` response confirms the bridge is ready.
 
 ## Step 3: Interact with the HTTP API
 
-All management endpoints require the `api-key` header:
+All management endpoints require the `X-APIkey` header. The `Authorization: Bearer <key>` header is also accepted as an alternative.
 
 ```bash
 # List active conferences
-curl https://<your-instance-url>/api/conferences \
-  -H "api-key: <your-api-key>"
+curl https://<your-instance-url>/conferences \
+  -H "X-APIkey: <your-api-key>"
 ```
 
 ```bash
 # Create a conference
-curl -X POST https://<your-instance-url>/api/conferences \
+curl -X POST https://<your-instance-url>/conferences \
   -H "Content-Type: application/json" \
-  -H "api-key: <your-api-key>" \
+  -H "X-APIkey: <your-api-key>" \
   -d '{"last-n": 3}'
 ```
 
-The response includes a `id` field identifying the new conference. Use this ID to add endpoints and manage participants.
+The response includes an `id` field identifying the new conference. Use this ID to add endpoints and manage participants.
+
+> **Conference auto-expiry**: Conferences are automatically removed after 60 seconds of inactivity (no active endpoints). Design your signaling logic to recreate or rejoin conferences if participants reconnect after an idle period.
 
 ## Step 4: Connect participants
 
 Participants connect via WebRTC using the SFU's signaling API. The typical flow:
 
 1. Create a conference (Step 3)
-2. Create an endpoint for each participant: `POST /api/conferences/{conferenceId}/endpoints`
+2. Create an endpoint for each participant: `POST /conferences/{conferenceId}/endpoints`
 3. Exchange SDP offer/answer through the endpoint API
 4. The SFU forwards media streams between endpoints
 
