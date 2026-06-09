@@ -77,12 +77,12 @@ The `create-my-app` tool accepts a `gitCredential` parameter. The raw PAT never 
 
 ### Via Web Console
 
-When creating a My App from a private repository, the **Add Git Credential** modal offers:
+When creating a My App from a private repository, the **Git Token (Optional)** field in the Create App form offers two modes:
 
-- **Paste a PAT** — enter a name and token directly; the token is stored immediately.
-- **Use GitHub account** — if you have a connected GitHub account in OSC, select it and give the credential a name.
+- **Paste token** — type or paste a Personal Access Token directly into the field; it is stored as a Kubernetes secret for that app.
+- **Use saved credential** — select a credential you have already registered under My Apps → Git Credentials. The dropdown is populated from your saved credentials automatically.
 
-The credential is stored and linked to the app automatically.
+Choose **Use saved credential** to avoid handling the raw token during app creation: the credential reference is stored instead of the token value itself.
 
 ## Rotate a Credential
 

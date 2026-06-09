@@ -6,6 +6,20 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ## 2026-06-08
 
+### osaas-app v7.69.0
+- Fix: stop retrying POST/PUT/PATCH/DELETE requests on fetch timeout (only GET/HEAD safe for retry)
+
+### osaas-ai v7.48.2
+- Surface actionable error when a My Domain proxy name exceeds the 63-character DNS limit
+- Add divergence detection to `restart-my-app rebuild=true` to prevent unnecessary rebuilds
+- `wait-for-app-ready` returns terminal `not_found` when the app 404s during polling
+- Clarify `set-instance-public-access` controls TCP port exposure only, not HTTP auth-gate access
+- Handle deploy-manager "already removed" 200 response as a clean not-found on app delete
+- Use pre-flight `getApp` result to detect non-existent apps before delete, avoiding false 404 errors
+
+### osaas-deploy-manager v7.55.0
+- Fix proxy Service name validation to enforce the 63-character DNS-1035 limit (was incorrectly allowing 253)
+
 ### osaas-lib-orchestrator v4.6.2
 - Use serviceId as stable DNS label for TCP ingress hostnames instead of per-tenant appName
 
