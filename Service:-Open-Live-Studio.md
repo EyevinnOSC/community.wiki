@@ -24,7 +24,6 @@ Navigate to the [Open Live Studio service](https://app.osaas.io/dashboard/servic
 | --- | --- |
 | **Name** | A name for this studio instance |
 | **OpenLiveUrl** | The Open Live backend URL from Step 1 |
-| **OscAccessToken** | Your OSC Personal Access Token — store in an [OSC secret](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) and reference as `{{secrets.oscaccesstoken}}` |
 
 When the instance status turns green, click on its card to open the production controller in your browser.
 

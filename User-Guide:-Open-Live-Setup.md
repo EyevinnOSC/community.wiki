@@ -60,7 +60,6 @@ Where `<your-couchdb-host>` is the hostname from OSC **without** the `https://` 
 | **DatabaseUrl** | The connection string from step 1 |
 | **StromUrl** | Your Strom URL — see [Strom setup](#strom) below |
 | **StromAccessToken** | Your Strom access token — see [Strom setup](#strom) below |
-| **CorsOrigin** | `*` |
 
 <div align="center">
   <img width="516" alt="Open Live environment variables" src="https://github.com/user-attachments/assets/20a6bac6-67af-4f20-a41b-889e6522cc2f" />
@@ -77,7 +76,6 @@ Where `<your-couchdb-host>` is the hostname from OSC **without** the `https://` 
 | --- | --- |
 | **Name** | A name for this studio instance |
 | **OpenLiveUrl** | Your Open Live service URL from the previous step |
-| **OscAccessToken** | Your OSC Personal Access Token — store this in an [OSC secret](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) and reference it as `{{secrets.oscaccesstoken}}` |
 
 <div align="center">
   <img width="489" alt="Open Live Studio environment variables" src="https://github.com/user-attachments/assets/5451cbba-8828-44e4-8fec-b26d4e9ca5f2" />
@@ -106,12 +104,13 @@ Edit `.env`:
 
 ```env
 PORT=8080
-COUCHDB_URL=https://admin:<password>@<your-couchdb-host>
-COUCHDB_NAME=open-live
+COUCHDB_URL=https://admin:<password>@<your-couchdb-host>/open-live
 STROM_URL=<your-strom-url>
-STROM_TOKEN=<your-strom-access-token>
+STROM_AUTH_TOKEN=<your-strom-access-token>
 LOG_LEVEL=info
 ```
+
+The database `open-live` is created automatically inside the CouchDB instance on first startup. `COUCHDB_USER` and `COUCHDB_PASSWORD` may be passed as separate env vars instead of embedding them in `COUCHDB_URL` if you prefer. `STROM_TOKEN` is still accepted for backward compatibility but `STROM_AUTH_TOKEN` is the preferred name.
 
 3. Set up the Open Live Studio environment:
 

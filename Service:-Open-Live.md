@@ -23,7 +23,6 @@ Fill in the configuration fields:
 | **DatabaseUrl** | CouchDB connection URL including credentials and database name | `https://admin:mypassword@myname.apache-couchdb.auto.prod.osaas.io/open-live` |
 | **StromUrl** | URL of your Strom instance | _(URL from your Strom instance)_ |
 | **StromAccessToken** | Access token for your Strom instance | _(token from your Strom instance)_ |
-| **CorsOrigin** | Allowed CORS origin for the Studio frontend | `*` |
 
 ### DatabaseUrl format
 
