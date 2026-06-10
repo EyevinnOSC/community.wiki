@@ -4,6 +4,32 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-10
+
+### osaas-ai v7.49.1
+- Fix `list-user-inbox-items` MCP tool returning truncated results when the response is paginated
+
+---
+
+## 2026-06-09
+
+### osaas-app v7.71.0
+- Add reload button to My Apps requests page (Agentic SDLC)
+- Allow referencing a saved git credential when creating a MyApp (select from dropdown instead of pasting token)
+- Hide public-access toggle for HTTP-only instances that have no NodePort (prevents confusing no-op toggle)
+
+### osaas-ai v7.49.0
+- Surface NodePort endpoints in `describe-service-instance` — UDP-based services (STUN/TURN, SRT) now show host:port endpoint lines and a usage hint
+
+### osaas-deploy-manager v7.56.1
+- Fix Agentic SDLC: propagate `configApiKey` to stage app on stage-link callback so encrypted parameter stores work end-to-end
+- Fix Agentic SDLC: widen PR review trigger to include all human reviewer comments (not only `[blocking]`-tagged ones)
+- Fix MyApps: add 30-second minimum-age guard to prevent false rebuild triggers from stale pod observations
+- Fix MyApps: map HTTP 404 response to `running` state during build status polling for Python/Go/dotnet/WASM runtimes
+- Fix certificate issuer: use GTS ClusterIssuers when `acmeIssuer=gts` is configured
+
+---
+
 ## 2026-06-08
 
 ### osaas-app v7.69.0

@@ -183,6 +183,8 @@ OSC stores up to **50 run history entries** per task. Older entries are pruned a
 
 Clicking **View Logs** opens the log viewer for that run. Logs are paginated and can be downloaded as a plain text file. If a run's logs have expired (typically 2-7 days after completion), the log viewer shows an expiry notice instead.
 
+**Live mode:** While a run is active, a **Live** button appears in the log viewer header. Click it to start real-time polling — the viewer fetches new log entries every 3 seconds and appends them automatically, scrolling to the bottom as they arrive. A red pulsing **LIVE** indicator shows when live mode is active. Click **Stop live** to return to manual pagination.
+
 **Authentication failure callout:** If a run failed because the OSC Access Token could not authenticate (e.g. it expired or was rotated without updating the task), the log viewer shows a warning banner above the raw logs:
 
 > OSC Access Token expired or invalid. This run failed because the OSC Access Token could not be authenticated. Rotate the token to fix future runs. [Manage tokens]
