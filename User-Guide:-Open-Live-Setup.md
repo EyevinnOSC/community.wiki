@@ -104,13 +104,14 @@ Edit `.env`:
 
 ```env
 PORT=8080
-COUCHDB_URL=https://admin:<password>@<your-couchdb-host>/open-live
+COUCHDB_URL=https://admin:<password>@<your-couchdb-host>
+COUCHDB_NAME=open-live
 STROM_URL=<your-strom-url>
-STROM_AUTH_TOKEN=<your-strom-access-token>
+STROM_TOKEN=<your-strom-access-token>
 LOG_LEVEL=info
 ```
 
-The database `open-live` is created automatically inside the CouchDB instance on first startup. `COUCHDB_USER` and `COUCHDB_PASSWORD` may be passed as separate env vars instead of embedding them in `COUCHDB_URL` if you prefer. `STROM_TOKEN` is still accepted for backward compatibility but `STROM_AUTH_TOKEN` is the preferred name.
+Create the `open-live` database inside your CouchDB instance before starting the backend.
 
 3. Set up the Open Live Studio environment:
 
