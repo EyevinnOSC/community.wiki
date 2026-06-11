@@ -34,15 +34,17 @@ npx -y @osaas/cli create eyevinn-live-encoding mystream \
 
 ## Step 2: Push your stream
 
-Once the instance is running, copy its URL from the dashboard. Your RTMP ingest URL is:
+Once the instance is running, click it in the dashboard to see its **Connection details**. The RTMP ingest address is shown there in the form:
 
 ```
-rtmp://<instance-ip>:1935/live/<StreamKey>
+rtmp://<host>:<port>/live/<StreamKey>
 ```
 
 In OBS or any RTMP-capable encoder:
-- **Server**: `rtmp://<instance-ip>:1935/live`
+- **Server**: `rtmp://<host>:<port>/live`
 - **Stream Key**: the value you set for `StreamKey` (default: `stream`)
+
+> **Stream key requirement**: use alphanumeric characters only. Characters such as `^`, `[`, `{`, `}` are not valid in RTMP URLs and will prevent the encoder from starting.
 
 With ffmpeg:
 
@@ -50,7 +52,7 @@ With ffmpeg:
 ffmpeg -re -i input.mp4 \
   -c:v libx264 -preset fast -b:v 2500k \
   -c:a aac -b:a 128k \
-  -f flv rtmp://<instance-ip>:1935/live/stream
+  -f flv rtmp://<host>:<port>/live/stream
 ```
 
 ## Step 3: Play the stream
