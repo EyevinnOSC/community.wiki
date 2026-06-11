@@ -4,10 +4,36 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-11
+
+### osaas-app v7.74.0
+- Show a proactive help nudge ("Still exploring? We're here if you need a hand") in the empty-state dashboard after browsing services for 10 minutes without deploying
+- Fix token usage estimate dialog contrast and link styling
+
+---
+
 ## 2026-06-10
 
-### osaas-ai v7.49.1
+### osaas-app v7.73.0
+- Exempt OAuth-issued tokens from the PAT lifetime cap, allowing OAuth apps to mint long-lived PATs on behalf of users
+- Fix log viewer to stack entries vertically instead of overlapping
+- Surface agentic setup links at the empty-state activation moment
+- Remove deprecated GET /api/user/pat endpoint
+- Fix live-mode log polling: first fetch is now immediate, pagination state resets correctly
+- Handle 404 responses from service API gracefully as instance-not-found in stop and manage actions
+- Show token balance, refill model, and zero-state in the deploy modal
+
+### osaas-ai v7.49.2
 - Fix `list-user-inbox-items` MCP tool returning truncated results when the response is paginated
+- Extend `restart-my-app` rate limit window to 60 minutes
+- Add terminal-error guidance to `admin-remake-service` tool description
+- Add circuit-breaker and recovery hints to parameter-store operations
+
+### osaas-deploy-manager v7.56.2
+- Fix Agentic SDLC: task secrets now fall through to the legacy secret store when a key is missing from the primary store
+
+### osaas-lib-token v0.11.0
+- Add `generateOAuthToken()` and `isOAuthToken()` to the `@osaas/token` SDK for tagging and identifying OAuth-issued tokens
 
 ---
 

@@ -48,6 +48,7 @@ Key points:
 3. The returned `access_token` is a standard OSC PAT, valid for 3600 seconds.
 4. The `refresh_token` is valid for 7200 seconds and is used to obtain a new pair before expiry.
 5. The authorization code expires after 10 minutes. Exchange it promptly.
+6. If you use this `access_token` to call `POST /api/user/tokens` to create additional Personal Access Tokens on behalf of the user, the created PATs are **not** bound by the caller token's 3600-second lifetime. OAuth-issued tokens are explicitly permitted to mint long-lived PATs, so your app can create persistent credentials (for example, for CLI access or scheduled jobs) that survive after the OAuth session expires.
 
 ## Registering Your OAuth App
 
