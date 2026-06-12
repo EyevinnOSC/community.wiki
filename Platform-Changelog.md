@@ -6,9 +6,10 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ## 2026-06-11
 
-### osaas-app v7.74.0
+### osaas-app v7.74.1
 - Show a proactive help nudge ("Still exploring? We're here if you need a hand") in the empty-state dashboard after browsing services for 10 minutes without deploying
 - Fix token usage estimate dialog contrast and link styling
+- Fix OAuth token minting to correctly tag tokens as OAuth-issued in /api/connect/token
 
 ---
 

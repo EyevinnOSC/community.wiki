@@ -108,7 +108,8 @@ Click **Create Task** and fill in:
 | **Prompt** | The instruction the agent will execute |
 | **Agent Type** | Runtime to use: `birme-claude-runner` (default) or `birme-codex-runner` |
 | **Source URL** | Git repository URL to give the agent code context (optional) |
-| **Git Token** | Personal access token for private repositories (optional, write-only) |
+| **Git Token** | Personal access token for private repositories (optional, write-only). Mutually exclusive with Git Credential. |
+| **Git Credential** | Name of a saved workspace git credential (e.g. `my-github-token`). The token is resolved from secure storage — the raw value never appears in MCP arguments. Mutually exclusive with Git Token. See [My Apps: Git Credentials](Feature:-My-Apps-Git-Credentials). |
 | **OSC Access Token** | OSC API token for tasks that call OSC services via MCP. Choose from three modes: **Managed** (default) — OSC mints and stores a scoped token on your behalf; **Paste** — enter a token manually; **Reference** — select an existing Service Secret by name. Managed is recommended for most users. |
 | **Notification Email** | Email address to notify when the task completes or fails (optional) |
 | **Schedule** | When to run the task (choose a preset or enter a cron expression) |
@@ -247,6 +248,17 @@ The prompt should be: Review the GitHub issues in my repo and post a summary to 
 Use https://github.com/myorg/myrepo as the source URL.
 ```
 
+Create a task that uses a saved git credential instead of a raw token:
+
+```
+Create a daily task called "pr-reviewer" that runs every weekday at 8am.
+The prompt should be: Review open pull requests in the repo and add triage comments.
+Use https://github.com/myorg/private-repo as the source URL.
+Use my saved git credential "my-github-token".
+```
+
+The `gitCredential` parameter takes the friendly name from your saved credentials (see `list-git-credentials`). It is mutually exclusive with `gitToken` — use one or the other. Using a saved credential means the raw PAT never appears in MCP arguments or conversation history.
+
 Create a task that runs with Codex Runner:
 
 ```
@@ -312,11 +324,11 @@ The `get-agent-task-logs` tool automatically fetches the most recent run if you 
 | Tool | Description |
 |---|---|
 | `setup-agent` | Store agent credentials; accepts `agentType` (`birme-claude-runner` or `birme-codex-runner`) |
-| `create-agent-task` | Create a scheduled agent task; accepts `agentType` to select the runtime, `scheduleType` (`cron` or `manual`), and optional `notificationEmail` |
+| `create-agent-task` | Create a scheduled agent task; accepts `agentType` to select the runtime, `scheduleType` (`cron` or `manual`), optional `notificationEmail`, and `gitCredential` (name of a saved credential, mutually exclusive with `gitToken`) |
 | `list-agent-tasks` | List all tasks with schedule and last/next run timestamps |
 | `get-agent-task` | Return the full definition of a single task by ID. Use this before `update-agent-task` to read current settings, merge changes, and write back — enables a safe read-modify-write flow. |
 | `run-agent-task` | Manually trigger an immediate task run |
-| `update-agent-task` | Update fields of an existing task (prompt, schedule, agentType, scheduleType, notificationEmail, etc.) |
+| `update-agent-task` | Update fields of an existing task (prompt, schedule, agentType, scheduleType, notificationEmail, `gitCredential`, etc.) |
 | `delete-agent-task` | Permanently remove a task |
 | `get-agent-task-runs` | List all recorded runs for a task with status and start time |
 | `get-agent-task-logs` | Retrieve log output for a specific run (or the most recent run if `runId` is omitted) |

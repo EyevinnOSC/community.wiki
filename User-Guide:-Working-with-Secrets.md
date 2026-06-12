@@ -78,6 +78,29 @@ Once saved, the value is never shown again. You can reference the secret in any 
 
 Deleting a Workspace Secret is permanent. Any service instance that references the deleted secret via `{{secrets.NAME}}` will fail to start until the reference is updated or the secret is recreated.
 
+## Secret Reference Limitations
+
+The `{{secrets.X}}` syntax is resolved only when the **entire field value** is exactly `{{secrets.X}}`. Embedding a placeholder inside a larger string is not supported and will be rejected by OSC MCP tools with a clear error.
+
+**Unsupported (will be rejected):**
+
+```
+DATABASE_URL = "redis://:{{secrets.my-password}}@host:6379"
+```
+
+**Supported (entire value is the reference):**
+
+```
+PASSWORD = "{{secrets.my-password}}"
+```
+
+If you need to provide a full connection string that includes a secret value, store the entire connection string as a secret and reference it as a whole. For example:
+
+1. Create a secret called `redis-url` with value `redis://:mypassword@host:6379`
+2. Set the parameter to `{{secrets.redis-url}}`
+
+This restriction applies to `create-service-instance`, `update-service-instance`, and `set-parameter` MCP tools.
+
 ## Refer to a secret
 
 Now when you want to provide the instance parameters you can refer to the secrets you created. Either manually by entering the curly brackets or pressing the key button and get a list of secrets to choose from. The dropdown shows both **Service Secrets** (specific to the current service) and **Workspace Secrets** (shared across your workspace), so you can pick either type from the same picker.
