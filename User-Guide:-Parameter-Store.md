@@ -158,6 +158,19 @@ The agent calls `bulk-set-parameters` with those keys listed in `secretKeys`.
 
 When creating a new parameter store from the My Apps dashboard, toggle **Enable Encrypted Secrets** before clicking **Create**. The modal shows the `CONFIG_API_KEY` once on success — copy it before clicking **Done**.
 
+### Regenerating Credentials
+
+If your `CONFIG_API_KEY` is compromised, lost, or needs rotating as part of a security policy, you can regenerate it from the dashboard. The old key is invalidated immediately when a new one is issued.
+
+**Via the web console:**
+
+1. Go to [My Apps → Stores](https://app.osaas.io/dashboard/my-apps) and switch to the **Stores** tab.
+2. Find the parameter store row and click the **key icon** (orange, labelled "Regenerate credentials").
+3. Confirm the warning — the old key will stop working immediately.
+4. Copy the new `CONFIG_API_KEY` shown in the dialog. It is displayed **only once**.
+
+> Update any services, scripts, or environment variables that use the old key before closing the dialog. Any caller still using the old key will receive 401 responses until updated.
+
 ### Deleting a Parameter Store
 
 To remove a parameter store and all its associated resources, ask your AI agent:

@@ -94,18 +94,22 @@ The expiry is capped at the remaining lifetime of the PAT you used to authentica
 
 The default MCP connection exposes a curated set of essential tools. To discover the full capability surface, ask the agent to run `list-osc-capabilities`. It returns all available tool categories and workflow skills (prompts).
 
-Each category can also be accessed directly by appending `?category=<name>` to your MCP server URL:
+You can also scope which MCP tools are exposed by appending `?filter=<category>` to your MCP server URL. This keeps the tool list focused on a single domain — useful for agents that only need a subset of OSC capabilities.
 
-| Category | URL |
+| Filter | Tools exposed |
 |---|---|
-| Storage (databases, object storage) | `https://mcp.osaas.io/mcp?category=storage` |
-| Compute (web runners, backend services) | `https://mcp.osaas.io/mcp?category=compute` |
-| Media (video, streaming, transcoding) | `https://mcp.osaas.io/mcp?category=media` |
-| AI (agent tools, LLM-powered features) | `https://mcp.osaas.io/mcp?category=ai` |
-| Data (analytics, metrics, pipelines) | `https://mcp.osaas.io/mcp?category=data` |
-| DevOps (CI/CD, deployment, infra) | `https://mcp.osaas.io/mcp?category=devops` |
+| `instances` | Service instance management (create, delete, describe, restart, backup, suspend) |
+| `apps` | My Apps deployment, Agentic SDLC, Git credentials |
+| `databases` | Database creation and management |
+| `storage` | Object storage buckets |
+| `domains` | Custom domain mappings |
+| `mailboxes` | Email and mailbox tools |
+| `analytics` | Analytics setup |
+| `billing` | Plan, subscription, and cost tools |
+| `admin` | Tokens, audit logs, cache, feedback admin, consent |
+| `agent-tasks` | Agent task CRUD |
 
-For example, to work with databases and object storage only, configure your MCP client with `https://mcp.osaas.io/mcp?category=storage`.
+For example, to expose only database tools, configure your MCP client with `https://mcp.osaas.io/mcp?filter=databases`.
 
 When you ask the agent to estimate the cost of a service before deploying it, the agent checks your current token balance, daily refill rate, and burn rate to project how many days your balance will last after adding the new service. It will suggest upgrading your plan if you are running low.
 

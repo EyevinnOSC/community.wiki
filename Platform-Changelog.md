@@ -4,6 +4,30 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-12
+
+### osaas-app v7.75.0
+- Add git credential reference option when creating agent tasks (select a stored credential instead of pasting a token)
+- Add inline tenant ID availability check during workspace creation
+- Add "Talk to us" and "Book a call" link in the empty-state dashboard hero
+- Fix secret reference name overflow in the instance parameters display
+- Fix token expiry input validation to prevent creating tokens with invalid expiry dates
+- Show "In review" status for Agentic SDLC sub-tickets that have an open pull request
+
+### osaas-ai v7.50.0
+- Add git credential reference field to `create-agent-task` and `update-agent-task` MCP tools
+- Add operator mode detection — append `?mode=operator` to the MCP URL for operator-scoped tool access
+- Fix health checks for queue-worker services that have no HTTP endpoint
+- Reject embedded `{{secrets.*}}` placeholders passed directly inside service parameter values
+- Allow claude.ai origins in CORS so the OSC MCP server works from claude.ai
+- Fix `restart-service-instance` MCP tool to return a structured error when the instance link is not found
+- Auto-supply the OSC access token in `create-agent-task` when not provided
+
+### osaas-deploy-manager v7.57.0
+- Copy the GitHub token to the stage app during stage environment provisioning
+
+---
+
 ## 2026-06-11
 
 ### osaas-app v7.74.1

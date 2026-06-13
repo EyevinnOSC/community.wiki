@@ -48,7 +48,7 @@ Click any row to open the **Request Detail Drawer**, which shows:
 - The request title and current status badge
 - A link to open the ticket directly in Gitea
 - Comments left by the agent (rendered as Markdown), including the agent's implementation plan
-- Sub-tasks with their individual statuses and links to the pull requests created by the agent. Each sub-task also shows a **View task in My Agent Tasks** link that opens the corresponding agent task run directly in the [My Agent Tasks](https://app.osaas.io/dashboard/agent-tasks) page.
+- Sub-tasks with their individual statuses and links to the pull requests created by the agent. Each sub-task also shows a **View task in My Agent Tasks** link that opens the corresponding agent task run directly in the [My Agent Tasks](https://app.osaas.io/dashboard/agent-tasks) page. A sub-task in **In review** status means the agent has opened a pull request that is awaiting human review or merge.
 
 ### Approving, Revising, or Cancelling a Planned Request
 
