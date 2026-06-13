@@ -2,6 +2,29 @@
 
 This guide covers common issues when connecting to Eyevinn Open Source Cloud via MCP (Model Context Protocol) in Claude Desktop or other MCP clients.
 
+## Client Compatibility
+
+The OSC MCP server (`mcp.osaas.io`) uses Streamable HTTP transport with OAuth 2.1/PKCE. Not all AI clients support connecting to third-party remote MCP servers.
+
+| Client | Supported |
+|---|---|
+| Claude Desktop | Yes |
+| Claude Code | Yes |
+| Cursor | Yes |
+| VS Code (Copilot) | Yes |
+| Windsurf | Yes |
+| Cline | Yes |
+| Warp | Yes |
+| JetBrains AI Assistant | Yes |
+| ChatGPT Desktop | Yes |
+| Amazon Q CLI | Yes |
+| Codex CLI | Yes |
+| Claude.ai web (browser) | No |
+
+**Claude.ai web sessions cannot connect to third-party remote MCP servers.** This is a platform limitation in the Claude.ai web product, not a bug in the OSC MCP server. Anthropic currently restricts remote MCP access in the web product to servers listed in the Claude.ai integrations registry, and `mcp.osaas.io` is not yet listed there.
+
+If you are trying to use OSC tools from a Claude.ai browser session, use Claude Desktop or Cursor instead. See the [AI agents guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html) for setup instructions. This limitation may change when Anthropic opens third-party MCP server support to the Claude.ai web product.
+
 ## Verify Your Connection
 
 Once you have connected your AI assistant to OSC via MCP, run a quick sanity check before doing anything else.
