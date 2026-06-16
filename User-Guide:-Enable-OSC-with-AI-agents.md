@@ -113,6 +113,12 @@ For example, to expose only database tools, configure your MCP client with `http
 
 When you ask the agent to estimate the cost of a service before deploying it, the agent checks your current token balance, daily refill rate, and burn rate to project how many days your balance will last after adding the new service. It will suggest upgrading your plan if you are running low.
 
+You can also estimate the cost of a full stack of services in one go by listing them together:
+
+> "Estimate the total cost of running a PostgreSQL database, a Ghost blog, and a Plausible Analytics instance"
+
+The agent calls `estimate-service-cost` with a `services` array and returns a single aggregate verdict with a per-service breakdown table showing the daily token cost and projected runway for the combined stack.
+
 As needed, Claude will call the relevant tools and seek your approval before taking an action.
 
 ## For Claude Code Users

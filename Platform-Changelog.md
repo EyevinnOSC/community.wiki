@@ -4,6 +4,21 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-15
+
+### osaas-app v7.76.0
+- Add Regenerate credentials button to the parameter store page so users can rotate the `CONFIG_API_KEY` without recreating the store
+
+### osaas-ai v7.51.0
+- Organize all MCP tools into named categories — AI assistants now filter by category (e.g. `?filter=databases`) more reliably
+
+### osaas-deploy-manager v7.59.0
+- Surface clone failure reason and add GitHub repository pre-flight check in MyApps setup
+- Show open pull-request status on Agentic SDLC sub-tickets in the issues list
+- Fan-out parameter store secret create/delete/rotate operations to the Elastx cluster automatically
+
+---
+
 ## 2026-06-12
 
 ### osaas-app v7.75.0
