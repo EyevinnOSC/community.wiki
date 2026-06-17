@@ -4,6 +4,25 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-16
+
+### osaas-app v7.77.0
+- Show a human-readable error when subscription or entitlement limits block instance creation
+- Show the variable names in "missing required variables" errors so users know exactly which configuration is incomplete
+- Redirect expired or reused magic-link sign-ins to a dedicated `/auth/error` page instead of a 500 error
+- Add outcome-led service descriptions and an in-card "Ask the assistant" button to the empty-state first-deploy card
+- Fix paste mode for the OSC token field when editing an agent task with no token saved
+- Fix `createAgentTask` to reject invalid `sourceUrl` values before they reach the backend
+
+### osaas-ai v7.52.0
+- Add `composition` mode to `estimate-service-cost` to estimate the combined cost of a set of services as a group
+- Return a clear message when `get-logs` is called on a service with no log endpoint rather than returning an opaque error
+- Add server-side read-only mode: append `?mode=readonly` to the MCP URL to restrict all tools to read-only operations
+- Require cost confirmation before `create-service-instance` completes when the estimated cost exceeds the workspace token budget
+- Fix network error context in PAT fetch calls and handle stale MinIO credentials and TLS errors in storage tools
+
+---
+
 ## 2026-06-15
 
 ### osaas-app v7.76.0
