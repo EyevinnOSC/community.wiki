@@ -44,7 +44,7 @@ Upload the zip file to the server (using curl for example)
 % curl -v -F upload=@example.zip -H 'Authorization: Bearer <SAT>' https://<tenant>-guide.birme-lambda.auto.prod.osaas.io/upload
 ```
 
-Replace `<SAT>` with the service access token. See [documentation](https://docs.osaas.io/osaas-api-docs/docs/index.html#example-acquire-an-sat-for-fast-engine-as-a-service) on how to acquire the service access token.
+Replace `<SAT>` with the service access token. See [Service Access Tokens](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Service-Access-Tokens.html) for instructions on how to acquire one.
 
 ## Step 4: Run sample application
 

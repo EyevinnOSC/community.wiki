@@ -163,4 +163,5 @@ The `setup-project` tool creates a Gitea-hosted repository with a project brief 
 ## Reference
 
 - [Environment Variables](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Environment-Variables.html) — Complete reference for environment variables available in OSC deployments
+- [Service Access Tokens](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Service-Access-Tokens.html) — How the OSC ingress gate works, how to obtain and refresh SATs, and how to call service instances from scripts and applications
 - [Act on Behalf of a User (OAuth)](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Act-on-Behalf-of-a-User.html) — Build apps that authenticate OSC users and call platform APIs in their own workspace

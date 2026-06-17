@@ -46,7 +46,7 @@ Key points:
 1. PKCE (S256 method) is always required. There is no option to skip it.
 2. The `state` parameter is your CSRF protection. Always generate a random value and verify it on the callback.
 3. The returned `access_token` is a standard OSC PAT, valid for 3600 seconds.
-4. The `refresh_token` is valid for 7200 seconds and is used to obtain a new pair before expiry.
+4. The `refresh_token` is valid for 30 days and is used to obtain a new pair before expiry.
 5. The authorization code expires after 10 minutes. Exchange it promptly.
 6. If you use this `access_token` to call `POST /api/user/tokens` to create additional Personal Access Tokens on behalf of the user, the created PATs are **not** bound by the caller token's 3600-second lifetime. OAuth-issued tokens are explicitly permitted to mint long-lived PATs, so your app can create persistent credentials (for example, for CLI access or scheduled jobs) that survive after the OAuth session expires.
 
@@ -224,7 +224,7 @@ const sat = await ctx.getServiceAccessToken("eyevinn-intercom-manager");
 const instances = await listInstances(ctx, "eyevinn-intercom-manager", sat);
 ```
 
-The `Context` object uses the PAT to authenticate all subsequent calls. Instances and resources created through this context appear in the authenticated user's own workspace.
+The `Context` object uses the PAT to authenticate all subsequent calls. `getServiceAccessToken` exchanges the PAT for a short-lived Service Access Token (SAT) scoped to a specific service. The SAT is what the OSC ingress gate on each service instance validates. See [Service Access Tokens](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Service-Access-Tokens.html) for a full explanation of the SAT mechanism. Instances and resources created through this context appear in the authenticated user's own workspace.
 
 ### Direct HTTP calls
 
@@ -254,7 +254,7 @@ Every action taken through the user's PAT is attributed to that user's workspace
 
 ### Refresh
 
-The `access_token` expires after 3600 seconds. The `refresh_token` expires after 7200 seconds. Use the refresh grant to obtain a new pair before the access token expires:
+The `access_token` expires after 3600 seconds. The `refresh_token` expires after 30 days. Use the refresh grant to obtain a new pair before the access token expires:
 
 ```
 POST https://app.osaas.io/api/connect/token
