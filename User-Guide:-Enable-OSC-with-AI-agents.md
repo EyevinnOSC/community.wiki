@@ -111,6 +111,34 @@ You can also scope which MCP tools are exposed by appending `?filter=<category>`
 
 For example, to expose only database tools, configure your MCP client with `https://mcp.osaas.io/mcp?filter=databases`.
 
+### MCP URL Modes
+
+In addition to category filters, the OSC MCP server supports two special modes you can activate with `?mode=` in the URL.
+
+| Mode | URL parameter | Description |
+|---|---|---|
+| Read-only | `?mode=readonly` | Exposes only tools that do not modify state (list, describe, get). Useful for monitoring and audit agents that should never create or delete resources. |
+| Operator | `?mode=operator` | Exposes only two meta-tools for marketplace embedding: `osc_search_tools` and `osc_call_tool`. Use this when building a product that embeds OSC into its own AI assistant. |
+
+For example: `https://mcp.osaas.io/mcp?mode=readonly`
+
+#### Embedding OSC in Your Own AI Product (Operator Mode)
+
+If you are building a product with an embedded AI assistant and want to give it access to OSC capabilities without exposing the full tool surface, use operator mode. Your assistant gets two tools:
+
+- **`osc_search_tools`** — returns a lightweight catalog of OSC tool names and descriptions (no schemas). Use this to let your assistant discover which OSC operation to call next. Optionally filter by category or a free-text query.
+- **`osc_call_tool`** — dispatches a call to any OSC tool by name, passing the required arguments. The tool executes with normal user-scoped permissions.
+
+This two-tool surface keeps your assistant's context window lean and avoids exposing the full OSC schema to an external AI client.
+
+Configure your embedded assistant with:
+
+```
+https://mcp.osaas.io/mcp?mode=operator
+```
+
+Your users still authenticate with their own OSC account — operator mode affects which tools are visible, not who the actions run as.
+
 When you ask the agent to estimate the cost of a service before deploying it, the agent checks your current token balance, daily refill rate, and burn rate to project how many days your balance will last after adding the new service. It will suggest upgrading your plan if you are running low.
 
 You can also estimate the cost of a full stack of services in one go by listing them together:

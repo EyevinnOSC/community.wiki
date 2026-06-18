@@ -4,6 +4,14 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-17
+
+### osaas-ai v7.53.0
+- Add `osc_search_tools` and `osc_call_tool` meta-tools for operator-mode embedding — `osc_search_tools` returns a lightweight tool catalog (name + description, filterable by category or query), `osc_call_tool` dispatches to any OSC tool without exposing the full schema surface
+- Fix storage credential detection to identify the new-instance propagation window: when MinIO credentials are not yet active after instance creation, the tool now returns a clear message to wait 30 seconds and retry rather than a generic error
+
+---
+
 ## 2026-06-16
 
 ### osaas-app v7.77.0
