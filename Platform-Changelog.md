@@ -4,11 +4,32 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-18
+
+### osaas-ai v7.53.1
+- Return a clear `AUTH_REQUIRED` error when MCP tools try to access a parameter store that requires authentication, so the agent knows to configure auth before retrying
+- Fix `setup-parameter-store` to handle responses where the instance URL is not yet available, avoiding a crash during slow provisioning
+- Inform the agent that `delete-parameter-store` takes up to 2 minutes to fully propagate, preventing false "still exists" retry loops
+- Auto-fetch startup logs when `create-service-instance` reports a startup failure — the agent can now diagnose config errors and missing env vars without a separate `get-logs-for-instance` call
+
+### osaas-deploy-manager v7.61.1
+- Fan out MyApp runner-namespace secrets to the Elastx (prod-se) cluster — secrets created for MyApp instances are now automatically replicated to both Linode and prod-se
+- Create the correct TLS certificate issuer alias during prod-se provisioning, fixing certificate issuance failures when deploying new service instances to the Sweden region
+- Remove the fallback URL from parameter store creation response to prevent agents from connecting to an endpoint before the instance is ready
+
+### osaas-landing-app v3.22.1
+- Redirect `/status` to `status.osaas.io` — the platform status page now shows the hosted status dashboard instead of a broken embed
+
+---
+
 ## 2026-06-17
 
 ### osaas-ai v7.53.0
 - Add `osc_search_tools` and `osc_call_tool` meta-tools for operator-mode embedding — `osc_search_tools` returns a lightweight tool catalog (name + description, filterable by category or query), `osc_call_tool` dispatches to any OSC tool without exposing the full schema surface
 - Fix storage credential detection to identify the new-instance propagation window: when MinIO credentials are not yet active after instance creation, the tool now returns a clear message to wait 30 seconds and retry rather than a generic error
+
+### osaas-deploy-manager v7.61.0
+- Fan out service instance restart calls to the Elastx (prod-se) cluster — restarting an instance from the dashboard or via MCP now propagates to both Linode and Sweden regions
 
 ---
 
