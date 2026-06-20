@@ -67,6 +67,8 @@ Here are some things you might try to ask Claude:
 - Create a personal access token called "ci-pipeline" for CI use, valid for 30 days
 - List all my personal access tokens
 - Revoke my personal access token with ID pat-abc123
+- Wait for my myadserver instance to become ready (uses `wait-for-service-ready` — the agent calls this automatically after creating an instance, polling every 10 seconds until it reports healthy or times out after 5 minutes)
+- Which workspace am I connected to right now? (uses `refresh-workspace` — re-reads which workspace your current token maps to; useful if the agent appears to be managing the wrong workspace after you reconnect or switch sub-workspaces)
 
 When you ask about your plan or token usage, the AI agent provides a per-service breakdown showing which services consume the most tokens, your consumption trend, and an estimate of how long your balance will last. If you ask to upgrade your plan, the agent can generate a direct Stripe Checkout link — useful when working in a terminal-based agent like Claude Code.
 
@@ -89,6 +91,24 @@ The expiry is capped at the remaining lifetime of the PAT you used to authentica
 **Revoke a token:**
 
 > "Revoke my personal access token with ID pat-abc123"
+
+### Waiting for Service Instances to Start
+
+After creating a service instance, the agent automatically calls `wait-for-service-ready` to poll the instance until it reports healthy. You do not need to ask for this explicitly — the agent handles it after every `create-service-instance` call.
+
+The tool polls every 10 seconds and returns as soon as the instance is running (up to a maximum of 5 minutes). If the instance fails to start within that window, the agent tells you and suggests checking the logs.
+
+If you ever want to wait for an existing instance that is already starting, you can ask directly:
+
+> "Wait for my myadserver instance to be ready"
+
+### Reconnecting and Switching Workspaces
+
+If you reconnect the OSC MCP connector or switch to a different sub-workspace while Claude is running, subsequent tool calls may still target your previous workspace. To force Claude to re-read which workspace the current token maps to, ask:
+
+> "Which workspace am I connected to right now?"
+
+The agent calls `refresh-workspace`, which returns the workspace ID decoded live from your current authentication token along with a timestamp confirming this is a fresh read (not a cached value). If the returned workspace ID differs from what you expected, update your MCP connector with the correct token and ask again to confirm the switch.
 
 ### Discovering All Capabilities
 
