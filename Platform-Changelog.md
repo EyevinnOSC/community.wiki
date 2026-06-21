@@ -4,6 +4,22 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-21
+
+### osaas-app v7.78.0
+- Remove Easy Install option from the service creation modal — workspace setup now offers AI-assisted or Advanced (manual) setup only
+- Fix duplicate WebSocket connections from the Chatwoot live chat widget
+- Fix cost estimate display to match the post-creation per-day cost breakdown
+- Fix user-friendly error message when the My Apps list fails to load due to a timeout
+- Fix service deletion to treat a cast-receiver "No such instance" 500 as a successful no-op, matching the existing 404 handling
+
+### osaas-ai v7.54.0
+- Add `refresh-workspace` MCP tool — re-reads which workspace the current token maps to, useful when the agent appears to be managing the wrong workspace after reconnecting or switching sub-workspaces
+- Add `wait-for-service-ready` MCP tool for catalog service instances — polls until the instance reports healthy or times out after 5 minutes; called automatically after `create-service-instance`
+- Fix PAT management tools to connect to the correct token service endpoint
+
+---
+
 ## 2026-06-18
 
 ### osaas-ai v7.53.1
