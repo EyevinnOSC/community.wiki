@@ -18,6 +18,16 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Add `wait-for-service-ready` MCP tool for catalog service instances — polls until the instance reports healthy or times out after 5 minutes; called automatically after `create-service-instance`
 - Fix PAT management tools to connect to the correct token service endpoint
 
+### osaas-catalog-manager v7.2.0
+- Add publish/unpublish support for services with a `status` field — services can now be toggled between published and unpublished states in the catalog
+
+### osaas-deploy-manager v7.61.2
+- Add error handling to prevent HTTP 500 on Kubernetes API failures — infrastructure errors now return a structured error response instead of crashing the request
+
+### osaas-landing-app v3.23.0
+- Add click-to-load YouTube embed in the How It Works section — video loads on click to avoid auto-loading third-party resources on page visit
+- SEO improvements: Organization entity markup, Products footer links, and sitemap aggregation for better search indexing
+
 ---
 
 ## 2026-06-18
