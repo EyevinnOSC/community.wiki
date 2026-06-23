@@ -4,6 +4,23 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-23
+
+### osaas-deploy-manager v7.63.0
+- Tag custom domain ingresses with the owning tenant ID (`osaas.io/tenant-id` label) — improves observability and enables per-tenant filtering in cluster tooling
+
+---
+
+## 2026-06-22
+
+### osaas-deploy-manager v7.62.0
+- Support configurable ingress class for custom-domain ingresses via environment variable — enables deployments on clusters with non-default ingress controllers
+
+### osaas-landing-app v3.23.1
+- Fix YouTube video loading in the How It Works section — CSP now allows `youtube-nocookie.com` embeds so the demo video plays correctly
+
+---
+
 ## 2026-06-21
 
 ### osaas-app v7.78.0
