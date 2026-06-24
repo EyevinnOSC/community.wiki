@@ -6,6 +6,18 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ## 2026-06-23
 
+### osaas-app v7.78.1
+- Surface the specific reason when workspace deletion is blocked — users now see which active subscriptions are preventing deletion instead of a generic error
+- Auto-regenerate a stale service secret when the platform access token has been rotated — reduces "service secret expired" failures after credential rotation
+- Fix log viewer stability during pod restarts — cancellation errors no longer surface as UI errors in the live log panel
+- Improve text contrast in the empty AI assistant panel (WCAG AA compliance)
+
+### osaas-ai v7.55.0
+- Return a clear "service does not support updates" message when `update-service-instance` is called on a service that lacks an update endpoint (404/405), so the agent can communicate the limitation rather than emitting an opaque error
+- Detect "build in progress" placeholder pages during `wait-for-app-ready` probing — avoids incorrectly reporting a newly deployed app as ready before it has started
+- Handle platform-overload errors (`MaxRetriesPerRequestError`) with a structured `PLATFORM_UNAVAILABLE` response rather than crashing the tool call
+- Intercom setup now confirms each dependency is fully running before proceeding, even when the dependency was created in a prior session
+
 ### osaas-deploy-manager v7.63.0
 - Tag custom domain ingresses with the owning tenant ID (`osaas.io/tenant-id` label) — improves observability and enables per-tenant filtering in cluster tooling
 
