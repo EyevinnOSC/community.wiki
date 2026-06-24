@@ -1,326 +1,143 @@
 # Getting Started
 
-[TAMS Gateway](https://app.osaas.io/dashboard/service/eyevinn-tams-gateway) is a POC of the Time-addressable Media Store (TAMS) that stores segmented media flows by combining a media store that holds the individual media flow segments with a service that provides a database index for these segments.
+[TAMS Gateway](https://app.osaas.io/dashboard/service/eyevinn-tams-gateway) implements the Time-addressable Media Store (TAMS) specification: it stores segmented media flows by combining an S3-compatible object store for the media segments with a database index (CouchDB) for those segments. This guide uses the **TAMS Gateway Solution**, a one-click deployment that provisions the gateway together with its CouchDB and MinIO backing services as a single stack, then walks through using the API and playing back media.
+
+> Prefer to run the gateway against your own (or an existing) CouchDB and S3 storage? Use the [TAMS Gateway service guide](https://docs.osaas.io/osaas.wiki/Service%3A-TAMS-Gateway.html) instead, which sets up the single gateway service by hand.
+
+## What the Solution deploys
+
+The Solution composes three OSC services into one stack:
+
+| Service | Role |
+|---|---|
+| [MinIO](https://app.osaas.io/dashboard/service/minio-minio) | S3-compatible object store for the media segments |
+| [CouchDB](https://app.osaas.io/dashboard/service/apache-couchdb) | segment and flow metadata index |
+| [TAMS Gateway](https://app.osaas.io/dashboard/service/eyevinn-tams-gateway) | the TAMS REST API |
+
+It also creates the S3 bucket in MinIO before the gateway starts (the gateway never creates buckets itself) and wires the three services together, so you do not configure any connection strings by hand.
 
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io)
-- Requires 3 available services in your plan. If you have no available services in your plan you can purchase each service individually or upgrade your plan.
+- Enough room in your plan for the three services (or purchase them individually)
 
-## Step 1: Create a database
+## Step 1: Deploy the Solution
 
-Create a NoSQL database for the TAMS Gateway system by navigating to the [CouchDB open web service](https://app.osaas.io/dashboard/service/apache-couchdb). Click on the button "Create couchdb".
-<p align="center">
-<img width="458" alt="Screenshot 2025-05-13 at 09 01 02" src="https://github.com/user-attachments/assets/3b0409c0-6f9d-4d04-beaa-56e715404349" />
-</p>
+### Option A: One-click in the web console
 
-Give the database instance a name and enter a secret admin password.
+In the OSC web console, open **Browse** and select **Solutions**, then choose **TAMS Gateway**. Provide the deployment inputs and deploy:
 
-When the database is up and running click on the instance card. Take a note of the URL and AdminPassword to the database instance.
+| Input | Required | Description |
+|---|---|---|
+| `tams_name` | optional (default `tams`) | Instance name shared by the stack. Lower-case letters and numbers only. |
+| `tams_bucket` | optional (default `tams`) | S3 bucket for the media objects. Created in MinIO by the Solution. Use a dot-free name. |
+| `minio_username` | required | MinIO root user. Supplied to the gateway as the S3 access key id. |
+| `minio_password` | required | MinIO root password (min 10 chars, with lower + upper + digit). Supplied as the S3 secret key. |
+| `couchdb_password` | required | CouchDB admin password (the gateway's database password). |
 
-<p align="center">
-<img width="425" alt="Screenshot 2025-05-13 at 12 11 58" src="https://github.com/user-attachments/assets/e646abc7-64b3-4fb2-b510-759c3f40d9db" />
-</p>
+When the stack is up, the deployment outputs the gateway, MinIO, and CouchDB instance URLs. The TAMS API is served at the gateway instance URL.
 
-Login with the username "admin" and enter the AdmindPassword that you set.
+### Option B: Terraform / OpenTofu
 
-<p align="center">
-<img width="400" alt="Screenshot 2025-05-13 at 09 03 59" src="https://github.com/user-attachments/assets/d479f87d-a519-431a-a9a7-36579e323316" />
-</p>
+The Solution is an open Terraform composition using the `EyevinnOSC/osc` provider. The source lives in [`EyevinnOSC/terraform-examples`](https://github.com/EyevinnOSC/terraform-examples/tree/main/examples/tams-pipeline) at `examples/tams-pipeline`. You need Terraform (or OpenTofu) >= 1.6.0 and `aws-cli` + `bash` on the machine running `apply` (the bucket is created via a small provisioner script), plus an OSC Personal Access Token.
 
-Click on the button Create Database in the top right corner and create 3 databases with the names "flows", "sources" and "segments.
-
-<p align="center">
-<img width="200" alt="Screenshot 2025-05-13 at 09 04 17" src="https://github.com/user-attachments/assets/aecef53a-2862-424c-a857-fd19c23f66c2" />
-<img width="200" alt="Screenshot 2025-05-13 at 09 04 26" src="https://github.com/user-attachments/assets/220a685e-02bf-4793-ae54-d8071fd539d2" />
-<img width="200" alt="Screenshot 2025-05-13 at 09 04 47" src="https://github.com/user-attachments/assets/1a7222bd-0f2e-473c-a7ae-b2d9427096a1" />
-</p>
-
-Your should now see:
-<p align="center">
-<img width="400" alt="Screenshot 2025-05-13 at 09 05 05" src="https://github.com/user-attachments/assets/997cb092-b6f4-4c3d-b764-16b2e870cb6b" />
-</p>
-
-## Step 2: Create an S3 Storage for the segments
-
-Create a minio S3 Storage by navigating to the [Minio open web service](https://app.osaas.io/dashboard/service/minio-minio). Click on the button "Create objstorage".
-
-<p align="center">
-<img width="458" alt="Screenshot 2025-05-13 at 09 02 34" src="https://github.com/user-attachments/assets/19b7dfc3-81b4-46ae-864b-82ab76a0f0bf" />
-</p>
-
-Give the minio instance a name, a RootUSer and a RootPassword. Take a note of the URL, RootUser and RootPassword of the minio instance. If you have forgotten these, you can click on the three dots at the top right of the card and then click on "Instance parameters".
-
-## Step 3: Create a TAMS Gateway
-
-Now go back to the Eyevinn Open Source Cloud web console and navigate to the [TAMS Gateway web service](https://app.osaas.io/dashboard/service/eyevinn-tams-gateway). Create a new gateway by clicking on the button "Create gateway".
-
-<p align="center">
-<img width="485" alt="Screenshot 2025-05-13 at 09 07 52" src="https://github.com/user-attachments/assets/6ecfa964-ead9-48a7-b33c-a9c756be1a39" />
-</p>
-
-Entering the values:
-
-- Name: `<name of your TAMS Gateway>`
-- DbUrl: `<URL to your couchDB instance>`
-- DbUserName: `admin`
-- DbPassword: `<AdminPassword to your couchDB instance>`
-- AwsAccessKeyId: `<RootUser to your minio instance>`
-- AwsSecretAccessKey: `<RootPassword to your minio instance>`
-- S3EndpointUrl: `<URL to your minio instance>`
-
-When the instance is up and running click on the card.
-
-You should now see "TAMS-Gateway - OK". This means TAMS Gateway is up and running.
-
-<p align="center">
-<img width="458" alt="Screenshot 2025-05-13 at 12 12 39" src="https://github.com/user-attachments/assets/304d1770-1864-4328-b670-218baa3451a6" />
-</p>
-
-
-## Step 4: Create a SAT Token
-
-To access the API of your TAMS Gateway you will need an SAT (Service Access Token). To create an SAT Token first go back to the Eyevinn Open Source Cloud web console and navigate to "Settings" at the bottom left and then go to the "API" tab. Copy your "Personal Access Token".
-
-<p align="center">
-<img width="458" alt="Screenshot 2025-05-13 at 12 13 12" src="https://github.com/user-attachments/assets/5795a858-b3aa-4243-94a7-9b37600ae867" />
-</p>
-
-
- Now, using npx (you need npm installed), you can create an SAT Token. In a console enter:
+```bash
+terraform init
+terraform apply \
+  -var "osc_pat=<YOUR_OSC_PAT>" \
+  -var "tams_name=mytams" \
+  -var "tams_bucket=mytams" \
+  -var "minio_username=<min 3 chars>" \
+  -var "minio_password=<min 10 chars, upper+lower+digit>" \
+  -var "couchdb_password=<strong password>"
 ```
-export OSC_ACCESS_TOKEN=<PAT TOKEN>
-```
-then enter:
-```
+
+## Step 2: Create a Service Access Token (SAT)
+
+On OSC the gateway runs behind the OSC ingress **access gate**, which authenticates every request by validating a Service Access Token (SAT) before it reaches the gateway. The gateway does not use its own API token in this deployment.
+
+Open **Settings** (bottom left of the OSC console), go to the **API** tab, and copy your **Personal Access Token (PAT)**. Then, with [npm](https://www.npmjs.com/) installed, mint a SAT:
+
+```bash
+export OSC_ACCESS_TOKEN=<YOUR_PAT>
 npx -y @osaas/cli service-access-token eyevinn-tams-gateway
 ```
-Take note of your SAT Token.
 
-## Step 5: Using the TAMS Gateway API
+Send the SAT on every API request as `Authorization: Bearer <SAT>` (or on the `x-jwt` header, or as a `{serviceId}.sat` cookie). A request without a valid SAT returns `401` from the gate. The SAT is short-lived (about 1 hour); automated clients should re-mint it (or refresh lazily on a `401`).
 
-Our goal is to create a flow (which is stored in our couchDB) and store some segments to our minio S3 Storage which can then be used to play some media. To interact with our TAMS Gateway API we can use an API client like ThunderClient or Postman or simply CURL to the API. In the following examples we will be using ThunderClient.
+Interactive API documentation (Swagger UI) is served at `<gateway-url>/docs`. Because the gate protects every path, open it with a client that sends the SAT header.
 
-To view the Swagger documentation of your TAMS Gateway API you can navigate in your browser to:
-```
-<URL to your TAMS Gateway instance>/docs
-```
+## Step 3: Create a flow
 
-All requests to the API need to be authenticated with our SAT Token. Use the "Authorization" header with the value
+The goal is to register a flow (stored in CouchDB), upload its media segments (to the MinIO store), and then read them back for playback. A flow is created or updated with a `PUT` to `/flows/{id}`; the gateway creates the matching source automatically.
 
-```
-Bearer <SAT Token>
-```
+```bash
+GW=https://<gateway-url>
+AUTH="Authorization: Bearer <SAT>"
 
-<p align="center">
-<img width="458" alt="Screenshot 2025-05-13 at 12 13 45" src="https://github.com/user-attachments/assets/8858ec31-ebe4-4a74-8837-056a4ab59281" />
-</p>
-
-
-## Step 6: Create a Flow
-
-In this example we will use the values:
-- flowId: "FlowID"
-- sourceId: "SourceID".
-
-To create a flow we will be making a PUT request to:
-```
-<URL to your TAMS Gateway instance>/flows/:id
+curl -X PUT "$GW/flows/<flow-id>" -H "$AUTH" -H "Content-Type: application/json" -d '{
+  "id": "<flow-id>",
+  "source_id": "<source-id>",
+  "format": "urn:x-nmos:format:video",
+  "codec": "video/mp2t"
+}'
 ```
 
-Where :id is our flowId. We will also include the JSON body:
+`format` and `codec` are required. Use `video/mp2t` (MPEG-TS) if you want the built-in HLS playback in Step 5.
 
-<details>
-<summary>Click me to view body</summary>
+## Step 4: Store segments
 
+First allocate storage with a `POST` (empty body) to `/flows/{id}/storage`. The response contains a `media_objects` array, each entry holding an `object_id` and a presigned `put_url`:
+
+```bash
+curl -X POST "$GW/flows/<flow-id>/storage" -H "$AUTH"
 ```
+
+```json
 {
-  "id": "FlowID",
-  "source_id": "SourceID",
-  "label": "string",
-  "description": "string",
-  "created_by": "string",
-  "updated_by": "string",
-  "tags": {
-    "additionalProp1": "string",
-    "additionalProp2": "string",
-    "additionalProp3": "string"
-  },
-  "metadata_version": "string",
-  "generation": 0,
-  "created": "string",
-  "metadata_updated": "string",
-  "segments_updated": "string",
-  "read_only": true,
-  "codec": "string",
-  "container": "string",
-  "avg_bit_rate": 0,
-  "max_bit_rate": 0,
-  "segment_duration": {
-    "numerator": 0,
-    "denominator": 0
-  },
-  "timerange": "string",
-  "flow_collection": [
+  "media_objects": [
     {
-      "id": "string",
-      "role": "string",
-      "container_mapping": {
-        "track_index": "string",
-        "format_track_index": "string",
-        "audio_track": {
-          "channel_numbers": [
-            0
-          ],
-          "channel_range": "string"
-        },
-        "mp2ts_container": {
-          "pid": 0
-        },
-        "mxf_container": {
-          "package_uid": "string",
-          "track_id": "string"
-        },
-        "isobmmf_container": {
-          "track_id": 0
-        }
-      }
+      "object_id": "<bucket>/<uuid>",
+      "put_url": { "url": "https://.../<bucket>/<uuid>?X-Amz-..." }
     }
-  ],
-  "collected_by": "string",
-  "container_mapping": {
-    "track_index": "string",
-    "format_track_index": "string",
-    "audio_track": {
-      "channel_numbers": [
-        0
-      ],
-      "channel_range": "string"
-    },
-    "mp2ts_container": {
-      "pid": 0
-    },
-    "mxf_container": {
-      "package_uid": "string",
-      "track_id": "string"
-    },
-    "isobmmf_container": {
-      "track_id": 0
-    }
-  },
-  "format": "string",
-  "essence_parameters": {
-    "frame_rate": {
-      "numerator": 0,
-      "denominator": 0
-    },
-    "frame_width": 0,
-    "frame_height": 0,
-    "bit_depth": 0,
-    "interlace_mode": "string",
-    "colorspace": "string",
-    "transfer_characteristics": "string",
-    "aspect_ratio": {
-      "numerator": 0,
-      "denominator": 0
-    },
-    "pixel_aspect_ratio": {
-      "numerator": 0,
-      "denominator": 0
-    },
-    "component_type": "string",
-    "horiz_chroma_subs": 0,
-    "vert_chroma_subs": 0,
-    "unc_parameters": {
-      "unc_type": "string"
-    },
-    "avc_parameters": {
-      "profile": 0,
-      "level": 0,
-      "flags": 0
-    }
-  }
+  ]
 }
 ```
-</details>    
-<br>
-If the request responds with a 401 then something went wrong in step 5. You should see something like this:
 
-<p align="center">
-<img width="458" alt="Screenshot 2025-05-13 at 11 10 08" src="https://github.com/user-attachments/assets/04451a97-f859-4dcf-b260-aeb4334fe6c8" />
-</p>
+Upload each media segment with an HTTP `PUT` directly to its `put_url.url`. Then register each stored segment with a `POST` to `/flows/{id}/segments`, recording its `object_id` and `timerange`:
 
-
-The TAMS Gateway automatically creates a source with the sourceID provided. If you check your couchDB "flows" and "sources" databases you should see the newly created flow and source.
-
-<p align="center">
-<img width="458" alt="Screenshot 2025-05-13 at 12 15 22" src="https://github.com/user-attachments/assets/096f6e49-88e7-4c2c-b030-976c02ad0756" />
-</p>
-
-
-## Step 7: Storing segments
-
-To create storage for our segments we must first make a POST request with an empty body to:
-```
-<URL to your TAMS Gateway instance>/flows/:id/storage
+```bash
+curl -X POST "$GW/flows/<flow-id>/segments" -H "$AUTH" -H "Content-Type: application/json" -d '{
+  "object_id": "<object_id from the storage response>",
+  "timerange": "[0:0_2:0)"
+}'
 ```
 
-In the response object you should see 2 arrays:
-- pre: This is for actions the client should do before uploading segments. In this case we want to create buckets in our S3 Minio Storage using the "put_url" and the XML body under "body".
-- media_objects: Once the buckets have been created we can now store our media segments in the S3 Minio Storage using the "put_url". You should store one segment per object.
+The timerange uses the TAMS notation `[<seconds>:<nanoseconds>_<seconds>:<nanoseconds>)` (TAI). For example `[0:0_2:0)` is the first two seconds of media.
 
-<p align="center">
-<img width="458" alt="Screenshot 2025-05-13 at 12 16 14" src="https://github.com/user-attachments/assets/492c9eb4-cdc9-433e-b245-43ba8c28c271" />
-</p>
+## Step 5: Fetch segments and play back
 
+Read a flow's segments for a timerange. The response returns presigned `get_url`s you can use to download each segment:
 
-Once the media segments have been stored you can now make a POST request for each segment to:
-```
-<URL to your TAMS Gateway instance>/flows/:id/segments
+```bash
+curl "$GW/flows/<flow-id>/segments?timerange=[0:0_2:0)" -H "$AUTH"
 ```
 
-Include the JSON body:
-<details>
-<summary>Click me to view body</summary>
+Segment listings are paged: pass `limit` to cap the page size and follow the `Link: <...>; rel="next"` response header for the next page.
+
+For MPEG-TS flows you do not have to assemble a player input yourself. The gateway synthesises a ready-to-play **HLS** playlist on the fly:
 
 ```
-{
-  "object_id": <object_id>,
-  "timerange": <timrange>,
-  "sample_count": 0,
-  "sample_offset": 0
-}
-```
-</details>    
-<br>
-
-Where:
-- object_id: the bucket object id
-- timerange: the timerange of the segment using the following notation [minutes:seconds_minutes:seconds) e.g. [0:0_0:5)
-
-<p align="center">
-<img width="458" alt="Screenshot 2025-05-13 at 12 18 26" src="https://github.com/user-attachments/assets/bc8aaead-443d-4442-9cbe-117f8c9ff8c8" />
-</p>
-
-
-The segments are now stored in the S3 Minio Storage and we have saved their object_id and timerange in the couchDB.
-
-## Step 8: Fetching segments for playback
-
-To fetch our media segments from our S3 Minio Storage we can make a GET request to:
-```
-<URL to your TAMS Gateway instance>/flows/:id/segments?timerange=<timerange>
+GET /flows/{id}/output.m3u8?type=vod
 ```
 
-Where we can specify the query parameters:
-- timerange: the segments timerange boundaries. e.g. ?timerange=[0:00_0:05) will fetch the segment(s) for the first 5 seconds of media.
+Use `?type=vod` for a complete playlist (ends with `#EXT-X-ENDLIST`), `?type=live` for the live edge, and `?timerange=[start_end)` to restrict the window. The playlist is playable in any standard HLS client (hls.js, Safari, [Omakase Player](https://github.com/byomakase/omakase-player)). Only MPEG-TS (H.264/AAC) flows are playable; other containers return `415`. For browser playback, set `CorsOrigin` on the gateway and allow `GET` + `Range` on the object store from the player origin.
 
-<p align="center">
-<img width="458" alt="Screenshot 2025-05-13 at 12 18 45" src="https://github.com/user-attachments/assets/d901fab3-7d8d-4962-a02b-9fa626ba2f1f" />
-</p>
-
-Using the get_urls you can now fetch your media segments from the S3 Minio Storage.
+The gateway also serves a built-in, read-only **inspector UI** at `/ui` that browses sources, flows, and segments and plays a flow with an embedded HLS player. It inherits the deployment's auth, so it is most directly reachable when the gateway is run standalone or behind a browser-friendly front; behind the OSC gate a plain browser is challenged for the SAT on every path.
 
 ## Additional information
-[TAMS Gateway Github](https://github.com/Eyevinn/tams-gateway)    
-[BBC TAMS API](https://bbc.github.io/tams/main/index.html)
+
+- [TAMS Gateway on GitHub](https://github.com/Eyevinn/tams-gateway)
+- [TAMS Gateway service guide (bring your own backing services)](https://docs.osaas.io/osaas.wiki/Service%3A-TAMS-Gateway.html)
+- [Solution Terraform source](https://github.com/EyevinnOSC/terraform-examples/tree/main/examples/tams-pipeline)
+- [BBC TAMS API](https://bbc.github.io/tams/main/index.html)
