@@ -187,6 +187,26 @@ Diagnose why myapp keeps crashing
 
 See [Managing Custom Apps](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html) for when to use restart versus rebuild.
 
+### Repoint to a Different Branch or Tag
+
+Switch a running app to a different git branch, tag, or commit SHA without deleting and recreating it:
+
+```
+Repoint myapp to the feature/new-api branch
+```
+
+```
+Pin myapp to the v2.0.1 release tag
+```
+
+```
+Unpin myapp from its current branch and track HEAD again
+```
+
+The assistant updates the source reference and triggers a rolling restart automatically. The app stays running throughout — there is no downtime from deleting and recreating it. If a build is already in progress when you ask, the assistant will tell you to wait for it to finish first.
+
+The assistant uses the `update-my-app-source-ref` MCP tool. Pass a branch name, tag, or commit SHA to pin the app to a specific revision, or `null` to unpin and track HEAD. After the update, you can confirm the restart completed by asking the assistant to check whether the app is ready.
+
 ## Example Conversations
 
 ### Deploying a new app with a database

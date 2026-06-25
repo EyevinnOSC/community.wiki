@@ -4,6 +4,18 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-24
+
+### osaas-app v7.79.0
+- Add live email search to the team members list — admins can now filter by email address without scrolling through the full list
+- Show a friendly error when the parameter store is temporarily unreachable in the Manage Parameters panel instead of leaving it in a broken state
+
+### osaas-deploy-manager v7.64.0
+- Fix app rebuilds sourced from Gitea repositories — the admin token in the source URL is now refreshed on every rebuild so stale credentials no longer cause build failures
+- Fix PostgreSQL connection URL detection to recognise both `postgres://` and `postgresql://` schemes
+
+---
+
 ## 2026-06-23
 
 ### osaas-app v7.78.1
