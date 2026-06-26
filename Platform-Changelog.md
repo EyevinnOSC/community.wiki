@@ -4,6 +4,15 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-25
+
+### osaas-deploy-manager v7.65.7
+- Fix MyApp restarts in multi-region deployments — restart operations now route through the correct orchestrator URL and succeed reliably across all five runner types
+- Fix app build status detection to probe the app's public endpoint rather than internal cluster DNS — reduces false "still building" states on newly deployed apps
+- Fix MyApp list deduplication — when the same app appears on both primary and secondary sites, the primary site entry now takes precedence
+
+---
+
 ## 2026-06-24
 
 ### osaas-app v7.79.0
