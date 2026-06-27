@@ -4,6 +4,23 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-06-26
+
+### osaas-app v7.80.0
+- Fix Manage Parameters modal to degrade gracefully when the parameter store returns a 404 or 503, showing a clear error instead of leaving the panel in a broken state
+- Add session guards to profile pages to prevent cryptic "digest mismatch" errors when sessions expire during navigation
+
+### osaas-ai v7.56.0
+- Distinguish "orchestrator unreachable" from generic network errors in instance-management tools — the agent now reports the cluster is down rather than retrying indefinitely
+- Require explicit confirmation before executing destructive MCP operations (delete, remake, restart) — agents must confirm intent before the action runs, per ADR-0030
+- Add `update-my-app-source-ref` MCP tool — repoints a custom app to a different git branch or commit SHA without needing to redeploy from scratch
+- Redact sensitive values at write time in the MCP secret scanner — secrets are masked before they can be stored in tool logs or conversation history
+
+### osaas-deploy-manager v7.66.2
+- Add `sovereignty` field to the MyApp response — indicates whether a custom app is hosted on Elastx (Swedish-owned, `"se"`) or Linode/Akamai (US-owned, `"us"`)
+
+---
+
 ## 2026-06-25
 
 ### osaas-deploy-manager v7.65.7
