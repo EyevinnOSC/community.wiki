@@ -13,11 +13,19 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 ### osaas-ai v7.56.0
 - Distinguish "orchestrator unreachable" from generic network errors in instance-management tools — the agent now reports the cluster is down rather than retrying indefinitely
 - Require explicit confirmation before executing destructive MCP operations (delete, remake, restart) — agents must confirm intent before the action runs, per ADR-0030
+- Extend confirmation handshake to `admin-remake-service` — admin service rebuilds now require the same explicit confirmation as other destructive operations
 - Add `update-my-app-source-ref` MCP tool — repoints a custom app to a different git branch or commit SHA without needing to redeploy from scratch
+- Fix MinIO client to parse port and SSL settings from the instance URL — resolves connection failures when the MinIO endpoint uses a non-default port
 - Redact sensitive values at write time in the MCP secret scanner — secrets are masked before they can be stored in tool logs or conversation history
 
 ### osaas-deploy-manager v7.66.2
 - Add `sovereignty` field to the MyApp response — indicates whether a custom app is hosted on Elastx (Swedish-owned, `"se"`) or Linode/Akamai (US-owned, `"us"`)
+- Thread secondary orchestrator domain through all HA standby operations — high-availability MyApps now correctly route standby lifecycle calls to the secondary cluster
+- Fix public hostname resolution in `switchProxyTarget` for Elastx-hosted apps — proxy target switches now use the correct public-facing hostname instead of internal cluster DNS
+
+### osaas-landing-app v3.26.0
+- Add Open Live launch post to the blog (authored by Magnus Svensson)
+- Fix attribution tracking to capture `gad_source` and `gad_campaignid` Google Ads parameters
 
 ---
 
