@@ -109,6 +109,8 @@ Read this [user guide for instructions](https://docs.osaas.io/osaas.wiki/User-Gu
 
 The My Apps section also includes a built-in AI assistant for deploying, configuring, and troubleshooting applications using natural language. See the [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html) guide to learn what it can do.
 
+Apps running on Swedish infrastructure (Elastx) display a 🇸🇪 flag next to their name in the My Apps dashboard. This sovereignty indicator lets you quickly confirm where your application data is processed and hosted.
+
 To move an app and its connected services from one workspace to another, see [Moving an App Between Workspaces](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Moving-an-App-Between-Workspaces.html).
 
 ## Service Status
