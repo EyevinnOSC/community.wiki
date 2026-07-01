@@ -4,6 +4,34 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-07-01
+
+### osaas-deploy-manager v7.66.8
+- Fix app count metrics to fan out to Elastx — the `/myapps/count` endpoint now returns accurate totals across both clusters
+- Fix proxy service creation on new app deployments to use the correct public instance URL
+
+---
+
+## 2026-06-30
+
+### osaas-app v7.81.0
+- Add explicit Cancel Subscription button to the subscriptions page — users can now cancel directly from the web console without needing to contact support
+- Show a Swedish flag badge on custom apps running on Elastx, indicating the app is hosted in a Swedish-owned data centre
+- Fix restart flow to send a valid JSON body, resolving intermittent 422 errors when restarting a custom app
+- Fix graceful degradation on Terraform deployments page when the backend times out
+- Fix stale magic-link redirect — expired magic-link emails now redirect to the login page instead of showing a blank screen
+
+### osaas-ai v7.57.0
+- Add `supportsUpdate` flag to `get-service-schema` — AI agents can now determine whether a service supports in-place updates before attempting one
+- Deliver Personal Access Tokens and parameter-store API keys via a one-time secure download link instead of displaying them inline in the chat
+- Fix JDBC connection URL for PostgreSQL and MariaDB — the `jdbcUrl` field in connection templates now returns `jdbc:postgresql://` and `jdbc:mariadb://` format, resolving XWiki startup failures
+- Fix MinIO storage operations to surface a clear recovery hint when the request signature does not match — previously this appeared as a generic error
+
+### osaas-landing-app v3.27.0
+- Replace the enterprise "Contact us" email link with a structured inquiry form on the pricing page
+
+---
+
 ## 2026-06-26
 
 ### osaas-app v7.80.0

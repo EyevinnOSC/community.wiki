@@ -10,17 +10,19 @@
 
 XWiki stores all pages, users, and configuration in a relational database. Navigate to the [PostgreSQL service in the OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql) and create a new instance. Enter a name and a password when prompted.
 
-Once the instance is running, note the IP and port shown on the instance card. The connection URL will be:
+Once the instance is running, note the IP and port shown on the instance card. XWiki requires a JDBC-format connection URL. Construct it from the details on the instance card:
 
 ```
-postgres://postgres:<password>@<IP>:<PORT>/postgres
+jdbc:postgresql://postgres:<password>@<IP>:<PORT>/postgres
 ```
+
+Note that the scheme must be `jdbc:postgresql://`, not `postgres://`. Passing a `postgres://` URL causes XWiki to fail on startup with a "JDBC URL" driver error.
 
 ## Step 2: Store the database URL as a secret
 
 Navigate to the [XWiki service](https://app.osaas.io/dashboard/service/xwiki-xwiki-platform) and open the **Service Secrets** tab. Click **New Secret** and create:
 
-- `dburl` — the PostgreSQL connection URL from Step 1
+- `dburl` — the JDBC connection URL from Step 1 (must start with `jdbc:postgresql://`)
 
 ## Step 3: Create an XWiki instance
 
@@ -68,7 +70,7 @@ curl -u Admin:admin -X PUT \
 
 ```bash
 osc create xwiki-xwiki-platform mywiki \
-  -o DatabaseUrl="postgres://postgres:mypassword@172.232.0.1:10505/postgres"
+  -o DatabaseUrl="jdbc:postgresql://postgres:mypassword@172.232.0.1:10505/postgres"
 ```
 
 ## Resources
