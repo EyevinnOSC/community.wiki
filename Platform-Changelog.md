@@ -4,11 +4,23 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
-## 2026-07-01
+## 2026-07-02
 
-### osaas-deploy-manager v7.66.8
+### osaas-app v7.82.0
+- Show a user-friendly error during app creation when the GitHub repository URL is wrong or the repository is private — the error message now instructs users to add a Personal Access Token instead of showing a generic 404
+- Add an "Ask the assistant" affordance to the Intent Recovery Banner — users who haven't deployed yet can click through to the AI assistant from the service suggestion cards
+- Improve contrast for the empty-state CTA button in the first-deploy card to meet accessibility standards
+
+### osaas-ai v7.58.0
+- Return a clear error when an unknown service ID is passed to `estimate-service-cost` instead of silently failing
+- Add Chatwoot live-chat integration to the Connect flow — the AI assistant can now register a website widget inbox in a Chatwoot instance when setting up live chat
+- Accept domains with `http://` or `https://` prefix in `create-my-domain` and `update-my-domain` — the scheme is stripped automatically so users no longer need to enter a bare hostname
+- Fix Valkey connection URL generation — a `null` or literal-`undefined` password no longer produces a malformed `redis://undefined@host:6379` URL
+
+### osaas-deploy-manager v7.67.0
 - Fix app count metrics to fan out to Elastx — the `/myapps/count` endpoint now returns accurate totals across both clusters
 - Fix proxy service creation on new app deployments to use the correct public instance URL
+- Revert custom app URL to the default `apps.osaas.io` address when a custom domain mapping is deleted
 
 ---
 

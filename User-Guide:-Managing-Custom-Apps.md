@@ -408,6 +408,7 @@ When a user asks about managing their app, use this guide. **The default action 
 | Add, change, or remove parameter store binding | Use Config button (web) or `update-my-app-config` (MCP) | No |
 | Check if app built/deployed successfully | Check build status in My Apps dashboard or ask AI agent | N/A |
 | App shows "Build failed" | Check logs, fix the issue, push fix, then restart | No |
+| App creation fails with "Repository not found" | The URL may be wrong or the repository is private — add a GitHub Personal Access Token in the **Git Token** field during creation, or save credentials in your account settings first | N/A |
 | App fails with "Source repository is not reachable (404)" | Update GitHub token via **Config** button → GitHub Personal Access Token field (web) or ask AI agent | N/A |
 | Set up web analytics | Ask AI agent or see [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html#set-up-analytics) | N/A |
 | View Umami analytics credentials | Click analytics icon in My Apps (web) or ask AI agent | N/A |

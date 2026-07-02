@@ -97,6 +97,22 @@ curl https://mychatwoot.auto.prod.osaas.io/api/v1/accounts/1/conversations \
 
 Obtain your API token from **Profile Settings → Access Token** in the Chatwoot UI.
 
+## Connecting Chatwoot to a My App via the AI Assistant
+
+The OSC AI assistant (MCP) can automatically wire a Chatwoot live-chat widget into a custom app deployed via [My Apps](https://app.osaas.io/dashboard/my-apps). When you run the Connect flow, the assistant:
+
+1. Authenticates with your Chatwoot instance using credentials stored in the live-chat parameter store
+2. Creates (or reuses) a website widget inbox scoped to your app's URL
+3. Returns an embed snippet you can paste into your app's HTML
+
+This replaces the manual inbox setup described in Step 5 above for apps hosted on OSC.
+
+**Via MCP (AI Agent):**
+
+> "Set up live chat on my app called myapp using my Chatwoot instance called mychatwoot"
+
+The assistant uses the `setup-live-chat` tool chain. The Chatwoot instance must already be running and the live-chat parameter store must contain the admin password (set up during `setup-live-chat` initialization).
+
 ## Resources
 
 - [Chatwoot Documentation](https://www.chatwoot.com/docs/)
