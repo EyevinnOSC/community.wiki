@@ -17,10 +17,11 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Accept domains with `http://` or `https://` prefix in `create-my-domain` and `update-my-domain` — the scheme is stripped automatically so users no longer need to enter a bare hostname
 - Fix Valkey connection URL generation — a `null` or literal-`undefined` password no longer produces a malformed `redis://undefined@host:6379` URL
 
-### osaas-deploy-manager v7.67.0
+### osaas-deploy-manager v7.68.1
 - Fix app count metrics to fan out to Elastx — the `/myapps/count` endpoint now returns accurate totals across both clusters
 - Fix proxy service creation on new app deployments to use the correct public instance URL
 - Revert custom app URL to the default `apps.osaas.io` address when a custom domain mapping is deleted
+- Fan out Agentic SDLC task secrets to the secondary cluster — agent tasks now work correctly on both Linode and Elastx without manual secret replication
 
 ---
 
