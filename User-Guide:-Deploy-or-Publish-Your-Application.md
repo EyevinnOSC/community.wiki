@@ -93,6 +93,7 @@ Run your application on OSC infrastructure without open sourcing it. No public r
    - Your git repository URL (e.g. `https://github.com/youruser/yourrepo` or `https://gitlab.com/youruser/yourrepo`)
    - The runtime type (Node.js, Python, Go, or WebAssembly)
    - An access token (required for private repositories)
+   - A repository sub-path (optional) — if your app source lives in a subdirectory (e.g. `/packages/app` for a monorepo), enter the path here. Leave blank to use the repository root.
 6. Click **Deploy**
 
 Your app will be built, deployed, and assigned a public URL.

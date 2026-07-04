@@ -171,6 +171,19 @@ If your `CONFIG_API_KEY` is compromised, lost, or needs rotating as part of a se
 
 > Update any services, scripts, or environment variables that use the old key before closing the dialog. Any caller still using the old key will receive 401 responses until updated.
 
+**Via MCP (AI Agent):**
+
+> "Rotate the API key for my parameter store called myconfig"
+
+The agent uses the `rotate-parameter-store-key` MCP tool, which:
+
+1. Generates a new `CONFIG_API_KEY` for the parameter store
+2. Automatically updates all agent tasks that reference this store via `configService` — no manual task editing required
+3. Automatically updates all custom apps (My Apps) that reference this store via `configService`
+4. Returns a secure one-time download link for the new key — the key is never shown in plain text in the conversation
+
+The response includes a summary of how many agent tasks and custom apps were updated. Any external services or scripts not managed by OSC must be updated manually using the downloaded key.
+
 ### Deleting a Parameter Store
 
 To remove a parameter store and all its associated resources, ask your AI agent:

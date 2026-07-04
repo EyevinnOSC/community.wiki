@@ -4,6 +4,26 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-07-03
+
+### osaas-app v7.83.0
+- Add repository sub-path field to My Apps create form — specify a subdirectory within your repository when deploying monorepo apps
+- Live log viewer for agent task runs now auto-enables and auto-scrolls when the run is currently in progress
+- Fix dashboard to show a retry option and user-visible error when instance data fails to load
+- Fix custom app domain update to surface domain ambiguity errors clearly
+- Fix managed tenant creation to show the correct error when a display name is already taken
+
+### osaas-ai v7.60.0
+- Add `rotate-parameter-store-key` MCP tool — rotates the parameter store API key and automatically updates all linked agent tasks and My Apps
+- Auto-retrieve `configApiKey` from the parameter store when `configService` is specified in agent task creation — no need to paste the key manually when using MCP
+- Add cursor-based incremental log fetch to `get-agent-task-logs` — reduces payload size for long-running tasks by fetching only new entries since the last call
+- Add server-level instructions to the MCP `initialize` response — AI tools like Claude Code and Cursor now receive OSC platform context for every tool session without needing a chat session
+
+### osaas-deploy-manager v7.69.0
+- Add support for EXTRA_TOLERATIONS configuration — allows service orchestrators to be scheduled on dedicated Kubernetes node pools
+
+---
+
 ## 2026-07-02
 
 ### osaas-app v7.82.0

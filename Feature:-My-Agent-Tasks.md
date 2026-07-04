@@ -124,7 +124,7 @@ Click **Create Task** and fill in:
 | **Disallowed Tools** | Comma-separated tool blocklist (e.g., `Bash`, Claude Runner only) |
 | **Sub Path** | Subdirectory within the source repository to use as the working directory |
 | **Parameter Store** | Name of a Parameter Store service instance to inject env vars into the task. The field shows an autocomplete list of your existing Parameter Store instances. You can also type a name directly. (optional) |
-| **Parameter store API key** | The `CONFIG_API_KEY` for an encrypted parameter store. Appears only when a Parameter Store is selected. This field is write-only — it is never pre-filled when editing an existing task. Required if the store was created with encrypted secrets enabled (the default). |
+| **Parameter store API key** | The `CONFIG_API_KEY` for an encrypted parameter store. Appears only when a Parameter Store is selected. This field is write-only — it is never pre-filled when editing an existing task. If the store was set up using the `setup-parameter-store` MCP tool, the key is retrieved automatically and this field can be left blank. Required if you set up the store manually or need to override the cached key. |
 
 **Schedule type:**
 
@@ -184,7 +184,7 @@ OSC stores up to **50 run history entries** per task. Older entries are pruned a
 
 Clicking **View Logs** opens the log viewer for that run. Logs are paginated and can be downloaded as a plain text file. If a run's logs have expired (typically 2-7 days after completion), the log viewer shows an expiry notice instead.
 
-**Live mode:** While a run is active, a **Live** button appears in the log viewer header. Click it to start real-time polling — the viewer fetches new log entries every 3 seconds and appends them automatically, scrolling to the bottom as they arrive. A red pulsing **LIVE** indicator shows when live mode is active. Click **Stop live** to return to manual pagination.
+**Live mode:** When you open the log viewer for a run that is currently in progress, live mode is enabled automatically — the viewer fetches new log entries every 3 seconds and scrolls to the bottom as they arrive. A red pulsing **LIVE** indicator shows when live mode is active. Click **Stop live** to pause and browse earlier entries at your own pace. For completed or failed runs, live mode is off by default; click **Live** to re-enable it if logs are still streaming.
 
 **Authentication failure callout:** If a run failed because the OSC Access Token could not authenticate (e.g. it expired or was rotated without updating the task), the log viewer shows a warning banner above the raw logs:
 
