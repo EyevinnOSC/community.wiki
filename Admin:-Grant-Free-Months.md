@@ -98,7 +98,7 @@ Customers can redeem vouchers via the OSC dashboard or via API.
 3. Enter the voucher code in the input field (codes are case-insensitive; the field uppercases automatically)
 4. Click **Redeem**
 
-On success, the dashboard confirms how many subscription months were added to the account.
+On success, the dashboard shows how many months were added and the exact date your subscription converts to a paid plan — for example, "3 months added. Your subscription converts to a paid plan on October 5, 2026."
 
 #### Via API
 
