@@ -252,6 +252,30 @@ The assistant will update the parameter store binding on `myapp` and trigger a r
 
 **Use the health banner.** When an app has a problem, the health banner at the top of My Apps provides a one-click path to start a diagnostic conversation with the context of your specific app already loaded.
 
+## Manage Workspace Members
+
+You can list, invite, and remove workspace members using natural language with the AI assistant:
+
+```
+Who are the members of my workspace?
+```
+
+```
+Invite alice@example.com to my workspace
+```
+
+```
+Remove bob@example.com from my workspace
+```
+
+```
+Make alice@example.com an admin
+```
+
+The AI uses the `list-workspace-members`, `invite-member`, `remove-member`, and `update-member-role` MCP tools. Inviting a member requires the invitee to have an existing OSC account — the platform will return an error if the email is not associated with an account. Admin or owner role is required to invite or remove members.
+
+Available roles are `viewer`, `member`, `admin`, and `owner`. Role changes take effect immediately.
+
 ## Agentic SDLC
 
 You can attach a persistent AI agent to any My App that has a git source URL. The agent bootstraps a `CLAUDE.md` context file in your repository and then runs on a regular schedule to perform autonomous software development lifecycle tasks.

@@ -195,6 +195,30 @@ https://myapp.example.com
 
 The browser should show a valid SSL certificate without warnings.
 
+## Path-Prefix Routing with originPath
+
+When mapping a custom domain to a service instance, you can optionally specify an `originPath` to forward requests to a sub-path on the instance rather than its root.
+
+This is useful when the content you want to expose lives at a specific path on the service. For example, MinIO stores objects under a bucket path — if you want `files.example.com/` to serve files from the `my-bucket` bucket, set `originPath: /my-bucket`. Requests arriving at `files.example.com/` are rewritten to `<instance>/my-bucket/` before reaching the service.
+
+### Via MCP (AI Agent)
+
+```
+create-my-domain
+  domain: "files.example.com"
+  instanceName: "my-minio"
+  serviceId: "minio-minio"
+  originPath: "/my-bucket"
+```
+
+### Via CLI
+
+```bash
+osc create-domain files.example.com --instance my-minio --service minio-minio --origin-path /my-bucket
+```
+
+The `originPath` value is stored with the domain mapping and shown in `list-my-domains` output. It is set at creation time and cannot be changed after the domain is created — delete and recreate the mapping if you need a different path.
+
 ## Setting Up a Wildcard Domain
 
 Wildcard domains let you map an entire subdomain namespace (e.g., `*.pds.example.com`) to a single service instance. All requests matching the wildcard pattern are routed to that instance, regardless of the subdomain prefix. This is useful for multi-tenant applications where each tenant gets their own subdomain — for example, a Bluesky Personal Data Server where each user gets a handle under `*.pds.example.com`.

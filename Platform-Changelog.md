@@ -4,6 +4,21 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-07-06
+
+### osaas-app v7.84.0
+- Add voucher confirmation messages and free-period display during checkout — shows the discount amount and free trial period before payment
+- Add REST endpoints for user notifications — platform notifications are now accessible programmatically
+
+### osaas-ai v7.61.0
+- Add workspace member management MCP tools — invite members, list current members, remove members, and update roles directly from AI agents
+
+### osaas-deploy-manager v7.70.0
+- Add support for optional `originPath` when creating a custom domain — requests to the domain root are forwarded to the instance at the specified sub-path (e.g. `/my-bucket`), enabling path-prefix routing for services like MinIO
+- Improve build status detection to prevent a false "ready" state when apps are still building or showing loading pages
+
+---
+
 ## 2026-07-03
 
 ### osaas-app v7.83.0
