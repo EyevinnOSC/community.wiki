@@ -17,6 +17,12 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Add support for optional `originPath` when creating a custom domain — requests to the domain root are forwarded to the instance at the specified sub-path (e.g. `/my-bucket`), enabling path-prefix routing for services like MinIO
 - Improve build status detection to prevent a false "ready" state when apps are still building or showing loading pages
 
+### osaas-maker-manager v7.0.8
+- Surface a clear `MISSING_PACKAGE_JSON` error when a service build fails because no package.json was found — the termination reason is now mapped and returned to the caller
+
+### osaas-money-manager v7.13.3
+- Fix VAT calculation timeouts by increasing connection pool size and adding write guards — eliminates sporadic billing failures under load
+
 ---
 
 ## 2026-07-03
