@@ -65,6 +65,21 @@ https://<instance-url>/live/<StreamKey>/index.m3u8
 
 Open the URL in a HLS-capable player or test it with the [HLS Playlist Viewer](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-Playlist-Viewer.html).
 
+### MPEG-DASH playback
+
+When `HlsOnly` is set to `false`, the encoder also produces an MPEG-DASH manifest alongside the HLS output. The DASH manifest is available at:
+
+```
+https://<instance-url>/live/<StreamKey>/index.mpd
+```
+
+The `StreamKey` serves a dual role: it identifies the ingest stream on the RTMP side and also acts as the path segment for both playback formats. With `HlsOnly=false`, both the HLS playlist and the DASH manifest are available under the same `StreamKey` path, so a single encoder instance can serve players that support either format.
+
+| Format | URL pattern | Condition |
+|---|---|---|
+| HLS | `https://<instance-url>/live/<StreamKey>/index.m3u8` | Always available |
+| MPEG-DASH | `https://<instance-url>/live/<StreamKey>/index.mpd` | Only when `HlsOnly=false` |
+
 ## Pushing to a CDN origin
 
 To deliver the stream at scale, set `OutputUrl` to your CDN ingest endpoint:
