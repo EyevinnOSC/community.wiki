@@ -2,7 +2,19 @@
 
 [Database Backuper](https://app.osaas.io/dashboard/service/eyevinn-db-backuper) is a job service in Open Source Cloud that creates and restores backups for database instances. Each run performs a single operation — backup or restore — and then exits. Backups are stored in (and restored from) an S3-compatible object store such as [MinIO](Service:-MinIO).
 
-Supported databases: **PostgreSQL**, **MariaDB/MySQL**, **Valkey/Redis**, **ClickHouse**, **CouchDB**.
+## Supported databases
+
+| Database | OSC service ID | URL scheme |
+|---|---|---|
+| PostgreSQL | `birme-osc-postgresql` | `postgres://` |
+| MariaDB / MySQL | `linuxserver-docker-mariadb` | `mariadb://` |
+| Valkey / Redis | `valkey-io-valkey` | `valkey://` |
+| ClickHouse | `clickhouse-clickhouse` | `clickhouse://` |
+| CouchDB | `apache-couchdb` | `couchdb://` |
+
+> **MinIO is not supported as a backup source.** MinIO is object storage, not a structured database, and does not use a connection-string dump model. It requires a separate backup strategy (such as `mc mirror` or native MinIO replication). MinIO backup support is on the OSC roadmap. MinIO *is* used as the backup *destination* — see the S3 fields below.
+
+Note: the `schedule-backup` MCP tool and the My Backups UI only list instances whose service ID is in the supported set above. Attempting to schedule a backup for a MinIO instance returns an error.
 
 ## Prerequisites
 

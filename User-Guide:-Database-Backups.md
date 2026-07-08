@@ -2,6 +2,8 @@
 
 The **Databases & Gitea** tab in [My Apps](https://app.osaas.io/dashboard/my-apps) lets you manage automatic and on-demand backups for database instances and Gitea instances you run on OSC. Supported databases include PostgreSQL, MariaDB, Valkey, ClickHouse, and CouchDB. Gitea instances are also supported.
 
+> **MinIO is not supported.** MinIO is object storage, not a structured database, and requires a different backup strategy. It does not appear in the backup UI. MinIO backup support is on the OSC roadmap.
+
 Backups are stored in OSC-managed object storage (MinIO). Automatic backups run on a schedule; you can also trigger a backup immediately at any time.
 
 ## Prerequisites
@@ -110,6 +112,8 @@ The agent uses the `restore-backup` tool. It will identify the correct backup re
 ### Configure scheduled backups
 
 Scheduled backups let you automate recurring backup runs on a cron expression of your choosing, entirely through the AI chat assistant. Supported databases are PostgreSQL, MariaDB, Valkey, ClickHouse, and CouchDB.
+
+**Supported services.** The `schedule-backup` tool works with the following OSC service IDs: `birme-osc-postgresql`, `linuxserver-docker-mariadb`, `valkey-io-valkey`, `clickhouse-clickhouse`, `apache-couchdb`. MinIO (`minio-minio`) is not supported — it requires a separate object-storage backup strategy.
 
 **Plan requirement.** Scheduled backups require a paid OSC plan. Free-tier accounts receive an error when attempting to enable a schedule.
 
