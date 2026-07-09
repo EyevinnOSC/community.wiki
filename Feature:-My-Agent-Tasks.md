@@ -366,3 +366,4 @@ If you switch a repository between runtimes, add the corresponding context file 
 - [My Agent Tasks dashboard](https://app.osaas.io/dashboard/agent-tasks)
 - [Codex Runner service page](Service:-Codex-Runner)
 - [Connect AI Agents with OSC](User-Guide:-Enable-OSC-with-AI-agents)
+- [User Guide: Credentials and Secrets](./User-Guide:-Credentials-and-Secrets) — when to use Anthropic API key vs Claude OAuth token vs OpenAI API key

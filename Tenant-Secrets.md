@@ -1,8 +1,8 @@
 # Tenant Secrets
 
-A tenant secret is a named credential stored at the tenant level, shared across all services and instances in your workspace. Unlike [service secrets](./User-Guide:-Working-with-Secrets), which are scoped to a single service and must be recreated for each new instance, a tenant secret exists once and can be injected into any service instance through the materialize API.
+A tenant secret is a named credential stored at the tenant level, shared across all services and instances in your workspace. Unlike [service secrets](./User-Guide:-Credentials-and-Secrets), which are scoped to a single service and must be recreated for each new instance, a tenant secret exists once and can be injected into any service instance through the materialize API.
 
-> **Choosing between tenant secrets and service secrets?** See [Secrets vs Parameter Store](./User-Guide:-Secrets-vs-Parameter-Store) for a decision guide.
+> **Choosing between tenant secrets and service secrets?** See [Credentials and Secrets](./User-Guide:-Credentials-and-Secrets) for a decision guide.
 
 ## Key namespaces
 

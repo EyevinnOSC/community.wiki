@@ -131,3 +131,4 @@ The `gitToken` and `gitHubToken` parameters on `create-my-app` and `update-my-ap
 
 - [My Apps dashboard](https://app.osaas.io/dashboard/my-apps)
 - [Feature: My Agent Tasks](Feature:-My-Agent-Tasks) — for deploying apps via AI agent
+- [User Guide: Credentials and Secrets](./User-Guide:-Credentials-and-Secrets) — overview of all OSC credential types
