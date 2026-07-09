@@ -4,6 +4,37 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-07-08
+
+### osaas-ai v7.63.0
+- Add `download-service-secret` MCP tool — retrieve a stored service secret value via a secure one-time download link
+- Remove commit SHA from `update-my-app-source-ref` tool description — the tool now clearly communicates it only accepts branch names, not commit SHAs, to prevent misconfiguration
+
+### osaas-landing-app v3.29.0
+- Add paste-prompt kit to the /agentic-engineering page — Step 0 connect blocks and three copy-ready prompt cards for Claude Code and Codex onboarding
+
+---
+
+## 2026-07-07
+
+### osaas-app v7.85.0
+- Show a proactive AI assistant offer during a first session with no engagement — helps new users get started faster
+- Forward dashboard UI deploys to the activation audit cohort for conversion tracking
+
+### osaas-ai v7.62.0
+- Add MCP tools for My Jobs management — create, list, run, suspend, resume, and delete scheduled background jobs directly from AI agents
+- Auto-nest flat `opts.*` dot-notation keys in `create-service-instance` — no need to manually construct nested objects for services like channel-engine
+- Guard against unresolved `{{secrets.*}}` placeholders in `create-storage-bucket` — returns an actionable error instead of forwarding the literal placeholder to the backend
+- Resolve `{{secrets.*}}` references server-side in `create-storage-bucket` — credentials are injected at tool execution time within the trust boundary
+- Reject commit SHAs in `update-my-app-source-ref` with an actionable error message explaining that only branch names are accepted
+- Surface agent-runner credential prerequisite in `enable-agentic-sdlc` tool description to guide users before they hit the prerequisite check at runtime
+- Guide users to check prerequisites before calling `enable-agentic-sdlc`
+
+### osaas-deploy-manager v7.71.0
+- Add My Jobs API for scheduled background Python jobs — create, list, run, suspend, resume, and delete cron-scheduled jobs that run on ephemeral Python job runners
+
+---
+
 ## 2026-07-06
 
 ### osaas-app v7.84.0

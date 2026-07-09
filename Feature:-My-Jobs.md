@@ -16,6 +16,15 @@ My Jobs is a feature in OSC that lets you create and schedule background Python 
 - A Personal Access Token (PAT) for authentication — create one at [app.osaas.io/dashboard/tokens](https://app.osaas.io/dashboard/tokens)
 - A Python job in a Git repository (public or OSC Gitea)
 
+## Using the Web Console
+
+My Jobs is accessible from the top-level **Jobs** tab in the My Apps section:
+
+1. Navigate to [My Apps](https://app.osaas.io/dashboard/my-apps) in the OSC dashboard
+2. Click the **Jobs** tab (alongside the Apps tab)
+3. All scheduled jobs across your workspace are listed here, regardless of which app they belong to
+4. Click **Create job** to add a new scheduled job, or use the action buttons to run, suspend, or delete an existing job
+
 ## How It Works
 
 When a scheduled job is due, deploy-manager spins up an ephemeral [`eyevinn-python-job-runner`](https://app.osaas.io/dashboard/service/eyevinn-python-job-runner) instance, passes your source URL and worker command, and tears it down after execution. Credentials for private OSC Gitea repositories are resolved at trigger time — they are never stored in the job definition.
@@ -104,7 +113,7 @@ curl -s -X DELETE \
 |---|---|---|
 | `name` | string | Job name |
 | `tenantId` | string | Your workspace ID |
-| `runtime` | string | Always `python-job` |
+| `runtime` | string | The job runtime (e.g. `python-job`) |
 | `cronSchedule` | string | The cron expression |
 | `sourceUrl` | string | Git repository URL |
 | `workerCmd` | string | Worker command (if set) |

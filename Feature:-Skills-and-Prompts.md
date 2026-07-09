@@ -49,6 +49,16 @@ get-published-skill
 
 The `shareUrl` in the response links to the public Gitea repository. The `cloneUrl` can be used to clone the repository locally.
 
+To execute a skill, pipe the returned content into `create-agent-task` with the skill content as the `prompt` field. The AI agent reads the skill and acts on it directly without a separate run step.
+
+You can also discover community skills from other contributors:
+
+```
+list-community-skills
+```
+
+Community skills are coming in a future update. In the meantime, this tool points you to `list-published-skills` and `get-published-skill` as the current way to find and use shared skills.
+
 ## Licensing
 
 Choose the license that matches how you want others to use your contribution:
