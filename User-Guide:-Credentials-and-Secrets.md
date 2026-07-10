@@ -22,7 +22,7 @@ Not sure? If you are deploying your own app or an agent task, you want the **Par
 
 Goal: give your app a database password without the password ever appearing in chat.
 
-1. **Create a parameter store** (a private, encrypted place for your app's settings). In the console, open your parameter stores and create one with an alphanumeric name such as `myappconfig` (letters and numbers only, no spaces or hyphens). When it is ready you are shown a **key, once**. Copy it now and keep it safe, it cannot be shown again. You need it later to link the store to your app.
+1. **Create a parameter store** (a private, encrypted place for your app's settings). In the console, go to **My Apps** and open **Parameter Stores**, then create one with an alphanumeric name such as `myappconfig` (letters and numbers only, no spaces or hyphens). When it is ready you are shown an **encryption key, once**. Copy it now and keep it safe, it cannot be shown again. You need it later to link the store to your app.
 2. **Add the secret in the store screen, not in chat.** In your store, add an entry named `DATABASE_URL`, mark it as a **Secret**, and paste the value (for example `postgres://user:pass@host/db`) into the form there. Entering it in the store form is what keeps it out of chat. Do not paste the value into the AI.
 3. **Link the store to your app.** When you create the app, select `myappconfig` as its parameter store (and provide the key from step 1). The platform decrypts your secrets and gives them to the app as normal settings (environment variables) the moment it starts.
 4. **Read it in your code** like any normal setting, for example `process.env.DATABASE_URL` in Node or `$DATABASE_URL` in a shell. The real value is there at runtime. You never handled the raw secret after step 2.
@@ -141,6 +141,7 @@ A Personal Access Token can last up to 90 days. When it expires, calls made with
 
 ## Glossary
 
+- **Encryption key:** protects the secrets stored in a Parameter Store. It is generated when the store is created and is used by OSC to decrypt secrets when an application starts.
 - **Workspace:** your OSC working area, where your apps, stores, and services live.
 - **My App:** your own application deployed on OSC from a git repository.
 - **Agent Task:** a scheduled AI agent run on OSC.
