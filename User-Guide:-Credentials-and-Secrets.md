@@ -1,160 +1,135 @@
-# Credentials & Secrets
+# Credentials and Secrets
 
-OSC provides three credential mechanisms. Which one to use depends on what is being protected and who needs to access it.
+## Start here: where do my passwords and keys go?
 
-| Mechanism | Use for | Scope |
-|---|---|---|
-| Service Secret | Credentials for a catalog service instance (CouchDB password, S3 key, etc.) | One service instance |
-| Parameter Store | Environment variables for My Apps and Agent Tasks, including encrypted credentials | One workspace |
-| OSC Access Token | Letting a service or agent act on your behalf within OSC | Workspace-wide |
+Your app or service often needs a secret: a database password, an API key, an access token. **The one rule: never type or paste a secret into the chat or an AI prompt.** Chat is saved and may be sent to an AI provider, so a secret pasted into chat is no longer secret.
 
-## Service Secrets
+Instead, you store the secret once. OSC keeps it encrypted and hands the value to your app automatically when it runs. You will not see the value again in the dashboard or the AI. (OSC manages the encryption keys for you, so this is safe managed storage, not a "only you hold the key" vault. Store the kind of credentials you are comfortable trusting to a managed cloud service.)
 
-A Service Secret is bound to a single service instance. You enter the value once — after that it is never readable again, including through the API and AI chat. When you configure an instance parameter to use a secret, you store a reference (`{{secrets.name}}`) rather than the raw value.
+### Which one do I need?
 
-This makes it safe to inspect running instances over AI chat or MCP: `describe-service-instance` returns the reference string, never the underlying value.
-
-### Creating a Service Secret
-
-On the service page, click the **Service Secret** tab, then **New Secret**. Enter a name and the secret value, then click **Create Secret**. The value is stored as a Kubernetes Secret and cannot be retrieved after creation.
-
-### Referencing a secret in instance parameters
-
-Enter `{{secrets.name}}` in the parameter field, or click the key button to pick from the list of secrets for that service.
-
-When an AI agent creates an instance via MCP, sensitive parameters are automatically vaulted as Service Secrets — the raw value never appears in the tool call or conversation history.
-
-**Limitation:** The reference must be the entire field value. Embedding it inside a larger string — for example `redis://:{{secrets.password}}@host` — is not supported. Store the full connection string as a secret instead.
-
-## Parameter Store
-
-My Apps and Agent Tasks receive their configuration as environment variables injected at startup from a Parameter Store — a managed key-value store. Variables can be plaintext or encrypted.
-
-Use plaintext for non-sensitive configuration (base URLs, feature flags). Use encrypted entries for credentials (API keys, passwords, connection strings).
-
-### The encryption key
-
-When you create a parameter store with encrypted secrets enabled, an encryption key is generated. This key is required to decrypt secret values at runtime.
-
-You do not pass this key to a My App or Agent Task directly. When you link a parameter store to a runtime, OSC automatically stores the key as a Service Secret and injects it at startup. The raw key never appears in any parameter field or MCP argument.
-
-### Getting the encryption key
-
-**Via the web console:** The key is shown once in a dialog when the store is ready. Copy it before closing — it will not be shown again. If you lose it, you can regenerate it from the **Stores** tab, but every My App and Agent Task linked to that store will need to be updated.
-
-**Via MCP:** The AI agent receives a token-protected download URL for the key. It uses that URL to supply the key when creating a My App or Agent Task. The key never passes through the LLM and never appears in any response.
-
-For full setup instructions see [User Guide: Parameter Store](./User-Guide:-Parameter-Store).
-
-## Git access to private repositories
-
-When a My App or Agent Task pulls from a private repository, OSC needs a personal access token from GitHub, GitLab, or Gitea. Register the token once under a friendly name in **My Apps → Git Credentials** — from that point you reference it by name when creating the app or task. The raw token never passes through MCP or appears in conversation history. If the token expires, update it in one place and all apps and tasks using that name pick it up automatically.
-
-## OSC Access Token
-
-An OSC Access Token is an API key that lets a service or agent act on your behalf within OSC — for example, some service instances need it to create other OSC instances on your behalf. Tokens can be created with an expiration date; the maximum lifetime is 90 days.
-
-### In the web console
-
-When you create a service instance that requires an OSC Access Token, the console mints one automatically, stores it as a Service Secret, and inserts the `{{secrets.name}}` reference into the instance configuration. You do not handle the token directly.
-
-### Via MCP
-
-When an AI agent creates a service instance that requires an OSC Access Token, the agent is instructed to:
-
-1. Call `create-personal-access-token` to mint a token.
-2. Receive a token-protected download URL — not the token value itself.
-3. Use that URL to store the token as a Service Secret without the raw value appearing in the conversation.
-4. Reference the secret via `{{secrets.name}}` when creating the instance.
-
-You can also mint tokens manually via the agent:
-
-```
-Create a personal access token named "my-service-token" expiring in 30 days
-```
-
-Tokens are listed and revoked from [app.osaas.io/dashboard/profile/api](https://app.osaas.io/dashboard/profile/api) in the web console, or via MCP:
-
-```
-List my personal access tokens
-Revoke my personal access token with ID pat-abc123
-```
-
-## AI credentials for My Agent Tasks
-
-My Agent Tasks run agents using your own AI provider account. OSC supports two runtimes, each requiring a different credential type.
-
-### Anthropic API key
-
-An `sk-ant-...` key from [console.anthropic.com](https://console.anthropic.com). Usage is billed directly to your Anthropic account at API rates (pay per token).
-
-Use this when you do not have a Claude subscription, or when you want predictable per-token billing and full control over which model version the task runs on.
-
-### Claude OAuth token
-
-A token obtained by connecting your Claude account via OAuth. Usage is drawn from your existing Claude Pro or Max subscription rather than billed at API rates.
-
-Use this when you already pay for a Claude subscription and want agent task runs to count against that subscription instead of incurring separate API charges.
-
-### OpenAI API key
-
-An `sk-...` key from [platform.openai.com](https://platform.openai.com). Required for the Codex runner. Usage is billed to your OpenAI account.
-
-Use this when you want to run tasks with OpenAI models (such as `o3` or `gpt-4.1`), or when your workflow follows Codex CLI and `AGENTS.md` conventions.
-
-### Which to choose
-
-| If you… | Use |
+| What you are doing | Use this |
 |---|---|
-| Pay for a Claude Pro or Max subscription | Claude OAuth token |
-| Want API-rate billing on Anthropic models | Anthropic API key |
-| Want to use OpenAI models | OpenAI API key |
+| Deploying a ready-made service from the catalog (a database, a cache, etc.) | **Service Secret** |
+| Deploying your own app (a My App) or a scheduled AI Agent Task | **Parameter Store** |
+| Letting a script or agent act on your behalf in OSC | **OSC Access Token** |
 
-Credentials are configured once under [My Agent Tasks](https://app.osaas.io/dashboard/agent-tasks) and reused by all tasks and Agentic SDLC workflows. OSC charges nothing for AI tokens — you pay your provider directly.
-
-## What to prepare before you start
-
-### Creating a service instance
-
-Service instances such as CouchDB, MariaDB, or MinIO typically require passwords and access keys as part of their configuration. Before you create the instance, create a Service Secret for each sensitive value on that service's page. When you then fill in the instance parameters, you reference the secret by name instead of typing the raw value.
-
-**Example: creating a CouchDB instance**
-
-1. Go to the CouchDB service page and open the **Service Secret** tab.
-2. Create a secret named `adminpwd` and enter your chosen admin password.
-3. When creating the instance, enter `{{secrets.adminpwd}}` in the Admin Password field.
-
-That is all you need. The password is never stored as plain text and will not appear if you or an AI agent later inspects the instance.
+Not sure? If you are deploying your own app or an agent task, you want the **Parameter Store**. Start with the Quickstart below.
 
 ---
 
-### Creating a My App
+## Quickstart: store a secret and use it in your app
 
-**Example: deploying a Node.js app from a private GitHub repo that connects to Stripe**
+Goal: give your app a database password without the password ever appearing in chat.
 
-Before you create the app, prepare:
+1. **Create a parameter store** (a private, encrypted place for your app's settings). In the console, open your parameter stores and create one with an alphanumeric name such as `myappconfig` (letters and numbers only, no spaces or hyphens). When it is ready you are shown a **key, once**. Copy it now and keep it safe, it cannot be shown again. You need it later to link the store to your app.
+2. **Add the secret in the store screen, not in chat.** In your store, add an entry named `DATABASE_URL`, mark it as a **Secret**, and paste the value (for example `postgres://user:pass@host/db`) into the form there. Entering it in the store form is what keeps it out of chat. Do not paste the value into the AI.
+3. **Link the store to your app.** When you create the app, select `myappconfig` as its parameter store (and provide the key from step 1). The platform decrypts your secrets and gives them to the app as normal settings (environment variables) the moment it starts.
+4. **Read it in your code** like any normal setting, for example `process.env.DATABASE_URL` in Node or `$DATABASE_URL` in a shell. The real value is there at runtime. You never handled the raw secret after step 2.
 
-- **Git credential** — register your GitHub personal access token in **My Apps → Git Credentials** and give it a name (e.g. `github-token`). You will pick this by name when creating the app.
-- **Parameter store** — create a parameter store with encrypted secrets enabled and add `STRIPE_SECRET_KEY` as an encrypted entry. Note the encryption key when it is shown — you will not see it again. When you link the parameter store to the app, OSC handles the encryption key automatically.
-
-That is it. When the app starts, `STRIPE_SECRET_KEY` is available as an environment variable. The Stripe key never appears in any configuration form or conversation.
+That is the whole happy path. Everything below is reference detail and less common cases.
 
 ---
 
-### Creating a My Agent Task
+## The ways to store credentials
 
-**Example: a daily task that reviews open pull requests on a private repo and posts a Slack summary**
+### Parameter Store (most common)
 
-Before you create the task, prepare:
+A private, per-workspace store of settings for your **My Apps** and **Agent Tasks**. (A *workspace* is your OSC working area; a *My App* is your own app deployed on OSC; an *Agent Task* is a scheduled AI agent run.) It holds two kinds of entries:
 
-- **AI credential** — decide which runtime you want and have the key ready: an Anthropic API key or Claude OAuth token for the Claude runner, or an OpenAI API key for the Codex runner. You enter this once under **My Agent Tasks** and it is reused by all tasks.
-- **Git credential** — register a personal access token for the private repository in **My Apps → Git Credentials**.
-- **Parameter store** (optional) — if the task needs to call external services such as Slack, create a parameter store and add the Slack webhook URL as an encrypted entry. Link the store when creating the task.
-- **OSC Access Token** — if the task needs to create or manage OSC resources on your behalf, select **Managed** in the task form and OSC handles it automatically.
+- **Plain settings** for non-sensitive config (a base URL, a feature flag on or off).
+- **Secrets** for anything sensitive (API keys, passwords, connection strings). Secrets are encrypted with strong, modern encryption (AES-256-GCM) before they are stored. The decrypted value goes to your running app at startup; it is not shown back to you in the dashboard or the AI. (A tool that holds the store's key can also read it back, which is how your app receives it. So keep the store key safe.)
+
+One store can serve many apps and tasks in the same workspace. Full setup steps: see [Parameter Store](./User-Guide:-Parameter-Store).
+
+### Service Secret (for a catalog service)
+
+When you deploy a ready-made service from the catalog and it needs a credential, store it as a **Service Secret** attached to that service. You enter the value once, and after that it is never returned again through the API, the dashboard, or the AI. Use lowercase letters and numbers only, no spaces or hyphens (for example `xwikipostgrespw`).
+
+To use it, reference it by name in the service's configuration:
+
+```
+{{secrets.mysecretname}}
+```
+
+Two things worth knowing:
+
+- **A reference must be the entire value of a field.** You cannot embed it inside a longer string. So instead of `redis://:{{secrets.password}}@host`, store the whole line as one secret and reference that. (Plain English: put the full "address plus password" line in as a single secret, not just the password.)
+- **Trade-off:** because the whole line is one secret, when the password changes you update the entire entry, not just the password part.
+
+Because the value is never returned, it is safe to inspect the service over the AI or the API: you see the reference name, never the real value.
+
+### OSC Access Token (let something act on your behalf)
+
+An access token lets a script or an AI tool make OSC API calls as you. You create one in the console, choose how long it lasts (up to 90 days), and copy it once, right after creating it.
+
+Treat it like a master key: it works across your whole account, so create one only when you need it, give it the shortest lifetime that works, and revoke it when you are done. **Do not ask the AI to create it for you**, because a token the AI prints ends up in the conversation, which is the same as pasting a secret into chat. If a token ever does appear in chat, revoke it (see "If you accidentally pasted a secret").
+
+Tokens are listed and revoked from [app.osaas.io/dashboard/profile/api](https://app.osaas.io/dashboard/profile/api).
+
+(Advanced: OSC can also issue narrower, shorter-lived tokens scoped to a single service, for tighter control. Most people do not need these.)
+
+---
+
+## Private code repositories (git credentials)
+
+To deploy an app from a private GitHub, GitLab, or Gitea repo, register the repo's access token once as a **git credential** instead of pasting it anywhere:
+
+1. Ask to register a credential with a friendly name, for example `mygithubtoken`. You get a **one-time browser link, valid for 10 minutes**. Open it and paste your token there. It goes straight from your browser and never passes through the chat.
+   - Automating with no browser (a build server)? Ask for the setup instructions to get a ready-to-run command for your terminal. Put the token in your build server's own secret settings, not typed inline into the command.
+2. When you create or update the app, refer to the credential by its friendly name. The real token is never shown again.
+3. When the token expires, register a fresh one under the same name. The app restarts cleanly and keeps the same URL.
+
+---
+
+## AI provider keys (for Agent Tasks)
+
+An Agent Task that calls an AI model needs a provider key. Store it as a **Secret in the parameter store** (entered in the store screen, never in the task prompt or the chat). Your options:
+
+- **Anthropic API key** (starts with `sk-ant-`, from console.anthropic.com). Billed to your Anthropic account per token.
+- **OpenAI API key** (starts with `sk-`, from platform.openai.com). Needed if your Agent Task uses OpenAI's Codex model runner. Billed to your OpenAI account.
+- **Claude OAuth token** (signing in with your claude.ai account instead of using an API key). This is meant for your own personal use of Claude, tied to your account. If the task powers a service you offer to other people, do not use your personal sign-in, use an **Anthropic API key**.
+
+Which to choose: for a task you run for yourself, any of these works. If it powers something you provide to others, use an API key (Anthropic or OpenAI), not a personal Claude sign-in.
+
+---
+
+## Good to know
+
+### Seeing `***` is normal, not a bug
+
+When you list parameters without supplying the store's key, secret values show as `***`. That is intentional masking. It means the value is stored and intact, encrypted, and will be delivered to your app correctly. It does not mean the value is missing.
+
+One tip: do not try to read your own secret from inside a running task. The task already receives the real value as a normal setting at startup, so just read that. Reading the store from inside the task without the key returns `***`, which is the correct, safe behavior.
+
+### If you accidentally pasted a secret into chat
+
+Do this immediately, in order:
+
+1. **Revoke or rotate** the secret in the system that issued it (GitHub, your AI provider, your database console).
+2. **Store the new value** using one of the methods above.
+3. Assume the old one is compromised. A secret that appeared in chat is no longer secret.
+
+### When a token expires
+
+A Personal Access Token can last up to 90 days. When it expires, calls made with that token stop working, so create a new one and update wherever you used it. Your already-running apps and agent tasks are not affected the same way: they keep running on a platform-managed credential and do not break the moment your PAT expires.
+
+---
+
+## Glossary
+
+- **Workspace:** your OSC working area, where your apps, stores, and services live.
+- **My App:** your own application deployed on OSC from a git repository.
+- **Agent Task:** a scheduled AI agent run on OSC.
+- **Service:** a ready-made open-source product from the OSC catalog that you deploy (a database, a cache, and so on).
+- **Environment variable:** a named setting handed to your app when it starts, read in code as `process.env.NAME` or `$NAME`. This is how OSC delivers your secrets to your app.
+- **Connection string:** a single line that tells an app how to reach a service, often containing a password, for example `postgres://user:pass@host/db`.
+- **AI coding tool (MCP client):** an assistant such as Claude or Cursor that can connect to OSC and act for you.
+- **Encrypted (AES-256-GCM):** scrambled with a strong, modern method so the stored data is unreadable without the key.
+
+---
 
 ## Related resources
 
-- [User Guide: Parameter Store](./User-Guide:-Parameter-Store) — full setup, CLI reference, and troubleshooting
-- [Feature: My Agent Tasks](./Feature:-My-Agent-Tasks) — creating and scheduling automated AI agent tasks
-- [User Guide: Agentic SDLC](./User-Guide:-Agentic-SDLC) — autonomous development workflows for My Apps
-- [User Guide: Managing Custom Apps](./User-Guide:-Managing-Custom-Apps) — deploying and managing My Apps
+- [Parameter Store setup](./User-Guide:-Parameter-Store)
+- [OSC security overview](https://www.osaas.io/security)
