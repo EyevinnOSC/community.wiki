@@ -63,9 +63,20 @@ Because the value is never returned, it is safe to inspect the service over the 
 
 An access token lets a script or an AI tool make OSC API calls as you. You create one in the console, choose how long it lasts (up to 90 days), and copy it once, right after creating it.
 
-Treat it like a master key: it works across your whole account, so create one only when you need it, give it the shortest lifetime that works, and revoke it when you are done. **Do not ask the AI to create it for you**, because a token the AI prints ends up in the conversation, which is the same as pasting a secret into chat. If a token ever does appear in chat, revoke it (see "If you accidentally pasted a secret").
+Treat it like a master key: it works across your whole account, so create one only when you need it, give it the shortest lifetime that works, and revoke it when you are done. If a token ever appears in chat, revoke it immediately (see "If you accidentally pasted a secret").
 
 Tokens are listed and revoked from [app.osaas.io/dashboard/profile/api](https://app.osaas.io/dashboard/profile/api).
+
+### The safe way to let AI handle an OSC Access Token
+
+When you deploy a catalog service that requires an OSC Access Token, there is a secure flow that keeps the value out of the conversation entirely:
+
+1. The AI tool mints a token by calling the OSC API.
+2. It receives a short-lived, protected download link — not the raw token value.
+3. It uses that link to store the token as a Service Secret, directly, without the value ever passing through the chat.
+4. The service configuration then uses `{{secrets.name}}` to reference it, as with any other secret.
+
+This is the right way to let an AI tool provision an OSC Access Token. What you should avoid is asking the AI to print the token value or paste it into a message — if the raw value appears in the conversation, it is no longer safe.
 
 (Advanced: OSC can also issue narrower, shorter-lived tokens scoped to a single service, for tighter control. Most people do not need these.)
 
