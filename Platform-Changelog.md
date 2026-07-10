@@ -6,9 +6,17 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ## 2026-07-08
 
+### osaas-app v7.86.0
+- Guard unauthenticated errors in Terraform server actions — returns a clear sign-in prompt instead of an unhandled exception
+- Emit a structured `billing_degraded` signal when money-manager times out — the degradation is now tracked in the telemetry pipeline for faster incident detection
+
 ### osaas-ai v7.63.0
 - Add `download-service-secret` MCP tool — retrieve a stored service secret value via a secure one-time download link
 - Remove commit SHA from `update-my-app-source-ref` tool description — the tool now clearly communicates it only accepts branch names, not commit SHAs, to prevent misconfiguration
+
+### osaas-deploy-manager v7.71.1
+- Clarify that `sourceRef` fields accept branch names only — commit SHAs are not supported
+- Route backup credential lookups through the secondary orchestrator domain for Elastx-hosted instances — fixes credential fetch failures when backing up migrated apps
 
 ### osaas-landing-app v3.29.0
 - Add paste-prompt kit to the /agentic-engineering page — Step 0 connect blocks and three copy-ready prompt cards for Claude Code and Codex onboarding

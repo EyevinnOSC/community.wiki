@@ -81,6 +81,8 @@ The first time you open the page you are prompted to configure your agent creden
 
 Enter the credential and click **Save**. The credentials are stored securely and used to run your tasks.
 
+When you paste a credential value into the field, the type is detected automatically from the key prefix (for example, `sk-ant-api03-...` is identified as an Anthropic API key and `sk-...` as an OpenAI API key). If the detected type matches the currently selected runtime, the credential type selector updates automatically. If the pasted value appears to belong to a different runtime, a warning is shown so you can confirm you have selected the correct one before saving.
+
 Once credentials are configured, a status bar at the top of the page shows the credential type. From there you can:
 
 - **Reconfigure** — click to expand the setup form inline and enter new credentials

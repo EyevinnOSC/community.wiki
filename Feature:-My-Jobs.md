@@ -8,7 +8,7 @@ My Jobs is a feature in OSC that lets you create and schedule background Python 
 - Set any cron expression as the schedule
 - Trigger a job immediately with a single API call
 - Suspend a job without deleting it, and resume it later
-- Pass environment variables to jobs at creation time
+- Bind a parameter store to a job so its contents are injected as environment variables at runtime
 
 ## Prerequisites
 
@@ -23,7 +23,7 @@ My Jobs is accessible from the top-level **Jobs** tab in the My Apps section:
 1. Navigate to [My Apps](https://app.osaas.io/dashboard/my-apps) in the OSC dashboard
 2. Click the **Jobs** tab (alongside the Apps tab)
 3. All scheduled jobs across your workspace are listed here, regardless of which app they belong to
-4. Click **Create job** to add a new scheduled job, or use the action buttons to run, suspend, or delete an existing job
+4. Click **Create job** to add a new scheduled job. The create form includes a **Parameter store** selector (optional) — choose an existing parameter store instance to inject its values as environment variables when the job runs. Use the action buttons to run, suspend, or delete an existing job.
 
 ## How It Works
 
@@ -53,9 +53,7 @@ curl -s -X POST \
     "cronSchedule": "0 9 * * 1-5",
     "sourceUrl": "https://github.com/myorg/myrepo",
     "workerCmd": "python jobs/sync.py",
-    "envVars": {
-      "API_URL": "https://api.example.com"
-    }
+    "configService": "my-param-store"
   }' \
   https://deploy.svc.prod.osaas.io/myjobs
 ```
@@ -66,7 +64,7 @@ curl -s -X POST \
 | `cronSchedule` | Yes | Standard 5-field cron expression (e.g. `0 9 * * 1-5`) |
 | `sourceUrl` | Yes | URL of the Git repository containing your Python script |
 | `workerCmd` | No | Command to run (defaults to the runner's built-in entrypoint) |
-| `envVars` | No | Key-value pairs injected as environment variables at runtime |
+| `configService` | No | Name of a Parameter Store service instance whose values are injected as environment variables at runtime |
 
 ### Get a job
 
@@ -117,7 +115,7 @@ curl -s -X DELETE \
 | `cronSchedule` | string | The cron expression |
 | `sourceUrl` | string | Git repository URL |
 | `workerCmd` | string | Worker command (if set) |
-| `envVars` | object | Environment variables (if set) |
+| `configService` | string | Name of the bound parameter store instance (if set) |
 | `enabled` | boolean | Whether the job is active |
 | `lastRunAt` | number | Unix timestamp of the last run (or `null`) |
 | `lastRunStatus` | string | Status of the last run (or `null`) |
