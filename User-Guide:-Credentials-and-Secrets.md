@@ -38,7 +38,19 @@ That is the whole happy path. Everything below is reference detail and less comm
 A private, per-workspace store of settings for your **My Apps** and **Agent Tasks**. (A *workspace* is your OSC working area; a *My App* is your own app deployed on OSC; an *Agent Task* is a scheduled AI agent run.) It holds two kinds of entries:
 
 - **Plain settings** for non-sensitive config (a base URL, a feature flag on or off).
-- **Secrets** for anything sensitive (API keys, passwords, connection strings). Secrets are encrypted with strong, modern encryption (AES-256-GCM) before they are stored. The decrypted value goes to your running app at startup; it is not shown back to you in the dashboard or the AI. (A tool that holds the store's key can also read it back, which is how your app receives it. So keep the store key safe.)
+- **Secrets** for anything sensitive (API keys, passwords, connection strings). Secrets are encrypted before they are stored. The decrypted value goes to your running app at startup; it is not shown back to you in the dashboard or the AI.
+
+#### The encryption key
+
+When you create a parameter store, OSC generates an encryption key for that store. This key is what unlocks the encrypted values so your app can read them at startup.
+
+**The key is shown once, right after the store is created. Copy it before closing that screen — it will not be shown again.**
+
+You do not type the key into your app's configuration yourself. When you link the parameter store to a My App or Agent Task, OSC automatically stores the key as a Service Secret and injects it at startup. The key never appears in any configuration field or chat message.
+
+If you lose the key, you can regenerate it from the Stores screen — but every app and agent task linked to that store will need to be relinked with the new key.
+
+**The safe way to let AI handle the key**: when an AI tool (such as Claude with MCP) sets up a My App or Agent Task for you, it receives a short-lived, protected download link for the key rather than the raw value. It uses that link to wire up the store automatically, without the key ever passing through the conversation. This is the right way to let AI handle parameter store setup.
 
 One store can serve many apps and tasks in the same workspace. Full setup steps: see [Parameter Store](./User-Guide:-Parameter-Store).
 
