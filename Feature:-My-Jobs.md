@@ -65,6 +65,7 @@ curl -s -X POST \
 | `sourceUrl` | Yes | URL of the Git repository containing your Python script |
 | `workerCmd` | No | Command to run (defaults to the runner's built-in entrypoint) |
 | `configService` | No | Name of a Parameter Store service instance whose values are injected as environment variables at runtime |
+| `configApiKey` | No | API key for the parameter store. Required only if the store was set up with encryption (encrypted secrets); leave blank for plain parameter stores |
 
 ### Get a job
 

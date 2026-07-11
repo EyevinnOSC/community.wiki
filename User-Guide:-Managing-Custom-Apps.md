@@ -200,8 +200,11 @@ The My Apps dashboard shows real-time build and runtime status for each deployed
 | **Building...** | The application is currently being built or deployed |
 | *(URL link)* | The application is running and accessible |
 | **Build failed** | The last build failed — check logs for details |
+| **Startup failed** | The app deployed successfully but failed to start — it likely crashed at startup |
 
-When a build fails, the URL column shows a red **"Build failed"** message with a "Check logs for details" hint. Use the Viewing Logs tools below to diagnose the issue.
+When a build fails, the URL column shows a red **"Build failed"** message with a "Check logs for details" hint.
+
+**Crash-at-startup detection:** If an app stays in "Building..." for more than 2 minutes after a restart or rebuild, OSC automatically detects this as a likely crash-at-startup and shows a **"Startup failed"** status with the message "App failed to start — it may have crashed at startup. Check the app logs." Use the **View logs** action to diagnose the issue. Click **Dismiss** to clear the error state once you have investigated. Common causes include missing environment variables, a misconfigured start command, or a runtime error thrown on boot. Use the Viewing Logs tools below to diagnose the issue.
 
 After triggering a restart or rebuild, the dashboard shows a spinner with a **"Restarting..."** or **"Rebuilding..."** label. The status automatically refreshes every 5 seconds until the app reaches a terminal state (running or failed).
 

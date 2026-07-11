@@ -75,6 +75,8 @@ The first time you open the page you are prompted to configure your agent creden
 - **Anthropic API Key** — an `sk-ant-...` key from [console.anthropic.com](https://console.anthropic.com)
 - **Claude OAuth Token** — a token obtained via Claude's OAuth flow
 
+> **Personal use only:** Per [Anthropic's Consumer Terms](https://www.anthropic.com/legal/consumer-terms), Claude subscription (OAuth) tokens are for personal use only. For automated or business agent tasks, use an Anthropic API Key instead.
+
 **For Codex Runner**, provide:
 
 - **OpenAI API Key** — an `sk-...` key from [platform.openai.com](https://platform.openai.com)
