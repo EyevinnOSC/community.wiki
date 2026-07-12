@@ -392,6 +392,24 @@ After importing, the app is provisioned but not yet deployed. Your next steps ar
 - **Enable Agentic SDLC** — set up automated CI/CD and AI-assisted development via the [Agentic SDLC](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Agentic-SDLC.html) guide
 - **Add backend services** — connect databases, caches, and other services from the OSC catalog
 
+## Troubleshooting: Vanished App
+
+If an app disappears from the My Apps dashboard but you know the app name, use the `diagnose-my-app-orphan` MCP tool to inspect its state without requiring a registry entry.
+
+The tool inspects the Kubernetes runner namespace directly and returns:
+- **Registry state** — whether the app record still exists in the registry
+- **Deployment health** — whether a K8s deployment is running and the pod count
+- **Last-known config** — the app's source URL, runner type, and parameter store binding (secrets are redacted)
+- **Parameter store bindings** — which config service instance was attached, if any
+
+**Via MCP (AI Agent):**
+
+> "Diagnose my vanished app called myapp"
+
+> "My app called myapp disappeared from the dashboard — can you inspect it?"
+
+The tool uses the app name (not an ID) and determines the runner type automatically. If the deployment is still running in K8s but the registry record is gone, the tool surfaces enough information to recreate the app with the same configuration.
+
 ## Decision Matrix for AI Agents
 
 When a user asks about managing their app, use this guide. **The default action for deploying new code is always restart (without rebuild).** Restart uses the build cache and is significantly faster. Only use rebuild when caches are explicitly the problem.
@@ -413,6 +431,7 @@ When a user asks about managing their app, use this guide. **The default action 
 | App shows "Build failed" | Check logs, fix the issue, push fix, then restart | No |
 | App creation fails with "Repository not found" | The URL may be wrong or the repository is private — add a GitHub Personal Access Token in the **Git Token** field during creation, or save credentials in your account settings first | N/A |
 | App fails with "Source repository is not reachable (404)" | Update GitHub token via **Config** button → GitHub Personal Access Token field (web) or ask AI agent | N/A |
+| App disappeared from the My Apps dashboard | Ask AI agent (`diagnose-my-app-orphan`) to inspect K8s state and retrieve last-known config | N/A |
 | Set up web analytics | Ask AI agent or see [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html#set-up-analytics) | N/A |
 | View Umami analytics credentials | Click analytics icon in My Apps (web) or ask AI agent | N/A |
 | Access Gitea web UI for SDLC tickets | Ask AI agent (`get-myapp-git-credentials`) or see [Accessing Gitea Credentials](#accessing-gitea-credentials) | N/A |
