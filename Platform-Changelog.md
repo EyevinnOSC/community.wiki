@@ -4,6 +4,13 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-07-13
+
+### osaas-app v7.89.0
+- Remove OSC_CONNECT_CLIENT_SECRET startup warning — eliminates a noisy log entry on startup for environments where the OAuth client secret has not been customised
+
+---
+
 ## 2026-07-11
 
 ### osaas-app v7.88.0
