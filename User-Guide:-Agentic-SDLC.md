@@ -108,6 +108,24 @@ Enable Agentic SDLC for app ID myapp-abc123 using source URL https://github.com/
 
 The agent accepts an optional `gitToken` when the repository is private or the app's stored credentials lack write access.
 
+### Branch safety check
+
+Before enabling, the tool checks the app's current `sourceRef`. If the app is pinned to a non-default branch (anything other than `main`, `master`, or no ref set), the tool returns a warning like:
+
+```
+App myapp-abc123 is currently on branch chore/scaffold-skeleton, not the default branch.
+Agentic SDLC writes commits and opens pull requests against this branch.
+To proceed, pass acknowledgeNonDefaultRef=true.
+```
+
+If you intend to run the agent against a feature branch, acknowledge the warning explicitly:
+
+```
+Enable Agentic SDLC for app ID myapp-abc123 using source URL https://github.com/myorg/myapp with acknowledgeNonDefaultRef=true
+```
+
+> **Tip:** Most apps should be on `main` or `master` before enabling Agentic SDLC. Pinning to a feature branch means the agent's pull requests target that branch, not your main line.
+
 ## Check Status
 
 ```
@@ -253,7 +271,7 @@ Pass `null` as the `sourceRef` to unpin the app and revert to tracking `HEAD` on
 
 | Tool | Description |
 |---|---|
-| `enable-agentic-sdlc` | Enable autonomous SDLC for a My App; accepts `appId`, optional `sourceUrl`, `gitToken`, `agentType`, and `model` |
+| `enable-agentic-sdlc` | Enable autonomous SDLC for a My App; accepts `appId`, optional `sourceUrl`, `gitToken`, `agentType`, `model`, and `acknowledgeNonDefaultRef` (set to `true` to proceed when the app is on a non-default branch) |
 | `disable-agentic-sdlc` | Disable Agentic SDLC and remove the associated agent tasks |
 | `get-agentic-sdlc-status` | Get current status, task IDs, last-run results, and stage/prod state for a given app |
 | `get-myapp-git-credentials` | Retrieve Gitea admin credentials (URL, username, password, login URL) for an app's managed git repository |
