@@ -4,6 +4,22 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-07-15
+
+### osaas-ai v7.66.0
+- Enforce 20-character max length on service instance names — names exceeding the limit return a clear error with guidance to choose a shorter name
+- Mask parameter values and connection-string passwords in MCP tool results — credential values are redacted before being returned to the AI client
+- Change `get-security-report` default format from summary to detailed — reports now include full finding details without requiring an explicit format argument
+- Return `restart_in_progress` status on transient ContainerCreating phase — agents now get a clear non-terminal status instead of an ambiguous error during rolling restarts
+- Pre-flight source ref check in `enable-agentic-sdlc` — validates that the specified branch exists before attempting to enable Agentic SDLC
+- Respond to "what's new" and changelog queries with live app health state via `list-my-apps`
+
+### osaas-deploy-manager v7.74.0
+- Fix My Jobs scheduler to resolve correct job status — jobs no longer show "unknown" status after running
+- Add `enableSecrets` flag to parameter store creation — parameter stores can now be created with encryption enabled from the start
+
+---
+
 ## 2026-07-13
 
 ### osaas-app v7.89.0
