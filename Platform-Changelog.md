@@ -18,6 +18,10 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Fix My Jobs scheduler to resolve correct job status — jobs no longer show "unknown" status after running
 - Add `enableSecrets` flag to parameter store creation — parameter stores can now be created with encryption enabled from the start
 
+### osaas-app v7.89.1
+- Fix stream abort race condition in AI chat — improves reliability when multiple AI responses are in flight simultaneously
+- Store PAT identifier instead of raw token in conversation history — reduces credential exposure in stored sessions
+
 ---
 
 ## 2026-07-13
