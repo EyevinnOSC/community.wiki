@@ -43,16 +43,70 @@ Restreamer will push your source stream to all configured destinations simultane
 
 ## Usage example
 
-Ingest with ffmpeg and push to your Restreamer instance:
+Ingest with ffmpeg and push to your Restreamer instance over RTMP:
 
 ```bash
-INSTANCE_URL=https://mystream.datarhei-restreamer.auto.prod.osaas.io
+INSTANCE_HOST=mystream.datarhei-restreamer.auto.prod.osaas.io
 
 ffmpeg -re -i input.mp4 \
   -c:v libx264 -preset veryfast -b:v 3000k \
   -c:a aac -b:a 128k \
-  -f flv rtmp://${INSTANCE_URL}/live/stream
+  -f flv rtmp://${INSTANCE_HOST}:1935/live/mystream
 ```
+
+Replace `live` with your configured RTMP application name and `mystream` with your chosen stream name. Both are set in the Restreamer system settings.
+
+## Supported ingest protocols
+
+### RTMP
+
+Port 1935 (TCP). The RTMP server is disabled by default and must be enabled in Restreamer's **System Settings**. Once enabled, push to:
+
+```
+rtmp://<instance-host>:1935/<app>/<stream-name>
+```
+
+where `<app>` is the RTMP application name you configure (for example `live`) and `<stream-name>` is an arbitrary label for the stream. An optional token parameter can be appended: `?token=<your-token>`.
+
+RTMPS (encrypted) is also available on port 1936 (TCP).
+
+### SRT
+
+Port 6000 (UDP). SRT support is configured in Restreamer's **System Settings**. The SRT server accepts streams in listener mode. An optional passphrase can be set to encrypt the stream.
+
+OSC automatically exposes UDP port 6000 for SRT ingest. The push URL format is:
+
+```
+srt://<instance-host>:6000
+```
+
+For the optional token parameter, append `?streamid=<value>` according to the Restreamer SRT settings. See the [datarhei SRT documentation](https://docs.datarhei.com/restreamer/knowledge-base/manual/system-settings/srt) for the full streamid syntax.
+
+## SRT-to-RTMP bridge
+
+Use ffmpeg to receive an SRT stream from an external source (for example an [SRT Stream Generator](Service:-SRT-Stream-Generator.md) instance) and push it into Restreamer via RTMP:
+
+```bash
+SRT_SOURCE_HOST=my-generator.bjowestman-srt-stream-generator.auto.prod.osaas.io
+RESTREAMER_HOST=mystream.datarhei-restreamer.auto.prod.osaas.io
+
+ffmpeg \
+  -i "srt://${SRT_SOURCE_HOST}:9000?mode=caller" \
+  -c:v copy -c:a copy \
+  -f flv "rtmp://${RESTREAMER_HOST}:1935/live/mystream"
+```
+
+This passes through audio and video without re-encoding. Adjust the SRT port and mode to match your source's configuration.
+
+## Port reference
+
+| Port | Protocol | Purpose |
+|------|----------|---------|
+| 8080 | TCP | Restreamer web UI (HTTP) |
+| 8181 | TCP | Restreamer web UI (HTTPS) |
+| 1935 | TCP | RTMP ingest (must be enabled in settings) |
+| 1936 | TCP | RTMPS ingest (must be enabled in settings) |
+| 6000 | UDP | SRT ingest |
 
 ## CLI usage
 
@@ -65,3 +119,4 @@ osc create datarhei-restreamer mystream -o name="mystream"
 - [Restreamer documentation](https://docs.datarhei.com/restreamer)
 - [datarhei/restreamer on GitHub](https://github.com/datarhei/restreamer)
 - [Restreamer service in OSC](https://app.osaas.io/dashboard/service/datarhei-restreamer)
+- [SRT Stream Generator](Service:-SRT-Stream-Generator.md) — generate test SRT streams to push into Restreamer
