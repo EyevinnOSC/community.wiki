@@ -114,9 +114,20 @@ Click **Create Task** and fill in:
 | **Source URL** | Git repository URL to give the agent code context (optional) |
 | **Git Token** | Personal access token for private repositories (optional, write-only). Mutually exclusive with Git Credential. |
 | **Git Credential** | Name of a saved workspace git credential (e.g. `my-github-token`). The token is resolved from secure storage — the raw value never appears in MCP arguments. Mutually exclusive with Git Token. See [My Apps: Git Credentials](Feature:-My-Apps-Git-Credentials). |
-| **OSC Access Token** | OSC API token for tasks that call OSC services via MCP. Choose from three modes: **Managed** (default) — OSC mints and stores a scoped token on your behalf; **Paste** — enter a token manually; **Reference** — select an existing Service Secret by name. Managed is recommended for most users. |
+| **OSC Access Token** | OSC API token for tasks that call OSC services via MCP. Choose from three modes: **Managed** (default) — OSC mints and stores a scoped token on your behalf; **Paste** — enter a token manually; **Reference** — select from your workspace secrets or runner service secrets. Managed is recommended for most users. |
 | **Notification Email** | Email address to notify when the task completes or fails (optional) |
 | **Schedule** | When to run the task (choose a preset or enter a cron expression) |
+
+**OSC Access Token — Reference mode:**
+
+When you select **Reference**, the selector shows two groups of secrets:
+
+| Label | Source | When to use |
+|---|---|---|
+| `[Workspace]` | Workspace secrets stored in your OSC account (user.* keys) | Share an existing OSC token or API key across multiple tasks without re-entering it |
+| `[Runner]` | Secrets stored directly in the agent runner service | Secrets created specifically for the runner (e.g. via `create-service-secret`) |
+
+When you select a workspace secret, OSC copies its value into the runner's secure secret store and generates a `{{secrets.NAME}}` reference. The raw credential value is never exposed in the task definition or MCP arguments.
 
 **Advanced Settings** (click "Advanced Settings" to expand):
 

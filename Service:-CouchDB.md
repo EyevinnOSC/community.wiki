@@ -36,7 +36,9 @@ Now you can create a database `guide` and create a document.
 
 <img width="1363" alt="Skärmavbild 2025-02-12 kl  10 03 35" src="https://github.com/user-attachments/assets/92961a79-de9b-4636-a5c5-53aabeab78cd" />
 
-The connection URL to this database instance in this example is `https://admin:secret@eyevinnlab-guide.apache-couchdb.auto.prod.osaas.io`, and you can use any of the CouchDB clients available to access the documents from your application. The following example is using the JavaScript library `nano`.
+The connection URL to this database instance in this example is `https://admin:secret@eyevinnlab-guide.apache-couchdb.auto.prod.osaas.io/guide`, and you can use any of the CouchDB clients available to access the documents from your application.
+
+> **Note:** When retrieving connection details via the `describe-service-instance` MCP tool, the returned connection string contains a `/DBNAME` placeholder — for example `https://admin:secret@...osaas.io/DBNAME`. Replace `DBNAME` with your actual target database name (e.g. `/guide`) before using the URL in your application or passing it to another service. The following example is using the JavaScript library `nano`.
 
 ```javascript
 const url = new URL('https://eyevinnlab-guide.apache-couchdb.auto.prod.osaas.io');
