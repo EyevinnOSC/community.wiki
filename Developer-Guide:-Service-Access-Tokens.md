@@ -2,6 +2,8 @@
 
 Every service instance in Eyevinn Open Source Cloud is protected by an ingress gate. The gate accepts a **Service Access Token (SAT)** that is scoped to the specific service. This page explains what SATs are, how to obtain one, and how to use them from scripts and applications.
 
+> **Terminology.** A **service** is a catalog entry representing a type of software (for example, `eyevinn-test-adserver`). A **service instance** is a single running deployment of that service belonging to a tenant. When you request a SAT you identify the service by its catalog **serviceId**. The token is then accepted by all running instances of that service for your tenant account.
+
 ## How the Gate Works
 
 The OSC ingress gate validates a SAT on every inbound request to a service instance. You can supply the SAT in two ways:
@@ -75,7 +77,7 @@ POST https://token.svc.prod.osaas.io/servicetoken
 x-pat-jwt: Bearer <pat>
 Content-Type: application/json
 
-{ "serviceId": "<instance-id>" }
+{ "serviceId": "<catalog-service-id>" }
 ```
 
 Example with curl:
@@ -94,6 +96,8 @@ Response:
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXV..."
 }
 ```
+
+> **Field reference.** The `serviceId` field must be the catalog service ID (for example, `eyevinn-test-adserver`), not the name of a specific instance. A SAT issued for a given `serviceId` is accepted by all running instances of that service for the authenticated tenant. You can find the catalog service ID in the OSC console URL (`app.osaas.io/dashboard/service/<serviceId>`) or by running `npx @osaas/cli list`.
 
 ## Calling a Service Instance
 
