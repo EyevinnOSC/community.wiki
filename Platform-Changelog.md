@@ -4,6 +4,16 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-07-18
+
+### osaas-app v7.90.1
+- Reduce Skills service fetch timeout to prevent 30 s server-action-failed errors — the Skills list now returns a clear timeout message instead of an opaque failure when the deploy-manager is slow
+
+### osaas-ai v7.67.1
+- Translate ContainerCreating phase to success in `update-my-app-config` — agents receive a `restart_in_progress` status with a prompt to call `wait-for-app-ready` instead of an ambiguous error during rolling restarts
+
+---
+
 ## 2026-07-17
 
 ### osaas-app v7.90.0
