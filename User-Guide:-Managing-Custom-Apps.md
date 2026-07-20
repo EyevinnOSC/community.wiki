@@ -141,6 +141,24 @@ When HA is enabled, the standby instance receives an exact copy of the active in
 
 Any future configuration changes should be applied by updating the active instance and then restarting (which triggers the blue-green update flow).
 
+## Pod Availability and Scaling
+
+My Apps do not scale to zero. A running app maintains at least one warm pod at all times (at least two in HA mode). The first request after an idle period hits a live process, so there is no cold start for normal apps.
+
+There is no autoscaler or scale-to-zero mechanism. Replica count stays fixed at 1 (non-HA) or 2 (HA) regardless of traffic volume.
+
+**Exception — Suspended apps:** A suspended app has 0 replicas and is not serving traffic. When you resume a suspended app, Kubernetes must start a new pod, which takes roughly 10–30 seconds depending on the image size. Users who suspend their app between uses will experience this startup delay on resume.
+
+### How to Suspend and Resume
+
+**Via MCP (AI Agent):**
+
+> "Suspend my app called myapp"
+
+> "Resume my app called myapp"
+
+Suspension is reversible. Only the running pod is stopped — configuration, parameter store bindings, and git ref settings are all preserved.
+
 ## Collaborators
 
 You can invite external collaborators to your app. Collaborators get their own Gitea account scoped to your repository — they can clone, browse, and open issues without sharing your admin credentials. They also have access to the **Collaborator Portal**, a lightweight web interface where they can submit feature requests and bug reports and track the status of their submissions.

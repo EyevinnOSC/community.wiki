@@ -4,6 +4,16 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-07-19
+
+### osaas-ai v7.67.2
+- Fix CouchDB connection URL handling in client libraries — Intercom Manager wiring with CouchDB now resolves database URLs correctly
+
+### osaas-deploy-manager v7.74.2
+- Fan out GET /admin/myapps to Elastx secondary cluster — the admin MyApps listing now aggregates results from both Linode and Elastx, giving a complete view of all tenant custom apps across clusters
+
+---
+
 ## 2026-07-18
 
 ### osaas-app v7.90.1
