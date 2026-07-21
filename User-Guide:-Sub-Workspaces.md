@@ -58,6 +58,10 @@ A confirmation modal appears before the delete proceeds. You must type the Works
 
 The **Usage** tab shows token balance, plan, and a progress bar for each sub workspace. Use this tab to monitor consumption across all workspaces from one place.
 
+## Notifications
+
+When a Personal Access Token (PAT) in a sub workspace is approaching its expiry date, OSC sends reminder emails to **all admins** of that workspace — owner, admin, and enterprise_admin roles — not only to the PAT holder. This ensures that workspace administrators are aware of upcoming credential rotations even if the token was created by a member with limited visibility.
+
 ## Important Notes
 
 Sub workspaces are provisioned on a FREE plan by default. Each workspace has an independent token balance and plan, separate from the main ENTERPRISE account. Services running in a sub workspace consume tokens from that workspace's own balance.
