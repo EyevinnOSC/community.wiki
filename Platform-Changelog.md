@@ -4,6 +4,19 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-07-21
+
+### osaas-app v7.90.3
+- Fan out PAT expiry reminders to all sub-workspace admins — workspace members with admin role now receive personal access token expiry warnings, not just the primary account holder
+
+### osaas-ai v7.68.0
+- Bump hono transitive dep to resolve HIGH severity CVE (GHSA-88fw-hqm2-52qc) — security patch with no user-facing behavior change
+
+### osaas-money-manager v7.14.1
+- Guard token refill against past_due/unpaid Stripe subscriptions — token top-up requests on accounts with lapsed billing now return a clear error instead of silently failing
+
+---
+
 ## 2026-07-19
 
 ### osaas-ai v7.67.2

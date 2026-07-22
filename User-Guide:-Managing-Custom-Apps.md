@@ -250,6 +250,8 @@ You can attach a Umami web analytics instance to your app to track pageviews and
 
 > "Show me the analytics credentials for my app called myapp"
 
+When retrieving credentials via an AI agent or MCP tool, the Umami password is returned as a one-time download link rather than in plain text. The link is valid for a limited time and limited number of downloads. Click the link to retrieve the password before it expires.
+
 ### Setting Up Analytics
 
 See the [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html#set-up-analytics) guide for how to provision and bind an analytics instance using the AI assistant or MCP tools.
