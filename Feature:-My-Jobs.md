@@ -24,6 +24,7 @@ My Jobs is accessible from the top-level **Jobs** tab in the My Apps section:
 2. Click the **Jobs** tab (alongside the Apps tab)
 3. All scheduled jobs across your workspace are listed here, regardless of which app they belong to
 4. Click **Create job** to add a new scheduled job. The create form includes a **Parameter store** selector (optional) — choose an existing parameter store instance to inject its values as environment variables when the job runs. Use the action buttons to run, suspend, or delete an existing job.
+5. To modify an existing job, click the **pencil icon** next to it. The edit modal lets you update the cron schedule, source URL, worker command, and parameter store binding without deleting and recreating the job.
 
 ## How It Works
 
@@ -73,6 +74,24 @@ curl -s -X POST \
 curl -s -H "x-pat-jwt: Bearer $PAT" \
   https://deploy.svc.prod.osaas.io/myjobs/dailysync
 ```
+
+### Update a job
+
+```bash
+curl -s -X PATCH \
+  -H "x-pat-jwt: Bearer $PAT" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "cronSchedule": "0 8 * * 1-5",
+    "sourceUrl": "https://github.com/myorg/new-repo",
+    "workerCmd": "python jobs/new_entry.py",
+    "configService": "my-param-store",
+    "configApiKey": "new-key"
+  }' \
+  https://deploy.svc.prod.osaas.io/myjobs/dailysync
+```
+
+Only the fields you include in the body are changed. Send `"configService": null` or `"configApiKey": null` to clear those fields. Omit a field entirely to leave it unchanged.
 
 ### Trigger an immediate run
 

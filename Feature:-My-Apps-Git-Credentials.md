@@ -109,9 +109,22 @@ Rotate the git credential for "myapp" to use "my-github-token" (already updated 
 List my git credentials.
 ```
 
-The `list-git-credentials` MCP tool returns all friendly names with creation and last-updated timestamps. Credential values (PATs) are never returned.
+The `list-git-credentials` MCP tool returns all friendly names with creation and last-updated timestamps, plus which apps are currently bound to each credential (`boundApps`). Credential values (PATs) are never returned.
 
 You can also view credentials on the **Git Credentials** tab in [My Apps](https://app.osaas.io/dashboard/my-apps).
+
+The `list-my-apps` MCP tool likewise shows which git credential is linked to each app (`Git Credential` field). Apps created with a raw inline token instead of a named credential show no `Git Credential` field.
+
+## Troubleshooting: Git Clone 403 Errors
+
+If an app fails to build with a `403` or `Authentication failed` error on git clone, the AI assistant automatically detects this pattern in `diagnose-my-app` and `get-my-app-logs` and guides you through the fix:
+
+1. **Call `list-git-credentials`** — check whether a credential is already registered for the repo's host.
+2. **If no credential exists** — use `start-git-credential-registration` to register one via the browser flow (see [Register a Git Credential](#register-a-git-credential) above), then call `update-my-app-github-token` to link it.
+3. **If a credential exists but is not linked** — call `update-my-app-github-token` with the app name and the credential name.
+4. The app automatically rebuilds after the token update. Call `wait-for-app-ready` to confirm the build succeeds.
+
+This guidance applies to GitHub, GitLab, Bitbucket, and any non-OSC git host. Managed OSC Gitea repositories use a different credential path.
 
 ## Deprecated Inline Tokens
 
@@ -123,9 +136,11 @@ The `gitToken` and `gitHubToken` parameters on `create-my-app` and `update-my-ap
 |---|---|
 | `start-git-credential-registration` | Start a browser-based PAT registration flow. Returns a one-time URL (valid 10 min). |
 | `get-git-credential-setup-instructions` | Return a ready-to-run curl command for headless/CI credential registration. |
-| `list-git-credentials` | List all registered credential names with timestamps. PAT values are never returned. |
+| `list-git-credentials` | List all registered credential names with timestamps and which apps are bound to each. PAT values are never returned. |
+| `list-my-apps` | Lists apps with their git credential binding (`Git Credential` field) when a named credential is used. |
 | `create-my-app` | Pass `gitCredential: "name"` to deploy from a private repo. |
 | `update-my-app-github-token` | Pass `gitCredential: "name"` to rotate a private repo token with rolling restart. |
+| `diagnose-my-app` | Detects git clone 403 errors and provides step-by-step credential recovery guidance. |
 
 ## Resources
 
