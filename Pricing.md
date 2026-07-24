@@ -98,6 +98,16 @@ The banner takes into account your current token balance, your daily usage rate,
 
 To address a low token balance, click **Upgrade Plan** in the banner or navigate to **Workspace Settings → Pricing**. If you are on Stripe billing, the banner also shows a **Buy Token Pack** link to purchase a one-time top-up without changing your subscription.
 
+## Direct Email for Imminent Exhaustion
+
+In addition to the in-dashboard banner, OSC sends a direct email to workspace owners when tokens are about to run out within one day at the current usage rate. The email is only sent when you have at least one running service instance (idle workspaces are not notified). It includes:
+
+- A summary of your remaining token balance
+- The number of running service instances affected
+- A link to upgrade your plan or buy a token pack
+
+Free-plan workspaces receive an upgrade prompt to a paid plan. Paid-plan workspaces receive a top-up prompt. This notification is sent automatically by the platform — no configuration is required.
+
 # Token Packs
 
 If you need extra tokens without changing your subscription plan, you can purchase a one-time **token pack**. Token packs are available for workspaces on Stripe billing and can be bought from **Workspace Settings → Usage**.

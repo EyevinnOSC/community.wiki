@@ -68,6 +68,7 @@ The Security Audit add-on inherits all the safety mechanisms of the base Agentic
 - **Circuit breaker**: If your app's circuit breaker is open (for example, because consecutive agent runs failed), the scan will not create new tickets until you clear the circuit breaker and re-enable the pipeline.
 - **Monthly run cap**: Security audit sub-tasks count toward the same monthly implementation-run cap as user-filed tickets.
 - **Triage and approve gate**: Every finding requires your explicit approval before any implementation work begins. No finding is ever auto-approved regardless of severity.
+- **CRITICAL finding auto-merge block**: If the security scanner produces a CRITICAL finding and an open ticket for it exists, the Agentic SDLC pipeline will not auto-merge any subsequent implementation or fix pull requests until the CRITICAL finding ticket is resolved. The blocked PR receives a comment: "Auto-merge paused: a CRITICAL security finding is open. Resolve the security issue before this PR can be merged." Triage runs are not affected — the scanner continues to run and new tickets can still be triaged while the block is active.
 
 ## Programmatic Ingest via MCP
 
