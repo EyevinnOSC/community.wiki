@@ -101,6 +101,8 @@ curl -s -X POST \
   https://deploy.svc.prod.osaas.io/myjobs/dailysync/run
 ```
 
+The response is returned immediately (HTTP 201) once the job runner is started. OSC polls the runner in the background and updates `lastRunStatus` to `success` or `failed` once the job completes — the same behavior as a scheduled run. Poll `GET /myjobs/dailysync` to check the outcome.
+
 ### Suspend a job (disable without deleting)
 
 ```bash

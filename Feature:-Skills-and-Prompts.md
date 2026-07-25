@@ -69,6 +69,34 @@ Choose the license that matches how you want others to use your contribution:
 | Apache 2.0 | Permissive with patent grant |
 | CC-BY 4.0 | Requires attribution — suitable for documentation and prompts |
 
+## Public Skill Preview API
+
+Published skills can be fetched by anyone without authentication using the OSC AI API. This is useful for external tools, marketplace pages, or embedding skill metadata in third-party UIs.
+
+```bash
+GET https://ai.svc.prod.osaas.io/skills/{tenantId}/{skillName}
+```
+
+No `Authorization` header is required. The endpoint returns 404 if the skill does not exist or is marked private. Successful responses include `Cache-Control: public, max-age=300`.
+
+**Example:**
+
+```bash
+curl https://ai.svc.prod.osaas.io/skills/acmecorp/my-skill
+```
+
+```json
+{
+  "id": "acmecorp/my-skill",
+  "title": "my-skill",
+  "description": "Automates deployment steps",
+  "category": "skill",
+  "author": "acmecorp"
+}
+```
+
+To fetch skill content or execute it as an agent task, use the authenticated `get-published-skill` MCP tool instead.
+
 ## Versioning
 
 After publishing, you can tag a specific version of your contribution using the deploy-manager API. Tags follow the semver convention (e.g. `v1.0.0`, `v1.1.0`). The Gitea repository for each contribution tracks full revision history.

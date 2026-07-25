@@ -4,6 +4,26 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-07-24
+
+### osaas-app v7.92.0
+- Fix stale sidebar menu item permissions after workspace switch
+- Send proactive low-balance email before account token balance reaches zero
+- Token balance warning now based on overall runway rather than today's consumption ratio
+- Workspace secrets are now selectable as OSC access token source when creating agent tasks
+
+### osaas-ai v7.70.0
+- Add `useLatest` parameter to `create-service-instance` MCP tool — deploy the newest available image version without specifying an exact tag
+- Parameter tool descriptions now remind users to call `list-parameter-stores` first to get the correct store name
+- `estimate-service-cost` now includes a disclaimer distinguishing nominal (list price) from observed (actual billed) cost
+
+### osaas-deploy-manager v7.75.0
+- MyJob manual trigger (`POST /myjobs/{name}/run`) now updates `lastRunStatus` once the run completes, matching scheduled-run behavior
+- Block Agentic SDLC auto-merge when a CRITICAL security finding is open — blocked PRs receive a comment explaining the gate
+- More reliable Gitea code pushes — 422 errors on file-push now retry up to 3 times before failing
+
+---
+
 ## 2026-07-23
 
 ### osaas-app v7.91.0
