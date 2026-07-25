@@ -117,6 +117,8 @@ To move an app and its connected services from one workspace to another, see [Mo
 
 You can check the current operational status of the Eyevinn Open Source Cloud platform and its services at [https://app.osaas.io/status](https://app.osaas.io/status). This page shows live uptime information for all OSC infrastructure components.
 
+For a rolling summary of recent user-visible platform changes organized by feature area, see [Recent Platform Changes](Recent-Platform-Changes). For a complete date-ordered release history, see [Platform Changelog](Platform-Changelog).
+
 # Developer Guides
 
 Guides for developers building and deploying applications on Eyevinn Open Source Cloud.
