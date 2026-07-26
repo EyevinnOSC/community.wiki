@@ -4,6 +4,22 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-07-25
+
+### osaas-app v7.92.1
+- Fix token budget warning — the Low Token banner and Usage page now use the same projected runway calculation
+
+### osaas-ai v7.71.0
+- Published skills can now be previewed without authentication via `GET /skills/{tenantId}/{skillName}` on the AI API — useful for embedding skill metadata in external tools and dashboards
+- Add `update-published-skill` MCP tool — update the content of an existing published skill, prompt, or runbook without deleting and recreating it
+- Add `delete-published-skill` MCP tool — permanently delete a published skill, prompt, or runbook from your workspace
+
+### osaas-deploy-manager v7.76.0
+- Manual My Job runs now update `lastRunStatus` once the job completes, matching the behavior of scheduled runs
+- Skill deletion is now backed by an API endpoint — enables the `delete-published-skill` MCP tool to remove the underlying Gitea repository
+
+---
+
 ## 2026-07-24
 
 ### osaas-app v7.92.0

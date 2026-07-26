@@ -51,6 +51,26 @@ The `shareUrl` in the response links to the public Gitea repository. The `cloneU
 
 To execute a skill, pipe the returned content into `create-agent-task` with the skill content as the `prompt` field. The AI agent reads the skill and acts on it directly without a separate run step.
 
+To update the content of a skill you own (without deleting and recreating it):
+
+```
+update-published-skill
+  name: "my-skill"
+  content: "# Updated skill\n\nNew instructions here."
+  message: "Fix step 3 wording"
+```
+
+The `message` field is an optional commit message describing the change. The `shareUrl` is returned in the response.
+
+To permanently delete a skill from your workspace:
+
+```
+delete-published-skill
+  name: "my-skill"
+```
+
+This removes the Gitea repository backing the skill. The action cannot be undone.
+
 You can also discover community skills from other contributors:
 
 ```
