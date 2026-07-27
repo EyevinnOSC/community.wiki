@@ -30,7 +30,27 @@ Each contribution is stored as a public Gitea repository under your workspace's 
    - **Content** — the Markdown or YAML content of your skill or prompt
 5. Click **Contribute** to publish
 
-After submission, a share URL is shown that links directly to the Gitea repository for the contribution. Copy it to share with others.
+After submission, a share URL is shown that links directly to the Gitea repository for the contribution. Copy it or use the LinkedIn, X, or Bluesky share buttons to share it on social media.
+
+### Editing a Skill
+
+Each skill card in the Builders dashboard has a pencil icon. Clicking it opens the **Edit Skill** modal, pre-populated with the skill's current name, type, description, license, and content. Edit the content and click **Save** to update the skill in place. The name cannot be changed after creation.
+
+### Deleting a Skill
+
+Each skill card has a trash icon. Clicking it opens a **Delete Skill** confirmation modal. Confirming the deletion permanently removes the skill and its backing Gitea repository. This action cannot be undone.
+
+### Public Skill Page
+
+Every published skill has a public page at:
+
+```
+https://app.osaas.io/skills/{tenantId}/{skillName}
+```
+
+This page is accessible without login and renders the skill's name, description, type, and license. It includes Open Graph meta tags so link previews work on LinkedIn, X (Twitter), Bluesky, and other social platforms. Share buttons for all three platforms are shown in the skill card and in the post-contribute modal.
+
+Authenticated users who visit a public skill URL are redirected to `/dashboard/builders` where they can edit and manage their own skills.
 
 ### Via MCP (AI Agent)
 

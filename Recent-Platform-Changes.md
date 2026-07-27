@@ -45,8 +45,14 @@ This page is a rolling changelog of user-visible OSC platform changes, organized
 - 2026-07-05: Build status detection improved to prevent a false "ready" state when apps are still showing loading or building placeholder pages. See [osaas-deploy-manager#1097](https://github.com/Eyevinn/osaas-deploy-manager/pull/1097).
 - 2026-07-03: Added repository sub-path field to the My Apps create form, enabling monorepo deployments where the app lives in a subdirectory. See [osaas-app#4747](https://github.com/Eyevinn/osaas-app/pull/4747).
 
+## Skills & Prompts
+
+- 2026-07-27: Edit and delete skills from the Builders dashboard — each skill card now has a pencil icon (edit) and a trash icon (delete). Editing opens a pre-populated modal; deletion requires confirmation. See [osaas-app#4981](https://github.com/Eyevinn/osaas-app/pull/4981).
+- 2026-07-27: Public skill page added — every published skill is accessible at `https://app.osaas.io/skills/{tenantId}/{skillName}` without login. OG meta tags enable social link previews; LinkedIn, X, and Bluesky share buttons are shown in skill cards and the post-contribute modal. See [osaas-app#4980](https://github.com/Eyevinn/osaas-app/pull/4980).
+
 ## MCP / Architect
 
+- 2026-07-27: `list-available-services` with no `category` argument now returns a completeness signal (`COMPLETE CATALOG — N services across M categories`) with an explicit directive not to re-enumerate per category — reduces redundant MCP calls in multi-step agent sessions. See [osaas-ai#1404](https://github.com/Eyevinn/osaas-ai/pull/1404).
 - 2026-07-25: Add `update-published-skill` and `delete-published-skill` MCP tools — AI agents can now update or delete skills that have been published to the community library. See [osaas-ai#1388](https://github.com/Eyevinn/osaas-ai/pull/1388).
 - 2026-07-25: Add public `GET /skills/:id` endpoint for unauthenticated preview of published skills, enabling social sharing without authentication. See [osaas-ai#1387](https://github.com/Eyevinn/osaas-ai/pull/1387).
 - 2026-07-25: Recency-awareness clause added to the `ask-osc-architect` system prompt — the architect now cites dated sources and acknowledges its RAG knowledge cutoff when answering questions about recent changes. See [osaas-ai#1392](https://github.com/Eyevinn/osaas-ai/pull/1392).
