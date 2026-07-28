@@ -48,7 +48,16 @@ Every published skill has a public page at:
 https://app.osaas.io/skills/{tenantId}/{skillName}
 ```
 
-This page is accessible without login and renders the skill's name, description, type, and license. It includes Open Graph meta tags so link previews work on LinkedIn, X (Twitter), Bluesky, and other social platforms. Share buttons for all three platforms are shown in the skill card and in the post-contribute modal.
+This page is accessible without login and renders the skill's name, description, type, and license. It includes Open Graph meta tags so link previews work on LinkedIn, X (Twitter), Bluesky, and other social platforms.
+
+The page includes share buttons so visitors can spread the skill to their networks:
+
+- **Copy link** — copies the canonical URL to the clipboard
+- **LinkedIn** — opens the LinkedIn share dialog with the skill URL pre-filled
+- **X (Twitter)** — opens a pre-composed tweet linking to the skill
+- **Bluesky** — opens a Bluesky compose window with the skill URL included
+
+Share buttons are also shown in the skill card on the Builders dashboard and in the post-contribute confirmation modal.
 
 Authenticated users who visit a public skill URL are redirected to `/dashboard/builders` where they can edit and manage their own skills.
 
