@@ -30,7 +30,7 @@ Each contribution is stored as a public Gitea repository under your workspace's 
    - **Content** — the Markdown or YAML content of your skill or prompt
 5. Click **Contribute** to publish
 
-After submission, a share URL is shown that links directly to the Gitea repository for the contribution. Copy it or use the LinkedIn, X, or Bluesky share buttons to share it on social media.
+After submission, a share URL is shown that links to the public skill page on OSC (`https://app.osaas.io/skills/{tenantId}/{skillName}`). Copy it or use the LinkedIn, X, or Bluesky share buttons to share it on social media.
 
 ### Editing a Skill
 
@@ -76,7 +76,7 @@ get-published-skill
   name: "my-skill"
 ```
 
-The `shareUrl` in the response links to the public Gitea repository. The `cloneUrl` can be used to clone the repository locally.
+The `shareUrl` in the response links to the public skill page at `https://app.osaas.io/skills/{tenantId}/{skillName}`. The `cloneUrl` can be used to clone the Gitea repository locally.
 
 To execute a skill, pipe the returned content into `create-agent-task` with the skill content as the `prompt` field. The AI agent reads the skill and acts on it directly without a separate run step.
 

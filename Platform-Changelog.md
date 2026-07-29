@@ -4,6 +4,22 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-07-28
+
+### osaas-app v7.93.0
+- Public skill pages now include Open Graph meta tags and social share buttons (LinkedIn, X, Bluesky, copy link) — share directly from the skill detail page or the Builders dashboard card
+- Builders tab switching on desktop is now reliable — the tab URL parameter is correctly propagated through the tab container
+- Token budget warning banner and Usage page now draw from the same projected runway calculation for consistent figures
+
+### osaas-ai v7.72.0
+- AI chat sessions now self-repair when a user asks the same question a second time — the assistant acknowledges the prior answer, identifies what changed, and asks a clarifying question instead of repeating verbatim
+
+### osaas-deploy-manager v7.77.0
+- Parameter store provisioning is now idempotent — retrying a failed store creation no longer results in a conflict error
+- Public skills share URL now links to the skill detail page on `app.osaas.io` instead of the internal API endpoint
+
+---
+
 ## 2026-07-25
 
 ### osaas-app v7.92.1
