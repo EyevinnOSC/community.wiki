@@ -8,7 +8,7 @@ The Skills & Prompts feature in the OSC Builders section lets you publish reusab
 - **Prompt** — a reusable natural language instruction or system prompt
 - **Runbook** — a step-by-step operational guide intended for AI-assisted execution
 
-Each contribution is stored as a public Gitea repository under your workspace's namespace and is versioned using semantic versioning tags.
+Each contribution is stored as a public Gitea repository under your workspace's namespace, with full revision history tracked in Gitea.
 
 ## Prerequisites
 
@@ -120,35 +120,19 @@ Choose the license that matches how you want others to use your contribution:
 
 ## Public Skill Preview API
 
-Published skills can be fetched by anyone without authentication using the OSC AI API. This is useful for external tools, marketplace pages, or embedding skill metadata in third-party UIs.
+> **Note:** This endpoint is currently unavailable and under active development (tracked in Eyevinn/osaas-ai#1415). The documentation below describes the intended behaviour once the fix ships.
+
+A public API endpoint for fetching skill metadata without authentication is planned:
 
 ```bash
 GET https://ai.svc.prod.osaas.io/skills/{tenantId}/{skillName}
 ```
 
-No `Authorization` header is required. The endpoint returns 404 if the skill does not exist or is marked private. Successful responses include `Cache-Control: public, max-age=300`.
-
-**Example:**
-
-```bash
-curl https://ai.svc.prod.osaas.io/skills/acmecorp/my-skill
-```
-
-```json
-{
-  "id": "acmecorp/my-skill",
-  "title": "my-skill",
-  "description": "Automates deployment steps",
-  "category": "skill",
-  "author": "acmecorp"
-}
-```
-
-To fetch skill content or execute it as an agent task, use the authenticated `get-published-skill` MCP tool instead.
+Until the fix is deployed, use the authenticated `get-published-skill` MCP tool to fetch skill content and metadata.
 
 ## Versioning
 
-After publishing, you can tag a specific version of your contribution using the deploy-manager API. Tags follow the semver convention (e.g. `v1.0.0`, `v1.1.0`). The Gitea repository for each contribution tracks full revision history.
+The Gitea repository for each contribution tracks full revision history. Semver tagging (`v1.0.0`, `v1.1.0`, etc.) is available via the deploy-manager REST API (`POST /myskills/:name/versions`) for direct API users; there is no console or MCP surface for tagging yet.
 
 ## Related Resources
 
