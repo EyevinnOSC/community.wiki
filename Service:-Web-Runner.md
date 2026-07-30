@@ -159,6 +159,34 @@ export async function getChannelUrl() {
 }
 ```
 
+# Private npm dependencies
+
+If your application depends on private npm packages (for example a package published on GitHub Packages or a private npm registry), you can already install them today, no platform changes required. Your app's dependencies are installed when the Web Runner container starts, after your Application Config Service values have been loaded into the environment, so any secret you store in your Config Service is available to `npm install`.
+
+To set this up:
+
+1. Commit an `.npmrc` file to the root of your repository (or to the sub-folder where your app lives, see below) with a registry-scoped auth line, for example:
+
+   ```
+   //registry.npmjs.org/:_authToken=${NPM_TOKEN}
+   ```
+
+   or, for a scoped package hosted on GitHub Packages:
+
+   ```
+   @myscope:registry=https://npm.pkg.github.com/
+   //npm.pkg.github.com/:_authToken=${NPM_TOKEN}
+   ```
+
+2. Add `NPM_TOKEN` (or whatever variable name you used) as a parameter in your Application Config Service instance, and mark it as a **secret** parameter so it is encrypted at rest. npm will expand `${NPM_TOKEN}` from the environment when it installs your dependencies.
+
+## Good to know
+
+- **Scope the token to a registry.** A bare, unscoped `_authToken` in `.npmrc` is not valid; npm requires the token to be tied to a specific registry host, as in the examples above.
+- **A missing variable fails silently, not loudly.** If the parameter name in `.npmrc` doesn't exactly match the name you used in your Config Service, npm doesn't complain about a missing variable. Instead it tries to authenticate with the literal text `${NPM_TOKEN}` and the registry rejects it, which looks like a generic 401/authentication error. If your install fails with an auth error, double check the parameter name matches exactly.
+- **Only `npm` is supported for dependency installation.** The Web Runner always installs dependencies with `npm install`, based on your `package-lock.json`, regardless of what package manager you use locally. If your project normally uses pnpm or yarn, use the npm-style `.npmrc` syntax shown above; pnpm/yarn-specific config files (`.yarnrc.yml`, pnpm's own npmrc handling) are not read.
+- **Using a sub-path (monorepo) deploy?** Place the `.npmrc` file inside the sub-folder where your app actually lives, not the repository root, since that's where `npm install` runs.
+
 # Source Code on S3 bucket
 
 Source code can be packaged into a zip file and uploaded to an S3 bucket. To create the zip file go to the projects directory and run.
