@@ -80,16 +80,19 @@ The `shareUrl` in the response links to the public skill page at `https://app.os
 
 To execute a skill, pipe the returned content into `create-agent-task` with the skill content as the `prompt` field. The AI agent reads the skill and acts on it directly without a separate run step.
 
-To update the content of a skill you own (without deleting and recreating it):
+To update a skill you own (without deleting and recreating it):
 
 ```
 update-published-skill
   name: "my-skill"
   content: "# Updated skill\n\nNew instructions here."
+  description: "Updated description"
+  type: "runbook"
+  tags: ["automation", "deploy"]
   message: "Fix step 3 wording"
 ```
 
-The `message` field is an optional commit message describing the change. The `shareUrl` is returned in the response.
+All fields except `name` are optional — only the fields you provide are changed. The `message` field is an optional commit message. The `shareUrl` is returned in the response.
 
 To permanently delete a skill from your workspace:
 
@@ -120,15 +123,13 @@ Choose the license that matches how you want others to use your contribution:
 
 ## Public Skill Preview API
 
-> **Note:** This endpoint is currently unavailable and under active development (tracked in Eyevinn/osaas-ai#1415). The documentation below describes the intended behaviour once the fix ships.
-
-A public API endpoint for fetching skill metadata without authentication is planned:
+A public API endpoint is available for fetching skill metadata and content without authentication:
 
 ```bash
 GET https://ai.svc.prod.osaas.io/skills/{tenantId}/{skillName}
 ```
 
-Until the fix is deployed, use the authenticated `get-published-skill` MCP tool to fetch skill content and metadata.
+Returns a JSON object with `name`, `type`, `description`, `license`, `content`, `createdAt`, `tags`, and `tenantId` fields. Responses include `Cache-Control: public, max-age=300`. No authentication is required — this is the same data shown on the public skill page.
 
 ## Versioning
 

@@ -13,10 +13,12 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ### osaas-ai v7.72.0
 - AI chat sessions now self-repair when a user asks the same question a second time — the assistant acknowledges the prior answer, identifies what changed, and asks a clarifying question instead of repeating verbatim
+- Fix `get-published-skill` MCP tool to correctly fetch skill content — previously pointed at the HTML share page instead of the deploy-manager JSON endpoint
 
 ### osaas-deploy-manager v7.77.0
 - Parameter store provisioning is now idempotent — retrying a failed store creation no longer results in a conflict error
 - Public skills share URL now links to the skill detail page on `app.osaas.io` instead of the internal API endpoint
+- Skills listing loads faster — Gitea session results are cached per tenant for 5 minutes, reducing repeated authentication overhead on the Builders dashboard
 
 ---
 
