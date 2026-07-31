@@ -32,6 +32,12 @@ Each contribution is stored as a public Gitea repository under your workspace's 
 
 After submission, a share URL is shown that links to the public skill page on OSC (`https://app.osaas.io/skills/{tenantId}/{skillName}`). Copy it or use the LinkedIn, X, or Bluesky share buttons to share it on social media.
 
+Each skill card also displays a **Clone URL** — the anonymous HTTPS git clone URL for the Gitea repository backing the skill. Click the copy button next to it to copy the URL to your clipboard, then use it with any standard git client:
+
+```bash
+git clone https://auto.prod.osaas.io/oscadmin/skills-{tenantId}-{skillName}.git
+```
+
 ### Editing a Skill
 
 Each skill card in the Builders dashboard has a pencil icon. Clicking it opens the **Edit Skill** modal, pre-populated with the skill's current name, type, description, license, and content. Edit the content and click **Save** to update the skill in place. The name cannot be changed after creation.
@@ -58,6 +64,12 @@ The page includes share buttons so visitors can spread the skill to their networ
 - **Bluesky** — opens a Bluesky compose window with the skill URL included
 
 Share buttons are also shown in the skill card on the Builders dashboard and in the post-contribute confirmation modal.
+
+If the skill has a public git repository, the page also shows a **Clone repository** section with the anonymous HTTPS clone URL and a copy button. Visitors can clone the repository directly without authentication:
+
+```bash
+git clone <clone-url-shown-on-page>
+```
 
 Authenticated users who visit a public skill URL are redirected to `/dashboard/builders` where they can edit and manage their own skills.
 
@@ -129,7 +141,7 @@ A public API endpoint is available for fetching skill metadata and content witho
 GET https://ai.svc.prod.osaas.io/skills/{tenantId}/{skillName}
 ```
 
-Returns a JSON object with `name`, `type`, `description`, `license`, `content`, `createdAt`, `tags`, and `tenantId` fields. Responses include `Cache-Control: public, max-age=300`. No authentication is required — this is the same data shown on the public skill page.
+Returns a JSON object with `name`, `type`, `description`, `license`, `content`, `createdAt`, `tags`, `tenantId`, and `cloneUrl` fields. The `cloneUrl` field contains the anonymous HTTPS git clone URL when available. Responses include `Cache-Control: public, max-age=300`. No authentication is required — this is the same data shown on the public skill page.
 
 ## Versioning
 
