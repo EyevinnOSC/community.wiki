@@ -145,6 +145,20 @@ List my backup schedules for prod-db
 
 The agent uses the `list-backup-schedules` tool and returns the schedule details, including the cron expression and retention period.
 
+#### Diagnose failing schedules
+
+When a scheduled backup fails, the AI can tell you when the last attempt ran and what error occurred:
+
+```
+Why isn't my backup schedule for prod-db running?
+```
+
+```
+Show me the last error for my PostgreSQL backup schedule
+```
+
+The `list-backup-schedules` tool now returns `lastAttemptAt` (when the schedule last tried to run) and `lastError` (the error message from the most recent failed run) alongside the existing fields. This helps you diagnose silent failures — for example, a Gitea backup that is failing because the Gitea instance is unreachable, or a PostgreSQL backup failing due to a changed password.
+
 #### Remove a schedule
 
 ```

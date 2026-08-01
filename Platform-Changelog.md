@@ -4,6 +4,24 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-07-31
+
+### osaas-app v7.94.0
+- Logged-in users can now view public skill pages — previously they were redirected to the Builders dashboard instead of seeing the shared skill
+- Published skills now render dynamic Open Graph preview images on social media share links
+- Public skill pages now display a git clone URL section with the anonymous HTTPS clone URL for the skill's Gitea repository
+- Fix: My Apps now shows a clear error state when a bound parameter store has been deleted, instead of silently failing to load configuration
+- Fix: Token Usage bar now correctly resets its daily tracking window at midnight
+
+### osaas-deploy-manager v7.78.0
+- Published skills now retain their original type (skill/prompt/runbook) and license after creation — previously metadata fell back to defaults after the initial Gitea write
+- Skills list supports pagination — tenants with large skill libraries load reliably without truncation
+
+### osaas-money-manager v7.14.3
+- Token runway estimate ("days until zero") now uses cumulative lifetime consumption instead of today's usage rate, giving a more accurate long-term projection for steady-state accounts
+
+---
+
 ## 2026-07-28
 
 ### osaas-app v7.93.0
