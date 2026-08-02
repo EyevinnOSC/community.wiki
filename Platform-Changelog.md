@@ -13,6 +13,10 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Fix: My Apps now shows a clear error state when a bound parameter store has been deleted, instead of silently failing to load configuration
 - Fix: Token Usage bar now correctly resets its daily tracking window at midnight
 
+### osaas-ai v7.73.0
+- Public skill share URLs now route through the deploy-manager JSON endpoint — skill pages load reliably for all clients including headless tools
+- Fix `get-published-skill` MCP tool to return structured skill content instead of HTML — wraps JSON parsing in a try/catch for graceful error handling
+
 ### osaas-deploy-manager v7.78.0
 - Published skills now retain their original type (skill/prompt/runbook) and license after creation — previously metadata fell back to defaults after the initial Gitea write
 - Skills list supports pagination — tenants with large skill libraries load reliably without truncation

@@ -48,7 +48,15 @@ Once automatic backups are enabled, you can control when backups run and how lon
 
 ### Last Backup Time
 
-The Databases tab shows a **Last Backup** column with the relative time of the most recent backup for each instance (e.g., "2 hours ago"). If no backup has been taken yet, the column shows "—". This helps you quickly verify that automatic backups are running as expected.
+The Databases tab shows a **Last Backup** column with the relative time of the most recent successful backup for each instance (e.g., "2 hours ago"). If no backup has been taken yet, the column shows "—".
+
+When a **scheduled backup run fails**, the column shows a red **"Last attempt failed"** chip instead of the last backup time. Hover over the chip to see the error message (truncated to 200 characters). The time of the failed attempt is shown below the chip. This lets you identify broken backup schedules at a glance without opening the backup history.
+
+To investigate a failure in more detail:
+
+1. Click the **gear icon** next to the Auto Backup toggle to open the **Backup Schedule & Retention** modal
+2. If the most recent scheduled run failed, a red error banner appears at the top of the modal with the full error message
+3. Use the error text to diagnose the cause — for example, a Gitea backup may fail because the Gitea instance is unreachable, or a PostgreSQL backup may fail due to a changed password
 
 ### Trigger a manual backup
 
