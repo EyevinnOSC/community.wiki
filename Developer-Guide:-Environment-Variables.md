@@ -197,7 +197,7 @@ Understanding when variables are available matters for build-time vs. runtime us
 2. **`APP_URL` and `AUTH_URL`** — injected by the runner after parameter store loading. If you set these in the parameter store, your values take precedence.
 3. **`PORT`** — available throughout. Always set by OSC.
 
-**Key implication for Next.js:** `NEXT_PUBLIC_*` variables are baked into the build at compile time. If you use the parameter store, these variables are available during `npm run build` because parameter store loading runs before the build step. However, if you commit them to a `.env.production` file in your repo, that also works and does not require the parameter store.
+**Key implication for Next.js:** `NEXT_PUBLIC_*` variables are baked into the client bundle at build time. OSC injects parameter-store variables **before** the build runs, so `NEXT_PUBLIC_*` values set in the parameter store reach client-side code — you do not need to commit them to `.env.production`. Committing to `.env.production` still works as an alternative, but it means storing those values in your repository.
 
 ---
 
@@ -207,9 +207,9 @@ For secrets and configuration, use the [Parameter Store](https://docs.osaas.io/o
 
 | Method | Use case |
 |---|---|
-| Parameter store | All non-secret configuration and API keys |
+| Parameter store | All non-secret configuration and API keys, including `NEXT_PUBLIC_*` build-time variables |
 | Service secrets | Passwords, tokens, and other sensitive values |
-| Repository `.env.production` | `NEXT_PUBLIC_*` build-time values only |
+| Repository `.env.production` | Alternative for `NEXT_PUBLIC_*` if you prefer not to use the parameter store |
 | GitHub Actions secrets | CI/CD automation (e.g., `OSC_ACCESS_TOKEN` for deployments) |
 
 ---

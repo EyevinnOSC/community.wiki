@@ -4,6 +4,14 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-03
+
+### osaas-ai v7.74.0
+- Fix: AI assistant now correctly advises that `NEXT_PUBLIC_*` variables set in the parameter store are available in client-side code — OSC injects them before the build runs
+- Fix: AI assistant sessions with MCP disabled now exit gracefully when repeatedly blocked by verification prompts instead of looping indefinitely
+
+---
+
 ## 2026-07-31
 
 ### osaas-app v7.94.0
