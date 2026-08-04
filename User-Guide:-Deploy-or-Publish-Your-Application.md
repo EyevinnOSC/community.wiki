@@ -67,7 +67,7 @@ Run your application on OSC infrastructure without open sourcing it. No public r
 
 ### Supported Tech Stacks
 
-- **Node.js** — npm-based projects with a `package.json`
+- **Node.js** — npm-based projects with a `package.json`. Runs on Node.js 24 by default; add an `engines.node` field (18, 20, or 22) or a Corepack `packageManager` field (pnpm/yarn) to your `package.json` to change this. See [Service: Web Runner](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html#nodejs-version-and-package-manager) for details.
 - **Python** — pip-based projects with a `requirements.txt`
 - **Go** — Go modules with standard project layouts (`main.go`, `cmd/server/main.go`, etc.). See [Deploy a Go App](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Deploy-a-Go-App.html) for the full guide.
 - **.NET** — ASP.NET Core applications. See [Deploy a .NET App](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Deploy-a-dotnet-App.html) for the full guide.

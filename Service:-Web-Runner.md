@@ -159,6 +159,48 @@ export async function getChannelUrl() {
 }
 ```
 
+# Node.js Version and Package Manager
+
+By default, Web Runner builds and runs your app on **Node.js 24**.
+
+### Choosing a Node.js version
+
+If your `package.json` declares an `engines.node` field, Web Runner reads it and, if it names a different major version, switches to that version for install, build, and start. The following Node.js majors are available: **18, 20, 22, and 24 (default)**. For example:
+
+```json
+{
+  "engines": {
+    "node": "20"
+  }
+}
+```
+
+will build and run your app on Node.js 20 instead of the default.
+
+If `engines.node` requests a major that isn't one of 18, 20, 22, or 24, or the field is missing or cannot be parsed, your app runs on the default (Node.js 24).
+
+### Using pnpm or yarn
+
+Web Runner also honors Corepack's `packageManager` field in `package.json`. If it is set, dependency install, build, and start use that package manager instead of npm:
+
+```json
+{
+  "packageManager": "pnpm@9.12.0"
+}
+```
+
+```json
+{
+  "packageManager": "yarn@4.5.0"
+}
+```
+
+If `packageManager` is not set, Web Runner installs and runs your app with `npm` as before.
+
+**If your `package.json` has neither field**, which is the case for most existing apps, nothing changes: your app builds and runs on Node.js 24 with `npm install` / `npm run build` / `npm start`.
+
+> Changing `engines.node` or `packageManager` takes effect on your next restart or rebuild, since these settings are read from your source code at build/start time.
+
 # Private npm dependencies
 
 If your application depends on private npm packages (for example a package published on GitHub Packages or a private npm registry), you can already install them today, no platform changes required. Your app's dependencies are installed when the Web Runner container starts, after your Application Config Service values have been loaded into the environment, so any secret you store in your Config Service is available to `npm install`.
@@ -184,7 +226,7 @@ To set this up:
 
 - **Scope the token to a registry.** A bare, unscoped `_authToken` in `.npmrc` is not valid; npm requires the token to be tied to a specific registry host, as in the examples above.
 - **A missing variable fails silently, not loudly.** If the parameter name in `.npmrc` doesn't exactly match the name you used in your Config Service, npm doesn't complain about a missing variable. Instead it tries to authenticate with the literal text `${NPM_TOKEN}` and the registry rejects it, which looks like a generic 401/authentication error. If your install fails with an auth error, double check the parameter name matches exactly.
-- **Only `npm` is supported for dependency installation.** The Web Runner always installs dependencies with `npm install`, based on your `package-lock.json`, regardless of what package manager you use locally. If your project normally uses pnpm or yarn, use the npm-style `.npmrc` syntax shown above; pnpm/yarn-specific config files (`.yarnrc.yml`, pnpm's own npmrc handling) are not read.
+- **`npm` is used unless you opt in to pnpm or yarn.** By default the Web Runner installs dependencies with `npm install`, based on your `package-lock.json`. If you declare a Corepack `packageManager` field in your `package.json` (see [Node.js Version and Package Manager](#nodejs-version-and-package-manager) above), pnpm or yarn is used instead, and their own lockfiles and config files (`pnpm-lock.yaml`, `.yarnrc.yml`) are read. Without that field, pnpm/yarn-specific config files are not read and the npm-style `.npmrc` syntax shown above still applies.
 - **Using a sub-path (monorepo) deploy?** Place the `.npmrc` file inside the sub-folder where your app actually lives, not the repository root, since that's where `npm install` runs.
 
 # Source Code on S3 bucket

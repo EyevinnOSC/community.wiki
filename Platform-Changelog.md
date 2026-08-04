@@ -4,6 +4,17 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-04
+
+### web-runner (container image)
+- Default Node.js version for My Apps deployed on the Web Runner (`eyevinn-web-runner`) bumped from Node 22 to Node 24
+- Apps can now request a different Node.js major via `engines.node` in `package.json` (18, 20, or 22 are also available; other values fall back to the default)
+- Apps can now opt in to pnpm or yarn via a Corepack `packageManager` field in `package.json`, instead of always using npm
+- Apps without either field are unaffected apart from now running on Node 24 instead of Node 22
+- See [Eyevinn/web-runner#50](https://github.com/Eyevinn/web-runner/pull/50)
+
+---
+
 ## 2026-08-03
 
 ### osaas-ai v7.74.0
