@@ -159,6 +159,32 @@ export async function getChannelUrl() {
 }
 ```
 
+# Build Pipeline and Environment Variables
+
+Every time your Web Runner instance starts, it runs the following steps in order:
+
+| Step | What happens |
+|------|-------------|
+| 1. Source checkout | Clones your repository (or fetches updates if already cloned) |
+| 2. App Config fetch | Loads your parameter-store values as environment variables |
+| 3. Dependency install | Runs `npm install` (or `pnpm install` / `yarn install` if configured) |
+| 4. Build | Runs `npm run build` if a `build` script exists in your `package.json`; also runs `npm run build:app` if present |
+| 5. Start | Starts your app with the container's default start command (`npm start`) |
+
+The key point is that **parameter-store values are available at every step** (install, build, and runtime) because they are loaded in Step 2, before anything else runs.
+
+## NEXT_PUBLIC_* variables and Next.js apps
+
+In Next.js, `NEXT_PUBLIC_*` variables are baked into the client bundle at build time. Because OSC loads your App Config values before `npm run build` runs, you do not need a `.env.production` file. Set your `NEXT_PUBLIC_*` values in your App Config Service instance, and they will be present when `next build` executes and baked into the bundle correctly.
+
+If you update a `NEXT_PUBLIC_*` value in App Config after your instance is already running, restart the instance so the new value is picked up at build time.
+
+## Customizing build and start commands
+
+Web Runner does not provide `OSC_BUILD_CMD` or `OSC_START_CMD` environment variables for overriding these commands. The build step is controlled by your `package.json`: if a `build` script exists, it runs automatically. The start command is fixed at the container level and always invokes `npm start` (or the equivalent for your chosen package manager).
+
+To change how your app is built or started, update the `scripts` section of your `package.json` in your source repository.
+
 # Node.js Version and Package Manager
 
 By default, Web Runner builds and runs your app on **Node.js 24**.
