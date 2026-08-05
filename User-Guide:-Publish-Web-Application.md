@@ -135,18 +135,9 @@ git add .
 git commit -m "Initial commit"
 git remote add origin https://github.com/yourusername/your-app.git
 git push -u origin main
-
-# Create a Dockerfile (if your app doesn't have one)
-cat > Dockerfile << EOF
-FROM node:18-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci --only=production
-COPY . .
-EXPOSE 3000
-CMD ["npm", "start"]
-EOF
 ```
+
+> **Note:** Web Runner does not build or use a Dockerfile from your source repository. It runs `npm`/`pnpm`/`yarn install`, `build`, and `start` directly against your `package.json`, using its own container image. To control the Node.js version or package manager, set `engines.node` or `packageManager` in your `package.json` instead. See [Node.js Version and Package Manager](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html#nodejs-version-and-package-manager) in the Web Runner service docs.
 
 ### Step 3: Deploy with Web Runner Service
 
@@ -389,33 +380,24 @@ EOF
 npm pkg set scripts.server="node server.js"
 npm pkg set scripts.dev="concurrently \"npm start\" \"npm run server\""
 
-# 5. Create Dockerfile
-cat > Dockerfile << 'EOF'
-FROM node:18-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci --only=production
-COPY . .
-EXPOSE 3001
-CMD ["npm", "run", "server"]
-EOF
-
-# 6. Initialize git and push to GitHub
+# 5. Initialize git and push to GitHub
 git init
 git add .
 git commit -m "Initial commit"
 git remote add origin https://github.com/yourusername/myfullstackapp.git
 git push -u origin main
 
-# 7. Deploy backend with Web Runner
+# 6. Deploy backend with Web Runner
 export OSC_ACCESS_TOKEN=your_token_here
 npx @osaas/cli@latest create eyevinn-web-runner myappbackend \
   -o sourceUrl=https://github.com/yourusername/myfullstackapp.git
 
-# 8. Build and deploy frontend
+# 7. Build and deploy frontend
 PUBLIC_URL=/myappfrontend/ npm run build
 npx @osaas/cli@latest web publish myappfrontend build/
 ```
+
+> **Note:** Web Runner builds and runs your backend directly from `package.json` (no Dockerfile needed or used). If you need a specific Node.js version or want to use pnpm/yarn, set `engines.node` or `packageManager` in `package.json`. See [Node.js Version and Package Manager](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html#nodejs-version-and-package-manager).
 
 ### Example 2: Static Website with Database Integration
 
