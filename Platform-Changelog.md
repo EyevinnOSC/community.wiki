@@ -4,7 +4,17 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-05
+
+### osaas-deploy-manager v7.81.1
+- Fix: backup scheduler now re-mints a non-expiring PAT when a backup policy is enabled, ensuring scheduled backups continue running without token expiry failures
+
+---
+
 ## 2026-08-04
+
+### osaas-app v7.96.0
+- Builders dashboard empty states now include direct action buttons — "Submit a Service" navigates to the Service Inbox tab, "Contribute a Skill" opens the contribution modal directly
 
 ### web-runner (container image)
 - Default Node.js version for My Apps deployed on the Web Runner (`eyevinn-web-runner`) bumped from Node 22 to Node 24
@@ -18,6 +28,9 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 ## 2026-08-03
 
 ### osaas-ai v7.74.0
+- Add `compare-services` MCP tool — evaluate multiple services side-by-side to find the best fit for a use case without calling `get-service-schema` separately for each
+- Restart advisory threshold lowered to two consecutive health-check failures and now returns a structured advisory object — agents receive actionable restart guidance sooner
+- `wait-for-app-ready` tool now polls internally until the app is ready, eliminating the need for callers to build their own polling loops
 - Fix: AI assistant now correctly advises that `NEXT_PUBLIC_*` variables set in the parameter store are available in client-side code — OSC injects them before the build runs
 - Fix: AI assistant sessions with MCP disabled now exit gracefully when repeatedly blocked by verification prompts instead of looping indefinitely
 
