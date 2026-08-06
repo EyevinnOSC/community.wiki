@@ -54,7 +54,7 @@ Every published skill has a public page at:
 https://app.osaas.io/skills/{tenantId}/{skillName}
 ```
 
-This page is accessible without login and renders the skill's name, description, type, and license. It includes Open Graph meta tags so link previews work on LinkedIn, X (Twitter), Bluesky, and other social platforms.
+This page is accessible without login and renders the skill's name, description, type, and license. It includes Open Graph meta tags so link previews work on LinkedIn, X (Twitter), Bluesky, and other social platforms. The page is explicitly allowed for search engine indexing, so public skills can be discovered via Google, Bing, and other search engines.
 
 The page includes share buttons so visitors can spread the skill to their networks:
 
