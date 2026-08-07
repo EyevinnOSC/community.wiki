@@ -4,6 +4,26 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-06
+
+### osaas-app v7.97.0
+- Public skill share pages are now indexed by search engines and social media crawlers — skills can be discovered via Google and Bing
+- FREE plan tenants now see a token budget chip on the dashboard showing their remaining token balance as a percentage
+
+### osaas-ai v7.74.1
+- MCP server now correctly negotiates protocol version during the initialize handshake, resolving connection failures with strict MCP clients
+- MCP capability advertisement trimmed to only implemented capabilities — clients no longer receive capability claims the server cannot fulfill
+- `resources/templates/list` handler added per MCP spec, returning an empty array; previously caused JSON-RPC errors on clients that call it
+- Cursor-based pagination is now explicitly rejected with an error instead of silently ignored, giving callers actionable feedback
+- MCP tool errors (Zod validation, auth failures) now return structured `isError` tool results instead of throwing — prevents clients from treating validation errors as transport failures
+- Audit stats API now accepts a `tenantId` query parameter to scope aggregation to a single tenant; all MCP tool calls are now tagged with `source: mcp` in audit metadata
+
+### osaas-deploy-manager v7.81.2
+- My Apps stuck in a failed rebuild state now return a `409` error on restart with the message "App is in a failed rebuild state. Use `?rebuild=true` to recover, or DELETE the app and recreate it." — previously the restart would silently fail
+- PAT validity is now checked before any destructive rebuild operation begins, preventing failed rebuilds due to expired tokens before a single resource is changed
+
+---
+
 ## 2026-08-05
 
 ### osaas-deploy-manager v7.81.1
