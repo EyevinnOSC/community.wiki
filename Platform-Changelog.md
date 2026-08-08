@@ -4,6 +4,21 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-08
+
+### osaas-app v7.97.1
+- Fix: PKCE OAuth clients that strictly validate `code_challenge_methods_supported` can now authenticate — `plain` has been removed from the supported methods list to comply with the PKCE spec
+
+### osaas-ai v7.75.0
+- `list-available-services` now includes a `status: "COMPLETE CATALOG"` sentinel in category-filtered responses so AI agents reliably stop re-scanning after receiving the full result set
+- `getApp` now times out after 5 seconds instead of hanging for up to 13 seconds when an app is not found, giving agents faster failure feedback
+- `openWorldHint` annotations corrected on 8 tools that were incorrectly marked as able to access the open web — MCP clients receive accurate tool metadata
+
+### osaas-deploy-manager v7.81.3
+- My Apps in a `REBUILD_CREATE_FAILED` tombstone state now return a `409` with an explicit recovery message on plain restart attempts — covers an additional failure state beyond the case handled in v7.81.2
+
+---
+
 ## 2026-08-06
 
 ### osaas-app v7.97.0

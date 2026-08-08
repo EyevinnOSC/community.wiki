@@ -71,6 +71,10 @@ If the skill has a public git repository, the page also shows a **Clone reposito
 git clone <clone-url-shown-on-page>
 ```
 
+If the skill has prompt content, the page shows the content under a **Prompt** heading with a copy button. Click it to copy the full prompt text to the clipboard — useful when loading the skill into Claude, Cursor, or any other AI assistant that accepts paste-in system prompts.
+
+The page also shows a link to **Connect your AI assistant to OSC via MCP**, which points to the OSC MCP integration guide. Visitors can click it to wire up Claude Code, Cursor, or other MCP-compatible tools and start using OSC skills directly from their AI assistant.
+
 Authenticated users who visit a public skill URL are redirected to `/dashboard/builders` where they can edit and manage their own skills.
 
 ### Via MCP (AI Agent)
@@ -101,10 +105,11 @@ update-published-skill
   description: "Updated description"
   type: "runbook"
   tags: ["automation", "deploy"]
+  screenshotUrl: "https://example.com/screenshot.png"
   message: "Fix step 3 wording"
 ```
 
-All fields except `name` are optional — only the fields you provide are changed. The `message` field is an optional commit message. The `shareUrl` is returned in the response.
+All fields except `name` are optional — only the fields you provide are changed. The `screenshotUrl` field accepts a public image URL and is displayed as a preview thumbnail on the skill card. Pass an empty string to clear an existing screenshot. The `message` field is an optional commit message. The `shareUrl` is returned in the response.
 
 To permanently delete a skill from your workspace:
 
@@ -141,7 +146,7 @@ A public API endpoint is available for fetching skill metadata and content witho
 GET https://ai.svc.prod.osaas.io/skills/{tenantId}/{skillName}
 ```
 
-Returns a JSON object with `name`, `type`, `description`, `license`, `content`, `createdAt`, `tags`, `tenantId`, and `cloneUrl` fields. The `cloneUrl` field contains the anonymous HTTPS git clone URL when available. Responses include `Cache-Control: public, max-age=300`. No authentication is required — this is the same data shown on the public skill page.
+Returns a JSON object with `name`, `type`, `description`, `license`, `content`, `createdAt`, `tags`, `tenantId`, `cloneUrl`, and `screenshotUrl` fields. The `cloneUrl` field contains the anonymous HTTPS git clone URL when available. The `screenshotUrl` field is present when the contributor has set a preview image. Responses include `Cache-Control: public, max-age=300`. No authentication is required — this is the same data shown on the public skill page.
 
 ## Versioning
 
