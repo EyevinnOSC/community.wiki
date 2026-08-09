@@ -28,6 +28,7 @@ Each contribution is stored as a public Gitea repository under your workspace's 
    - **Description** — a short description of what it does
    - **License** — MIT, Apache 2.0, or CC-BY 4.0
    - **Content** — the Markdown or YAML content of your skill or prompt
+   - **Screenshot** (optional) — upload an image file to use as a preview thumbnail; shown prominently on the public skill page below the share buttons
 5. Click **Contribute** to publish
 
 After submission, a share URL is shown that links to the public skill page on OSC (`https://app.osaas.io/skills/{tenantId}/{skillName}`). Copy it or use the LinkedIn, X, or Bluesky share buttons to share it on social media.
@@ -40,7 +41,7 @@ git clone https://auto.prod.osaas.io/oscadmin/skills-{tenantId}-{skillName}.git
 
 ### Editing a Skill
 
-Each skill card in the Builders dashboard has a pencil icon. Clicking it opens the **Edit Skill** modal, pre-populated with the skill's current name, type, description, license, and content. Edit the content and click **Save** to update the skill in place. The name cannot be changed after creation.
+Each skill card in the Builders dashboard has a pencil icon. Clicking it opens the **Edit Skill** modal, pre-populated with the skill's current name, type, description, license, screenshot, and content. Edit any of those fields and click **Save** to update the skill in place. The name cannot be changed after creation.
 
 ### Deleting a Skill
 
@@ -55,6 +56,8 @@ https://app.osaas.io/skills/{tenantId}/{skillName}
 ```
 
 This page is accessible without login and renders the skill's name, description, type, and license. It includes Open Graph meta tags so link previews work on LinkedIn, X (Twitter), Bluesky, and other social platforms. The page is explicitly allowed for search engine indexing, so public skills can be discovered via Google, Bing, and other search engines.
+
+If the skill has a screenshot set, it is displayed as a full-width 16:9 image below the share buttons, giving visitors a visual preview of the skill or the tool it automates.
 
 The page includes share buttons so visitors can spread the skill to their networks:
 
