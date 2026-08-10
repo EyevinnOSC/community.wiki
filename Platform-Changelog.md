@@ -4,6 +4,23 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-10
+
+### osaas-app v7.98.0
+- Published skill pages now support screenshot uploads — images are rendered on the public skill page alongside the description
+- Public skill pages now include a copy-prompt button and a direct MCP connect link for one-click onboarding
+
+### osaas-ai v7.75.1
+- `diagnose-my-app` now shows unfiltered startup logs for apps in non-running states (building, failed) instead of error-only logs — makes it much easier to diagnose startup crashes where all output is INFO-level
+- `get-my-app-logs` detects git credential failures (HTTP 403, authentication errors, and TTY-style "No such device or address" errors) and emits a structured advisory pointing to `list-git-credentials` and the 30-day GitHub PAT expiry
+- `list-git-credentials` now reports credential age in days and flags credentials within 5 days of the 30-day GitHub PAT default expiry (HIGH risk) or within 10 days (MEDIUM risk)
+- `wait-for-app-ready` now correctly distinguishes a newly-started app from a restarted one — prevents false "ready" reports when the old pod is still running immediately after a restart is triggered
+
+### osaas-deploy-manager v7.82.0
+- Skill API and metadata now support an optional `screenshotUrl` field, enabling screenshot display on public skill pages
+
+---
+
 ## 2026-08-08
 
 ### osaas-app v7.97.1

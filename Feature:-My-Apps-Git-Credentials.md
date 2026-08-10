@@ -111,18 +111,33 @@ List my git credentials.
 
 The `list-git-credentials` MCP tool returns all friendly names with creation and last-updated timestamps, plus which apps are currently bound to each credential (`boundApps`). Credential values (PATs) are never returned.
 
+Each credential also includes an **age in days** and an **expiry risk** rating:
+
+| Risk level | Condition | Meaning |
+|---|---|---|
+| `HIGH` | 25+ days old | Within 5 days of GitHub's 30-day PAT default — likely expired or expiring very soon |
+| `MEDIUM` | 20–24 days old | Approaching expiry — consider reissuing proactively |
+| `LOW` | Under 20 days | No action needed |
+
+When the AI assistant lists your credentials and an expiry risk warning is shown, reissue the PAT on GitHub (Settings → Developer settings → Fine-grained personal access tokens) and re-register it using `update-my-app-github-token` or the browser flow.
+
 You can also view credentials on the **Git Credentials** tab in [My Apps](https://app.osaas.io/dashboard/my-apps).
 
 The `list-my-apps` MCP tool likewise shows which git credential is linked to each app (`Git Credential` field). Apps created with a raw inline token instead of a named credential show no `Git Credential` field.
 
-## Troubleshooting: Git Clone 403 Errors
+## Troubleshooting: Git Clone and Credential Errors
 
-If an app fails to build with a `403` or `Authentication failed` error on git clone, the AI assistant automatically detects this pattern in `diagnose-my-app` and `get-my-app-logs` and guides you through the fix:
+If an app fails to build with a `403`, `Authentication failed`, `Permission denied`, or `No such device or address` error on git clone, the AI assistant automatically detects this pattern in `diagnose-my-app` and `get-my-app-logs` and guides you through the fix.
 
-1. **Call `list-git-credentials`** — check whether a credential is already registered for the repo's host.
-2. **If no credential exists** — use `start-git-credential-registration` to register one via the browser flow (see [Register a Git Credential](#register-a-git-credential) above), then call `update-my-app-github-token` to link it.
-3. **If a credential exists but is not linked** — call `update-my-app-github-token` with the app name and the credential name.
-4. The app automatically rebuilds after the token update. Call `wait-for-app-ready` to confirm the build succeeds.
+The `No such device or address` error is a TTY-style failure that git emits in containerised builds when a credential helper has no terminal to prompt on — it means the PAT is expired or missing, not that the repository URL is wrong.
+
+**GitHub fine-grained PATs have a 30-day default lifetime.** If the error appears approximately 30 days after the credential was registered, the PAT has almost certainly expired — check the age via `list-git-credentials` before assuming a permission or URL problem.
+
+1. **Call `list-git-credentials`** — check whether a credential is already registered and inspect its age. A `HIGH` expiry risk or a credential registered ~30 days ago is the most likely cause.
+2. **If the credential is expired** — reissue the PAT on GitHub, then re-register it with `start-git-credential-registration` (browser flow) or the curl command from `get-git-credential-setup-instructions`. Then call `update-my-app-github-token` to link the refreshed token.
+3. **If no credential exists** — use `start-git-credential-registration` to register one via the browser flow (see [Register a Git Credential](#register-a-git-credential) above), then call `update-my-app-github-token` to link it.
+4. **If a credential exists, is not expired, but is not linked** — call `update-my-app-github-token` with the app name and the credential name.
+5. The app automatically rebuilds after the token update. Call `wait-for-app-ready` to confirm the build succeeds.
 
 This guidance applies to GitHub, GitLab, Bitbucket, and any non-OSC git host. Managed OSC Gitea repositories use a different credential path.
 
@@ -136,11 +151,11 @@ The `gitToken` and `gitHubToken` parameters on `create-my-app` and `update-my-ap
 |---|---|
 | `start-git-credential-registration` | Start a browser-based PAT registration flow. Returns a one-time URL (valid 10 min). |
 | `get-git-credential-setup-instructions` | Return a ready-to-run curl command for headless/CI credential registration. |
-| `list-git-credentials` | List all registered credential names with timestamps and which apps are bound to each. PAT values are never returned. |
+| `list-git-credentials` | List all registered credential names with timestamps, age in days, expiry risk (HIGH/MEDIUM/LOW), and which apps are bound to each. PAT values are never returned. |
 | `list-my-apps` | Lists apps with their git credential binding (`Git Credential` field) when a named credential is used. |
 | `create-my-app` | Pass `gitCredential: "name"` to deploy from a private repo. |
 | `update-my-app-github-token` | Pass `gitCredential: "name"` to rotate a private repo token with rolling restart. |
-| `diagnose-my-app` | Detects git clone 403 errors and provides step-by-step credential recovery guidance. |
+| `diagnose-my-app` | Detects git clone 403 errors, authentication failures, and TTY-style credential errors. Provides step-by-step recovery guidance including expiry checks. |
 
 ## Resources
 
