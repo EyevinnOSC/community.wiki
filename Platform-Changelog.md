@@ -4,6 +4,32 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-11
+
+### osaas-app v7.98.1
+- Token usage chip now shows a danger state when the daily consumption rate exceeds the daily refill rate — prevents silent budget exhaustion
+- Parameter store tab links now use correct URL encoding for tab names with spaces
+
+### osaas-ai v7.76.0
+- `list-community-skills` now queries the live community catalog — supports `query`, `type`, `tags`, and `limit` filters; previously returned a placeholder message
+- `import-community-skill` new tool — copies a community skill from another tenant into your own workspace; the `forkedFrom` field in the result records the origin
+- All `appId`-based MCP tools (`get-my-app`, `restart-my-app`, `diagnose-my-app`, etc.) now return a structured error with recovery hints when the app is not found, instead of a generic failure
+
+### osaas-catalog-manager v7.4.0
+- Community skills index added: a cross-tenant `PublishedSkill` collection and API enables browsing skills from all OSC workspaces in one place — powers the `/skills` public index page and `list-community-skills` MCP tool
+
+### osaas-deploy-manager v7.83.0
+- Skill publish, update, and delete operations now write through to the community catalog index immediately — the `/skills` public index page and MCP tool reflect changes without a reindex delay
+
+### osaas-landing-app v3.31.1
+- Attribution cookie removed — referral tracking now uses URL-passthrough only, removing a stale cookie that was occasionally causing checkout errors for returning visitors
+
+### osaas-money-manager v7.14.4
+- Token count queries now default to today's UTC midnight as the start time when no start date is specified — fixes incorrect zero-count readings during the first hours of the day
+- Subscription cancellations now update purchase status to CANCELLED immediately — prevents stale ACTIVE status on cancelled subscriptions
+
+---
+
 ## 2026-08-10
 
 ### osaas-app v7.98.0

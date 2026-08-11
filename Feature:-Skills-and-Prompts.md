@@ -123,13 +123,48 @@ delete-published-skill
 
 This removes the Gitea repository backing the skill. The action cannot be undone.
 
-You can also discover community skills from other contributors:
+You can browse and import community skills published by other OSC tenants:
 
 ```
 list-community-skills
+  query: "transcoding"      # optional keyword search
+  type: "skill"             # optional: skill, prompt, or runbook
+  tags: ["video", "ffmpeg"] # optional tag filters
+  limit: 20                 # optional, default 50
 ```
 
-Community skills are coming in a future update. In the meantime, this tool points you to `list-published-skills` and `get-published-skill` as the current way to find and use shared skills.
+Each result includes the `tenantId`, `name`, `type`, `description`, `license`, `tags`, and a `shareUrl` linking to the public skill page.
+
+To copy a community skill into your own workspace:
+
+```
+import-community-skill
+  tenantId: "other-tenant"
+  name: "community-skill-a"
+  newName: "my-copy"  # optional — defaults to the original name
+```
+
+The import creates a new skill in your workspace with the same content, type, license, and description. The `forkedFrom` field in the resulting skill records the origin.
+
+## Community Skills Index
+
+The public community skills index is available at https://app.osaas.io/skills — no login required. It lists all published skills across all OSC tenants and supports:
+
+- **Keyword search** — filter by name or description
+- **Type filter** — show only Skills, Prompts, or Runbooks
+- **Pagination** — browse large result sets page by page
+
+From the **Builders** dashboard, the **Browse community skills** button links directly to this index.
+
+An Atom 1.0 feed of the 20 most recently published skills is available at:
+
+```
+https://app.osaas.io/skills/feed.xml
+```
+
+This feed is compatible with all standard RSS readers and aggregators. Each entry includes the skill name, description, author, type, tags, and a link to the public skill page.
+
+Published skills appear in the community index immediately after creation or update. Deleting a skill removes it from the index in real time.
 
 ## Licensing
 
