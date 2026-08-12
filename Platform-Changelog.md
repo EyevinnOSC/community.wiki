@@ -4,6 +4,16 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-12
+
+### osaas-app v7.99.0
+- HTTP 429 rate-limit errors now surface a user-friendly message instead of a technical error code
+
+### osaas-ai v7.77.0
+- `get-logs-for-instance` now redirects automatically to `get-my-job` when called with a MyJob serviceId, returning the correct log format without manual intervention
+
+---
+
 ## 2026-08-11
 
 ### osaas-app v7.98.1

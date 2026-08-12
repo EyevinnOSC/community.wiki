@@ -133,31 +133,37 @@ For example, to expose only database tools, configure your MCP client with `http
 
 ### MCP URL Modes
 
-In addition to category filters, the OSC MCP server supports two special modes you can activate with `?mode=` in the URL.
+In addition to category filters, the OSC MCP server supports scoped modes accessible via path segments or query parameters.
 
-| Mode | URL parameter | Description |
-|---|---|---|
-| Read-only | `?mode=readonly` | Exposes only tools that do not modify state (list, describe, get). Useful for monitoring and audit agents that should never create or delete resources. |
-| Operator | `?mode=operator` | Exposes only two meta-tools for marketplace embedding: `osc_search_tools` and `osc_call_tool`. Use this when building a product that embeds OSC into its own AI assistant. |
+| Mode | Path (OAuth clients) | Query param | Description |
+|---|---|---|---|
+| Read-only | `/mcp/read-only` | `?mode=readonly` | Exposes only tools that do not modify state (list, describe, get). Useful for monitoring and audit agents that should never create or delete resources. |
+| Operator | `/mcp/operator` | `?mode=operator` | Exposes three meta-tools for marketplace embedding: `osc_search_tools`, `osc_call_tool`, and `ask-osc-architect`. Use this when building a product that embeds OSC into its own AI assistant. |
 
-For example: `https://mcp.osaas.io/mcp?mode=readonly`
+OAuth-based MCP clients (Claude.ai connectors, ChatGPT) must use the path form — each scoped path is a distinct RFC 9728 protected resource with its own metadata document at `/.well-known/oauth-protected-resource{path}`. Query parameters are equivalent for static-token clients and remain fully supported.
+
+Category filters also have path equivalents: `/mcp/category/{name}` (e.g. `/mcp/category/databases`).
+
+Example path URL: `https://mcp.osaas.io/mcp/read-only`
+Example query URL: `https://mcp.osaas.io/mcp?mode=readonly`
 
 #### Embedding OSC in Your Own AI Product (Operator Mode)
 
-If you are building a product with an embedded AI assistant and want to give it access to OSC capabilities without exposing the full tool surface, use operator mode. Your assistant gets two tools:
+If you are building a product with an embedded AI assistant and want to give it access to OSC capabilities without exposing the full tool surface, use operator mode. Your assistant gets three tools:
 
 - **`osc_search_tools`** — returns a lightweight catalog of OSC tool names and descriptions (no schemas). Use this to let your assistant discover which OSC operation to call next. Optionally filter by category or a free-text query.
 - **`osc_call_tool`** — dispatches a call to any OSC tool by name, passing the required arguments. The tool executes with normal user-scoped permissions.
+- **`ask-osc-architect`** — answers platform design and architecture questions without requiring a full tool surface.
 
-This two-tool surface keeps your assistant's context window lean and avoids exposing the full OSC schema to an external AI client.
+This minimal surface keeps your assistant's context window lean and avoids exposing the full OSC schema to an external AI client.
 
 Configure your embedded assistant with:
 
 ```
-https://mcp.osaas.io/mcp?mode=operator
+https://mcp.osaas.io/mcp/operator
 ```
 
-Your users still authenticate with their own OSC account — operator mode affects which tools are visible, not who the actions run as.
+The `?mode=operator` query parameter is equivalent for static-token clients. Your users still authenticate with their own OSC account — operator mode affects which tools are visible, not who the actions run as.
 
 When you ask the agent to estimate the cost of a service before deploying it, the agent checks your current token balance, daily refill rate, and burn rate to project how many days your balance will last after adding the new service. It will suggest upgrading your plan if you are running low.
 
@@ -355,37 +361,30 @@ Replace `<your-personal-access-token>` with the token from [Settings/API](https:
 
 Close and reopen Windsurf for the configuration to take effect.
 
-## For Codex CLI Users
+## For Codex / ChatGPT Desktop Users
 
-OpenAI Codex CLI supports MCP with a built-in OAuth flow.
+Codex is built into the ChatGPT desktop app (macOS and Windows).
 
-### Step 1: Register the OSC MCP Server
+### Option A: Config file
 
-Run the following commands in your terminal:
-
-```bash
-codex mcp add osc --url https://mcp.osaas.io/mcp
-codex mcp login osc
-```
-
-The second command opens a browser window for OAuth — sign in with your OSC account and grant access.
-
-### Step 2: Use Codex with OSC
-
-Codex now has access to OSC tools in every session. Start a chat and try: "list available services on OSC".
-
-### Troubleshooting
-
-If your Codex version does not support the `mcp add` command, you can fall back to the manual TOML configuration. Create or edit `~/.codex/config.toml`:
+Create or edit `~/.codex/config.toml` and add:
 
 ```toml
-# ~/.codex/config.toml
 [mcp_servers.osc]
+type = "http"
 url = "https://mcp.osaas.io/mcp"
-bearer_token_env_var = "OSC_ACCESS_TOKEN"
+headers = { Authorization = "Bearer YOUR_TOKEN" }
 ```
 
-Export your token first: `export OSC_ACCESS_TOKEN=<your-personal-access-token>`. Replace the placeholder with the token from [Settings/API](https://app.osaas.io/dashboard/settings/api).
+Replace `YOUR_TOKEN` with your personal access token from [Settings → API](https://app.osaas.io/dashboard/settings/api) in the OSC web console.
+
+### Option B: GUI
+
+1. Open the ChatGPT desktop app and go to **Settings**.
+2. Select **MCP Servers** and click **Add Server**.
+3. Choose **Streamable HTTP** as the connection type, set the name to `osc`, and paste `https://mcp.osaas.io/mcp` as the URL.
+4. Click **Save**, then click **Authenticate** to sign in with your OSC account.
+5. Restart the app, open a new chat, and try: "list available services on OSC".
 
 ## For ChatGPT Desktop Users
 

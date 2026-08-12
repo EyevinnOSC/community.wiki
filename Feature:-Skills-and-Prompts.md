@@ -41,7 +41,7 @@ git clone https://auto.prod.osaas.io/oscadmin/skills-{tenantId}-{skillName}.git
 
 ### Editing a Skill
 
-Each skill card in the Builders dashboard has a pencil icon. Clicking it opens the **Edit Skill** modal, pre-populated with the skill's current name, type, description, license, screenshot, and content. Edit any of those fields and click **Save** to update the skill in place. The name cannot be changed after creation.
+Each skill card in the Builders dashboard has a pencil icon. Clicking it opens the **Edit Skill** modal, pre-populated with the skill's current name, type, description, license, screenshot, and content. You can update the description, type, screenshot, and content. Click **Save** to update the skill in place. The name cannot be changed after creation — it is part of the share URL and the backing Gitea repository slug. The license cannot be changed after publishing; contact support if you need to relicense.
 
 ### Deleting a Skill
 
@@ -188,7 +188,7 @@ Returns a JSON object with `name`, `type`, `description`, `license`, `content`, 
 
 ## Versioning
 
-The Gitea repository for each contribution tracks full revision history. Semver tagging (`v1.0.0`, `v1.1.0`, etc.) is available via the deploy-manager REST API (`POST /myskills/:name/versions`) for direct API users; there is no console or MCP surface for tagging yet.
+The Gitea repository for each contribution tracks full revision history via git commits. Each save through the console or MCP creates a new commit. Clone the repository using the clone URL shown on the skill card to inspect the full history locally with standard git tooling.
 
 ## Related Resources
 
