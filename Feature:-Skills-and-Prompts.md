@@ -23,12 +23,13 @@ Each contribution is stored as a public Gitea repository under your workspace's 
 2. Click the **Skills & Prompts** tab
 3. Click **Contribute**
 4. Fill in the form:
-   - **Name** — a slug (lowercase alphanumeric and hyphens), unique per workspace
+   - **Display Name** — a human-readable name shown on skill cards and the public skill page (e.g. "Captain Liivo")
+   - **Slug** — auto-generated from the Display Name; lowercase alphanumeric and hyphens, unique per workspace. You can override it by editing the Slug field directly. Cannot be changed after creation.
    - **Type** — Skill, Prompt, or Runbook
    - **Description** — a short description of what it does
    - **License** — MIT, Apache 2.0, or CC-BY 4.0
    - **Content** — the Markdown or YAML content of your skill or prompt
-   - **Screenshot** (optional) — upload an image file to use as a preview thumbnail; shown prominently on the public skill page below the share buttons
+   - **Screenshot** (optional) — upload an image file to use as a preview thumbnail; displayed as a 16:9 image on community skill cards and on the public skill page below the share buttons
 5. Click **Contribute** to publish
 
 After submission, a share URL is shown that links to the public skill page on OSC (`https://app.osaas.io/skills/{tenantId}/{skillName}`). Copy it or use the LinkedIn, X, or Bluesky share buttons to share it on social media.
@@ -41,7 +42,7 @@ git clone https://auto.prod.osaas.io/oscadmin/skills-{tenantId}-{skillName}.git
 
 ### Editing a Skill
 
-Each skill card in the Builders dashboard has a pencil icon. Clicking it opens the **Edit Skill** modal, pre-populated with the skill's current name, type, description, license, screenshot, and content. You can update the description, type, screenshot, and content. Click **Save** to update the skill in place. The name cannot be changed after creation — it is part of the share URL and the backing Gitea repository slug. The license cannot be changed after publishing; contact support if you need to relicense.
+Each skill card in the Builders dashboard has a pencil icon. Clicking it opens the **Edit Skill** modal, pre-populated with the skill's current description, type, screenshot, and content. You can update the description, type, screenshot, and content. Click **Save** to update the skill in place. The Display Name and slug cannot be changed after creation — the slug is part of the share URL and the backing Gitea repository slug. The license cannot be changed after publishing; contact support if you need to relicense.
 
 ### Deleting a Skill
 
@@ -109,10 +110,11 @@ update-published-skill
   type: "runbook"
   tags: ["automation", "deploy"]
   screenshotUrl: "https://example.com/screenshot.png"
+  displayName: "My Skill"
   message: "Fix step 3 wording"
 ```
 
-All fields except `name` are optional — only the fields you provide are changed. The `screenshotUrl` field accepts a public image URL and is displayed as a preview thumbnail on the skill card. Pass an empty string to clear an existing screenshot. The `message` field is an optional commit message. The `shareUrl` is returned in the response.
+All fields except `name` are optional — only the fields you provide are changed. The `screenshotUrl` field accepts a public image URL and is displayed as a preview thumbnail on the skill card. Pass an empty string to clear an existing screenshot. The `displayName` field sets the human-readable name shown on skill cards; if omitted, the slug is displayed instead. The `message` field is an optional commit message. The `shareUrl` is returned in the response.
 
 To permanently delete a skill from your workspace:
 
@@ -133,7 +135,7 @@ list-community-skills
   limit: 20                 # optional, default 50
 ```
 
-Each result includes the `tenantId`, `name`, `type`, `description`, `license`, `tags`, and a `shareUrl` linking to the public skill page.
+Each result includes the `tenantId`, `name`, `displayName`, `type`, `description`, `license`, `tags`, `screenshotUrl`, and a `shareUrl` linking to the public skill page. The `displayName` is the human-readable name for the skill; fall back to `name` if absent.
 
 To copy a community skill into your own workspace:
 
@@ -148,7 +150,7 @@ The import creates a new skill in your workspace with the same content, type, li
 
 ## Community Skills Index
 
-The public community skills index is available at https://app.osaas.io/skills — no login required. It lists all published skills across all OSC tenants and supports:
+The public community skills index is available at https://app.osaas.io/skills — no login required. It lists all published skills across all OSC tenants. Skill cards display the screenshot as a 16:9 image at the top of the card when one is set, giving visitors an immediate visual preview of the skill. The index supports:
 
 - **Keyword search** — filter by name or description
 - **Type filter** — show only Skills, Prompts, or Runbooks

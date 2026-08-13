@@ -10,6 +10,7 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - HTTP 429 rate-limit errors now surface a user-friendly message instead of a technical error code
 
 ### osaas-ai v7.77.0
+- MCP tools now reject requests with unknown query parameters — previously unknown fields were silently stripped, which could mask typos in tool arguments
 - `get-logs-for-instance` now redirects automatically to `get-my-job` when called with a MyJob serviceId, returning the correct log format without manual intervention
 
 ---
