@@ -152,6 +152,8 @@ Tasks have two scheduling modes, controlled by the **Schedule Type** field:
 
 Use the **Manual** type for tasks that should only run when explicitly triggered — for example, one-off data migrations, on-demand reports, or tasks that need human review before each run.
 
+> **Known limitation:** The `create-agent-task` MCP tool's live schema does not currently include a `scheduleType: "manual"` field; every task requires a `cronExpression`, even one-off runs. Until this is fixed, create one-off tasks with a cron expression unlikely to fire soon (e.g. `0 3 1 1 *`), trigger them once with `run-agent-task`, and delete them with `delete-agent-task` right after use rather than relying on manual/on-demand mode. See [Example: Verifying a Deployed Change with Browserhand](#example-verifying-a-deployed-change-with-browserhand) below for a worked example.
+
 **Schedule presets (cron tasks):**
 
 | Preset | UTC cron expression |
@@ -292,6 +294,8 @@ Use https://github.com/myorg/myrepo as the source URL.
 Set scheduleType to manual.
 ```
 
+> **Note:** As of this writing, `create-agent-task` requires a `cronExpression` regardless of `scheduleType`. If the request above fails validation, supply a cron expression that will not realistically fire soon (e.g. `0 3 1 1 *`) and trigger the task manually with `run-agent-task` instead.
+
 ### Managing tasks
 
 ```
@@ -347,6 +351,64 @@ The `get-agent-task-logs` tool automatically fetches the most recent run if you 
 | `delete-agent-task` | Permanently remove a task |
 | `get-agent-task-runs` | List all recorded runs for a task with status and start time |
 | `get-agent-task-logs` | Retrieve log output for a specific run (or the most recent run if `runId` is omitted) |
+
+## Example: Verifying a Deployed Change with Browserhand
+
+A common use for an agent task is having the agent actually load a web page and check that a change is live, rather than trusting that a deploy succeeded. [Browserhand](Service:-Browserhand) gives the agent a real browser session it can navigate and read, which makes it well suited to this from inside a task.
+
+### Authentication: always use `call-service-endpoint`
+
+Every Browserhand instance sits behind the standard OSC ingress, and that ingress returns a bare HTTP 401 (nginx's default error page, with no `WWW-Authenticate` header) for any direct call, with or without an auth header. This includes `Authorization: Bearer <PAT>`, `x-pat-jwt`, `x-jwt`, and `osc-access-token`; none of these authenticate a plain HTTP client against a Browserhand instance directly.
+
+The only mechanism that works is the MCP tool `call-service-endpoint`. It authenticates server-side on OSC's infrastructure, so the calling agent never needs a token of its own:
+
+```
+call-service-endpoint(serviceId="birme-browserhand", instanceName="myinstance", endpoint="/v1/sessions", method="POST", body="{}")
+→ 201 Created
+```
+
+If a task's prompt tries `curl` or `fetch` directly against the instance URL, it will get a 401 with no explanation. Instruct the agent to call the Browserhand API via `call-service-endpoint` instead of calling the instance URL directly.
+
+### Run the task in Managed mode
+
+To get access to `call-service-endpoint`, the task's **OSC Access Token** field must be left on **Managed** (the default, described in the field table under [Step 3](#step-3-create-a-task) above). Managed mode connects the task to `mcp.osaas.io` and exposes 140+ platform tools prefixed `mcp__OSC__`, including `call-service-endpoint`.
+
+Reaching Browserhand requires no credential at all in Managed mode, which is different from the Parameter Store integration described under [Advanced Settings](#step-3-create-a-task) above; that mechanism exists for tasks that need an actual application secret injected as an environment variable.
+
+### Creating the Browserhand instance
+
+Create the instance first, the same as for any other service (see [Browserhand: Step 1](Service:-Browserhand#step-1-create-a-browserhand-instance)). Always pass explicit, non-empty values for both `MaxConcurrentSessions` and `SessionTimeoutMs`; there is a known issue ([birme/browserhand#1](https://github.com/birme/browserhand/issues/1)) where an empty string from the orchestrator bypasses the service's default, leaving the instance misconfigured if either field is omitted. For example, via MCP:
+
+```
+create-service-instance(serviceId="birme-browserhand", config={"name":"myinstance","MaxConcurrentSessions":"5","SessionTimeoutMs":"30000"})
+```
+
+### Verified call sequence
+
+Once the instance is running, the agent drives a session entirely through `call-service-endpoint`:
+
+| Step | Call | Result |
+|---|---|---|
+| Create a session | `POST /v1/sessions` with body `{}` | `201`, returns `{"sessionId": "...", "status": "open", ...}` |
+| Navigate | `POST /v1/sessions/{id}/navigate` with body `{"url": "..."}` | `200` |
+| Read content | `GET /v1/sessions/{id}/content` | `200`, returns `{"title": "...", "text": "...", "truncated": false}` |
+| Close the session | `DELETE /v1/sessions/{id}` | `200`, `{"closed": true}` |
+
+Reading `/v1/sessions/{id}/content` and checking the returned `text` field for the string you expect is the core of this verification pattern. Browserhand also exposes snapshot, click, type, and other action endpoints for more interactive checks (for example, filling in a form and confirming the result). Have the agent call `get-service-endpoints` for the full, current list rather than hardcoding every path.
+
+### Worked example
+
+A task with a prompt like the one below, run once in Managed mode, verifies that a wiki page is live and contains expected text:
+
+```
+Create a Browserhand session, navigate to https://docs.osaas.io/osaas.wiki/Home.html,
+read the page content, and confirm the text "Eyevinn Open Source Cloud" is present.
+Report whether the check passed, then close the session.
+```
+
+> **Note:** Some static sites require the full file path rather than a clean URL. `docs.osaas.io/osaas.wiki/Home.html` loads correctly, while the bare path `docs.osaas.io/osaas.wiki/Home` returns a 403 (S3-style `AccessDenied`) on this particular site. This is specific to how that site is hosted as a static export, not a Browserhand limitation; if a navigate call 403s unexpectedly, try the target page's full file path.
+
+Because this is a one-off check rather than a recurring job, see the [known limitation on manual scheduling](#step-3-create-a-task) above.
 
 ## Prompt Tips
 
