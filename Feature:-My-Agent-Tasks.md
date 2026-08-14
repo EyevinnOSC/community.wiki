@@ -152,8 +152,6 @@ Tasks have two scheduling modes, controlled by the **Schedule Type** field:
 
 Use the **Manual** type for tasks that should only run when explicitly triggered — for example, one-off data migrations, on-demand reports, or tasks that need human review before each run.
 
-> **Known limitation:** The `create-agent-task` MCP tool's live schema does not currently include a `scheduleType: "manual"` field; every task requires a `cronExpression`, even one-off runs. Until this is fixed, create one-off tasks with a cron expression unlikely to fire soon (e.g. `0 3 1 1 *`), trigger them once with `run-agent-task`, and delete them with `delete-agent-task` right after use rather than relying on manual/on-demand mode. See [Example: Verifying a Deployed Change with Browserhand](#example-verifying-a-deployed-change-with-browserhand) below for a worked example.
-
 **Schedule presets (cron tasks):**
 
 | Preset | UTC cron expression |
@@ -294,8 +292,6 @@ Use https://github.com/myorg/myrepo as the source URL.
 Set scheduleType to manual.
 ```
 
-> **Note:** As of this writing, `create-agent-task` requires a `cronExpression` regardless of `scheduleType`. If the request above fails validation, supply a cron expression that will not realistically fire soon (e.g. `0 3 1 1 *`) and trigger the task manually with `run-agent-task` instead.
-
 ### Managing tasks
 
 ```
@@ -408,7 +404,7 @@ Report whether the check passed, then close the session.
 
 > **Note:** Some static sites require the full file path rather than a clean URL. `docs.osaas.io/osaas.wiki/Home.html` loads correctly, while the bare path `docs.osaas.io/osaas.wiki/Home` returns a 403 (S3-style `AccessDenied`) on this particular site. This is specific to how that site is hosted as a static export, not a Browserhand limitation; if a navigate call 403s unexpectedly, try the target page's full file path.
 
-Because this is a one-off check rather than a recurring job, see the [known limitation on manual scheduling](#step-3-create-a-task) above.
+For a one-off check like this, create the task with `scheduleType` set to `manual` and trigger it with `run-agent-task` whenever you need it.
 
 ## Prompt Tips
 

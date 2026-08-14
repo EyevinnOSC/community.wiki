@@ -107,6 +107,8 @@ To bind or unbind analytics on an existing app:
 Bind analytics called myanalytics to my app called myapp
 ```
 
+When you bind analytics to an existing app, the assistant calls `update-my-app-analytics`, which also registers your app's URL as a website in Umami automatically. The tracking script is returned in the response — add it to the `<head>` of your HTML to start collecting data immediately.
+
 ```
 Remove analytics from my app called myapp
 ```

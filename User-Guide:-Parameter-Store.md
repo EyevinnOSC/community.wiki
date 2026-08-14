@@ -156,7 +156,12 @@ The agent calls `bulk-set-parameters` with those keys listed in `secretKeys`.
 
 **Creating via the web console**
 
-When creating a new parameter store from the My Apps dashboard, toggle **Enable Encrypted Secrets** before clicking **Create**. The modal shows the `CONFIG_API_KEY` once on success — copy it before clicking **Done**.
+When creating a new parameter store from the My Apps dashboard, toggle **Enable Encrypted Secrets** before clicking **Create**. The modal shows the `CONFIG_API_KEY` once on success. You can:
+
+- Click the **copy** icon to copy the key to your clipboard.
+- Click the **download** icon to save the key as a `.env` file (e.g. `myconfig-config-api-key.env`) — useful as a backup before storing it in a secrets manager.
+
+Before the **Done** button becomes active, you must check the **"I have saved this key securely"** acknowledgment checkbox. This ensures you have a record of the key before the modal closes. The key is never shown again.
 
 ### Regenerating Credentials
 
@@ -167,7 +172,8 @@ If your `CONFIG_API_KEY` is compromised, lost, or needs rotating as part of a se
 1. Go to [My Apps → Stores](https://app.osaas.io/dashboard/my-apps) and switch to the **Stores** tab.
 2. Find the parameter store row and click the **key icon** (orange, labelled "Regenerate credentials").
 3. Confirm the warning — the old key will stop working immediately.
-4. Copy the new `CONFIG_API_KEY` shown in the dialog. It is displayed **only once**.
+4. The new `CONFIG_API_KEY` is displayed once. Use the **copy** icon to copy it, or the **download** icon to save it as a `.env` file.
+5. Check **"I have saved this key securely"** — the **Done** button stays disabled until you confirm this.
 
 > Update any services, scripts, or environment variables that use the old key before closing the dialog. Any caller still using the old key will receive 401 responses until updated.
 
