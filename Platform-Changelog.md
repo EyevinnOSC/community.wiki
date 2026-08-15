@@ -4,6 +4,14 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-15
+
+### osaas-ai v7.79.1
+- `wait-for-app-ready` now times out after 50 seconds instead of 120 seconds — agents receive faster feedback when an app does not become ready in time
+- MCP tool search now supports multi-word queries — searching for "hls monitor" or "media probe" returns relevant results instead of requiring a single keyword
+
+---
+
 ## 2026-08-14
 
 ### osaas-app v7.101.0
