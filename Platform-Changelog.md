@@ -14,14 +14,18 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ## 2026-08-14
 
-### osaas-app v7.101.0
+### osaas-app v7.101.1
 - Parameter store API key reveal now includes a download button that saves the key as a `.env` file — useful as a backup before closing the modal
 - The **Done** button on the key reveal dialog stays disabled until you check "I have saved this key securely" — prevents accidentally closing before saving the key
 - Same download and acknowledgment flow applies to the credential regeneration modal
+- Remove stale service count copy from the OSC landing welcome text
 
 ### osaas-ai v7.79.0
 - `create-agent-task` now accepts `scheduleType: "manual"` to create on-demand tasks that never fire automatically — trigger them with `run-agent-task` whenever you want
 - New `acknowledge-secret-saved` MCP tool creates an audit log entry after a human confirms they have downloaded and saved a parameter store `CONFIG_API_KEY` from its one-time download link
+
+### osaas-landing-app v3.31.3
+- Update hero subtitle and portability section title copy
 
 ---
 

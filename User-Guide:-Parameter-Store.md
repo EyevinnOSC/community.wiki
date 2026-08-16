@@ -76,6 +76,27 @@ To retrieve all values at once, use `bulk-get-parameters`:
 
 Note that `bulk-get-parameters` returns plaintext values. Use it only when you need to inspect the actual stored values, not just confirm which keys exist.
 
+### Finding a key across stores
+
+If you have multiple parameter stores and need to know which one contains a specific key, use `find-parameter-key`:
+
+> "Which parameter store contains the key DATABASE_URL?"
+
+The agent calls `find-parameter-key`, which searches all your stores in parallel and returns a per-store result (`exists: true` or `false`) along with a summary:
+
+```
+"DATABASE_URL" found in: myapp-prod
+Stores checked: 3 of 3
+```
+
+To limit the search to a subset of stores, use a prefix:
+
+> "Find which myapp store has the key STRIPE_KEY"
+
+The agent passes `storePrefix: "myapp"` and only checks stores whose names start with `myapp`. This is useful when you have per-environment stores (e.g. `myapp-prod`, `myapp-stage`) and want to narrow the search.
+
+> **Note:** The tool checks up to 25 stores per call. If you have more than 25 stores, the response includes `truncated: true` — use a `storePrefix` to narrow the search.
+
 ### Two-step setup: `setup-parameter-store` + `wait-for-parameter-store`
 
 For workflows where you want to kick off store creation and then check back when ready, use the two-step approach directly:
