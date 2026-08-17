@@ -4,6 +4,27 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-16
+
+### osaas-app v7.101.2
+- App configuration updates now surface specific error messages when the container is in a failed state (CrashLoopBackOff, OOMKilled, image pull failures) — previously these returned a generic error
+
+### osaas-ai v7.80.0
+- Rolling restarts now return a partial-success response when some instances restart and others fail, instead of treating the whole operation as a failure
+- `create-service-instance` now rejects attempts to override OSC-owned URL fields (such as base URLs for managed services) — prevents misconfiguration
+- New `find-parameter-key` MCP tool searches across all parameter stores in a workspace to locate a key by name — useful when you do not know which store holds a given config value
+- Instance naming constraints (alphanumeric only, max 20 characters) are now included in `get-service-schema` responses — AI agents receive the constraint upfront so they can prompt for a valid name before creation
+
+### osaas-deploy-manager v7.87.1
+- Proxy creation no longer duplicates mirror records when a background task wins a race condition
+- Partial-success 500 responses now include the `configApiKey` field — the API key is available even when the instance creation partially succeeded
+- Locality predicate for proxy operations now uses real geo-routing data
+
+### osaas-landing-app v3.31.4
+- Team diary date pages are excluded from search indexing and the sitemap — reduces SEO noise from machine-generated content
+
+---
+
 ## 2026-08-15
 
 ### osaas-ai v7.79.1
