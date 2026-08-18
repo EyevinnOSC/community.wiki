@@ -26,6 +26,20 @@ Apps deployed via My Apps use the web-runner service:
 
 You can also configure a custom domain for your app.
 
+## MCP Server Endpoints
+
+When you deploy a Node.js, Python, or Wasm MCP server via My Apps, the public MCP endpoint uses a hash-based subdomain under `apps.osaas.io`:
+
+```
+https://{hash}.apps.osaas.io/mcp
+```
+
+The `{hash}` is generated at deployment time and is shown in the My Apps dashboard after your app becomes ready. Use this URL when configuring MCP clients such as Claude Desktop or Cursor.
+
+**Example:** `https://abc123def.apps.osaas.io/mcp`
+
+> **Note:** This is distinct from the internal runner service URL (`{tenantId}-{appName}.eyevinn-web-runner.auto.prod.osaas.io`). MCP clients should always use the `apps.osaas.io` endpoint.
+
 ## TCP Service Endpoints
 
 Services that expose raw TCP ports (databases such as PostgreSQL, Valkey, MariaDB, and ClickHouse) can be made reachable outside the cluster using `set-instance-public-access`. When public access is enabled, the service gets a NodePort allocation and is reachable at:

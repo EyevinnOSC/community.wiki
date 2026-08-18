@@ -4,6 +4,13 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-17
+
+### osaas-app v7.102.0
+- Agent task setup calls now automatically retry on transient TCP-level connection failures — the My Agent Tasks feature is more resilient on brief network hiccups
+
+---
+
 ## 2026-08-16
 
 ### osaas-app v7.101.2
