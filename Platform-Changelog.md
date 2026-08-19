@@ -8,6 +8,13 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ### osaas-app v7.102.0
 - Agent task setup calls now automatically retry on transient TCP-level connection failures — the My Agent Tasks feature is more resilient on brief network hiccups
+- Multi-tenant users are now automatically directed to the correct workspace when a Service Access Token expires — eliminates the manual workspace selection step after re-authentication
+- The OSC console now sends session keep-alive pings and shows a session-expired banner when the session ends — prevents silent failures on long-running dashboard pages
+- The Configure Service modal now exposes a UDP Gateways field for services that require UDP endpoint configuration
+
+### osaas-ai v7.81.0
+- CouchDB connection errors now show actionable recovery steps instead of opaque technical messages — helps users and AI agents diagnose and recover from CouchDB instance issues faster
+- MCP instructions now include guidance on Service-to-Service integration using Service Access Token (SAT) exchange for My Apps — makes it easier for AI agents to set up secure inter-service calls
 
 ---
 
