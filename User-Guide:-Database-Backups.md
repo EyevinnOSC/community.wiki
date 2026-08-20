@@ -165,7 +165,26 @@ Why isn't my backup schedule for prod-db running?
 Show me the last error for my PostgreSQL backup schedule
 ```
 
-The `list-backup-schedules` tool now returns `lastAttemptAt` (when the schedule last tried to run) and `lastError` (the error message from the most recent failed run) alongside the existing fields. This helps you diagnose silent failures — for example, a Gitea backup that is failing because the Gitea instance is unreachable, or a PostgreSQL backup failing due to a changed password.
+The `list-backup-schedules` tool returns `lastAttemptAt` (when the schedule last tried to run) and `lastError` (the error message from the most recent failed run) alongside the existing fields. This helps you diagnose silent failures — for example, a Gitea backup that is failing because the Gitea instance is unreachable, or a PostgreSQL backup failing due to a changed password.
+
+#### Credential status and automatic renewal
+
+Scheduled backups authenticate using a Personal Access Token (PAT) stored securely by the platform. The `list-backup-schedules` tool also returns two fields that reflect the health of this credential:
+
+| Field | Values | Meaning |
+|---|---|---|
+| `credentialStatus` | `ok` | The PAT is valid and not close to expiry |
+| `credentialStatus` | `renewed` | The PAT was expiring within 14 days and was automatically renewed |
+| `credentialStatus` | `expired` | The PAT has expired and could not be renewed — backups will fail |
+| `credentialCheckedAt` | Unix timestamp | When the platform last evaluated the credential |
+
+The platform automatically renews expiring PATs before scheduled backup runs. In most cases a `renewed` status means everything is working — the credential was silently refreshed and the backup will proceed normally. An `expired` status requires manual action: contact OSC support or delete and recreate the backup schedule.
+
+You can also ask the AI agent directly:
+
+```
+What is the credential status for my prod-db backup schedule?
+```
 
 #### Remove a schedule
 
