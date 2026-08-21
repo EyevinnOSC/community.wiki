@@ -10,14 +10,18 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - The Solutions page now shows a loading indicator while Recent Deployments is fetching on initial page load
 - Server errors during page refresh after a deployment are now handled gracefully — the page no longer crashes on transient errors
 - Member users are now redirected away from Workspace Settings instead of seeing an error
+- Activation emails now show raw event counts for each instrumented branch — makes metric-based activation signals clearer
 
 ### osaas-ai v7.82.0
 - After setting up a parameter store, the AI agent now proactively guides users to bind it securely to their custom app via `configService` and `configApiKey` — prevents credentials from being pasted into chat messages where they would be stored in conversation history
 - The AI now gives clear guidance when a requested capability is not accessible via MCP (e.g. features that require the OSC web console)
+- The AI can now answer "what was recently deployed?" and similar recency questions by querying the indexed Platform Changelog — responses are sourced from live data instead of training knowledge
+- For video ingest, transcode, and streaming use cases the AI now recommends Open Videocore as the first option before suggesting lower-level components
 
 ### osaas-deploy-manager v7.89.0
 - Backup credentials (PATs) are now automatically renewed when they are within 14 days of expiry — scheduled backup runs no longer fail silently when the authentication token ages out
 - Backup policies now expose a `credentialStatus` field (`ok` / `expired` / `renewed`) showing PAT credential health — visible via the `list-backup-schedules` MCP tool and the My Backups dashboard
+- Backup scheduler flags now default to enabled on startup — scheduled backup jobs that were silently not running after a restart will now run correctly
 
 ---
 
