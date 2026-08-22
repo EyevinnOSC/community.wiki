@@ -318,6 +318,30 @@ Get the full definition of task task-abc123.
 
 The `get-agent-task` tool returns the complete task definition including prompt, schedule, model, allowed tools, and credential status. This is especially useful before calling `update-agent-task` so you can read, merge your changes, and write back safely.
 
+### Cancelling a running task
+
+To stop a task that is currently executing, call `stop-agent-task-run` with the task ID and run ID:
+
+```
+Cancel run run-abc456 of task task-123.
+```
+
+The tool only affects runs in the `Running` state. If the run has already completed, failed, or been cancelled, the tool returns a non-error `ALREADY_TERMINAL` status so you do not need to guard against race conditions. Use `get-agent-task-runs` first to confirm the run is still active.
+
+You can also cancel a running task from the web console: open the run history modal for the task and click **Cancel** next to the active run.
+
+### Triggering tasks from CI/CD pipelines
+
+You can trigger a manual or on-demand task run directly from a CI/CD pipeline using a plain HTTP POST, without going through the MCP layer:
+
+```bash
+curl -X POST \
+  https://deploy.svc.prod.osaas.io/myagents/tasks/{taskId}/run \
+  -H "Authorization: Bearer {personal-access-token}"
+```
+
+Replace `{taskId}` with the task ID from `list-agent-tasks` and `{personal-access-token}` with a valid OSC personal access token. For GitHub Actions, store the token as a repository secret and reference it with `${{ secrets.OSC_PAT }}`.
+
 ### Viewing run history and logs
 
 ```
@@ -343,6 +367,7 @@ The `get-agent-task-logs` tool automatically fetches the most recent run if you 
 | `list-agent-tasks` | List all tasks with schedule and last/next run timestamps |
 | `get-agent-task` | Return the full definition of a single task by ID. Use this before `update-agent-task` to read current settings, merge changes, and write back — enables a safe read-modify-write flow. |
 | `run-agent-task` | Manually trigger an immediate task run |
+| `stop-agent-task-run` | Cancel a currently-running agent task run; only affects runs in `Running` state. Returns a non-error result for already-terminal runs so callers do not retry. |
 | `update-agent-task` | Update fields of an existing task (prompt, schedule, agentType, scheduleType, notificationEmail, `gitCredential`, etc.) |
 | `delete-agent-task` | Permanently remove a task |
 | `get-agent-task-runs` | List all recorded runs for a task with status and start time |
