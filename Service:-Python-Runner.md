@@ -28,20 +28,73 @@ Click **Create**. OSC clones the repository, installs dependencies, and starts y
 
 ## How auto-detection works
 
-The Python runner automatically detects your application type and starts it without any configuration file. The following table describes what happens for each detected pattern:
+The Python runner examines your dependencies and repository root to decide how to start your application. The following table shows all four paths, evaluated in this order:
 
 | Detected condition | What the runner does |
 |---|---|
-| `requirements.txt` present | Runs `pip install -r requirements.txt` before startup |
-| `gunicorn` in `requirements.txt` AND `app.py` or `wsgi.py` present | Runs `python -m gunicorn <module>:app --bind 0.0.0.0:${PORT}` |
-| `uvicorn` in `requirements.txt` AND `app.py` or `main.py` present | Runs `python -m uvicorn <module>:app --host 0.0.0.0 --port ${PORT}` |
-| None of the above | Runs `python app.py` (falls back to direct script execution) |
+| `flask` AND `gunicorn` in `requirements.txt` | Runs `python -m gunicorn <module>:app --bind 0.0.0.0:${PORT}` |
+| `gunicorn` in `requirements.txt` AND `gunicorn.conf.py` or `gunicorn_config.py` present at repo root | Runs `python -m gunicorn -c <config_file> <module>:app` |
+| `fastapi` or `starlette` in `requirements.txt` (with `uvicorn`) | Runs `python -m uvicorn <module>:app --host 0.0.0.0 --port ${PORT}` |
+| None of the above | Runs `python app.py` or `python main.py` (plain Python) |
 
-**Important: Procfile is NOT supported.** The Python runner does not parse or honor a `Procfile`. If your repository contains a `Procfile`, it is silently ignored. Use the auto-detection patterns above instead.
+A few things to note:
+
+- `gunicorn` installed alone, without `flask` and without a `gunicorn.conf.py`, does NOT start Gunicorn. The runner falls through to plain Python.
+- FastAPI and Starlette apps use uvicorn directly, even if `gunicorn` is also listed in `requirements.txt`.
+- The runner passes only `--bind` (Flask path) or `-c` (config-file path). No workers, timeout, or log-level settings are injected by the platform.
+
+**Procfile is NOT supported.** The Python runner does not parse or honor a `Procfile`. If your repository contains a `Procfile`, it is silently ignored. Use the auto-detection patterns above instead.
 
 **Port**: the runner uses port `8080` by default (`ENV PORT=8080` in the runner Dockerfile). Your application must listen on `$PORT` (or hardcode `8080`).
 
 **Custom Dockerfile**: a custom `Dockerfile.osc` is only needed when auto-detection cannot handle your startup requirements (for example, a non-standard entry point name or a multi-stage build). For standard Flask and FastAPI apps, auto-detection works without any extra files.
+
+## Configuring Gunicorn
+
+By default, Gunicorn runs with its built-in defaults (one worker process, 30-second timeout). To adjust workers, timeouts, logging, or any other setting, place a `gunicorn.conf.py` file at the repository root.
+
+### Using gunicorn.conf.py
+
+When the runner finds `gunicorn.conf.py` or `gunicorn_config.py` at the repo root, it passes it to Gunicorn via `-c`. This works for both the Flask+Gunicorn path and the standalone config-file path.
+
+Example `gunicorn.conf.py`:
+
+```python
+import os
+
+bind = f"0.0.0.0:{os.environ.get('PORT', '8080')}"
+workers = 2
+timeout = 120
+accesslog = "-"
+errorlog = "-"
+loglevel = "info"
+```
+
+**Important: always read the port from the environment.** The platform sets the `PORT` variable at runtime. If you hardcode a port number in `gunicorn.conf.py`, it will conflict with the `--bind` argument the runner passes for Flask apps, or produce the wrong port for other configurations. Use `os.environ.get('PORT', '8080')` as shown above.
+
+The `workers = 2` value is a starting point. A common rule of thumb is `(2 * CPU cores) + 1`, but on OSC each instance runs in a container with limited CPU, so start with 2 and adjust based on observed load.
+
+`accesslog = "-"` and `errorlog = "-"` send logs to stdout and stderr, making them visible in the OSC log viewer. Without these, Gunicorn writes to files by default and the logs are not visible in the platform UI.
+
+For the full list of supported settings, see the [official Gunicorn configuration reference](https://docs.gunicorn.org/en/stable/configure.html).
+
+### FastAPI and Starlette apps
+
+Gunicorn configuration does not apply to FastAPI or Starlette applications. These frameworks are started with uvicorn directly, and any `gunicorn.conf.py` in the repository root is ignored. To configure uvicorn settings for these frameworks, use a custom `Dockerfile.osc`.
+
+### Advanced: GUNICORN_CMD_ARGS environment variable
+
+Gunicorn reads the `GUNICORN_CMD_ARGS` environment variable and treats its value as additional command-line arguments. This lets you pass settings without a config file, using the platform parameter store to inject them at runtime.
+
+To use this approach:
+
+1. Create an [Application Config Service](https://app.osaas.io/dashboard/service/eyevinn-app-config-svc) instance (the parameter store).
+2. Add a key named `GUNICORN_CMD_ARGS` with the value of your arguments, for example: `--workers=4 --timeout=60`.
+3. Set `ConfigService` to the name of your App Config Service instance when creating the Python Runner.
+
+The platform loads the parameter store values as environment variables before starting your application, so Gunicorn picks up `GUNICORN_CMD_ARGS` automatically.
+
+Note that `GUNICORN_CMD_ARGS` does not override values set in `gunicorn.conf.py`. If you use both, settings in `GUNICORN_CMD_ARGS` take precedence over config file values for the same option.
 
 ## Minimal Flask example
 
@@ -74,7 +127,7 @@ flask
 gunicorn
 ```
 
-The runner detects `gunicorn` in `requirements.txt` and `app.py`, then starts the app with `python -m gunicorn app:app --bind 0.0.0.0:8080`.
+The runner detects `flask` and `gunicorn` in `requirements.txt`, then starts the app with `python -m gunicorn app:app --bind 0.0.0.0:8080`.
 
 ## Minimal FastAPI example
 
