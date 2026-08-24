@@ -4,6 +4,32 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-23
+
+### osaas-ai v7.86.0
+- Add MCP tools for static site publishing (`publish-static-site`, `upload-object-to-bucket`, `set-storage-bucket-public`)
+- Remove Agentic SDLC precondition from Stage/Prod MCP tools — `enable-app-stage-prod` now requires only a paid plan
+- After 3 consecutive "starting" status checks, AI agent automatically escalates to fetching instance logs
+- OSC URL wiring gate now skips already-declared service associations and supports session-level confirmation for cross-service wiring
+
+### osaas-deploy-manager v7.90.0
+- Stage/prod versions endpoint now returns GitHub tags for GitHub-hosted My Apps
+- Custom domain responses now include TLS certificate status for secondary cluster
+- Stage/Prod pipeline provisioning and release handlers are now deterministic under concurrent requests
+- Drop Agentic SDLC precondition for stage/prod activation — paid plan is the only gate
+
+---
+
+## 2026-08-22
+
+### osaas-app v7.103.0
+- Day-0 activation emails now include a runway warning for at-risk tenants
+
+### osaas-landing-app v3.32.1
+- Pricing calculator plan allotments and recommendation thresholds updated
+
+---
+
 ## 2026-08-20
 
 ### osaas-app v7.102.2

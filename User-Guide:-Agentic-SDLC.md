@@ -182,14 +182,16 @@ Toggle **Automatic deployment to prod** off in the app detail panel or ask your 
 
 ## Stage/Prod Pipeline
 
-The Stage/Prod Pipeline extends Agentic SDLC with a formal two-environment promotion model. OSC manages two additional apps alongside your development app:
+The Stage/Prod Pipeline provides a formal two-environment promotion model for your My App. OSC manages two additional apps alongside your development app:
 
 - **Stage app** — tracks the `main` branch and always reflects the latest merged changes
 - **Prod app** — pinned to a specific version tag; only advances when you explicitly release
 
 When the agent merges a pull request, the stage app updates automatically. You call **Release to Prod** when you are ready to cut a new production version. The agent tags the repository at the current stage HEAD, bumps the patch version, and pins the prod app to that tag.
 
-Both GitHub-hosted and Gitea-hosted apps are supported.
+Both GitHub-hosted and Gitea-hosted apps are supported. The Stage/Prod Pipeline requires a paid plan (Personal, Professional, or Business).
+
+> **Note:** Agentic SDLC does not need to be enabled before activating the Stage/Prod Pipeline. You can enable Stage/Prod on any My App with a paid plan, with or without Agentic SDLC active.
 
 ### Initialising Stage and Prod Apps
 
@@ -206,7 +208,7 @@ Both GitHub-hosted and Gitea-hosted apps are supported.
 Initialise the stage/prod pipeline for my app called myapp
 ```
 
-The agent calls `enable-app-stage-prod`, which requires Agentic SDLC to be enabled first. The tool returns `initStageTaskId` and `initStageRunId` for tracking pipeline initialisation. Once initialised, `get-agentic-sdlc-status` returns the `stageAppId` and `prodAppId` fields alongside the existing status fields.
+The agent calls `enable-app-stage-prod`. The tool returns `initStageTaskId` and `initStageRunId` for tracking pipeline initialisation. Once initialised, `get-agentic-sdlc-status` returns the `stageAppId` and `prodAppId` fields alongside the existing status fields.
 
 #### Monitoring Initialisation (important)
 
@@ -277,7 +279,7 @@ Pass `null` as the `sourceRef` to unpin the app and revert to tracking `HEAD` on
 | `get-myapp-git-credentials` | Retrieve Gitea admin credentials (URL, username, password, login URL) for an app's managed git repository |
 | `rotate-myapp-git-credentials` | Rotate the Gitea admin password and return fresh credentials |
 | `create-myapp-sdlc-issue` | Programmatically ingest SDLC issues for an app; used internally by the Security Audit scanner to report findings and available for custom tooling integrations |
-| `enable-app-stage-prod` | Enable the stage/prod pipeline for a My App; requires Agentic SDLC to be active first. Returns `initStageTaskId` and `initStageRunId` for monitoring initialisation. Once enabled, use `release-myapp-to-prod` and `rollback-myapp-prod`. |
+| `enable-app-stage-prod` | Enable the stage/prod pipeline for a My App; requires a paid plan. Agentic SDLC does not need to be active first. Returns `initStageTaskId` and `initStageRunId` for monitoring initialisation. Once enabled, use `release-myapp-to-prod` and `rollback-myapp-prod`. |
 | `release-myapp-to-prod` | Tag the current stage HEAD and promote it to the production app; accepts an optional version string to override the auto-incremented patch version |
 | `rollback-myapp-prod` | Revert the production app to a previously released version tag; stage is unaffected |
 | `get-myapp-versions` | List all version tags released to production for a My App, with commit references and release timestamps |

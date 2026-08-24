@@ -74,3 +74,21 @@ CDN settings:
 In this example the website is published and available at https://eyevinnlab-hello.minio-minio.auto.prod.osaas.io/hello/index.html
 
 ![Skarmavbild-2025-01-16-kl -14 37 34-1536x847](https://github.com/user-attachments/assets/78a3d013-fe4d-47c4-a1bb-23c82e59a285)
+
+## Publishing via AI Agent (MCP)
+
+If you have an AI agent connected to OSC via MCP, you can publish a static site in a single tool call without using the CLI. The agent accepts base64-encoded file content and handles bucket creation, access policy, and upload in one step.
+
+```
+Publish my static site called mysite with these files: index.html (base64 content), styles.css (base64 content)
+```
+
+The `publish-static-site` tool:
+- Creates a MinIO bucket named after your site (alphanumeric, no hyphens)
+- Sets the bucket to public read access
+- Uploads all files with correct content types
+- Returns a public URL pointing to `index.html`
+
+Pass `sync: true` to remove files that exist in the bucket but are not in your upload list — useful for incremental deployments that should not leave stale assets.
+
+For uploading individual files to an existing bucket, use `upload-object-to-bucket`. To make an existing bucket publicly readable, use `set-storage-bucket-public`.
