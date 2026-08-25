@@ -53,7 +53,7 @@ When an app shows a "Build failed" status, ask the assistant to investigate:
 Diagnose why myapp is failing
 ```
 
-The assistant will fetch recent logs, identify the likely cause (missing dependency, build error, wrong `PORT` value, etc.), and suggest a fix. You can also ask it to filter logs directly:
+The assistant will fetch recent logs and probe the app's `/healthz` endpoint to check dependency health. If `/healthz` returns a non-200 status, the diagnostic output includes a "Dependency Health" section that pinpoints which backing service (database, cache, external API) is failing — useful when the app process is running but unable to connect to its dependencies. Common causes identified include missing dependencies, build errors, wrong `PORT` value, and failing downstream services. After diagnosis, the assistant suggests a fix. You can also ask it to filter logs directly:
 
 ```
 Show me the last 50 lines of logs for myapp

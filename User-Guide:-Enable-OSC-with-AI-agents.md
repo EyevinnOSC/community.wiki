@@ -52,7 +52,7 @@ Here are some things you might try to ask Claude:
 - What is the status of my eyevinn-test-adserver instance?
 - Restart my eyevinn-subtitle-generator instance called mysubs
 - Pause my eyevinn-test-adserver instance called myadserver (or: suspend, stop, shut down, turn off, disable — all treated as a reversible pause)
-- Update the configuration of my eyevinn-test-adserver instance called myadserver (changes are merged with the existing config; unspecified settings are preserved)
+- Update the configuration of my eyevinn-test-adserver instance called myadserver (changes are merged with the existing config; unspecified settings are preserved; if the service does not support configuration updates the agent reports this clearly instead of failing silently)
 - Estimate the cost of running eyevinn-test-adserver before I deploy it
 - Create a service token for eyevinn-test-adserver so I can call its API
 - Create a delegate token for my service instance so I can share temporary access with a colleague
@@ -153,7 +153,7 @@ If you are building a product with an embedded AI assistant and want to give it 
 
 - **`osc_search_tools`** — returns a lightweight catalog of OSC tool names and descriptions (no schemas). Use this to let your assistant discover which OSC operation to call next. Optionally filter by category or a free-text query.
 - **`osc_call_tool`** — dispatches a call to any OSC tool by name, passing the required arguments. The tool executes with normal user-scoped permissions.
-- **`ask-osc-architect`** — answers platform design and architecture questions without requiring a full tool surface.
+- **`ask-osc-architect`** — answers platform design and architecture questions without requiring a full tool surface. Accepts either a `question` or a `requirements` field (both are equivalent aliases — use whichever fits your agent's prompting style).
 
 This minimal surface keeps your assistant's context window lean and avoids exposing the full OSC schema to an external AI client.
 

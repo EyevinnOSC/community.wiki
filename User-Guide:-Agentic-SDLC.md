@@ -193,6 +193,8 @@ Both GitHub-hosted and Gitea-hosted apps are supported. The Stage/Prod Pipeline 
 
 > **Note:** Agentic SDLC does not need to be enabled before activating the Stage/Prod Pipeline. You can enable Stage/Prod on any My App with a paid plan, with or without Agentic SDLC active.
 
+> **Prerequisite for GitHub-hosted apps:** If your app's source URL is on GitHub, a Git Credential must be stored before the Stage/Prod pipeline can be initialised. The platform validates this up front and returns a clear error ("Add a Git Credential via My Apps → Git → Add Credential, then retry") if the credential is missing, rather than partially provisioning the pipeline. See [My Apps Git Credentials](Feature:-My-Apps-Git-Credentials) to add one.
+
 ### Initialising Stage and Prod Apps
 
 **Via the web console:**
