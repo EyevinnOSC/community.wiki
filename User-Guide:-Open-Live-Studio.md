@@ -407,7 +407,9 @@ Presets for **0.5S**, **1S**, and **2S**, plus a custom field. Single-click a pr
 
 ### OVL
 
-A slider from `0.00` to `1.00` controlling overlay alpha — the opacity of the DSK/overlay layer over programme. Drag it to fade a graphic up and down by hand.
+A slider from `0.00` to `1.00` setting the opacity of the **multiviewer's overlay layer** — the coloured PGM and PVW frames around the tiles, the source name labels, the clock, and the audio meters. Pull it down to strip the multiviewer back to clean pictures; leave it at `1.00` for full chrome.
+
+> **OVL only affects the multiviewer.** It does not touch the programme output, and it has nothing to do with DSK graphics — those are controlled by the DSK buttons below.
 
 ---
 
