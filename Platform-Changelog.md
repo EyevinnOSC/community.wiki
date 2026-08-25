@@ -4,6 +4,18 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-24
+
+### osaas-app v7.105.0
+- AI assistant conversation history panel: browse past conversations and resume any of them directly from the chat card
+- Resume AI chat from last saved conversation on page load
+
+### osaas-deploy-manager v7.91.0
+- Stage/prod pipeline can now be enabled for GitHub-hosted apps that have no stored git token
+- Resolve db-backuper Job cluster by detecting its own domain
+
+---
+
 ## 2026-08-23
 
 ### osaas-ai v7.86.0

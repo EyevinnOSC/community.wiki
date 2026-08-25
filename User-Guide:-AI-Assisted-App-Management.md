@@ -8,6 +8,8 @@ The AI assistant in My Apps is powered by the OSC MCP integration and understand
 
 You interact with it through a prompt bar at the top of the [My Apps](https://app.osaas.io/dashboard/my-apps) page. Suggestion chips appear below the prompt bar with common actions you can take in one click. When one of your apps has a problem, a health banner appears at the top of the page to alert you and offer diagnostic options.
 
+If your account has conversation saving enabled, a history icon appears in the top-right corner of the chat card. Click it to open the conversation history panel, which lists all your past conversations with a short preview and timestamp. Selecting a past conversation shows it in read-only mode so you can review what was done. To start a new conversation from inside the history view, click "New conversation".
+
 ## What the AI Can Do
 
 ### Deploy Apps
