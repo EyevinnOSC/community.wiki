@@ -301,14 +301,14 @@ The studio is a single screen made of **panels**. Along the top, next to the pro
 
 They appear in this order, left to right, exactly as in the screenshot above:
 
-| Icon | Panel |
-| --- | --- |
-| <img width="20" alt="Monitor with a 2x2 grid icon" src="https://github.com/user-attachments/assets/6841901c-fd3b-435e-9955-0980c5a23ebc" /> | **Multiviewer** |
-| <img width="20" alt="Plain monitor icon" src="https://github.com/user-attachments/assets/77b5b2ef-daf2-4d72-8730-8d37981381bc" /> | **PGM** |
-| <img width="20" alt="Stacked fader lines icon" src="https://github.com/user-attachments/assets/94d3d9f1-6f2e-4055-aded-600328b2a101" /> | **Controller** |
-| <img width="20" alt="Frame with an inset box icon" src="https://github.com/user-attachments/assets/f81f43a2-b431-4db3-aba7-c178752723c4" /> | **PiP Editor** (only if PiP Slots > 0) |
-| <img width="20" alt="Speaker icon" src="https://github.com/user-attachments/assets/a99d9d38-478d-42cf-b6b0-ee4fb36d9ce1" /> | **Audio** |
-| <img width="20" alt="Camera aperture ring icon" src="https://github.com/user-attachments/assets/f8981dae-8979-44c5-b375-fc9c300ef4bf" /> | **Looks** |
+| Icon | Panel | What it is for |
+| --- | --- | --- |
+| <img width="20" alt="Monitor with a 2x2 grid icon" src="https://github.com/user-attachments/assets/6841901c-fd3b-435e-9955-0980c5a23ebc" /> | **Multiviewer** | Every source in a grid, with programme and preview large — your confidence monitor |
+| <img width="20" alt="Plain monitor icon" src="https://github.com/user-attachments/assets/77b5b2ef-daf2-4d72-8730-8d37981381bc" /> | **PGM** | The live programme output, exactly what is going to air |
+| <img width="20" alt="Stacked fader lines icon" src="https://github.com/user-attachments/assets/94d3d9f1-6f2e-4055-aded-600328b2a101" /> | **Controller** | The vision mixer — source buses, TAKE, AUTO, FTB, transitions, and DSK |
+| <img width="20" alt="Frame with an inset box icon" src="https://github.com/user-attachments/assets/f81f43a2-b431-4db3-aba7-c178752723c4" /> | **PiP Editor** (only if PiP Slots > 0) | Build picture-in-picture layouts — zones, source assignment, crop and zoom |
+| <img width="20" alt="Speaker icon" src="https://github.com/user-attachments/assets/a99d9d38-478d-42cf-b6b0-ee4fb36d9ce1" /> | **Audio** | The audio console — faders, groups, AUX sends, monitoring, and metering |
+| <img width="20" alt="Camera aperture ring icon" src="https://github.com/user-attachments/assets/f8981dae-8979-44c5-b375-fc9c300ef4bf" /> | **Looks** | Per-source GPU shader effects, plus a master effect over programme |
 
 Your panel layout is remembered in the browser, so the studio comes back the way you left it. By default, Multiviewer, PGM, Controller, and Audio are on.
 
