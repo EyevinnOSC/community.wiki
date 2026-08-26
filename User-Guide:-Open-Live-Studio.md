@@ -64,8 +64,8 @@ A narrow icon rail runs down the left edge of the window. It has two destination
 
 | Icon | Label | What it is for |
 | --- | --- | --- |
-| ⇄ | **I/O** | Configure sources, graphics, and outputs — everything that exists independently of any one production |
-| 🎬 | **Productions** | Create, configure, activate, and enter productions |
+| <img width="20" alt="Bidirectional arrows icon" src="https://github.com/user-attachments/assets/c5d53f96-3553-4f64-9c66-6b568176fd83" /> | **I/O** | Configure sources, graphics, and outputs — everything that exists independently of any one production |
+| <img width="20" alt="Clapperboard icon" src="https://github.com/user-attachments/assets/e557d74c-be21-4f12-ba58-74adb344a281" /> | **Productions** | Create, configure, activate, and enter productions |
 
 At the bottom of the rail is a **globe icon** — the connection indicator. Hover it to see the health of the three things the studio depends on:
 
@@ -296,17 +296,19 @@ Now click **Studio**.
 The studio is a single screen made of **panels**. Along the top, next to the production name, is a row of icons — one per panel. Click an icon to show or hide that panel; active panels are orange.
 
 <div align="center">
-  <img width="391" alt="Top-left of the studio — the Open Live logo, the production name, and the six panel toggle icons all lit orange" src="https://github.com/user-attachments/assets/a5158e5e-518b-497c-9593-800a235fbc99" />
+  <img width="391" alt="Top-left of the studio — the Open Live logo, the production name, and the six panel toggle icons; five are lit orange and the PiP Editor icon is grey because that panel is hidden" src="https://github.com/user-attachments/assets/a5158e5e-518b-497c-9593-800a235fbc99" />
 </div>
+
+They appear in this order, left to right, exactly as in the screenshot above:
 
 | Icon | Panel |
 | --- | --- |
-| Grid | **Multiviewer** |
-| Monitor | **PGM** |
-| Faders | **Controller** |
-| Frame-in-frame | **PiP Editor** (only if PiP Slots > 0) |
-| Speaker | **Audio** |
-| Aperture | **Looks** |
+| <img width="20" alt="Monitor with a 2x2 grid icon" src="https://github.com/user-attachments/assets/6841901c-fd3b-435e-9955-0980c5a23ebc" /> | **Multiviewer** |
+| <img width="20" alt="Plain monitor icon" src="https://github.com/user-attachments/assets/77b5b2ef-daf2-4d72-8730-8d37981381bc" /> | **PGM** |
+| <img width="20" alt="Stacked fader lines icon" src="https://github.com/user-attachments/assets/94d3d9f1-6f2e-4055-aded-600328b2a101" /> | **Controller** |
+| <img width="20" alt="Frame with an inset box icon" src="https://github.com/user-attachments/assets/f81f43a2-b431-4db3-aba7-c178752723c4" /> | **PiP Editor** (only if PiP Slots > 0) |
+| <img width="20" alt="Speaker icon" src="https://github.com/user-attachments/assets/a99d9d38-478d-42cf-b6b0-ee4fb36d9ce1" /> | **Audio** |
+| <img width="20" alt="Camera aperture ring icon" src="https://github.com/user-attachments/assets/f8981dae-8979-44c5-b375-fc9c300ef4bf" /> | **Looks** |
 
 Your panel layout is remembered in the browser, so the studio comes back the way you left it. By default, Multiviewer, PGM, Controller, and Audio are on.
 
