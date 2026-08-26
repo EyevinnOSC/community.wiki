@@ -4,6 +4,24 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-25
+
+### osaas-app v7.106.0
+- Rate limit errors in the service catalog and transactions UI no longer crash the page — handled gracefully with inline feedback
+- Service detail pages now handle token errors without showing a false "not found" state
+
+### osaas-ai v7.87.0
+- AI assistant now enforces CouchDB database isolation for Intercom: reusing the same host and database path across multiple instances is rejected with corrective guidance
+- Service secrets can no longer be set to literal `{{secrets.X}}` template strings — the AI rejects these before sending to the platform
+- Before creating a service instance, the AI now validates that the URL scheme (https, rtmp, etc.) matches what the service expects
+- After a multi-step setup failure, the AI now offers to clean up any orphaned instances created before the failure
+- Developers calling the OSC chat API directly can enable MCP tool access by omitting `?disableMcp=true` and including a valid `x-pat-jwt` header
+
+### osaas-deploy-manager v7.91.2
+- Private database instances now correctly restore their public-access setting when resumed from a suspended state
+
+---
+
 ## 2026-08-24
 
 ### osaas-app v7.105.0

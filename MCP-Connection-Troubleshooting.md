@@ -172,6 +172,25 @@ You can then give the subagent OSC access in one of two ways:
 
 > The `Authorization` header contains your personal access token. Treat the resulting `.claude/settings.json` file as a secret — do not commit it to version control.
 
+## Calling the OSC Chat API Directly (Developers)
+
+If you are calling the OSC chat API directly (rather than via the Claude Desktop / Cursor MCP connector), you can enable MCP tools in the session with two requirements:
+
+1. **Omit `?disableMcp=true`** from your request URL. Requests to the chat endpoint that include this query parameter run without any MCP tools.
+2. **Include a valid `x-pat-jwt` header** containing your personal access token. The session needs a valid identity to authorize tool calls against your account.
+
+Example request with MCP tools enabled:
+
+```
+POST https://app.osaas.io/api/chat
+x-pat-jwt: <your-personal-access-token>
+Content-Type: application/json
+
+{ "message": "List all my running service instances" }
+```
+
+Without the `x-pat-jwt` header the API falls back to a read-only mode with no account-specific tool access. If you only need general platform information (documentation, concepts, how-to guidance) and do not need live account data, you can call the endpoint without authentication — but you will get documentation-grounded answers rather than live platform state.
+
 ## Still Having Issues?
 
 Join the community Slack at https://slack.osaas.io for help from the OSC team.

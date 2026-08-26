@@ -69,6 +69,8 @@ Give the instance the name `intercom` and choose an admin password.
 
 > **Important:** Use only alphanumeric characters in your password. Special characters like `@`, `:`, `/`, or `#` will break the database connection URL later.
 
+> **Each Intercom instance requires its own dedicated database.** Do not share a CouchDB host and database name (`/dbname`) across multiple Intercom instances — this causes data collisions and unpredictable behaviour. Either create a separate CouchDB instance per Intercom, or create additional databases inside the same CouchDB instance with distinct names (e.g. `/intercom-show1` and `/intercom-show2`).
+
 When the instance is running, click on its card to see the URL. Take note of this URL — you will need it in Step 3.
 
 <p align="center"> 
