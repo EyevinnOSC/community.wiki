@@ -4,6 +4,23 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-26
+
+### osaas-app v7.106.1
+- Auth rejection errors in the secrets panel are now handled gracefully instead of crashing the page
+- Service detail pages no longer show a false "not found" state when the service token check fails
+
+### osaas-ai v7.88.0
+- New MCP admin tools: `admin-list-subscriptions` and `admin-get-tenant-plan` for workspace subscription and plan inspection via AI agents
+
+### osaas-deploy-manager v7.92.0
+- New mail delivery status endpoint — check whether a workspace mail server has sent messages successfully via `GET /mymail/delivery-status`
+
+### osaas-money-manager v7.16.0
+- Token consumption rates are now snapshotted at the time of use, preventing retroactive price changes from affecting already-incurred charges
+
+---
+
 ## 2026-08-25
 
 ### osaas-app v7.106.0
