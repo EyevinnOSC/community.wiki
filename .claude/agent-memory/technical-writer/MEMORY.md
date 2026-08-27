@@ -8,3 +8,4 @@
 ## Feedback
 
 - [Callout label format](feedback_callout_label_format.md) — `> **Short Label:** unbolded sentence`, never bold the whole lead sentence
+- [Source-verified security pages](feedback_source_verified_security_pages.md) — isolation/networking pages need file:line citations per claim, TBD flags not extrapolation, hold unpushed for review
