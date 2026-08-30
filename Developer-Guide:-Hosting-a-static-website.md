@@ -77,7 +77,41 @@ In this example the website is published and available at https://eyevinnlab-hel
 
 ## Publishing via AI Agent (MCP)
 
-If you have an AI agent connected to OSC via MCP, you can publish a static site in a single tool call without using the CLI. The agent accepts base64-encoded file content and handles bucket creation, access policy, and upload in one step.
+OSC provides two ways to host a static site through an AI agent connected via MCP.
+
+### Option A: My Pages (recommended for simple sites)
+
+My Pages is the simplest way to host a static site on OSC. Each site gets its own subdomain on `*.pages.osaas.io` — no bucket configuration required.
+
+Ask your agent:
+
+```
+Create a static site called my-docs and publish these files to it: index.html, styles.css
+```
+
+The agent uses a three-step flow:
+
+1. `create-my-page` — reserves the subdomain (e.g. `my-docs.pages.osaas.io`)
+2. `upload-my-page-files` — uploads base64-encoded files
+3. `publish-my-page` — makes the site live and enables directory URL resolution
+
+To replace an existing site completely (removing stale files), tell the agent to publish with `prune: true` and pass the complete file list.
+
+To remove a site:
+
+```
+Delete my static site called my-docs
+```
+
+Manage your sites:
+
+```
+List my static sites
+```
+
+### Option B: MinIO bucket (for full object storage control)
+
+If you need more control — custom bucket names, per-object ACLs, or access to the underlying storage API — use the MinIO-based approach.
 
 ```
 Publish my static site called mysite with these files: index.html (base64 content), styles.css (base64 content)

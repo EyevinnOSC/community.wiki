@@ -4,6 +4,13 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-28
+
+### osaas-app v7.108.0
+- Subscription status checks now account for instances running on both clusters, preventing false stale-subscription detections for multi-cluster workspaces
+
+---
+
 ## 2026-08-26
 
 ### osaas-app v7.106.1

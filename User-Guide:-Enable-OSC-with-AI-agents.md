@@ -60,6 +60,9 @@ Here are some things you might try to ask Claude:
 - Clear the IP allowlist on my myadserver instance so it is reachable from any IP
 - What service categories are available on OSC?
 - List all services in the database category
+- List my static sites (uses `list-my-pages` — shows all My Page sites with their public URL and status)
+- Create a static site called my-docs and publish these files to it (uses `create-my-page`, `upload-my-page-files`, `publish-my-page`)
+- Delete my static site called my-docs (uses `delete-my-page`)
 - What OSC tools and capabilities are available? (uses `list-osc-capabilities`)
 - What's my current token usage and which services are consuming the most?
 - How long will my tokens last at my current usage rate?
@@ -128,6 +131,7 @@ You can also scope which MCP tools are exposed by appending `?filter=<category>`
 | `billing` | Plan, subscription, and cost tools |
 | `admin` | Tokens, audit logs, cache, feedback admin, consent |
 | `agent-tasks` | Agent task CRUD |
+| `pages` | My Page static site hosting on `*.pages.osaas.io` |
 
 For example, to expose only database tools, configure your MCP client with `https://mcp.osaas.io/mcp?filter=databases`.
 
