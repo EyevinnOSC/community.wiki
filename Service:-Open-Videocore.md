@@ -26,6 +26,10 @@ Deploy an Open Videocore instance at [app.osaas.io/dashboard/service/eyevinn-ope
 | `EncoreMinInstances` | No | Minimum Encore instances to keep warm (default: 0) |
 | `EncoreIdleTimeoutMs` | No | Milliseconds before idle Encore instances are scaled down |
 
+## Token Costs
+
+Open Videocore acts as an orchestration layer: depending on the stack you configure (Encore, MinIO, CouchDB, PostgreSQL, Valkey, and per-job `eyevinn-ffmpeg-s3` instances), it provisions additional OSC service instances at your direction. Each provisioned instance is a separate running service with its own token rate, the token cost shown on Open Videocore's own service page covers only the Open Videocore instance itself. See [Pricing](Pricing) for how to check the rate of each service you provision.
+
 ## Step-by-Step Guide
 
 ### 1. Create a Parameter Store
