@@ -83,16 +83,14 @@ npx @osaas/cli@latest web publish myapp build/
 ```
 
 ### Step 5: Access Your Application
-After successful deployment, you'll receive:
-- A unique URL where your application is hosted: `https://myapp--[unique-id].app.osaas.io`
-- CDN URL for global distribution
+`web publish` deploys to [My Pages](User-Guide:-My-Pages) and prints the live URL once the upload finishes:
+```
+Website published at: https://myapp.pages.osaas.io/
+```
+Site names are unique across all of OSC, so pick a name that is likely to be available. Running `web publish` again with the same name republishes the site with the current contents of the build directory.
 
-### Step 6: Optional CDN Configuration
-Configure CDN settings in OSC dashboard for:
-- Custom domain mapping
-- Cache control settings
-- SSL certificate management
-- Geographic distribution
+### Step 6: Current Limitations
+My Pages does not yet support custom domains, CDN, or per-site cache-control settings. See [User Guide: My Pages](User-Guide:-My-Pages#current-limitations) for the full list. If you need any of these today, use the MinIO-based approach in [Developer Guide: Hosting a static website](Developer-Guide:-Hosting-a-static-website).
 
 ## Method 2: Full-Stack Application Publishing
 

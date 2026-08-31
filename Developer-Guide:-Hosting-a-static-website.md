@@ -1,6 +1,6 @@
 # Hosting a static website
 
-Host a static website using open web services in Eyevinn Open Source Cloud. The static website is hosted on a bucket provided by the [MinIO storage service](https://app.osaas.io/dashboard/service/minio-minio) based on open source.
+Host a static website using open web services in Eyevinn Open Source Cloud. The OSC CLI's `web publish` command deploys your build directly to [My Pages](User-Guide:-My-Pages), giving your site its own subdomain with no bucket or CDN setup required. If you need full control over the underlying storage, for example custom bucket names or per-object ACLs, see [Option B](#option-b-minio-bucket-for-full-object-storage-control) further down, which uses the [MinIO storage service](https://app.osaas.io/dashboard/service/minio-minio) instead.
 
 ## In this guide
 
@@ -59,21 +59,19 @@ The generated website is available in the folder called “build” in your dire
 
 ## Deploy the build
 
-Run the following command to deploy the build. We name the website “hello” which will be the subfolder where the files are placed.
+Run the following command to deploy the build. We name the website “hello”, which becomes its subdomain.
 
 ```bash
-% npx @osaas/cli@latest web publish -s hello build/
-Website published at: https://eyevinnlab-hello.minio-minio.auto.prod.osaas.io/hello/index.html
-CDN settings:
- - Origin: eyevinnlab-hello.minio-minio.auto.prod.osaas.io
- - Origin Headers: 'Host: eyevinnlab-hello.minio-minio.auto.prod.osaas.io'
- - Origin Path: hello
- - Default root object: index.html
+% npx @osaas/cli@latest web publish hello build/
+Website published at: https://hello.pages.osaas.io/
+Note: My Pages does not provision a dedicated storage bucket for your site,
+so 'osc web cdn-create' cannot be pointed at it. Custom domains/CDN in front
+of a My Pages site are not yet supported.
 ```
 
-In this example the website is published and available at https://eyevinnlab-hello.minio-minio.auto.prod.osaas.io/hello/index.html
+In this example the website is published and available at https://hello.pages.osaas.io/. Running the same command again re-publishes the site with the current contents of `build/`.
 
-![Skarmavbild-2025-01-16-kl -14 37 34-1536x847](https://github.com/user-attachments/assets/78a3d013-fe4d-47c4-a1bb-23c82e59a285)
+> **Note:** Site names are global across all of OSC, so `hello` is used here only as an example. Pick a name that is likely to be unique, or check availability first with `List my static sites` via an AI agent, or by browsing [My Pages](https://app.osaas.io/dashboard/my-pages) in the web console.
 
 ## Publishing via AI Agent (MCP)
 
@@ -81,7 +79,7 @@ OSC provides two ways to host a static site through an AI agent connected via MC
 
 ### Option A: My Pages (recommended for simple sites)
 
-My Pages is the simplest way to host a static site on OSC. Each site gets its own subdomain on `*.pages.osaas.io` — no bucket configuration required. You can also manage sites directly from the [My Pages dashboard tab](https://app.osaas.io/dashboard/my-pages).
+My Pages is the simplest way to host a static site on OSC. Each site gets its own subdomain on `*.pages.osaas.io`, with no bucket configuration required. You can also manage sites directly from the [My Pages dashboard tab](https://app.osaas.io/dashboard/my-pages).
 
 See the full guide: [User Guide: My Pages](User-Guide:-My-Pages).
 
@@ -93,9 +91,9 @@ Create a static site called my-docs and publish these files to it: index.html, s
 
 The agent uses a three-step flow:
 
-1. `create-my-page` — reserves the subdomain (e.g. `my-docs.pages.osaas.io`)
-2. `upload-my-page-files` — uploads base64-encoded files
-3. `publish-my-page` — makes the site live and enables directory URL resolution
+1. `create-my-page` reserves the subdomain (e.g. `my-docs.pages.osaas.io`)
+2. `upload-my-page-files` uploads base64-encoded files
+3. `publish-my-page` makes the site live and enables directory URL resolution
 
 To replace an existing site completely (removing stale files), tell the agent to publish with `prune: true` and pass the complete file list.
 
@@ -119,7 +117,7 @@ List my static sites
 
 ### Option B: MinIO bucket (for full object storage control)
 
-If you need more control — custom bucket names, per-object ACLs, or access to the underlying storage API — use the MinIO-based approach.
+If you need more control, for example custom bucket names, per-object ACLs, or access to the underlying storage API, use the MinIO-based approach.
 
 ```
 Publish my static site called mysite with these files: index.html (base64 content), styles.css (base64 content)

@@ -157,3 +157,14 @@ For example listing all Encore jobs through the API:
 ```
 curl -v -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXV...' https://eyevinnlab-demo.encore.prod.osaas.io/encoreJobs
 ```
+
+### `web publish`
+
+Publish a directory of static site files to [My Pages](User-Guide:-My-Pages). The site name becomes its subdomain.
+
+```
+% osc web publish myapp build/
+Website published at: https://myapp.pages.osaas.io/
+```
+
+Running the command again with the same name republishes the site with the current contents of the directory. See [Developer Guide: Hosting a static website](Developer-Guide:-Hosting-a-static-website) for a full walkthrough.

@@ -18,6 +18,9 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - New `nudge-feedback` MCP tool to remind the team of pending unreviewed feedback items
 - `list-my-apps` supports a new `includeHealth` flag for fleet-level app health monitoring
 
+### @osaas/cli v4.33.1
+- `osc web publish <name> <dir>` now publishes directly to My Pages instead of provisioning a MinIO bucket. This is a breaking change: the previous `-s` flag and bucket/CDN output are gone, and `osc web cdn-create` can no longer be chained after `web publish`. Custom domains/CDN in front of a My Pages site are not yet supported.
+
 ---
 
 ## 2026-08-28

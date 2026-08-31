@@ -26,6 +26,18 @@ Apps deployed via My Apps use the web-runner service:
 
 You can also configure a custom domain for your app.
 
+## My Pages URLs
+
+Static sites published via [My Pages](User-Guide:-My-Pages) get their own subdomain, with no tenant ID or service ID in the hostname:
+
+```
+{name}.pages.osaas.io
+```
+
+**Example:** `https://mydocs.pages.osaas.io/`
+
+The `{name}` is the page name chosen when the site was created or published, and is unique across all of OSC, not just your own workspace.
+
 ## MCP Server Endpoints
 
 When you deploy a Node.js, Python, or Wasm MCP server via My Apps, the public MCP endpoint uses a hash-based subdomain under `apps.osaas.io`:
