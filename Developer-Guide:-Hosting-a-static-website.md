@@ -81,7 +81,9 @@ OSC provides two ways to host a static site through an AI agent connected via MC
 
 ### Option A: My Pages (recommended for simple sites)
 
-My Pages is the simplest way to host a static site on OSC. Each site gets its own subdomain on `*.pages.osaas.io` — no bucket configuration required.
+My Pages is the simplest way to host a static site on OSC. Each site gets its own subdomain on `*.pages.osaas.io` — no bucket configuration required. You can also manage sites directly from the [My Pages dashboard tab](https://app.osaas.io/dashboard/my-pages).
+
+See the full guide: [User Guide: My Pages](User-Guide:-My-Pages).
 
 Ask your agent:
 
@@ -96,6 +98,12 @@ The agent uses a three-step flow:
 3. `publish-my-page` — makes the site live and enables directory URL resolution
 
 To replace an existing site completely (removing stale files), tell the agent to publish with `prune: true` and pass the complete file list.
+
+To update an existing site (re-upload files without recreating it):
+
+```
+Update my-docs with the new index.html
+```
 
 To remove a site:
 

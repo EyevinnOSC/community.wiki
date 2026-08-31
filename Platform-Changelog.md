@@ -4,6 +4,22 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-08-31
+
+### osaas-app v7.109.0
+- My Pages is now a top-level navigation entry — create and manage static sites at `*.pages.osaas.io` directly from the dashboard sidebar
+- Skills visibility control: choose Draft, Published, or Unlisted when contributing a new skill; toggle between states from the skill card at any time
+- Re-upload files to an existing My Page site without recreating it (Update flow with manifest-diff prune)
+- Published skills feed now covers the full catalog with additional metadata fields
+
+### osaas-ai v7.89.0
+- New MCP tools for My Pages: `list-my-pages`, `get-my-page`, `create-my-page`, `upload-my-page-files`, `publish-my-page`, `delete-my-page`
+- `list-agent-tasks`, `list-my-domains`, and `list-backups` now support `limit` and `hasMore` pagination
+- New `nudge-feedback` MCP tool to remind the team of pending unreviewed feedback items
+- `list-my-apps` supports a new `includeHealth` flag for fleet-level app health monitoring
+
+---
+
 ## 2026-08-28
 
 ### osaas-app v7.108.0

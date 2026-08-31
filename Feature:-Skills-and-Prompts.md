@@ -28,6 +28,10 @@ Each contribution is stored as a public Gitea repository under your workspace's 
    - **Type** — Skill, Prompt, or Runbook
    - **Description** — a short description of what it does
    - **License** — MIT, Apache 2.0, or CC-BY 4.0
+   - **Visibility** — controls where the skill appears after creation:
+     - **Draft** — hidden from the community index and share page. Useful while the skill is a work-in-progress. Note: the backing Gitea repository is always publicly clonable regardless of visibility — Draft is not access control.
+     - **Published** — visible in the community skills index at `https://app.osaas.io/skills`.
+     - **Unlisted** — reachable by direct link but excluded from the community index. Useful for sharing with specific people without broad discovery.
    - **Content** — the Markdown or YAML content of your skill or prompt
    - **Screenshot** (optional) — upload an image file to use as a preview thumbnail; displayed as a 16:9 image on community skill cards and on the public skill page below the share buttons
 5. Click **Contribute** to publish
@@ -43,6 +47,18 @@ git clone https://auto.prod.osaas.io/oscadmin/skills-{tenantId}-{skillName}.git
 ### Editing a Skill
 
 Each skill card in the Builders dashboard has a pencil icon. Clicking it opens the **Edit Skill** modal, pre-populated with the skill's current description, type, screenshot, and content. You can update the description, type, screenshot, and content. Click **Save** to update the skill in place. The Display Name and slug cannot be changed after creation — the slug is part of the share URL and the backing Gitea repository slug. The license cannot be changed after publishing; contact support if you need to relicense.
+
+### Changing Visibility
+
+Each skill card in the dashboard shows a colored status chip — **grey** for Draft, **green** for Published, **yellow** for Unlisted. Click the chip to toggle the skill between the three visibility states without opening the full edit modal. The change takes effect immediately.
+
+You can also change visibility via MCP:
+
+```
+update-published-skill
+  name: "my-skill"
+  status: "PUBLISHED"   # or DRAFT, UNLISTED
+```
 
 ### Deleting a Skill
 
