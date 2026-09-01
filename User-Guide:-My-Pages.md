@@ -37,6 +37,32 @@ For very large sites (over 5 000 files or 512 KiB of filenames), the manifest pr
 
 Click the trash icon on the site's row and confirm. This removes all uploaded files and releases the subdomain so another workspace can claim the name.
 
+## Adding a Custom Domain
+
+Each My Page can have one custom domain mapped to it. This requires a paid OSC plan and DNS configuration at your registrar.
+
+### Step-by-step
+
+1. Click the site name in the My Pages list to open its detail view
+2. Under **Custom domain**, enter your domain (e.g. `mysite.example.com`) and click **Attach domain**
+3. The UI shows a DNS target value and a "Certificate being issued" status badge
+4. At your DNS registrar, create a CNAME record pointing your domain to the DNS target shown
+5. Once DNS propagates and the certificate issues (usually 2-10 minutes), the badge updates to **Active**
+
+To remove a custom domain, open the site detail view and click **Remove domain**.
+
+You can attach only one custom domain per site. Reserved platform domains (`*.pages.osaas.io`, `*.apps.osaas.io`) cannot be used as custom domains.
+
+### DNS record example
+
+| Type | Name | Value |
+|------|------|-------|
+| CNAME | mysite | `<dns-target-from-osc>` |
+
+Use the exact DNS target value shown in the OSC web console. Do not hardcode a hostname.
+
+> **Note:** Custom domains on My Pages use Let's Encrypt certificates provisioned automatically by the platform once DNS propagates. The certificate status auto-updates in the site detail view.
+
 ## Publishing via the OSC CLI
 
 The [OSC CLI](User-Guide:-OSC-CLI) publishes directly to My Pages:
@@ -53,9 +79,6 @@ npx @osaas/cli@latest web publish myapp build/
 
 ```
 Website published at: https://myapp.pages.osaas.io/
-Note: My Pages does not provision a dedicated storage bucket for your site,
-so 'osc web cdn-create' cannot be pointed at it. Custom domains/CDN in front
-of a My Pages site are not yet supported.
 ```
 
 The command creates the page (if it does not exist yet), uploads every file in `<dir>`, and publishes the site in one step. Running it again against an existing page name republishes the same site with the new contents of `<dir>`.
@@ -118,15 +141,16 @@ Directory URL resolution is enabled automatically on publish, so `/docs/` serves
 
 ## Current Limitations
 
-My Pages is a v1 release. The following are not yet supported:
+The following are not yet supported:
 
-- Custom domains and CDN in front of a site (a page is only reachable on its `*.pages.osaas.io` URL)
 - SPA history-mode fallback (a client-side router path with no matching file returns 404 rather than falling back to `index.html`)
 - Custom HTTP headers
 - Redirect rules
 - Per-site cache-control tuning
+- CDN in front of a My Pages site
+- Custom domain management via AI agent (MCP) or CLI (web console only)
 
-If you need any of these today, use the MinIO-based approach described in [Developer Guide: Hosting a static website](Developer-Guide:-Hosting-a-static-website).
+If you need SPA fallback or custom headers today, use the MinIO-based approach described in [Developer Guide: Hosting a static website](Developer-Guide:-Hosting-a-static-website).
 
 ## Related Resources
 
