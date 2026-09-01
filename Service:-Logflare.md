@@ -44,7 +44,7 @@ Click on the instance card when the status is green and "running".
 
 Now we can create a source where we can log events. Click on the button "New source" and give it a name, for example `myapp`.
 
-Note down the Source ID and the generated API key. In our example the id is `bf5cef0e-ecd2-4179-8426-2fcaae95467e` and the API key is `GkPU299GZL1E`.
+Note down the Source ID and the generated API key. Both are shown once, on screen, when the source is created. Treat the API key as a secret: it is not recoverable from the UI afterwards, and anyone holding it can write log events into your source.
 
 ## Step 5: Write a sample application that sends log
 
@@ -62,16 +62,16 @@ Then install the pino and pino-logflare library.
 % npm install --save pino pino-logflare
 ```
 
-Create a file called `myapp.js` and insert the following code where the `apiKey` is in our case `GkPU299GZL1E` and the `sourceToken` is the Source ID `bf5cef0e-ecd2-4179-8426-2fcaae95467e`. The `apiBaseUrl` is the URL on the instance card, in our case `https://eyevinnlab-guide.logflare-logflare.auto.prod.osaas.io`.
+Create a file called `myapp.js` and insert the following code using your own values: `apiKey` is the API key from the previous step, `sourceToken` is the Source ID, and `apiBaseUrl` is the URL shown on your instance card.
 
 ```javascript
 import pino from "pino"
 import { createWriteStream } from "pino-logflare"
 
 const stream = createWriteStream({
-  apiKey: "GkPU299GZL1E",
-  apiBaseUrl: "https://eyevinnlab-guide.logflare-logflare.auto.prod.osaas.io",
-  sourceToken: "bf5cef0e-ecd2-4179-8426-2fcaae95467e",
+  apiKey: "<your-api-key>",
+  apiBaseUrl: "https://<your-instance>.logflare-logflare.auto.prod.osaas.io",
+  sourceToken: "<your-source-id>",
 });
 
 // create pino loggger
