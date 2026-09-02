@@ -149,7 +149,7 @@ curl -s -X POST https://<instance-url>/api/v1/assets/ingest-url \
   -d '{"sourceUrl": "https://example.com/source.mp4", "name": "My first asset"}'
 ```
 
-Only `sourceUrl` is required; `name`, `description`, `title`, and `tags` are optional. The response contains the asset ID used in every call below.
+Only `sourceUrl` is required; `name`, `description`, `title`, and `tags` are optional. The response contains `{ assetId, jobId }` — use `assetId` (not `id`) in every subsequent call.
 
 Other ingest routes are available for media you are not pulling from a URL: `PUT /api/v1/assets/:id/upload` for a direct upload, `POST /api/v1/assets/:id/upload-url` for a presigned single-part upload, and the `POST /api/v1/assets/:id/multipart/initiate` family for large files. Watch-folder ingest from a bucket is available through `/api/v1/storage/buckets/:bucket/watch-folder/toggle`.
 
@@ -165,7 +165,31 @@ All body fields are optional: `profile` names a bootstrapped profile, `customPro
 
 This is the first call that causes an Encore instance to be created, so the first job on a cold pool takes noticeably longer than later ones. Track progress with `GET /api/v1/jobs/` and `GET /api/v1/jobs/<job-id>`.
 
-To package for adaptive streaming, `POST /api/v1/assets/<asset-id>/package`. `POST /api/v1/assets/<asset-id>/execute` runs transcode and packaging as one pipeline execution.
+### 7b. Package for adaptive streaming
+
+**Preferred path — transcode and package together:**
+
+```bash
+curl -s -X POST https://<instance-url>/api/v1/assets/<asset-id>/execute \
+  -H "Content-Type: application/json" \
+  -d '{"pipeline": "abr-vod"}'
+```
+
+This returns an `executionId`. Poll the pipeline until it is done:
+
+```bash
+curl -s https://<instance-url>/api/v1/pipelines/<executionId>
+```
+
+**Packaging only (after transcoding):**
+
+```bash
+curl -s -X POST https://<instance-url>/api/v1/assets/<asset-id>/package
+```
+
+**Why the first packaging call may time out with 504**
+
+`encore-packager` is provisioned lazily on the first packaging job (see Token Costs above). On a cold workspace this synchronous provisioning can take 60–90 seconds, which exceeds the 60-second nginx ingress timeout. When this happens the 504 response means the packaging pipeline was still created and is running in the background — poll `GET /api/v1/pipelines/<executionId>` (for `execute`) or `GET /api/v1/jobs/<job-id>` (for `package`) until the job completes. All subsequent packaging calls are fast because the packager instance is already running.
 
 ### 8. Get playback URLs
 
@@ -235,6 +259,16 @@ curl -s -X PATCH https://<instance-url>/api/v1/scaler/config \
 `maxInstances`, `minInstances`, and `idleTimeoutMs` can all be changed at runtime without restarting the instance. `idleTimeoutMs` must be at least `10000`.
 
 `scalerActive` reads `false` until a stack is provisioned. The auto-scaler activates against the provisioned stack's Valkey immediately after `POST /api/v1/provision/` completes, with no restart needed.
+
+
+## Common Status Codes
+
+| Code | Meaning | What to do |
+|---|---|---|
+| 501 | Stack not yet provisioned | Run `POST /api/v1/provision/` and wait until `status` is `done` |
+| 502 | Packager provisioning failed | Check that the PAT stored in config has permission to create service instances |
+| 409 `pipeline_running` | Another pipeline is already running for this asset | Wait for it to complete, then retry |
+| 504 | First packaging call timed out while packager was being provisioned | The pipeline was still created — poll `GET /api/v1/pipelines/<executionId>` or `GET /api/v1/jobs/<job-id>` |
 
 ## Important Notes
 
