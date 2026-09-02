@@ -29,6 +29,8 @@ To replace the content of a live site:
 2. Drop in the new set of files
 3. Click **Publish**
 
+To manage a site's settings (custom domain, and future options), click the **Manage** icon (arrow-out-of-box) on the site's row. This opens the site detail view at `/dashboard/my-pages/{pageId}`.
+
 The update flow performs a manifest diff: files in your new upload that already exist with the same name are skipped, new files are uploaded, and files no longer in the manifest are pruned. This keeps the site consistent with exactly the files you uploaded, so no stale assets are left behind.
 
 For very large sites (over 5 000 files or 512 KiB of filenames), the manifest prune is skipped automatically to stay within platform limits. New and changed files are still uploaded.
@@ -104,7 +106,7 @@ Create a static site called my-docs and publish these files to it: index.html, s
 The agent uses a three-step flow:
 
 1. `create-my-page` reserves the subdomain
-2. `upload-my-page-files` uploads base64-encoded file content
+2. `upload-my-page-files` uploads base64-encoded file content (or `upload-my-page-files-from-url` to pull files from external URLs, or `get-my-page-upload-urls` to mint presigned upload targets for client-side uploads)
 3. `publish-my-page` makes the site live
 
 **Publish with full prune (replace all files):**
@@ -114,6 +116,22 @@ Republish my-docs with these files and remove anything not in this list
 ```
 
 Pass the complete file list and `prune: true` to the `publish-my-page` tool.
+
+**Publish files sourced from external URLs:**
+
+```
+Publish my-docs with these files: index.html from https://cdn.example.com/index.html, styles.css from https://cdn.example.com/styles.css
+```
+
+The agent uses `upload-my-page-files-from-url`, which fetches each URL server-side and uploads the content directly. Useful when your build artifacts are already hosted somewhere else and you want to avoid base64-encoding them through the conversation.
+
+**Get presigned upload targets (for programmatic upload):**
+
+```
+Give me presigned upload URLs for my-docs so I can upload the files myself
+```
+
+The agent calls `get-my-page-upload-urls` with a list of file paths, sizes, and content types. It returns one presigned POST target per file that you can use directly from any HTTP client. Targets expire after a short window, so upload immediately after receiving them, then call `publish-my-page` to go live.
 
 **Update an existing site (re-upload files):**
 
