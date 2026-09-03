@@ -39,6 +39,44 @@ For very large sites (over 5 000 files or 512 KiB of filenames), the manifest pr
 
 Click the trash icon on the site's row and confirm. This removes all uploaded files and releases the subdomain so another workspace can claim the name.
 
+## Password-Protecting a Site
+
+HTTP Basic Auth lets you restrict access to a My Pages site so only visitors who supply a username and password can view it. This is useful for staging sites, internal docs, or any site you want to share with a specific audience.
+
+Auth management is available via AI agent (MCP tools) — the web console does not yet have a UI for it.
+
+### Enable auth via AI agent
+
+```
+Add password protection to my-docs with username "editor" and password "correct-horse-battery-staple"
+```
+
+The agent calls `set-my-page-auth` with three fields:
+
+- **name** — the site name (same as the page id)
+- **username** — 1–64 characters; letters, digits, dots, underscores, and hyphens only
+- **password** — 12–72 bytes; stored as an Apache MD5 htpasswd hash, never retrievable afterward
+
+Calling `set-my-page-auth` on a page that already has auth enabled replaces the credentials in place — no need to remove auth first.
+
+### Disable auth
+
+```
+Remove password protection from my-docs
+```
+
+The agent calls `remove-my-page-auth`. The operation is idempotent — it succeeds even if auth was not enabled. After this call the site is publicly accessible again.
+
+### Check auth status
+
+```
+Is my-docs password protected?
+```
+
+The agent calls `get-my-page`, which returns `authEnabled: true` and the `authUsername` when auth is configured.
+
+> **Note:** If you lose the password, call `set-my-page-auth` again with a new password. The old hash is overwritten.
+
 ## Adding a Custom Domain
 
 Each My Page can have one custom domain mapped to it. This requires a paid OSC plan and DNS configuration at your registrar.
@@ -147,6 +185,14 @@ The agent uploads only changed files and publishes with manifest diffing.
 Delete my static site called my-docs
 ```
 
+**Password-protect a site:**
+
+```
+Protect my-docs with username "viewer" and password "correct-horse-battery-staple"
+```
+
+The agent calls `set-my-page-auth`. To disable protection: "Remove password protection from my-docs" (uses `remove-my-page-auth`).
+
 ## URL Patterns
 
 | Pattern | Description |
@@ -167,6 +213,7 @@ The following are not yet supported:
 - Per-site cache-control tuning
 - CDN in front of a My Pages site
 - Custom domain management via AI agent (MCP) or CLI (web console only)
+- HTTP Basic Auth management via the web console (available via MCP tools only — see [Password-Protecting a Site](#password-protecting-a-site))
 
 If you need SPA fallback or custom headers today, use the MinIO-based approach described in [Developer Guide: Hosting a static website](Developer-Guide:-Hosting-a-static-website).
 
