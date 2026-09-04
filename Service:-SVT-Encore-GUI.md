@@ -18,16 +18,16 @@ Navigate to the [SVT Encore GUI service](https://app.osaas.io/dashboard/service/
 | Field | Description | Required |
 |---|---|---|
 | **name** | Instance name (alphanumeric) | Yes |
-| **EncoreUrl** | Internal URL of your Encore instance | Yes |
+| **EncoreUrl** | Internal DNS name of your Encore instance | Yes |
 | **OscAccessToken** | OSC access token (required if Encore is not publicly accessible) | No |
 
-The **EncoreUrl** should use the internal cluster URL of your Encore instance. You can retrieve it by calling `describe-service-instance` via MCP or by running:
+The **EncoreUrl** should use the internal cluster DNS name of your Encore instance. You can retrieve it by calling `describe-service-instance` via MCP or by running:
 
 ```bash
 npx -y @osaas/cli describe encore <your-encore-name>
 ```
 
-Look for the `internalUrl` field in the output.
+Look for the "Internal DNS" line (`serviceDns` field) in the output. Note that this internal DNS name only resolves within the same Kubernetes cluster the Encore instance runs on, so both instances must be created in the same environment.
 
 Click **Create**. Once the status turns green, click the instance card and then **Open** to access the dashboard.
 
@@ -55,12 +55,12 @@ curl -X POST https://<encore-instance-url>/encoreJobs \
 ## CLI usage
 
 ```bash
-# First, get the internal URL of your Encore instance
+# First, get the internal DNS name of your Encore instance
 npx -y @osaas/cli describe encore myencore
 
 # Then create the GUI instance
 npx -y @osaas/cli create eyevinn-encore-ui myencore-ui \
-  -o EncoreUrl="<internal-url-from-above>"
+  -o EncoreUrl="<internal-dns-name-from-above>"
 ```
 
 ## Resources

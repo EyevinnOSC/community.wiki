@@ -45,6 +45,8 @@ To create a bridge using the CLI you run:
   -o SourcePort=9234
 ```
 
+In this example, `srt.osaas-testsrc` is the internal DNS name (a ClusterIP Service named `srt` in the `osaas-testsrc` namespace) of a shared, always-on SRT test source provided for trying out the bridge. Internal DNS names like this only resolve within the same Kubernetes cluster, so they only work here because the test source and the bridge run in the same cluster. If you point `SourceIp` at your own SRT source instead, use its public IP or hostname rather than an internal DNS name from a different service/cluster.
+
 and to remove it:
 
 ```bash
