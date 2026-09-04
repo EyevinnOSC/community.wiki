@@ -28,7 +28,7 @@ Custom domains are domain names you own and control (e.g., `myapp.example.com`).
 - DNS configuration at your domain registrar (CNAME record pointing to the OSC load balancer)
 - An individual Let's Encrypt certificate, which the platform provisions automatically once DNS is configured
 
-Custom domains are not available on the free plan. The option is disabled in the web console unless your account is on a paid plan.
+Custom domains are available on all paid OSC plans, including the Basic plan. The option is disabled in the web console on the free tier only.
 
 ### Wildcard Domains
 

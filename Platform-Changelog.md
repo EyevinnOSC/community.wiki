@@ -4,6 +4,28 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-03
+
+### osaas-app v8.2.0
+- My Pages now has a web console UI for HTTP Basic Auth: set a username and password from the site detail view, with eye toggle to reveal the password before saving
+- Custom domain and wildcard domain types are now available to Basic plan users in the Create Domain and Update Domain modals
+- Agent Connector page replaced the expanded card grid with a compact list; clicking a row opens a modal with full connection details
+- Parameter inputs in the Manage Parameters modal now have an eye toggle to show or hide the value, and the layout is responsive on mobile
+
+### osaas-ai v8.2.0
+- `publish-static-site` is deprecated; use My Pages tools (`create-my-page`, `upload-my-page-files`, `publish-my-page`) instead
+- `upload-my-page-files-from-url` now guards against SSRF by blocking requests to internal network addresses
+- `systemCanGenerate` fields in service schemas are no longer flagged as missing required fields when creating instances
+- `list-published-skill` and `get-published-skill` now handle network errors gracefully
+- Improved accuracy for app readiness checks, HA mode detection, token savings estimates, and orphan diagnosis
+- `call-service-endpoint` no longer false-positives on opaque handles with high-entropy substrings
+
+### osaas-deploy-manager v8.0.1
+- My Pages directory URLs (e.g. `/docs/`) now resolve to `docs/index.html` without a redirect
+- Non-secure parameter store responses now include the instance URL
+
+---
+
 ## 2026-09-02
 
 ### osaas-app v8.0.2

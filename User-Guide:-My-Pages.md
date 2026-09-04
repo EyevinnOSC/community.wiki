@@ -43,7 +43,17 @@ Click the trash icon on the site's row and confirm. This removes all uploaded fi
 
 HTTP Basic Auth lets you restrict access to a My Pages site so only visitors who supply a username and password can view it. This is useful for staging sites, internal docs, or any site you want to share with a specific audience.
 
-Auth management is available via AI agent (MCP tools) — the web console does not yet have a UI for it.
+### Enable auth via the web console
+
+1. Open [My Pages](https://app.osaas.io/dashboard/my-pages) and click the **Manage** icon on the site row
+2. Scroll to the **Basic authentication** section (above Custom Domain)
+3. Enter a username and password, then click **Enable basic auth**
+
+The section shows an eye toggle to reveal the password before submitting. Once enabled, the section displays an "Enabled" chip alongside the configured username.
+
+To disable, click **Remove auth** and confirm. The site is publicly accessible again immediately.
+
+> **Note:** If you lose the password, enable auth again with a new password. The old credentials are overwritten.
 
 ### Enable auth via AI agent
 
@@ -59,7 +69,7 @@ The agent calls `set-my-page-auth` with three fields:
 
 Calling `set-my-page-auth` on a page that already has auth enabled replaces the credentials in place — no need to remove auth first.
 
-### Disable auth
+### Disable auth via AI agent
 
 ```
 Remove password protection from my-docs
@@ -74,8 +84,6 @@ Is my-docs password protected?
 ```
 
 The agent calls `get-my-page`, which returns `authEnabled: true` and the `authUsername` when auth is configured.
-
-> **Note:** If you lose the password, call `set-my-page-auth` again with a new password. The old hash is overwritten.
 
 ## Adding a Custom Domain
 
@@ -213,7 +221,6 @@ The following are not yet supported:
 - Per-site cache-control tuning
 - CDN in front of a My Pages site
 - Custom domain management via AI agent (MCP) or CLI (web console only)
-- HTTP Basic Auth management via the web console (available via MCP tools only — see [Password-Protecting a Site](#password-protecting-a-site))
 
 If you need SPA fallback or custom headers today, use the MinIO-based approach described in [Developer Guide: Hosting a static website](Developer-Guide:-Hosting-a-static-website).
 
