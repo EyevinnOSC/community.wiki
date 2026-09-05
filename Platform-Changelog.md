@@ -4,6 +4,19 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-04
+
+### osaas-app v8.3.0
+- Agent Connector page now uses a modal picker: clicking a row in the compact list opens a full connection details modal instead of an expanded inline card
+- Workspace switcher retains the last explicitly selected tenant across page navigations
+- My Apps Release to Prod button now shows a disabled state with an explanatory tooltip when the current build status prevents a production release
+- Service instance status card shows "Restarting" throughout the full 30-second pod teardown window, preventing a premature flip to "Running" during restarts
+
+### osaas-deploy-manager v8.1.0
+- Gitea API token creation now retries on 404 before triggering a full instance rebuild, reducing unnecessary rebuilds caused by transient Gitea startup delays
+
+---
+
 ## 2026-09-03
 
 ### osaas-app v8.2.0
@@ -955,14 +968,3 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Fix orphaned ReplicaSets after service instance deletion
 - Fix port-name suffix incorrectly appended to TCP ingress hostname
 
----
-
-## 2026-06-05
-
-### osaas-app v7.68.0
-- Show Swedish flag badge on service cards and detail page for prod-se instances
-
-### osaas-deploy-manager v7.54.8
-- Make ACME issuer configurable (LE default, GTS optional)
-
----
