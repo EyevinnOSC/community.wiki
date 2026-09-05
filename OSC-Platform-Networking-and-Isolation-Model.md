@@ -26,9 +26,41 @@ Practical limits to design around when building against a service instance or My
 |---|---|
 | Maximum request body size | 64 MB |
 | Request timeout | 60 seconds |
-| Per-tenant bandwidth / rate limiting | Not currently enforced by default |
+| Per-IP rate limiting | Off by default; opt-in per service (see below) |
 
 If your application needs to handle larger uploads, longer-running requests, or has bandwidth-intensive requirements (e.g. media streaming, large file transfer), talk to us — these are platform characteristics we can discuss and may be able to accommodate differently for your use case.
+
+## Per-service rate limiting
+
+Rate limiting on OSC is off by default. It can be enabled on a per-service basis using three optional nginx ingress configuration keys. This is particularly useful for public, unauthenticated API endpoints where you want to protect against abuse or excessive load from a single IP.
+
+The three keys control different aspects of nginx rate limiting:
+
+| ConfigMap key | nginx annotation | What it controls |
+|---|---|---|
+| `ingress-limit-rps` | `nginx.ingress.kubernetes.io/limit-rps` | Maximum requests per second per IP address |
+| `ingress-limit-burst-multiplier` | `nginx.ingress.kubernetes.io/limit-burst-multiplier` | Burst multiplier applied on top of the RPS limit |
+| `ingress-limit-connections` | `nginx.ingress.kubernetes.io/limit-connections` | Maximum concurrent connections per IP address |
+
+These keys are set on the `{serviceName}-orchestrator` ConfigMap in the service's namespace, which is managed by the platform. To enable rate limiting for a specific service, contact the OSC team.
+
+A sensible starting point for a public unauthenticated endpoint:
+
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: eyevinn-c2pa-soft-binding-resolution-orchestrator
+  namespace: eyevinn-c2pa-soft-binding-resolution
+data:
+  ingress-limit-rps: "10"
+  ingress-limit-burst-multiplier: "5"
+  ingress-limit-connections: "5"
+```
+
+With the values above, a single IP can make up to 10 requests per second sustained, with short bursts of up to 50 requests (10 × 5), and no more than 5 concurrent connections open at once. Requests that exceed the limits receive an HTTP 503 response.
+
+No services have these keys set by default, so the platform-wide default is no rate limiting on any service instance.
 
 ## Questions
 
