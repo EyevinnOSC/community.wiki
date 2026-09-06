@@ -117,18 +117,16 @@ List my static sites
 
 ### Option B: MinIO bucket (for full object storage control)
 
-If you need more control, for example custom bucket names, per-object ACLs, or access to the underlying storage API, use the MinIO-based approach.
+If you need more control, for example custom bucket names, per-object ACLs, or access to the underlying storage API, use MinIO directly via individual MCP tools. First create a MinIO instance from the [MinIO service page](https://app.osaas.io/dashboard/service/minio-minio), then:
+
+1. Create a bucket: `create-storage-bucket`
+2. Make it publicly readable: `set-storage-bucket-public`
+3. Upload each file: `upload-object-to-bucket`
+
+Ask your agent:
 
 ```
-Publish my static site called mysite with these files: index.html (base64 content), styles.css (base64 content)
+Create a public MinIO bucket called mysite, then upload index.html and styles.css to it
 ```
 
-The `publish-static-site` tool:
-- Creates a MinIO bucket named after your site (alphanumeric, no hyphens)
-- Sets the bucket to public read access
-- Uploads all files with correct content types
-- Returns a public URL pointing to `index.html`
-
-Pass `sync: true` to remove files that exist in the bucket but are not in your upload list — useful for incremental deployments that should not leave stale assets.
-
-For uploading individual files to an existing bucket, use `upload-object-to-bucket`. To make an existing bucket publicly readable, use `set-storage-bucket-public`.
+For subsequent deployments, use `upload-object-to-bucket` again to overwrite individual files. Use `list-objects-on-bucket` to inspect what is currently stored.
