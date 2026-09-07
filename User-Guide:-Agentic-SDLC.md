@@ -191,7 +191,7 @@ When the agent merges a pull request, the stage app updates automatically. You c
 
 Both GitHub-hosted and Gitea-hosted apps are supported. The Stage/Prod Pipeline requires a paid plan (Personal, Professional, or Business).
 
-> **Note:** Agentic SDLC does not need to be enabled before activating the Stage/Prod Pipeline. You can enable Stage/Prod on any My App with a paid plan, with or without Agentic SDLC active.
+> **Note:** Agentic SDLC does not need to be enabled before activating the Stage/Prod Pipeline. You can enable Stage/Prod on any My App with a paid plan, with or without Agentic SDLC active. Agent Tasks credentials (Anthropic or OpenAI API keys in My Agent Tasks) are also not required — the pipeline uses a platform-internal token for provisioning, so Stage/Prod works even if you have never configured an AI agent.
 
 > **Prerequisite for GitHub-hosted apps:** If your app's source URL is on GitHub, a Git Credential must be stored before the Stage/Prod pipeline can be initialised. The platform validates this up front and returns a clear error ("Add a Git Credential via My Apps → Git → Add Credential, then retry") if the credential is missing, rather than partially provisioning the pipeline. See [My Apps Git Credentials](Feature:-My-Apps-Git-Credentials) to add one.
 
