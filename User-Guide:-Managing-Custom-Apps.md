@@ -124,6 +124,12 @@ The update flow:
 
 > "Disable HA for my app called myapp"
 
+After disabling HA, the AI agent will note that the secondary instance (named `appnameb`) may still be running if it was created on a different infrastructure cluster before a platform migration. To verify cleanup:
+
+> "Diagnose orphan app myappb"
+
+If the secondary is still running, `diagnose-my-app-orphan` identifies it as an HA secondary and provides safe remediation steps. You can then ask the AI to delete it.
+
 ### Requirements
 
 - Your application must expose a `/healthz` endpoint that returns HTTP 200 when the app is healthy. OSC uses this to determine when the standby is ready to receive traffic.
@@ -429,6 +435,8 @@ The tool inspects the Kubernetes runner namespace directly and returns:
 > "My app called myapp disappeared from the dashboard — can you inspect it?"
 
 The tool uses the app name (not an ID) and determines the runner type automatically. If the deployment is still running in K8s but the registry record is gone, the tool surfaces enough information to recreate the app with the same configuration.
+
+**HA secondary orphans:** If the missing app name ends in `b` (e.g. `myappb`), `diagnose-my-app-orphan` recognises it as a likely HA standby left over after HA was disabled. In this case the tool returns a blast-radius analysis — including parameter store bindings and whether the primary app still exists — along with safe remediation steps to delete the orphan. This prevents accidentally deleting a secondary that is still serving traffic.
 
 ## Decision Matrix for AI Agents
 

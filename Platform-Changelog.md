@@ -4,6 +4,25 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-07
+
+### osaas-app v8.4.0
+- Token Consumption card label updated to reflect lifetime semantics (total tokens used since account creation, not a rolling window)
+- Service instance name input now enforces a 20-character maximum
+- OAuth redirect URIs now accept custom URI schemes (e.g. `myapp://callback`) per RFC 8252, enabling native app OAuth flows
+- Cancelled PayPal plans no longer disappear from the Subscriptions tab and receipts list
+- Suspended apps list now refreshes automatically on browser tab focus; resuming an app removes it from the Suspended list immediately without a manual reload
+- AI chat streaming rewritten as an async generator, eliminating a persistent `ReadableStream` teardown crash in long chat sessions
+
+### osaas-ai v8.3.0
+- `get-mcp-help` now derives its category list from the live tool registry and includes pagination context, improving accuracy of help responses for MCP clients
+
+### osaas-deploy-manager v8.2.0
+- Stage/Prod pipeline provisioning now uses a platform-internal token instead of requiring the tenant's Agent Tasks credentials — enabling Stage/Prod on any paid-plan app even if Agent Tasks has never been configured
+- HA disable now cleans up the standby instance on both clusters, preventing ghost secondaries from a prior cross-cluster migration
+
+---
+
 ## 2026-09-04
 
 ### osaas-app v8.3.0
@@ -920,51 +939,3 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Add `generateOAuthToken()` and `isOAuthToken()` to the `@osaas/token` SDK for tagging and identifying OAuth-issued tokens
 
 ---
-
-## 2026-06-09
-
-### osaas-app v7.71.0
-- Add reload button to My Apps requests page (Agentic SDLC)
-- Allow referencing a saved git credential when creating a MyApp (select from dropdown instead of pasting token)
-- Hide public-access toggle for HTTP-only instances that have no NodePort (prevents confusing no-op toggle)
-
-### osaas-ai v7.49.0
-- Surface NodePort endpoints in `describe-service-instance` — UDP-based services (STUN/TURN, SRT) now show host:port endpoint lines and a usage hint
-
-### osaas-deploy-manager v7.56.1
-- Fix Agentic SDLC: propagate `configApiKey` to stage app on stage-link callback so encrypted parameter stores work end-to-end
-- Fix Agentic SDLC: widen PR review trigger to include all human reviewer comments (not only `[blocking]`-tagged ones)
-- Fix MyApps: add 30-second minimum-age guard to prevent false rebuild triggers from stale pod observations
-- Fix MyApps: map HTTP 404 response to `running` state during build status polling for Python/Go/dotnet/WASM runtimes
-- Fix certificate issuer: use GTS ClusterIssuers when `acmeIssuer=gts` is configured
-
----
-
-## 2026-06-08
-
-### osaas-app v7.69.0
-- Fix: stop retrying POST/PUT/PATCH/DELETE requests on fetch timeout (only GET/HEAD safe for retry)
-
-### osaas-ai v7.48.2
-- Surface actionable error when a My Domain proxy name exceeds the 63-character DNS limit
-- Add divergence detection to `restart-my-app rebuild=true` to prevent unnecessary rebuilds
-- `wait-for-app-ready` returns terminal `not_found` when the app 404s during polling
-- Clarify `set-instance-public-access` controls TCP port exposure only, not HTTP auth-gate access
-- Handle deploy-manager "already removed" 200 response as a clean not-found on app delete
-- Use pre-flight `getApp` result to detect non-existent apps before delete, avoiding false 404 errors
-
-### osaas-deploy-manager v7.55.0
-- Fix proxy Service name validation to enforce the 63-character DNS-1035 limit (was incorrectly allowing 253)
-
-### osaas-lib-orchestrator v4.6.2
-- Use serviceId as stable DNS label for TCP ingress hostnames instead of per-tenant appName
-
----
-
-## 2026-06-07
-
-### osaas-lib-orchestrator v4.6.1
-- Fix wildcard TLS cert host binding to use stable API domain
-- Fix orphaned ReplicaSets after service instance deletion
-- Fix port-name suffix incorrectly appended to TCP ingress hostname
-
