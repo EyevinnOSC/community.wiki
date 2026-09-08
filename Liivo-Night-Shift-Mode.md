@@ -8,7 +8,7 @@ Night Shift Mode keeps your app self-maintaining. While you sleep, an AI agent r
 
 When you enable Night Shift Mode, Liivo connects an AI agent to your running app. The agent monitors your app on a schedule, reads the feature ideas you leave for it, and works through them one by one.
 
-The result: your app improves over time on its own, with no ongoing effort from you.
+Your app improves over time without any ongoing effort from you.
 
 ---
 
@@ -30,21 +30,21 @@ Night Shift Mode uses an AI agent to do its work. The agent needs a way to authe
 
 There are three ways to provide it, with different billing implications:
 
-### Option 1 — Use your existing Claude subscription (no extra cost)
+### Option 1: Use your existing Claude subscription (no extra cost)
 
 If you already pay for Claude (any paid plan), you can authorise Night Shift Mode to use that subscription directly. You paste the token Liivo shows you in the wizard into the field labelled **Anthropic OAuth token**. The agent's usage draws from your existing Claude plan. There is no separate charge.
 
 This is the right choice for most Claude subscribers. If you pay for Claude already, start here.
 
-### Option 2 — Anthropic API key (separate bill)
+### Option 2: Anthropic API key (separate bill)
 
 You can provide an Anthropic API key (starts with `sk-ant-`). Usage is billed directly by Anthropic at API rates, which are separate from any Claude subscription you may have.
 
-**Important:** a paid Claude subscription does not include API access. If you have a Claude subscription and also provide an Anthropic API key, you are paying twice for AI — once for the subscription, once for the API. Use Option 1 instead if you have a Claude plan.
+**Important:** a paid Claude subscription does not include API access. If you have a Claude subscription and also provide an Anthropic API key, you are paying twice for AI: once for the subscription and once for the API. Use Option 1 instead if you have a Claude plan.
 
 API keys suit users who want fine-grained cost control or who do not have a Claude subscription.
 
-### Option 3 — OpenAI API key
+### Option 3: OpenAI API key
 
 If you prefer to use OpenAI models, you can provide an OpenAI API key. OpenAI API usage is billed directly by OpenAI and is separate from any ChatGPT Plus subscription. There is no subscription path for OpenAI API access.
 
@@ -64,10 +64,10 @@ After each check, Liivo sends you a Health Report by email. You can also view th
 
 A Health Report summarises what the agent found during the Weekly Health Check. It is written in plain English and contains:
 
-- **Status** — whether your app is running normally, needs attention, or has issues the agent resolved automatically.
-- **Actions taken** — any changes the agent made during the check.
-- **Pending items** — feature requests or issues the agent noticed but did not act on automatically. Review these and decide whether to accept them.
-- **Next steps** — what the agent recommends you do, if anything.
+- **Status**:** whether your app is running normally, needs attention, or has issues the agent resolved automatically.
+- **Actions taken**:** any changes the agent made during the check.
+- **Pending items**:** feature requests or issues the agent noticed but did not act on automatically. Review these and decide whether to accept them.
+- **Next steps**:** what the agent recommends you do, if anything.
 
 If the report lists items under Pending, you can approve them from your app's settings panel. The agent picks them up on the next run.
 
