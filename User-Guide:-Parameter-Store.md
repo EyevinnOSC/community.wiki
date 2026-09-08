@@ -52,7 +52,7 @@ The AI agent will use the `setup-parameter-store` MCP tool which kicks off provi
 1. `setup-parameter-store` triggers creation of Valkey and App Config Service (provisioned together by the platform)
 2. `wait-for-parameter-store` polls until both services are healthy (up to 120 seconds), then returns the `CONFIG_API_KEY`
 
-The entire process takes about 30 to 120 seconds.
+The `CONFIG_API_KEY` is returned as soon as provisioning begins, which typically takes only a few seconds. The store may still be starting up in the background at that point; save the key immediately and treat the store as ready once `wait-for-parameter-store` confirms both services are healthy.
 
 ### Setting Multiple Parameters at Once
 
@@ -111,7 +111,7 @@ The agent calls `setup-parameter-store`, which triggers Valkey and App Config Se
 
 > "Wait for the parameter store myconfig to be ready"
 
-The agent calls `wait-for-parameter-store`, which polls the platform status endpoint (up to 40 checks, 3 seconds apart) until both Valkey and App Config Service are healthy, then returns the `CONFIG_API_KEY`. Save this key as an OSC Service Secret immediately; it is shown only once.
+The agent calls `wait-for-parameter-store`, which polls the platform status endpoint (up to 40 checks, 3 seconds apart) until both Valkey and App Config Service are healthy. Note that the `CONFIG_API_KEY` is already available from Step 1 — `wait-for-parameter-store` confirms the store is fully ready so you can begin using it. Save the key as an OSC Service Secret immediately; it is shown only once.
 
 ### Encrypted Secrets
 
@@ -177,12 +177,14 @@ The agent calls `bulk-set-parameters` with those keys listed in `secretKeys`.
 
 **Creating via the web console**
 
-When creating a new parameter store from the My Apps dashboard, toggle **Enable Encrypted Secrets** before clicking **Create**. The modal shows the `CONFIG_API_KEY` once on success. You can:
+When creating a new parameter store from the My Apps dashboard, toggle **Enable Encrypted Secrets** before clicking **Create**. The modal shows the `CONFIG_API_KEY` within seconds, as soon as provisioning begins. You can:
 
 - Click the **copy** icon to copy the key to your clipboard.
 - Click the **download** icon to save the key as a `.env` file (e.g. `myconfig-config-api-key.env`) — useful as a backup before storing it in a secrets manager.
 
 Before the **Done** button becomes active, you must check the **"I have saved this key securely"** acknowledgment checkbox. This ensures you have a record of the key before the modal closes. The key is never shown again.
+
+While the store finishes starting up, it appears in the Parameter Stores list with a `Provisioning` state and its action buttons disabled. Once provisioning completes and the store reports ready, the buttons become active. App creation dialogs that ask you to select a parameter store will also wait until the chosen store is ready before allowing you to proceed.
 
 ### Regenerating Credentials
 

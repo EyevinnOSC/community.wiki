@@ -95,7 +95,7 @@ Add web analytics to a My App with a single request:
 Set up analytics for my app called myapp
 ```
 
-The assistant will provision a PostgreSQL database, create a Umami analytics instance, change the default admin credentials, and bind the analytics instance to your app. The tracking script is returned at the end — add it to the `<head>` of your HTML.
+The assistant will provision a PostgreSQL database, create a Umami analytics instance, change the default admin credentials, and bind the analytics instance to your app. It reports progress at each step (setting up the database, waiting for it to start, creating the Umami instance, waiting for Umami to start, securing the admin account), so you can see where things stand rather than watching a single long wait. If a step takes longer than expected, the assistant shows a specific message describing the current state and what to do next. The tracking script is returned at the end — add it to the `<head>` of your HTML.
 
 You can also bind analytics when creating an app:
 
