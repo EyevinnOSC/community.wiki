@@ -363,12 +363,12 @@ The `get-agent-task-logs` tool automatically fetches the most recent run if you 
 | Tool | Description |
 |---|---|
 | `setup-agent` | Store agent credentials; accepts `agentType` (`birme-claude-runner` or `birme-codex-runner`) |
-| `create-agent-task` | Create a scheduled agent task; accepts `agentType` to select the runtime, `scheduleType` (`cron` or `manual`), optional `notificationEmail`, and `gitCredential` (name of a saved credential, mutually exclusive with `gitToken`) |
+| `create-agent-task` | Create a scheduled agent task; accepts `agentType` to select the runtime, `scheduleType` (`cron` or `manual`), optional `notificationEmail`, and `gitCredential` (name of a saved credential, mutually exclusive with `gitToken`). If `gitCredential` is provided, OSC validates the credential exists before creating the task and returns an error listing the available names if not. |
 | `list-agent-tasks` | List all tasks with schedule and last/next run timestamps |
 | `get-agent-task` | Return the full definition of a single task by ID. Use this before `update-agent-task` to read current settings, merge changes, and write back — enables a safe read-modify-write flow. |
 | `run-agent-task` | Manually trigger an immediate task run |
 | `stop-agent-task-run` | Cancel a currently-running agent task run; only affects runs in `Running` state. Returns a non-error result for already-terminal runs so callers do not retry. |
-| `update-agent-task` | Update fields of an existing task (prompt, schedule, agentType, scheduleType, notificationEmail, `gitCredential`, etc.) |
+| `update-agent-task` | Update fields of an existing task (prompt, schedule, agentType, scheduleType, notificationEmail, `gitCredential`, etc.). If `gitCredential` is provided, OSC validates the credential exists before applying the update. |
 | `delete-agent-task` | Permanently remove a task |
 | `get-agent-task-runs` | List all recorded runs for a task with status and start time |
 | `get-agent-task-logs` | Retrieve log output for a specific run (or the most recent run if `runId` is omitted) |

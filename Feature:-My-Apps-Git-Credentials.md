@@ -109,7 +109,7 @@ Rotate the git credential for "myapp" to use "my-github-token" (already updated 
 List my git credentials.
 ```
 
-The `list-git-credentials` MCP tool returns all friendly names with creation and last-updated timestamps, plus which apps are currently bound to each credential (`boundApps`). Credential values (PATs) are never returned.
+The `list-git-credentials` MCP tool returns all friendly names with creation and last-updated timestamps, plus which My Apps and Agent Tasks are currently bound to each credential (`boundApps`, `boundAgentTasks`). Credential values (PATs) are never returned.
 
 Each credential also includes an **age in days** and an **expiry risk** rating:
 
@@ -151,10 +151,12 @@ The `gitToken` and `gitHubToken` parameters on `create-my-app` and `update-my-ap
 |---|---|
 | `start-git-credential-registration` | Start a browser-based PAT registration flow. Returns a one-time URL (valid 10 min). |
 | `get-git-credential-setup-instructions` | Return a ready-to-run curl command for headless/CI credential registration. |
-| `list-git-credentials` | List all registered credential names with timestamps, age in days, expiry risk (HIGH/MEDIUM/LOW), and which apps are bound to each. PAT values are never returned. |
+| `list-git-credentials` | List all registered credential names with timestamps, age in days, expiry risk (HIGH/MEDIUM/LOW), which My Apps are bound to each (`boundApps`), and which Agent Tasks are bound to each (`boundAgentTasks`). PAT values are never returned. |
 | `list-my-apps` | Lists apps with their git credential binding (`Git Credential` field) when a named credential is used. |
 | `create-my-app` | Pass `gitCredential: "name"` to deploy from a private repo. |
 | `update-my-app-github-token` | Pass `gitCredential: "name"` to rotate a private repo token with rolling restart. |
+| `create-agent-task` | Pass `gitCredential: "name"` to give the task access to a private repo. OSC validates the credential exists before creating the task. |
+| `update-agent-task` | Pass `gitCredential: "name"` to update or add private repo access. OSC validates the credential exists before applying the update. |
 | `diagnose-my-app` | Detects git clone 403 errors, authentication failures, and TTY-style credential errors. Provides step-by-step recovery guidance including expiry checks. |
 
 ## Resources

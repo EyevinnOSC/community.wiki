@@ -4,6 +4,30 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-08
+
+### osaas-app v8.5.0
+- OAuth client registration now accepts loopback redirect URIs (`http://localhost`, `http://127.0.0.1`, `http://[::1]`) per RFC 8252 §7.3, enabling native desktop and CLI app OAuth flows
+- Low-token digest now calculates net daily drain correctly by accounting for token refill in the denominator
+- Analytics provisioning is now non-blocking: analytics setup no longer delays app creation
+
+### osaas-ai v8.4.0
+- `list-git-credentials` now shows which Agent Tasks are bound to each credential (`boundAgentTasks`), alongside the existing `boundApps` field
+- `create-agent-task` and `update-agent-task` now validate that the specified `gitCredential` exists before creating or updating the task, returning an immediate error with the list of available credential names
+- Reserved site names (`www`, `app`, `api`, and others) are now blocked when creating a My Page via MCP
+- `setup-parameter-store` now warns when you attempt to share a single Valkey instance between multiple parameter stores
+- Parameter store tools now surface server errors gracefully instead of crashing on unexpected HTML or 5xx responses
+- Service dependency probes now correctly resolve `{{secrets.X}}` references in database and SMB URLs before connectivity checks
+
+### osaas-deploy-manager v8.2.1
+- Reserved site names are now blocked at API level when creating My Pages
+- HA standby cleanup now runs on both clusters when HA is disabled
+
+### osaas-maker-manager v8.0.1
+- Unknown query parameters in `GET /maker` are now rejected with a 400 error instead of being silently ignored
+
+---
+
 ## 2026-09-07
 
 ### osaas-app v8.4.0
