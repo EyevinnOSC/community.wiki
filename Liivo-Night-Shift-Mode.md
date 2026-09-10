@@ -100,4 +100,4 @@ The agent reads your request during the next Weekly Health Check and works throu
 
 Your app continues running normally. The AI agent stops working on it, and no further Health Checks are scheduled. Any feature requests you wrote are saved and will be there if you re-enable Night Shift Mode later.
 
-To remove your AI Helper Key entirely, go to the **Night Shift** settings panel after disabling and click **Remove AI Helper Key**.
+Disabling Night Shift Mode also removes your AI Helper Key. If you re-enable it later, you will be asked for the key again.
