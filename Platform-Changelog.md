@@ -4,6 +4,26 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-10
+
+### osaas-app v8.5.1
+- OAuth `redirect_uri` validation errors now include detailed messages describing exactly why the URI was rejected
+
+### osaas-ai v8.5.0
+- Service instance configuration errors now include the service schema inline, showing required and optional fields without a separate tool call
+- MCP server now returns a 400 with a migration hint when the retired `?essentials=1` parameter is used; unknown `?filter=` values also return 400 instead of silently returning wrong results
+- `get-mcp-help` tool descriptions updated to reflect current surface and category layout
+- Job-type services (which run on-demand and terminate) are now correctly excluded from instance listing and deletion; attempting to delete a job-type service instance returns a descriptive error
+
+### osaas-deploy-manager v8.3.0
+- Agent Tasks now track which git credential each task is bound to, enabling `list-git-credentials` to show `boundAgentTasks` relationships
+
+### osaas-landing-app v3.40.0
+- Live chat support widget added to the marketing site
+- Homepage hero section updated with agent-first messaging and use-case navigation
+
+---
+
 ## 2026-09-08
 
 ### osaas-app v8.5.0
@@ -937,29 +957,3 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Fix token usage estimate dialog contrast and link styling
 - Fix OAuth token minting to correctly tag tokens as OAuth-issued in /api/connect/token
 
----
-
-## 2026-06-10
-
-### osaas-app v7.73.0
-- Exempt OAuth-issued tokens from the PAT lifetime cap, allowing OAuth apps to mint long-lived PATs on behalf of users
-- Fix log viewer to stack entries vertically instead of overlapping
-- Surface agentic setup links at the empty-state activation moment
-- Remove deprecated GET /api/user/pat endpoint
-- Fix live-mode log polling: first fetch is now immediate, pagination state resets correctly
-- Handle 404 responses from service API gracefully as instance-not-found in stop and manage actions
-- Show token balance, refill model, and zero-state in the deploy modal
-
-### osaas-ai v7.49.2
-- Fix `list-user-inbox-items` MCP tool returning truncated results when the response is paginated
-- Extend `restart-my-app` rate limit window to 60 minutes
-- Add terminal-error guidance to `admin-remake-service` tool description
-- Add circuit-breaker and recovery hints to parameter-store operations
-
-### osaas-deploy-manager v7.56.2
-- Fix Agentic SDLC: task secrets now fall through to the legacy secret store when a key is missing from the primary store
-
-### osaas-lib-token v0.11.0
-- Add `generateOAuthToken()` and `isOAuthToken()` to the `@osaas/token` SDK for tagging and identifying OAuth-issued tokens
-
----
