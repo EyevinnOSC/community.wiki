@@ -26,9 +26,18 @@ In practice this means a CPU-bound workload can burst freely, but will share nod
 
 ## Request body size
 
-The maximum request body size is **64 MB** for all runtimes. This is enforced at the ingress layer, so your application code never sees a request larger than 64 MB. Requests exceeding this limit receive an HTTP 413 response before reaching your process.
+The maximum request body size enforced at the ingress layer varies by runtime. Requests larger than the limit receive an HTTP 413 response before reaching your process.
 
-If your application needs to handle large file uploads, consider chunked uploads where the client sends smaller pieces sequentially, or use a pre-signed URL pattern with an OSC-hosted object store (such as [Garage S3](https://app.osaas.io/dashboard/service/garage-garage)) so the file is uploaded directly to storage rather than routing through your application.
+| Runtime | Max request body |
+|---|---|
+| web-runner | 64 MiB |
+| python-runner | 64 MiB |
+| wasm-runner | 1 MiB |
+| golang-runner | 1 MiB |
+
+The 1 MiB limit on wasm-runner and golang-runner reflects the nginx ingress default — these runtimes do not have a per-namespace override on the combined ingress. If your Go or WASM app needs to accept larger uploads, route the upload through a separate web-runner or python-runner service, or use a pre-signed URL pattern so the file goes directly to an OSC-hosted object store (such as [Garage S3](https://app.osaas.io/dashboard/service/garage-garage)) rather than through your application.
+
+For web-runner and python-runner, the 64 MiB ceiling covers most API payloads. If your application needs to handle very large file uploads, consider chunked uploads or the same pre-signed URL approach.
 
 ## Request timeout
 
@@ -67,6 +76,17 @@ OOM kills appear in the application logs as an abrupt restart with no preceding 
 3. If logs end abruptly without an exception, an OOM kill is the likely cause.
 
 Request timeouts are easier to spot: the client receives HTTP 504, and your application logs show the handler was still running when the connection dropped.
+
+## Checking limits via MCP
+
+You can query live cluster values for any runtime directly from your AI assistant:
+
+```
+get-runtime-limits
+  runtime: "web-runner"
+```
+
+Returns the current memory limits, CPU constraints, nginx body size, and timeout values for that runtime. Use this tool to get authoritative values instead of relying on documentation that may lag behind infrastructure changes.
 
 ## Related resources
 

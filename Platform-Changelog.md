@@ -9,7 +9,7 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 ### osaas-app v8.5.1
 - OAuth `redirect_uri` validation errors now include detailed messages describing exactly why the URI was rejected
 
-### osaas-ai v8.5.0
+### osaas-ai v8.5.1
 - Service instance configuration errors now include the service schema inline, showing required and optional fields without a separate tool call
 - MCP server now returns a 400 with a migration hint when the retired `?essentials=1` parameter is used; unknown `?filter=` values also return 400 instead of silently returning wrong results
 - `get-mcp-help` tool descriptions updated to reflect current surface and category layout
@@ -18,7 +18,7 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 ### osaas-deploy-manager v8.3.0
 - Agent Tasks now track which git credential each task is bound to, enabling `list-git-credentials` to show `boundAgentTasks` relationships
 
-### osaas-landing-app v3.40.0
+### osaas-landing-app v3.41.0
 - Live chat support widget added to the marketing site
 - Homepage hero section updated with agent-first messaging and use-case navigation
 

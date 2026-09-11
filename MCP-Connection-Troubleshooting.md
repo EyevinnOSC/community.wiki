@@ -172,6 +172,26 @@ You can then give the subagent OSC access in one of two ways:
 
 > The `Authorization` header contains your personal access token. Treat the resulting `.claude/settings.json` file as a secret — do not commit it to version control.
 
+### Scoped tool sets for subagents
+
+By default `get-mcp-config` returns the full OSC tool surface. For subagents that only need a subset of tools — reducing context size and cost — you can request a scoped URL with the optional `surface` argument:
+
+| Surface | URL suffix | Use case |
+|---|---|---|
+| *(none)* | `/mcp` | Full tool set (default) |
+| `operator` | `/mcp/operator` | Service and instance management |
+| `compact` | `/mcp/compact` | Smaller tool set, lower context cost |
+| `read-only` | `/mcp/read-only` | Read-only queries, no writes |
+
+Example:
+
+```
+get-mcp-config
+  surface: "operator"
+```
+
+This returns the same JSON structure as above but with the URL set to `https://mcp.osaas.io/mcp/operator`. Use the resulting snippet the same way — write it to `.claude/settings.json` before spawning the subagent.
+
 ## Calling the OSC Chat API Directly (Developers)
 
 If you are calling the OSC chat API directly (rather than via the Claude Desktop / Cursor MCP connector), you can enable MCP tools in the session with two requirements:

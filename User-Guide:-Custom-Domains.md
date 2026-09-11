@@ -497,6 +497,40 @@ Custom and wildcard domains require a paid OSC plan. If the **Custom** or **Wild
 - For wildcard domains, monitor the certificate expiry date shown in the Domains tab. Rotate the certificate before it expires — the platform shows a warning indicator when expiry is within 30 days.
 - For custom Let's Encrypt domains, the Domains tab also shows the certificate expiry date. Let's Encrypt certificates renew automatically, but if DNS is broken or the cert-manager challenge fails, renewal will not complete. The expiry chip lets you catch this early.
 
+## HTTP Basic Auth
+
+You can add HTTP Basic Auth to any My App instance that has a custom or managed domain. When enabled, the browser prompts visitors for a username and password before they can reach your application. This is useful for protecting staging environments, admin panels, or any app you want to restrict to known users.
+
+Basic Auth is enforced at the nginx ingress layer — no changes to your application code are required.
+
+### Enabling Basic Auth
+
+Use the deploy-manager API:
+
+```bash
+curl -X PUT https://deploy.svc.prod.osaas.io/myapps/{appId}/auth \
+  -H "Authorization: Bearer <your-pat>" \
+  -H "Content-Type: application/json" \
+  -d '{"username": "admin", "password": "your-secure-password"}'
+```
+
+Constraints:
+- **Username**: 1–64 characters; letters, digits, dots, underscores, and hyphens only
+- **Password**: 12–72 bytes
+
+The endpoint creates an htpasswd Secret in the ingress namespace and patches the proxy Ingress annotations. The change takes effect within seconds.
+
+### Disabling Basic Auth
+
+```bash
+curl -X DELETE https://deploy.svc.prod.osaas.io/myapps/{appId}/auth \
+  -H "Authorization: Bearer <your-pat>"
+```
+
+The DELETE call is idempotent — it returns 200 even if Basic Auth was not previously enabled.
+
+> **Note:** Basic Auth is applied at the ingress proxy level and is independent of any auth your application implements internally. Enabling Basic Auth does not affect HTTPS certificate provisioning or custom domain routing.
+
 ## Security Notes
 
 - All custom domains receive SSL/TLS certificates via Let's Encrypt automatically.
