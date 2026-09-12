@@ -47,7 +47,7 @@ A few things to note:
 
 **Port**: the runner uses port `8080` by default (`ENV PORT=8080` in the runner Dockerfile). Your application must listen on `$PORT` (or hardcode `8080`).
 
-**Custom Dockerfile**: a custom `Dockerfile.osc` is only needed when auto-detection cannot handle your startup requirements (for example, a non-standard entry point name or a multi-stage build). For standard Flask and FastAPI apps, auto-detection works without any extra files.
+**Custom Dockerfile**: a custom `Dockerfile.osc` is supported only when using `eyevinn-python-runner` as a **directly-provisioned catalog service instance**. If you are deploying a **My App** (via `create-my-app` or the OSC web console My Apps section), My App runners do NOT read `Dockerfile.osc` from your repository — use `setup.sh` instead (see [System Dependencies](#system-dependencies-setupsh) below). For direct service instances, `Dockerfile.osc` is only needed when auto-detection cannot handle your startup requirements (for example, a non-standard entry point name or a multi-stage build). For standard Flask and FastAPI apps, auto-detection works without any extra files.
 
 ## Configuring Gunicorn
 
@@ -80,7 +80,7 @@ For the full list of supported settings, see the [official Gunicorn configuratio
 
 ### FastAPI and Starlette apps
 
-Gunicorn configuration does not apply to FastAPI or Starlette applications. These frameworks are started with uvicorn directly, and any `gunicorn.conf.py` in the repository root is ignored. To configure uvicorn settings for these frameworks, use a custom `Dockerfile.osc`.
+Gunicorn configuration does not apply to FastAPI or Starlette applications. These frameworks are started with uvicorn directly, and any `gunicorn.conf.py` in the repository root is ignored. To configure uvicorn settings for these frameworks when using a direct service instance, use a custom `Dockerfile.osc`. For My App deployments, use `setup.sh` instead (see [System Dependencies](#system-dependencies-setupsh) below).
 
 ### Advanced: GUNICORN_CMD_ARGS environment variable
 
@@ -201,6 +201,37 @@ osc create eyevinn-python-runner myapp \
   -o SourceUrl="https://github.com/myorg/myapp" \
   -o GitHubToken="{{secrets.githubtoken}}"
 ```
+
+## System Dependencies (setup.sh)
+
+If your Python My App (deployed via the OSC My Apps feature) needs OS-level packages such as `ffmpeg`, `libsrt`, or `gcc`, place a `setup.sh` file at the repository root. The python-runner executes this script as root at container start, after `pip install` completes and before the application process starts.
+
+> **Note:** `setup.sh` applies to My App python deployments. When using `eyevinn-python-runner` as a direct catalog service instance, system dependencies can also be installed via `Dockerfile.osc`.
+
+**Execution order in the python-runner container:**
+
+1. Config-service environment variables are loaded (parameter store) — pip-time env vars work here
+2. `pip install` (reads `requirements.txt`, `pyproject.toml`, or `setup.py`)
+3. `setup.sh` runs (as root, after pip install)
+4. Application process starts
+
+**Key constraints:**
+
+- `setup.sh` runs **after** `pip install`. It cannot install C headers or shared libraries that a compiled wheel needs at build/compile time. If a package requires `libsrt-dev` to compile a wheel, the compile step has already failed by the time `setup.sh` runs. Use `setup.sh` for runtime binaries, not build-time dependencies.
+- Config-service environment variables are available during `pip install` (step 1), so you can use env-var-controlled index URLs or auth tokens for private packages.
+- `setup.sh` runs as root — no `sudo` is required.
+
+**Example `setup.sh` to install ffmpeg:**
+
+```bash
+#!/bin/bash
+set -e
+apt-get update -qq
+apt-get install -y --no-install-recommends ffmpeg
+apt-get clean && rm -rf /var/lib/apt/lists/*
+```
+
+Place this file at the root of your repository alongside `requirements.txt`.
 
 ## Resources
 
