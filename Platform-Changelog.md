@@ -4,6 +4,13 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-11
+
+### osaas-landing-app v3.41.1
+- Add missing-piece build series landing page
+
+---
+
 ## 2026-09-10
 
 ### osaas-app v8.5.1

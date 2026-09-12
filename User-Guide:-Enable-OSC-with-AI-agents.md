@@ -105,6 +105,23 @@ If you ever want to wait for an existing instance that is already starting, you 
 
 > "Wait for my myadserver instance to be ready"
 
+### Calling a Service's HTTP API
+
+Once a service instance is running you can call its HTTP API directly through the AI agent using two tools:
+
+- **`get-service-api`** — discovers the API surface of a running instance by fetching its OpenAPI spec. Returns a compact list of `METHOD /path — summary` lines (up to 100 paths). Use this before making POST, PUT, or PATCH calls to find valid endpoints and required fields.
+- **`call-service-endpoint`** — executes an HTTP request against a running instance using your OSC credentials. Supports GET, POST, PUT, PATCH, and DELETE.
+
+The recommended workflow for unfamiliar APIs is:
+
+1. Get the instance URL from `list-service-instances`
+2. Ask the agent to discover the API: *"What endpoints does my Open Videocore instance expose?"*
+3. Then call an endpoint: *"Create a channel called 'my-stream' on my Open Videocore instance"*
+
+The agent automatically calls `get-service-api` before POST/PUT/PATCH requests to unfamiliar paths, so you often do not need to trigger discovery explicitly.
+
+> **Note:** `call-service-endpoint` is flagged as a potentially state-modifying tool even for GET requests, because the HTTP method is a runtime argument rather than part of the tool schema. Read-only MCP clients may require confirmation even for non-destructive calls.
+
 ### Reconnecting and Switching Workspaces
 
 If you reconnect the OSC MCP connector or switch to a different sub-workspace while Claude is running, subsequent tool calls may still target your previous workspace. To force Claude to re-read which workspace the current token maps to, ask:

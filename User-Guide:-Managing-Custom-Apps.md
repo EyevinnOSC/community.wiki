@@ -293,6 +293,36 @@ The `rotate-myapp-git-credentials` tool generates a new password, updates it in 
 
 By default, when you deploy an app via My Apps it receives a URL like `https://<hash>.apps.osaas.io` — a stable but random-looking address. If you want a friendlier URL such as `mycoolapp.apps.osaas.io`, you can set up a **managed domain** (subject to availability at no extra cost) or bring your own custom domain (requires a paid plan). See [Custom Domains](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) for the full setup guide.
 
+## HTTP Basic Auth
+
+You can add HTTP Basic Auth to any My App that has a custom or managed domain. When enabled, the browser prompts visitors for a username and password before serving your application. This is useful for protecting staging environments, admin panels, or any app you want to restrict to a known set of users.
+
+Basic Auth is enforced at the nginx ingress layer — no changes to your application code are required.
+
+### Enabling Basic Auth
+
+```bash
+curl -X PUT https://deploy.svc.prod.osaas.io/myapps/{appId}/auth \
+  -H "Authorization: Bearer <your-pat>" \
+  -H "Content-Type: application/json" \
+  -d '{"username": "admin", "password": "your-secure-password"}'
+```
+
+Constraints:
+- **Username**: 1–64 characters; letters, digits, dots, underscores, and hyphens only
+- **Password**: 12–72 bytes
+
+### Disabling Basic Auth
+
+```bash
+curl -X DELETE https://deploy.svc.prod.osaas.io/myapps/{appId}/auth \
+  -H "Authorization: Bearer <your-pat>"
+```
+
+The DELETE call is idempotent — it returns 200 even if Basic Auth was not previously enabled.
+
+For a full explanation including MCP usage and notes on certificate provisioning, see [Custom Domains: HTTP Basic Auth](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html#http-basic-auth).
+
 ## Viewing Logs
 
 Application logs can be viewed via the MCP tools:
@@ -452,6 +482,7 @@ When a user asks about managing their app, use this guide. **The default action 
 | Restart did not fix the issue | Rebuild (as last resort) | Yes |
 | Achieve zero-downtime updates | Enable HA (requires paid plan), then restart | No |
 | Use a custom domain | See [Custom Domains guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) | N/A |
+| Password-protect my app with Basic Auth | Use `PUT /myapps/{appId}/auth` API or see [HTTP Basic Auth](#http-basic-auth) section | N/A |
 | Deploy from a specific branch, tag, or commit SHA | Pin to the ref via Settings tab | No |
 | Change environment variables | Update parameter store, then restart | No |
 | Add, change, or remove parameter store binding | Use Config button (web) or `update-my-app-config` (MCP) | No |
