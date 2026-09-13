@@ -132,6 +132,7 @@ If the secondary is still running, `diagnose-my-app-orphan` identifies it as an 
 
 ### Requirements
 
+- **Supported runtimes:** HA mode is available for Node.js (**web-runner**) and Python (**python-runner**) apps. It is not currently supported for WASM, Go, or .NET runners.
 - Your application must expose a `/healthz` endpoint that returns HTTP 200 when the app is healthy. OSC uses this to determine when the standby is ready to receive traffic.
 - HA mode requires a paid plan (Personal, Professional, Business, or Enterprise). The HA toggle is disabled for FREE plan accounts with a tooltip explaining the requirement.
 - HA mode creates a second instance, which counts as an additional service instance for billing purposes.
@@ -507,4 +508,5 @@ When a user asks about managing their app, use this guide. **The default action 
 - [Deploy or Publish Your Application](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Deploy-or-Publish-Your-Application.html) — How to deploy apps on OSC
 - [Custom Domains](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) — Setting up custom domain names
 - [Parameter Store](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Parameter-Store.html) — Managing application configuration
-- [Service: Web Runner](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html) — Web Runner service documentation
+- [Service: Web Runner](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html) — Web Runner (Node.js) service documentation
+- [Service: Python Runner](https://docs.osaas.io/osaas.wiki/Service%3A-Python-Runner.html) — Python Runner service documentation

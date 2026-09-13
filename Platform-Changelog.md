@@ -4,6 +4,13 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-12
+
+### osaas-landing-app v3.41.2
+- Next.js 14 upgraded to 15 to patch CVE-2026-23864
+
+---
+
 ## 2026-09-11
 
 ### osaas-landing-app v3.41.1
@@ -930,37 +937,4 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Surface clone failure reason and add GitHub repository pre-flight check in MyApps setup
 - Show open pull-request status on Agentic SDLC sub-tickets in the issues list
 - Fan-out parameter store secret create/delete/rotate operations to the Elastx cluster automatically
-
----
-
-## 2026-06-12
-
-### osaas-app v7.75.0
-- Add git credential reference option when creating agent tasks (select a stored credential instead of pasting a token)
-- Add inline tenant ID availability check during workspace creation
-- Add "Talk to us" and "Book a call" link in the empty-state dashboard hero
-- Fix secret reference name overflow in the instance parameters display
-- Fix token expiry input validation to prevent creating tokens with invalid expiry dates
-- Show "In review" status for Agentic SDLC sub-tickets that have an open pull request
-
-### osaas-ai v7.50.0
-- Add git credential reference field to `create-agent-task` and `update-agent-task` MCP tools
-- Add operator mode detection — append `?mode=operator` to the MCP URL for operator-scoped tool access
-- Fix health checks for queue-worker services that have no HTTP endpoint
-- Reject embedded `{{secrets.*}}` placeholders passed directly inside service parameter values
-- Allow claude.ai origins in CORS so the OSC MCP server works from claude.ai
-- Fix `restart-service-instance` MCP tool to return a structured error when the instance link is not found
-- Auto-supply the OSC access token in `create-agent-task` when not provided
-
-### osaas-deploy-manager v7.57.0
-- Copy the GitHub token to the stage app during stage environment provisioning
-
----
-
-## 2026-06-11
-
-### osaas-app v7.74.1
-- Show a proactive help nudge ("Still exploring? We're here if you need a hand") in the empty-state dashboard after browsing services for 10 minutes without deploying
-- Fix token usage estimate dialog contrast and link styling
-- Fix OAuth token minting to correctly tag tokens as OAuth-issued in /api/connect/token
 
