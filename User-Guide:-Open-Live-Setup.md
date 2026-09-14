@@ -142,11 +142,7 @@ Open http://localhost:5173.
 
 ## Strom
 
-Open Live connects to a Strom media pipeline instance for video mixing and audio routing. There are three ways to get one:
-
-### Deploy your own Strom instance on OSC (recommended)
-
-The easiest option is to deploy your own **Strom** instance directly from the OSC catalog, the same way you deployed CouchDB and Open Live above. See **[Service: Strom](https://docs.osaas.io/osaas.wiki/Service%3A-Strom.html)** for the full setup steps. Once it is running, use its instance URL and an OSC access token as the **StromUrl** and **StromAccessToken** values above.
+Open Live connects to a Strom media pipeline instance for video mixing and audio routing. You can use the shared Eyevinn instance or run your own.
 
 ### Shared Instance
 
