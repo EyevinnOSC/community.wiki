@@ -27,6 +27,8 @@ Getting from a new instance to a playable asset takes five steps: create the ins
 | `EncoreMaxInstances` | No | Maximum concurrent Encore transcoding instances |
 | `EncoreMinInstances` | No | Minimum Encore instances to keep warm |
 | `EncoreIdleTimeoutMs` | No | Milliseconds before idle Encore instances are scaled down |
+| `ENCORE_PROFILES_URL` | No | URL of a custom Encore profiles index. When set, Encore instances use this instead of the auto-derived `PUBLIC_BASE_URL` path. |
+| `ENCORE_PROFILES_URL_OVERRIDE` | No | Force all Encore instances to use this profiles URL, overriding the derived `PUBLIC_BASE_URL` path and any parameter-store value. |
 
 The effective values of the three `Encore*` fields on a running instance are readable from `GET /api/v1/scaler/status`, and can be changed at runtime without a restart via `PATCH /api/v1/scaler/config`. See [Tuning the Encore auto-scaler](#tuning-the-encore-auto-scaler).
 

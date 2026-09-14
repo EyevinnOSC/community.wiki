@@ -4,6 +4,14 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-13
+
+### osaas-landing-app v3.43.0
+- Updated pricing page prose to clarify custom domain availability per tier
+- Expanded MCP acronym in marketing copy and added section heading over the three-doors use-case navigation block
+
+---
+
 ## 2026-09-12
 
 ### osaas-landing-app v3.41.2
