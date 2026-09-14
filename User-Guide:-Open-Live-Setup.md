@@ -152,9 +152,17 @@ The easiest option is to deploy your own **Strom** instance directly from the OS
 
 A shared Strom instance is available for development and testing. [Contact us](https://www.eyevinn.se/) to request access — we will provide you with the URL and access token.
 
+**SRT ports — important.** Only **UDP 47110–47129** are open inbound on the shared instance. Any SRT source or output that runs in **listener** mode — anything an encoder or a receiver connects *to* — must use a port inside that range, or the connection will never establish. That is 20 listener ports shared between everyone using the instance, so pick one and check it is free. SRT in **caller** mode, where Strom dials out to your encoder, is not affected by this limit.
+
+If you self-host Strom you choose your own range — see below.
+
 ### Locally
 
-Run Strom on your own infrastructure. See the **[Strom Local Setup Guide](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Strom-Local-Setup)** for a full walkthrough covering Docker, GPU setup, authentication, and networking.
+Run Strom on your own infrastructure. See the **[Strom Local Setup Guide](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Strom-Local-Setup)** for a full walkthrough covering Docker, GPU setup, authentication, and networking. Media-plane ports are up to you: open whatever SRT, RTP, or WebRTC ports your flows use on the host firewall.
+
+### Not supported: Strom as an OSC service
+
+Strom is published in the OSC catalogue as `eyevinn-strom`, but an instance created there is **not a supported media backend for Open Live**. Use the shared instance or self-host.
 
 ---
 

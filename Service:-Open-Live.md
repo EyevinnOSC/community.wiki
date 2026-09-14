@@ -9,7 +9,7 @@
 Before creating an Open Live instance you need two running services:
 
 - **[Apache CouchDB](https://docs.osaas.io/osaas.wiki/Service%3A-CouchDB.html)** — create a CouchDB instance and a database named `open-live` inside it. Note the instance URL and your admin password.
-- **[Strom](https://github.com/EyevinnOSC/community/wiki/Service:-Strom)** — create a Strom instance and note its URL and access token. Strom handles the media pipeline: video mixing and audio routing.
+- **Strom** — a running Strom instance, noting its URL and access token. Strom handles the media pipeline: video mixing and audio routing. Either use the shared Eyevinn instance ([contact us](https://www.eyevinn.se/) for access) or [self-host one](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Strom-Local-Setup). Creating a Strom instance from the OSC catalogue is **not** a supported backend for Open Live.
 
 ## Step 1: Create an Open Live instance
 
