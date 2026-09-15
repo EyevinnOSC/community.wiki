@@ -4,6 +4,23 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-14
+
+### osaas-app v8.7.0
+- Agent Tasks table now shows a **Credentials** column with color-coded status for each task's OSC Access Token (Active/Expired) and Git Token (OK/Rotate Soon/Rotate Recommended), plus a mobile alert icon for tasks with credential issues
+- Token expiry warning banner now shows separate rows for expired tokens (red) and tokens expiring within 14 days (yellow), with per-row rotate links
+- OAuth Apps registration now includes a redirect URIs field
+- Instance settings modal shows the current release channel (normal or beta) as a chip when the image tag is known
+- Service browse pages now display token consumption (tokens/day), subscription fee (where applicable), and a "Ready to deploy with just a name" indicator for single-option services
+
+### osaas-ai v8.6.0
+- MCP operator surface (`/mcp/operator`) now returns focused initialize instructions matching its narrowed tool set (`osc_search_tools`, `osc_call_tool`, `ask-osc-architect`) rather than the full 180+ tool context
+
+### osaas-deploy-manager v8.4.0
+- New `POST /myinstances/:serviceId/:instanceName/restart` endpoint for programmatic restart of individual service instances
+
+---
+
 ## 2026-09-13
 
 ### osaas-landing-app v3.43.0

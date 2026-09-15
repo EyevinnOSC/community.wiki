@@ -178,7 +178,21 @@ Tasks run automatically on their schedule. You can also:
 - Click the **Last Run** status chip to open the run history for that task
 - Edit or delete a task from the actions column
 
-**Token expiry warning:** If the OSC Access Token used by one or more of your tasks is expiring within 7 days, a warning banner appears at the top of the Agent Tasks page listing the affected task names. Click **Rotate token** in the banner to go to your API settings and regenerate the token before it expires. Keeping the token current prevents future runs from failing with authentication errors.
+**Credentials column:** The task table includes a **Credentials** column (visible on medium and wider screens) showing the health of each task's credentials at a glance:
+
+| Credential | Statuses |
+|---|---|
+| OSC Access Token | **Active** (green) — token is valid; **Expired** (red) — token has expired, tasks will fail until rotated |
+| Git Token | **OK** (green) — rotated within 90 days; **Rotate Soon** (yellow) — 90–179 days since last rotation; **Rotate Recommended** (red) — 180+ days since last rotation |
+
+> The Git Token age estimate is based on time since last rotation and cannot verify the token's actual validity. On narrow screens (mobile), tasks with a credential issue show a small alert icon next to the task name instead of the full column.
+
+**Token expiry warning banner:** A banner appears at the top of the Agent Tasks page when any task's OSC Access Token needs attention. The banner shows two separate rows depending on the state:
+
+- **Red row (expired):** "OSC Access Token expired. The token used by [task name(s)] has expired — these tasks will fail until you rotate it." Click **Rotate token now** to go to your API settings.
+- **Yellow row (expiring soon):** "OSC Access Token expiring soon. The token used by [task name(s)] expires within 14 days. Rotate it to keep your agent tasks running." Click **Rotate token** before it expires.
+
+Both rows list up to 3 task names, with a count of additional affected tasks if there are more.
 
 The home dashboard shows a warning indicator on the **Agent Tasks** stat tile when one or more tasks have a failed last run status. The badge displays the count of failing tasks and links directly to the Agent Tasks page so you can investigate quickly.
 
