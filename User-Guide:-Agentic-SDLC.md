@@ -202,7 +202,7 @@ Both GitHub-hosted and Gitea-hosted apps are supported. The Stage/Prod Pipeline 
 1. Open the detail page for your app in [My Apps](https://app.osaas.io/dashboard/my-apps).
 2. Go to the **Settings** tab.
 3. In the **Agentic SDLC** section, click **Initialise Stage/Prod Pipeline**.
-4. OSC creates a stage app (tracking `main`) and a prod app (pinned to the current HEAD as `v0.1.0`).
+4. OSC creates a stage app (tracking `main`) and a prod app (pinned to the current HEAD as `v0.1.0`). The stage app is named `{appId}stage` (e.g. if your app is `myapp`, the stage app is `myappstage`) and both apps appear in [My Apps](https://app.osaas.io/dashboard/my-apps) alongside your original app.
 
 **Via MCP:**
 

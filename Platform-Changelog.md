@@ -4,6 +4,32 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-16
+
+### osaas-app v8.8.0
+- Stripe checkout success and cancel URLs are now origin-validated against `app.osaas.io`, blocking open-redirect exploitation during plan purchase and workspace creation flows
+- Trial countdown banners now read `trialEnd` directly from billing instead of computing `purchaseDate + 14 days`, fixing incorrect billing dates for voucher-extended and admin-granted trials, and showing the banner for any plan type with a future trial end (not only PERSONAL/BUSINESS)
+- AI chat streaming rewritten to use `ReadableStream.from()`, eliminating a teardown crash that affected long chat sessions
+- Admin catalog detail page now returns a graceful 404 state for unpublished services instead of crashing to the error boundary
+- Home tab suggested services updated to Teleprompter, OGraf Editor, and OGraf Server; assistant CTA promoted above service cards based on click-through data
+
+### osaas-ai v8.7.0
+- AI assistant now proposes a deployment plan on ambiguous questions instead of auto-deploying, reducing unintended service creation
+- MCP `initialize` instructions are now tailored to the calling surface (operator vs. full MCP) for clearer tool guidance
+- `get-service-schema`, `list-service-instances`, `describe-service-instance`, `delete-service-instance`, and `get-service-endpoints` now return an `INVALID_SERVICE_ID` sentinel with a `nextAction` hint when the serviceId does not exist, instead of a generic error
+- `restart-service-instance` now verifies the instance still exists after the restart call, returning a clear error if the deployment was deleted rather than falsely reporting success
+
+### osaas-catalog-manager v8.2.0
+- Admin API now accepts `?includeUnpublished=true` on `GET /service/:serviceId`, allowing internal tooling to read draft and unpublished services without receiving a 404
+
+### osaas-landing-app v3.44.0
+- Open Live example page added to the marketing site
+
+### osaas-money-manager v8.2.2
+- Scheduled plan changes now match by plan type instead of Stripe price ID, fixing incorrect upgrade/downgrade detection after a price update
+
+---
+
 ## 2026-09-14
 
 ### osaas-app v8.7.0
@@ -16,8 +42,17 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 ### osaas-ai v8.6.0
 - MCP operator surface (`/mcp/operator`) now returns focused initialize instructions matching its narrowed tool set (`osc_search_tools`, `osc_call_tool`, `ask-osc-architect`) rather than the full 180+ tool context
 
+### osaas-catalog-manager v8.1.0
+- SVT Encore service instances now expose `ENCORE_PROFILES_URL` as a configurable option in the catalog schema
+
 ### osaas-deploy-manager v8.4.0
 - New `POST /myinstances/:serviceId/:instanceName/restart` endpoint for programmatic restart of individual service instances
+
+### osaas-landing-app v3.43.1
+- SEO fix: removed broken service links from use-case pages that pointed to non-existent catalog entries
+- Accessibility fix: standalone link CTAs now meet WCAG 2.2 AA 24px minimum touch target
+- Pricing page updated to remove an inaccurate "every tier includes every feature" claim
+- i18n parity check now correctly excludes locale-specific contact keys
 
 ---
 
@@ -918,48 +953,4 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 ### osaas-landing-app v3.22.1
 - Redirect `/status` to `status.osaas.io` — the platform status page now shows the hosted status dashboard instead of a broken embed
 
----
-
-## 2026-06-17
-
-### osaas-ai v7.53.0
-- Add `osc_search_tools` and `osc_call_tool` meta-tools for operator-mode embedding — `osc_search_tools` returns a lightweight tool catalog (name + description, filterable by category or query), `osc_call_tool` dispatches to any OSC tool without exposing the full schema surface
-- Fix storage credential detection to identify the new-instance propagation window: when MinIO credentials are not yet active after instance creation, the tool now returns a clear message to wait 30 seconds and retry rather than a generic error
-
-### osaas-deploy-manager v7.61.0
-- Fan out service instance restart calls to the Elastx (prod-se) cluster — restarting an instance from the dashboard or via MCP now propagates to both Linode and Sweden regions
-
----
-
-## 2026-06-16
-
-### osaas-app v7.77.0
-- Show a human-readable error when subscription or entitlement limits block instance creation
-- Show the variable names in "missing required variables" errors so users know exactly which configuration is incomplete
-- Redirect expired or reused magic-link sign-ins to a dedicated `/auth/error` page instead of a 500 error
-- Add outcome-led service descriptions and an in-card "Ask the assistant" button to the empty-state first-deploy card
-- Fix paste mode for the OSC token field when editing an agent task with no token saved
-- Fix `createAgentTask` to reject invalid `sourceUrl` values before they reach the backend
-
-### osaas-ai v7.52.0
-- Add `composition` mode to `estimate-service-cost` to estimate the combined cost of a set of services as a group
-- Return a clear message when `get-logs` is called on a service with no log endpoint rather than returning an opaque error
-- Add server-side read-only mode: append `?mode=readonly` to the MCP URL to restrict all tools to read-only operations
-- Require cost confirmation before `create-service-instance` completes when the estimated cost exceeds the workspace token budget
-- Fix network error context in PAT fetch calls and handle stale MinIO credentials and TLS errors in storage tools
-
----
-
-## 2026-06-15
-
-### osaas-app v7.76.0
-- Add Regenerate credentials button to the parameter store page so users can rotate the `CONFIG_API_KEY` without recreating the store
-
-### osaas-ai v7.51.0
-- Organize all MCP tools into named categories — AI assistants now filter by category (e.g. `?filter=databases`) more reliably
-
-### osaas-deploy-manager v7.59.0
-- Surface clone failure reason and add GitHub repository pre-flight check in MyApps setup
-- Show open pull-request status on Agentic SDLC sub-tickets in the issues list
-- Fan-out parameter store secret create/delete/rotate operations to the Elastx cluster automatically
 
