@@ -233,6 +233,32 @@ apt-get clean && rm -rf /var/lib/apt/lists/*
 
 Place this file at the root of your repository alongside `requirements.txt`.
 
+## Runtime identity
+
+Every Python Runner pod exposes two environment variables that you can read from your application code for observability purposes.
+
+| Variable | Value | Stability |
+|---|---|---|
+| `HOSTNAME` | The Kubernetes pod name (e.g. `myapp-6d9f7b8c4-xkzpt`) | Stable for the lifetime of the pod. Gunicorn forks worker processes from the main process, so all workers inherit the same `HOSTNAME`. Changes when the pod restarts (for example after a deploy or an OOM kill). |
+| `PORT` | Always `8080` | Fixed. |
+
+Use `HOSTNAME` to correlate log lines from the same pod within a single session:
+
+```python
+import os
+import logging
+
+logger = logging.getLogger(__name__)
+pod_name = os.environ.get('HOSTNAME', 'unknown')
+
+@app.route('/health')
+def health():
+    logger.info('health check', extra={'pod': pod_name})
+    return {'status': 'ok', 'pod': pod_name}
+```
+
+The platform does not currently provide a persistent instance ID that survives pod restarts. If you need stable cross-restart identity, store it yourself (for example in the Application Config Service or an external database).
+
 ## Resources
 
 - [Python Runner on OSC](https://app.osaas.io/dashboard/service/eyevinn-python-runner)
