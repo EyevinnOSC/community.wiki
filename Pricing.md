@@ -23,7 +23,7 @@ We have four self-service subscription plans from 0 EUR per month to 199 EUR per
 
 For the need of reserved and dedicated compute nodes we have the Enterprise plan where we tailor a solution that fits your need.
 
-| Feature | Basic | Personal | Professional | Business |
+| Feature | Free | Personal | Professional | Business |
 |---|---|---|---|---|
 | Price | Free | €15/mo | €69/mo | €199/mo |
 | Tokens | 100 (one-time) | 40/day | 300/day | 1000/day |
@@ -34,21 +34,18 @@ For the need of reserved and dedicated compute nodes we have the Enterprise plan
 | Custom domains (BYOD) | — | — | ✓ | ✓ |
 | IMAP/SMTP mail server | — | — | ✓ | ✓ |
 | Connect your apps with OSC | — | — | ✓ | ✓ |
-| 14-day free trial | — | ✓ | ✓ | ✓ |
 
-## Basic plan
+## Free plan
 
-The Basic plan is free with no time limit. You get 100 tokens (one-time) to explore the full catalog of 183+ open source services. No credit card required.
+The Free plan is free with no time limit. You get 100 tokens (one-time) to explore the full catalog of 183+ open source services. No credit card required.
 
-The Basic plan does not include custom domains, database backups, or the IMAP/SMTP mail server. These features are available on paid plans.
+The Free plan does not include custom domains, database backups, or the IMAP/SMTP mail server. These features are available on paid plans.
 
 ## Personal plan
 
 The Personal plan costs 15 EUR per month. With this plan you get 40 usage tokens added each day, plus scheduled AI agent tasks and database backups for your running service instances.
 
-When you create a new workspace, you can opt in to a **14-day free trial** of the Personal plan. During sign-up you will see a "Start with Personal plan (14-day free trial)" option. If you select it, you are redirected to Stripe to enter your payment details. No charge is made until the trial ends, and you can cancel at any time.
-
-While your trial is active, the **Token Usage** card on your dashboard home page shows the exact trial end date — for example, "Free trial ends Jun 10, 2026 — full plan access at no charge until then". The message disappears automatically once the trial has expired.
+When you create a new workspace, you choose between the **Free** plan and the **Personal** plan using an explicit plan picker. Selecting Personal redirects you to Stripe to enter your payment details. No credit card is required for the Free plan.
 
 This plan is sufficient for personal projects. You can for example launch a Wordpress blog with an SQL database, create virtual channels with a Web Runner service, and keep your databases backed up automatically.
 
@@ -58,7 +55,7 @@ Custom domains (BYOD) require the Professional plan or higher.
 
 The Professional plan costs 69 EUR per month. With this plan you get 300 usage tokens added each day.
 
-This plan adds custom domains (bring your own domain), IMAP/SMTP mail server access, the ability to connect your own applications with OSC services, scheduled AI agent tasks, and database backups. It includes a 14-day free trial.
+This plan adds custom domains (bring your own domain), IMAP/SMTP mail server access, the ability to connect your own applications with OSC services, scheduled AI agent tasks, and database backups.
 
 This is the entry-level plan for professional use cases such as a VOD processing pipeline including transcoding, packaging and storage, or hosting services with your own custom domain names.
 

@@ -4,6 +4,16 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-17
+
+### osaas-app v8.9.0
+- Fix OAuth sign-in regression that caused new workspace creation to fail for certain signup flows
+
+### osaas-deploy-manager v8.5.0
+- Rebuilding a My App now automatically rotates the runner refresh token, preventing service disruptions caused by 365-day token expiry
+
+---
+
 ## 2026-09-16
 
 ### osaas-app v8.8.0

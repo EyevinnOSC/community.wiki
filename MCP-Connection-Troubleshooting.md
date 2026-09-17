@@ -178,7 +178,8 @@ By default `get-mcp-config` returns the full OSC tool surface. For subagents tha
 
 | Surface | URL suffix | Use case |
 |---|---|---|
-| *(none)* | `/mcp` | Full tool set (default) |
+| *(none)* | `/mcp` | Operator toolset (default; explicit `?mode=` params override this) |
+| `all` | `/mcp/all` | Full tool set (~180+ tools) |
 | `operator` | `/mcp/operator` | Service and instance management |
 | `compact` | `/mcp/compact` | Smaller tool set, lower context cost |
 | `read-only` | `/mcp/read-only` | Read-only queries, no writes |
