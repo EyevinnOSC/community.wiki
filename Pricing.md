@@ -5,7 +5,7 @@ description: Open Source Cloud pricing plans, token consumption details, and cos
 The pricing model for Eyevinn Open Source Cloud is subscription based. A subscription depending on the plan grants you access to a number of active OSC services. An active OSC service is a service with one or more instances running.
 
 * Each service instance uses 10–160 tokens per day, depending on the type of service.
-* When you sign up and create a workspace, you immediately get 300 free tokens to try things out.
+* When you sign up and create a workspace, you immediately get 100 free tokens to try things out.
 * If you upgrade to a paid plan, you get another 300 tokens right away.
 * On paid plans, your workspace also receives a daily refill of tokens:
 * * Personal plan: 40 tokens per day
@@ -19,7 +19,7 @@ You can activate and deactivate services within the plan as much as you like. Fo
 
 # What is included?
 
-We have four self-service subscription plans from 0 EUR per month to 199 EUR per month. On these plans your instances are running on a shared infrastructure. Plans differ in both daily token allowance and the features available. All plans include 300 usage tokens at signup for free.
+We have four self-service subscription plans from 0 EUR per month to 199 EUR per month. On these plans your instances are running on a shared infrastructure. Plans differ in both daily token allowance and the features available. The Free plan includes 100 usage tokens (one-time) at signup; upgrading to a paid plan adds 300 more tokens immediately.
 
 For the need of reserved and dedicated compute nodes we have the Enterprise plan where we tailor a solution that fits your need.
 
@@ -37,7 +37,7 @@ For the need of reserved and dedicated compute nodes we have the Enterprise plan
 
 ## Free plan
 
-The Free plan is free with no time limit. You get 100 tokens (one-time) to explore the full catalog of 183+ open source services. No credit card required.
+The Free plan is free with no time limit. You get 100 tokens (one-time) to explore the full catalog of 186+ open source services. No credit card required.
 
 The Free plan does not include custom domains, database backups, or the IMAP/SMTP mail server. These features are available on paid plans.
 
