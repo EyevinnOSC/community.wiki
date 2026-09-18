@@ -6,10 +6,18 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ## 2026-09-17
 
-### osaas-app v8.9.0
+### osaas-app v8.10.0
 - Fix OAuth sign-in regression that caused new workspace creation to fail for certain signup flows
 
-### osaas-deploy-manager v8.5.0
+### osaas-ai v8.7.3
+- `create-service-instance` now returns a clear error when an instance with that hostname already exists, rather than a generic failure
+- `create-backup` and `schedule-backup` MCP tools now return a plan-limit error when the backup feature is not included in your current subscription
+- `describe-service-instance` now reports the running image tag (from `deployedVersion`) instead of the latest available tag
+- New `osc_write_tool` dispatcher separates write and destructive MCP operations from read-only calls; read-only MCP surfaces no longer expose tools that modify resources
+- My Apps runtime options now include Go and .NET — all five runtimes are supported: Node.js, Python, Go, .NET, and WebAssembly
+- `create-database` now defaults `publicAccess` to `false` — newly provisioned databases are private unless you explicitly request public access
+
+### osaas-deploy-manager v8.5.1
 - Rebuilding a My App now automatically rotates the runner refresh token, preventing service disruptions caused by 365-day token expiry
 
 ---

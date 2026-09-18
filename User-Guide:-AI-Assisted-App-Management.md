@@ -20,7 +20,7 @@ Deploy an application directly from a git repository:
 Deploy my app from https://github.com/youruser/yourrepo
 ```
 
-The assistant will ask for the app name and runtime type (Node.js, Python, or WebAssembly) if you have not specified them. After the app is created, the assistant automatically waits for it to become ready and returns the live URL once it is serving traffic — you do not need to poll manually. If the repository is private, it will ask for an access token. It will also warn you about common issues before deploying:
+The assistant will ask for the app name and runtime type (Node.js, Python, Go, .NET, or WebAssembly) if you have not specified them. After the app is created, the assistant automatically waits for it to become ready and returns the live URL once it is serving traffic — you do not need to poll manually. If the repository is private, it will ask for an access token. It will also warn you about common issues before deploying:
 
 - If your app reads `PORT`, it must use `8080` — the assistant will remind you of this if it detects a Node.js app
 - If your Next.js app uses `NEXT_PUBLIC_*` variables, those must be committed to the repo in `.env.production` rather than supplied via the parameter store, because they are baked in at build time
@@ -248,7 +248,7 @@ The assistant will update the parameter store binding on `myapp` and trigger a r
 
 **Be specific about app names.** The assistant manages all apps in your team, so saying "my app" without a name may lead to a clarifying question. Use the exact name you gave the app when deploying it.
 
-**Mention the runtime if it is not obvious.** If you say "deploy from https://github.com/youruser/myrepo", the assistant will ask whether it is Node.js, Python, or WebAssembly. Include it upfront to skip that step: "deploy as a Node.js app".
+**Mention the runtime if it is not obvious.** If you say "deploy from https://github.com/youruser/myrepo", the assistant will ask whether it is Node.js, Python, Go, .NET, or WebAssembly. Include it upfront to skip that step: "deploy as a Node.js app".
 
 **Ask the assistant to confirm before destructive actions.** For operations like rebuild or deleting a parameter store binding, you can ask it to describe what it is about to do before proceeding: "Tell me what steps you will take before doing anything."
 
