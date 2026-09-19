@@ -77,6 +77,24 @@ OOM kills appear in the application logs as an abrupt restart with no preceding 
 
 Request timeouts are easier to spot: the client receives HTTP 504, and your application logs show the handler was still running when the connection dropped.
 
+## My Jobs (python-job-runner) limits
+
+My Jobs run as ephemeral Kubernetes Jobs via the `eyevinn-python-job-runner`. Their limits differ from My Apps — there is no nginx layer, and the job pod is torn down after each run.
+
+| Property | Value |
+|---|---|
+| Memory limit | 512 Mi |
+| Memory request | 256 Mi |
+| CPU request | 250 m |
+| CPU limit | None |
+| Max job duration | 6 hours (enforced by deploy-manager via `activeDeadlineSeconds`) |
+| Concurrency | One run at a time per job — a second trigger is rejected while a run is in flight |
+| Retry on failure | None — failed jobs must be re-triggered manually via the Run button or API |
+| Cron timezone | UTC — all cron expressions use UTC |
+| Disk storage | Ephemeral node-level storage only, no persistent volume — data does not survive between runs |
+
+Jobs that need to persist output between runs should write to an external store (object storage, a database, or an OSC-hosted MinIO instance).
+
 ## Checking limits via MCP
 
 You can query live cluster values for any runtime directly from your AI assistant:
@@ -86,7 +104,14 @@ get-runtime-limits
   runtime: "web-runner"
 ```
 
-Returns the current memory limits, CPU constraints, nginx body size, and timeout values for that runtime. Use this tool to get authoritative values instead of relying on documentation that may lag behind infrastructure changes.
+For My Jobs limits:
+
+```
+get-runtime-limits
+  runtime: "python-job-runner"
+```
+
+Returns the current memory limits, CPU constraints, and job-specific constraints (max duration, concurrency policy, timezone) for that runtime. Use this tool to get authoritative values instead of relying on documentation that may lag behind infrastructure changes.
 
 ## Related resources
 

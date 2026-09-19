@@ -4,6 +4,32 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-18
+
+### osaas-app v8.11.0
+- Add favorite workspace pinning in the navigation dropdown — starred workspaces appear at the top of the workspace list
+- Preserve OAuth continuation state on sign-in error so the user is redirected back correctly after authenticating
+- Fix parsing of comma-separated redirect URIs in the OAuth app modal
+
+### osaas-ai v8.7.4
+- `get-runtime-limits` tool now covers My Jobs (`python-job-runner`) — query memory, CPU, max duration, concurrency policy, and cron timezone
+- Add `create-workspace` MCP tool for admin workspace provisioning
+- Storage credential provisioning now polls server-side for readiness before returning, reducing race conditions on fresh MinIO instances
+
+### osaas-deploy-manager v8.5.2
+- Custom domains now require the **Professional plan** (€69/mo) or higher — previously available on all paid plans
+- Invalid cron expressions in My Jobs now return a descriptive error message from the cron parser
+
+### osaas-landing-app v3.45.3
+- Sovereignty launch blog post published in all five locales
+- Privacy policy updated to disclose MCP audit logging and conversation storage
+- Pricing page updated: paid plans bill from day one (no trial period)
+
+### osaas-maker-manager v8.1.0
+- Add sync-metadata job status endpoint for the service build pipeline
+
+---
+
 ## 2026-09-17
 
 ### osaas-app v8.10.0
