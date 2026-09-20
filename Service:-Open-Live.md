@@ -17,12 +17,12 @@ Navigate to the [Open Live service](https://app.osaas.io/dashboard/service/eyevi
 
 Fill in the configuration fields:
 
-| Field | Description | Example |
-| --- | --- | --- |
-| **Name** | A name for your Open Live instance | `myprod` |
-| **DatabaseUrl** | CouchDB connection URL including credentials and database name | `https://admin:mypassword@myname.apache-couchdb.auto.prod.osaas.io/open-live` |
-| **StromUrl** | URL of your Strom instance | _(URL from your Strom instance)_ |
-| **StromAccessToken** | Access token for your Strom instance | _(token from your Strom instance)_ |
+| Field | Description | Example | Required |
+| --- | --- | --- | --- |
+| **Name** | A name for your Open Live instance | `myprod` | Required |
+| **DatabaseUrl** | CouchDB connection URL including credentials and database name | `https://admin:mypassword@myname.apache-couchdb.auto.prod.osaas.io/open-live` | Required |
+| **StromUrl** | URL of your Strom instance | _(URL from your Strom instance)_ | Required |
+| **StromAccessToken** | Access token for your Strom instance | _(token from your Strom instance)_ | Required |
 
 ### DatabaseUrl format
 
