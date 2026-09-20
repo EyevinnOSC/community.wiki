@@ -157,6 +157,7 @@ The `gitToken` and `gitHubToken` parameters on `create-my-app` and `update-my-ap
 | `update-my-app-github-token` | Pass `gitCredential: "name"` to rotate a private repo token with rolling restart. |
 | `create-agent-task` | Pass `gitCredential: "name"` to give the task access to a private repo. OSC validates the credential exists before creating the task. |
 | `update-agent-task` | Pass `gitCredential: "name"` to update or add private repo access. OSC validates the credential exists before applying the update. |
+| `commit-files-to-repo` | Write one or more files to a managed OSC Gitea repository in a single operation. Accepts up to 20 files (max 750 KiB each, 3 MiB aggregate). Requires a repo created by `setup-git-repo`. Use this for a fully cloud-native workflow — write code with AI and commit it directly without a local git install. |
 | `diagnose-my-app` | Detects git clone 403 errors, authentication failures, and TTY-style credential errors. Provides step-by-step recovery guidance including expiry checks. |
 
 ## Resources

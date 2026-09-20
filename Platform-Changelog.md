@@ -4,6 +4,24 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-20
+
+### osaas-app v8.11.2
+- Add Open Live welcome email sent to users who sign up for Open Live
+- Fix loopback redirect URI comparison to be hostname-agnostic per RFC 8252 (fixes headless OAuth clients connecting from `127.0.0.1` vs `localhost`)
+
+---
+
+## 2026-09-19
+
+### osaas-app v8.11.1
+- Token pack purchase and display are now gated to paid plans (Personal, Professional, Business) — Free plan workspaces no longer see the Buy Token Pack option
+- Move the "To beta" channel switch from the instance badge area into the instance dropdown menu
+- Fix RFC 8252 loopback-port variance in OAuth authorize flow and tighten ephemeral client TTL
+- Move Enterprise section to a dedicated tab for Stripe-billed tenants
+
+---
+
 ## 2026-09-18
 
 ### osaas-app v8.11.0

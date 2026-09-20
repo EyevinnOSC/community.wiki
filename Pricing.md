@@ -93,7 +93,7 @@ The OSC dashboard displays a warning banner at the top when your token balance i
 
 The banner takes into account your current token balance, your daily usage rate, and your daily token refill. You can dismiss it for the current session by clicking the ✕ button. It will reappear in new sessions until you upgrade your plan or your token situation improves.
 
-To address a low token balance, click **Upgrade Plan** in the banner or navigate to **Workspace Settings → Pricing**. If you are on Stripe billing, the banner also shows a **Buy Token Pack** link to purchase a one-time top-up without changing your subscription.
+To address a low token balance, click **Upgrade Plan** in the banner or navigate to **Workspace Settings → Pricing**. If you are on a paid plan, the banner also shows a **Buy Token Pack** link to purchase a one-time top-up without changing your subscription.
 
 ## Direct Email for Imminent Exhaustion
 
@@ -107,7 +107,7 @@ Free-plan workspaces receive an upgrade prompt to a paid plan. Paid-plan workspa
 
 # Token Packs
 
-If you need extra tokens without changing your subscription plan, you can purchase a one-time **token pack**. Token packs are available for workspaces on Stripe billing and can be bought from **Workspace Settings → Usage**.
+If you need extra tokens without changing your subscription plan, you can purchase a one-time **token pack**. Token packs are available on paid plans (Personal, Professional, and Business) and can be bought from **Workspace Settings → Usage**.
 
 | Pack | Tokens | Price |
 |------|--------|-------|
