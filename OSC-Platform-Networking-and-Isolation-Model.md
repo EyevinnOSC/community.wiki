@@ -24,9 +24,26 @@ Practical limits to design around when building against a service instance or My
 
 | Limit | Value |
 |---|---|
-| Maximum request body size | 64 MB |
+| Maximum request body size | 64 MB (web-runner / python-runner); 1 MB (wasm-runner / golang-runner) |
 | Request timeout | 60 seconds |
 | Per-IP rate limiting | Off by default; opt-in per service (see below) |
+
+### My App per-runtime networking limits
+
+The values below are the authoritative nginx ingress settings applied to each My App runtime. They are stable platform values, not estimates. Source: `get-runtime-limits` MCP tool (last verified 2026-09-20).
+
+| Runtime | proxy-read-timeout | proxy-send-timeout | connect-timeout | client-max-body-size |
+|---|---|---|---|---|
+| web-runner | 60s | 60s | 5s | 64 MiB |
+| python-runner | 60s | 60s | 5s | 64 MiB |
+| wasm-runner | 60s | 60s | 5s | 1 MiB |
+| golang-runner | 60s | 60s | 5s | 1 MiB |
+
+**What these mean:**
+- `proxy-read-timeout` — how long nginx waits for your app to produce the first response byte after sending the request. If your app takes longer than 60 s to respond, the client receives a 504 Gateway Timeout. This is the limit that matters for SSE endpoints, long-running webhooks, and streaming APIs.
+- `proxy-send-timeout` — how long nginx waits between successive writes from your app once it has started responding.
+- `connect-timeout` — how long nginx waits to establish the initial TCP connection to your app's pod.
+- `client-max-body-size` — maximum allowed HTTP request body. Set via per-Ingress annotation `nginx.ingress.kubernetes.io/proxy-body-size` in deploy-manager (not the controller ConfigMap).
 
 If your application needs to handle larger uploads, longer-running requests, or has bandwidth-intensive requirements (e.g. media streaming, large file transfer), talk to us — these are platform characteristics we can discuss and may be able to accommodate differently for your use case.
 
