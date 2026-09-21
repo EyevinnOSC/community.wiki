@@ -92,6 +92,16 @@ This is the right way to let an AI tool provision an OSC Access Token. What you 
 
 (Advanced: OSC can also issue narrower, shorter-lived tokens scoped to a single service, for tighter control. Most people do not need these.)
 
+### Wiring credentials between services (multi-service setups)
+
+When one catalog service generates credentials that another service needs (for example, CouchDB generating an admin password that Intercom needs), the MCP tool `create-service-secret-from-download-token` lets you wire them securely without the credential ever appearing in chat:
+
+1. Create the first service (e.g. CouchDB). Its auto-generated password is available via `describe-service-instance`.
+2. Call `create-service-secret-from-download-token` with the token and the target service name — this redeems the token server-side and stores the result as a Service Secret on the dependent service, without the raw value passing through the conversation.
+3. Create the dependent service referencing the stored secret as `{{secrets.name}}`.
+
+This is the recommended pattern for any multi-service setup where service A generates a credential that service B must consume. The tool handles the server-side redemption so neither you nor the AI model ever sees the raw value.
+
 ---
 
 ## Private code repositories (git credentials)

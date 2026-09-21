@@ -4,6 +4,15 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-21
+
+### osaas-lib-orchestrator v4.10.0
+- Add per-instance memory cap via `memoryMiB` option on service orchestrators
+- Fix NodePort ledger entry release and retry writes on conflict (improves TCP port allocation reliability)
+- Add `Access-Control-Allow-Credentials` to CORS preflight ingress (fixes credential-including cross-origin requests)
+
+---
+
 ## 2026-09-20
 
 ### osaas-app v8.11.2
@@ -960,59 +969,4 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ### osaas-deploy-manager v7.63.0
 - Tag custom domain ingresses with the owning tenant ID (`osaas.io/tenant-id` label) — improves observability and enables per-tenant filtering in cluster tooling
-
----
-
-## 2026-06-22
-
-### osaas-deploy-manager v7.62.0
-- Support configurable ingress class for custom-domain ingresses via environment variable — enables deployments on clusters with non-default ingress controllers
-
-### osaas-landing-app v3.23.1
-- Fix YouTube video loading in the How It Works section — CSP now allows `youtube-nocookie.com` embeds so the demo video plays correctly
-
----
-
-## 2026-06-21
-
-### osaas-app v7.78.0
-- Remove Easy Install option from the service creation modal — workspace setup now offers AI-assisted or Advanced (manual) setup only
-- Fix duplicate WebSocket connections from the Chatwoot live chat widget
-- Fix cost estimate display to match the post-creation per-day cost breakdown
-- Fix user-friendly error message when the My Apps list fails to load due to a timeout
-- Fix service deletion to treat a cast-receiver "No such instance" 500 as a successful no-op, matching the existing 404 handling
-
-### osaas-ai v7.54.0
-- Add `refresh-workspace` MCP tool — re-reads which workspace the current token maps to, useful when the agent appears to be managing the wrong workspace after reconnecting or switching sub-workspaces
-- Add `wait-for-service-ready` MCP tool for catalog service instances — polls until the instance reports healthy or times out after 5 minutes; called automatically after `create-service-instance`
-- Fix PAT management tools to connect to the correct token service endpoint
-
-### osaas-catalog-manager v7.2.0
-- Add publish/unpublish support for services with a `status` field — services can now be toggled between published and unpublished states in the catalog
-
-### osaas-deploy-manager v7.61.2
-- Add error handling to prevent HTTP 500 on Kubernetes API failures — infrastructure errors now return a structured error response instead of crashing the request
-
-### osaas-landing-app v3.23.0
-- Add click-to-load YouTube embed in the How It Works section — video loads on click to avoid auto-loading third-party resources on page visit
-- SEO improvements: Organization entity markup, Products footer links, and sitemap aggregation for better search indexing
-
----
-
-## 2026-06-18
-
-### osaas-ai v7.53.1
-- Return a clear `AUTH_REQUIRED` error when MCP tools try to access a parameter store that requires authentication, so the agent knows to configure auth before retrying
-- Fix `setup-parameter-store` to handle responses where the instance URL is not yet available, avoiding a crash during slow provisioning
-- Inform the agent that `delete-parameter-store` takes up to 2 minutes to fully propagate, preventing false "still exists" retry loops
-- Auto-fetch startup logs when `create-service-instance` reports a startup failure — the agent can now diagnose config errors and missing env vars without a separate `get-logs-for-instance` call
-
-### osaas-deploy-manager v7.61.1
-- Fan out MyApp runner-namespace secrets to the Elastx (prod-se) cluster — secrets created for MyApp instances are now automatically replicated to both Linode and prod-se
-- Create the correct TLS certificate issuer alias during prod-se provisioning, fixing certificate issuance failures when deploying new service instances to the Sweden region
-- Remove the fallback URL from parameter store creation response to prevent agents from connecting to an endpoint before the instance is ready
-
-### osaas-landing-app v3.22.1
-- Redirect `/status` to `status.osaas.io` — the platform status page now shows the hosted status dashboard instead of a broken embed
-
 

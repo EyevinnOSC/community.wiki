@@ -63,6 +63,17 @@ Custom OAuth apps are available on paid plans. To register one:
 
 Your `client_id` identifies your application on the consent page. Your `client_secret` authenticates your server when exchanging codes for tokens.
 
+### Managing redirect URIs
+
+After registering, you can update the allowed redirect URIs for your app at any time from the OAuth Apps tab. Click **Edit** next to the app to open the URI manager:
+
+- Enter one URI per line or enter multiple URIs separated by commas and click **Add**.
+- All `redirect_uri` values must use HTTPS (loopback `http://127.0.0.1` is permitted for local development per RFC 8252).
+- Click the **×** on a chip to remove a URI.
+- The **Save** button is disabled until at least one URI remains.
+
+Apps that have no redirect URIs registered show a warning banner in the dashboard. The authorization endpoint will reject requests from apps with no URIs in a future platform release, so register at least one URI before that enforcement ships.
+
 ### Dynamic Client Registration (alternative)
 
 If you prefer not to pre-register, your app can register itself at runtime by calling `POST /api/connect/register`. The registration endpoint returns a `client_id` and `client_secret` that are valid for the duration of the session. Well-known MCP clients (`claude`, `chatgpt`, `mcp`, `cli`) and UUID-format client IDs do not require registration.
