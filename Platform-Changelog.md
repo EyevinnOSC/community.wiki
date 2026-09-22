@@ -6,6 +6,16 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ## 2026-09-21
 
+### osaas-app v8.12.0
+- Add Open Intercom welcome email for open-intercom signups
+
+### osaas-ai v8.8.0
+- `create-service-instance` now includes dependency health-check guidance in its description, so the agent warns about missing dependencies before attempting creation
+- `get-service-api` now probes `/api-docs/json` as an additional OpenAPI discovery path, improving compatibility with more service types
+
+### osaas-lib-orchestrator v4.11.0
+- Accept `Sec-WebSocket-Protocol` as a fourth credential source in `/authenticate`, enabling browser-based WebSocket clients to pass bearer tokens without custom headers
+
 ### osaas-lib-orchestrator v4.10.0
 - Add per-instance memory cap via `memoryMiB` option on service orchestrators
 - Fix NodePort ledger entry release and retry writes on conflict (improves TCP port allocation reliability)

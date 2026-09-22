@@ -382,11 +382,15 @@ Replace `<your-personal-access-token>` with the token from [Settings/API](https:
 
 Close and reopen Windsurf for the configuration to take effect.
 
-## For Codex / ChatGPT Desktop Users
+## For Codex Users
 
-Codex is built into the ChatGPT desktop app (macOS and Windows).
+Codex is OpenAI's CLI agent with MCP support.
 
-### Option A: Config file
+### Option A: Connect via prompt (easiest)
+
+Visit [Settings → MCP](https://app.osaas.io/dashboard/profile/mcp) in the OSC console. Find the Codex card and copy the connection prompt. Open Codex, start a new chat, paste the prompt, and follow the authentication steps. Open a fresh chat when done — OSC tools are now available.
+
+### Option B: Config file
 
 Create or edit `~/.codex/config.toml` and add:
 
@@ -399,23 +403,16 @@ headers = { Authorization = "Bearer YOUR_TOKEN" }
 
 Replace `YOUR_TOKEN` with your personal access token from [Settings → API](https://app.osaas.io/dashboard/settings/api) in the OSC web console.
 
-### Option B: GUI
-
-1. Open the ChatGPT desktop app and go to **Settings**.
-2. Select **MCP Servers** and click **Add Server**.
-3. Choose **Streamable HTTP** as the connection type, set the name to `osc`, and paste `https://mcp.osaas.io/mcp` as the URL.
-4. Click **Save**, then click **Authenticate** to sign in with your OSC account.
-5. Restart the app, open a new chat, and try: "list available services on OSC".
-
 ## For ChatGPT Desktop Users
 
-ChatGPT Desktop (macOS and Windows) supports custom MCP connectors.
+ChatGPT Desktop (macOS and Windows) supports custom MCP connectors. **Requires a ChatGPT Pro, Team, Enterprise, or Edu subscription** — the connector feature is not available on Plus or Free plans.
 
 1. Open ChatGPT Desktop and go to **Settings**.
 2. Click **Connectors** in the left sidebar.
-3. Click **Add custom connector**.
-4. Set the type to **Streamable HTTP**, name it **OSC**, and paste `https://mcp.osaas.io/mcp` as the URL.
-5. Save and return to chat. OSC tools are now available in your conversations.
+3. Toggle **Developer Mode** ON — this exposes the "Add custom connector" button.
+4. Click **Add custom connector**.
+5. Set the type to **Streamable HTTP**, name it **OSC**, and paste `https://mcp.osaas.io/mcp` as the URL.
+6. Save and return to chat. OSC tools are now available in your conversations.
 
 For more information, see the [OpenAI MCP documentation](https://platform.openai.com/docs/mcp).
 
