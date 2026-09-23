@@ -4,6 +4,45 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-23
+
+### osaas-app v8.13.0
+- Update the ChatGPT Desktop MCP connector card to a Codex-based connect-prompt flow, replacing the native "Add custom connector" setup (no longer requires a Pro/Team/Enterprise/Edu plan)
+- Fix Claude Desktop connector card step copy and add an MCP URL field
+- Reorder the AI agent connector picker so ChatGPT appears before Claude
+- Round token counts to integers on the usage page and navigation bar
+
+### osaas-ai v8.9.0
+- Resolve the time window before running usage aggregations and validate date inputs
+- Warn when tool arguments contain undeclared keys stripped by the schema
+- Add `admin-get-tenant-usage` tool for running instances and lifetime token usage
+- Migrate Slack action inputs to v4 API so deploys are no longer gated by notifications
+- Replace misleading oversized-file guidance with a `create-storage-bucket` hint
+- Add graceful context-window error recovery in `ask-osc-architect`
+
+### osaas-deploy-manager v8.7.0
+- Gate custom domains to the Professional plan and above
+- Add `GET /storage/:serviceId/:instanceId` endpoint for PVC storage utilization
+
+### osaas-landing-app v3.47.0
+- Publish per-plan resale position across all locales
+- Add media pipelines page and stack recipe
+- Add `[locale]` route segment for homepage locale pages
+- Add media asset indexing page and stack recipe
+- Replace YouTube iframes with web-player HLS streams on demo pages
+- Add poster image for hero demo video
+
+### osaas-money-manager v8.4.0
+- Rename FREE plan display title from "Basic" to "Free"
+- Enable tax ID collection on Stripe checkout sessions
+- Gate token-pack purchases to paid plans only (Free plan no longer sees the option)
+- Add backend support for delegated Stripe checkout sessions and per-tenant billing exceptions (ADR-0055 foundation, not yet exposed in the UI)
+
+### osaas-maker v4.9.2
+- Fix maker job `ERR_REQUIRE_ESM` crash by bumping the job container's Node.js from 18 to 22
+
+---
+
 ## 2026-09-21
 
 ### osaas-app v8.12.0
@@ -948,35 +987,4 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Fix MyApp restarts in multi-region deployments — restart operations now route through the correct orchestrator URL and succeed reliably across all five runner types
 - Fix app build status detection to probe the app's public endpoint rather than internal cluster DNS — reduces false "still building" states on newly deployed apps
 - Fix MyApp list deduplication — when the same app appears on both primary and secondary sites, the primary site entry now takes precedence
-
----
-
-## 2026-06-24
-
-### osaas-app v7.79.0
-- Add live email search to the team members list — admins can now filter by email address without scrolling through the full list
-- Show a friendly error when the parameter store is temporarily unreachable in the Manage Parameters panel instead of leaving it in a broken state
-
-### osaas-deploy-manager v7.64.0
-- Fix app rebuilds sourced from Gitea repositories — the admin token in the source URL is now refreshed on every rebuild so stale credentials no longer cause build failures
-- Fix PostgreSQL connection URL detection to recognise both `postgres://` and `postgresql://` schemes
-
----
-
-## 2026-06-23
-
-### osaas-app v7.78.1
-- Surface the specific reason when workspace deletion is blocked — users now see which active subscriptions are preventing deletion instead of a generic error
-- Auto-regenerate a stale service secret when the platform access token has been rotated — reduces "service secret expired" failures after credential rotation
-- Fix log viewer stability during pod restarts — cancellation errors no longer surface as UI errors in the live log panel
-- Improve text contrast in the empty AI assistant panel (WCAG AA compliance)
-
-### osaas-ai v7.55.0
-- Return a clear "service does not support updates" message when `update-service-instance` is called on a service that lacks an update endpoint (404/405), so the agent can communicate the limitation rather than emitting an opaque error
-- Detect "build in progress" placeholder pages during `wait-for-app-ready` probing — avoids incorrectly reporting a newly deployed app as ready before it has started
-- Handle platform-overload errors (`MaxRetriesPerRequestError`) with a structured `PLATFORM_UNAVAILABLE` response rather than crashing the tool call
-- Intercom setup now confirms each dependency is fully running before proceeding, even when the dependency was created in a prior session
-
-### osaas-deploy-manager v7.63.0
-- Tag custom domain ingresses with the owning tenant ID (`osaas.io/tenant-id` label) — improves observability and enables per-tenant filtering in cluster tooling
 

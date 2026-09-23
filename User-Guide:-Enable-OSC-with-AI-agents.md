@@ -405,14 +405,13 @@ Replace `YOUR_TOKEN` with your personal access token from [Settings → API](htt
 
 ## For ChatGPT Desktop Users
 
-ChatGPT Desktop (macOS and Windows) supports custom MCP connectors. **Requires a ChatGPT Pro, Team, Enterprise, or Edu subscription** — the connector feature is not available on Plus or Free plans.
+ChatGPT Desktop connects to OSC through its built-in Codex mode rather than the native Connectors UI. You use your own ChatGPT/OpenAI subscription with OSC — if you need more AI usage, upgrade your plan directly with OpenAI.
 
-1. Open ChatGPT Desktop and go to **Settings**.
-2. Click **Connectors** in the left sidebar.
-3. Toggle **Developer Mode** ON — this exposes the "Add custom connector" button.
-4. Click **Add custom connector**.
-5. Set the type to **Streamable HTTP**, name it **OSC**, and paste `https://mcp.osaas.io/mcp` as the URL.
-6. Save and return to chat. OSC tools are now available in your conversations.
+1. Download and install [ChatGPT Desktop](https://openai.com/chatgpt/download/) (macOS or Windows).
+2. Open ChatGPT and click the arrow next to the ChatGPT logo, then switch to **Codex**.
+3. Visit [Settings → MCP](https://app.osaas.io/dashboard/profile/mcp) in the OSC console, find the ChatGPT card, and copy the connection prompt (`Add this MCP as a Streamable HTTP connection: https://mcp.osaas.io/mcp and complete the authentication.`).
+4. Paste the prompt into the Codex chat and follow the connect/authentication prompt.
+5. Create a new chat for the connection to take effect. OSC tools are now available in your conversations.
 
 For more information, see the [OpenAI MCP documentation](https://platform.openai.com/docs/mcp).
 

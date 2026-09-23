@@ -306,6 +306,13 @@ Use https://github.com/myorg/myrepo as the source URL.
 Set scheduleType to manual.
 ```
 
+### OSC API access for tasks (oscAccessToken)
+
+Each task can carry an `oscAccessToken` that lets the running agent call OSC APIs and MCP tools on your behalf — for example to create service instances, read or write parameter store secrets, or restart a My App.
+
+- **"Managed (auto)"** means OSC mints and stores this token for you automatically, with a 90-day lifetime. It is a full workspace-scoped Personal Access Token (PAT) with the same scope as your own session PAT — not a narrower or task-limited capability token.
+- **Omitting `oscAccessToken`** is also supported: the agent then starts with no OSC token and no MCP/OSC API access at all. Choose this for tasks that only need to work within their Git repository checkout (for example, reading and committing code) and never call an OSC or MCP tool.
+
 ### Managing tasks
 
 ```
