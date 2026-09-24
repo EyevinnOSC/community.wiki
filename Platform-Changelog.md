@@ -4,6 +4,32 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-24
+
+### osaas-app v8.14.0
+- Remove hardcoded 14-day free trial badge and modal text
+- Fix `verifySuperAdmin` error handling in admin catalog actions so failures surface correctly instead of escaping the try block
+- Add session guard to `getAgentSetup` to silence spurious errors when a session is incomplete
+- Add storage headroom indicator to stateful service instance pages
+- Fix account deletion to detect instances across all clusters (previously missed Elastx-hosted instances)
+- Simplify the Agent Connector MCP URL shown in Settings → MCP (dropped the `/all` suffix; bare `/mcp` already defaults to operator mode)
+
+### osaas-ai v8.10.0
+- `admin-get-tenant-plan` now gives actionable not-found guidance on a 404 instead of a generic retry message
+- Add per-tenant audit stats census and an audit-log truncation signal for admin tooling
+
+### osaas-deploy-manager v8.7.1
+- Fix MyApps rebuild to reconcile via a status check before declaring a rebuild create failed, closing a permanent-data-loss path on gateway timeouts
+- Run MyApps rebuild's remove+create+poll cycle in a background task so the request returns immediately instead of risking a duplicate rebuild on retry
+
+### osaas-landing-app v3.47.1
+- Wire media-asset-indexing page H1/subtitle text to existing i18n keys
+
+### osaas-money-manager v8.6.0
+- Fix invoice plan-type resolution for product-specific Stripe prices, and include the originating OSC product on UTM attribution reporting
+
+---
+
 ## 2026-09-23
 
 ### osaas-app v8.13.0
@@ -979,12 +1005,4 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Add Open Live launch post to the blog (authored by Magnus Svensson)
 - Fix attribution tracking to capture `gad_source` and `gad_campaignid` Google Ads parameters
 
----
-
-## 2026-06-25
-
-### osaas-deploy-manager v7.65.7
-- Fix MyApp restarts in multi-region deployments — restart operations now route through the correct orchestrator URL and succeed reliably across all five runner types
-- Fix app build status detection to probe the app's public endpoint rather than internal cluster DNS — reduces false "still building" states on newly deployed apps
-- Fix MyApp list deduplication — when the same app appears on both primary and secondary sites, the primary site entry now takes precedence
 
