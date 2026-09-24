@@ -54,7 +54,7 @@ Click the instance card when the status is green and running. The TAMS API is se
 
 A catalog service instance sits behind the OSC access gate. Every path except the root liveness check (`/`) requires a valid SAT, so you authenticate with the gate rather than with a gateway-specific token.
 
-Go to **Settings** (bottom left of the OSC console) and open the **API** tab. Copy your **Personal Access Token (PAT)**. Then, with [npm](https://www.npmjs.com/) installed, mint a SAT for the gateway service:
+Create a **Personal Access Token (PAT)** on the [API Access](https://app.osaas.io/dashboard/profile/api) page of the OSC console (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)). Then, with [npm](https://www.npmjs.com/) installed, mint a SAT for the gateway service:
 
 ```bash
 export OSC_ACCESS_TOKEN=<YOUR_PAT>

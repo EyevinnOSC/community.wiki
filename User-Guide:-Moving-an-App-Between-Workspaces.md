@@ -125,7 +125,7 @@ The agent now operates against the destination workspace for all subsequent acti
 
 **Claude Code:** Run the MCP add command again with the connection URL from the destination workspace's [Settings/MCP](https://app.osaas.io/dashboard/profile/mcp) page. The URL includes workspace-scoped credentials, so no OAuth picker is needed.
 
-**Cursor:** Update `~/.cursor/mcp.json` with the personal access token from the destination workspace's [Settings/API](https://app.osaas.io/dashboard/settings/api) page, then restart Cursor.
+**Cursor:** Update `~/.cursor/mcp.json` with the personal access token from the destination workspace's [API Access](https://app.osaas.io/dashboard/profile/api) page, then restart Cursor.
 
 **Other clients:** Update the `Authorization: Bearer` header value or equivalent credential field to use a personal access token from the destination workspace.
 

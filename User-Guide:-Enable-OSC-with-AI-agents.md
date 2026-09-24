@@ -244,7 +244,7 @@ This is especially useful when you use [My Agent Tasks](Feature:-My-Agent-Tasks)
 
 ### Troubleshooting
 
-If the command above does not work, you can configure the connection manually by editing your Claude configuration file `~/.claude.json`. Replace `<personal-access-token>` with the token from [Settings/API](https://app.osaas.io/dashboard/settings/api):
+If the command above does not work, you can configure the connection manually by editing your Claude configuration file `~/.claude.json`. Replace `<personal-access-token>` with the token from [API Access](https://app.osaas.io/dashboard/profile/api):
 
 ```
 "mcpServers": {
@@ -287,7 +287,7 @@ Authenticate in Open Source Cloud and give VS Code access to your account. Once 
 
 If the OAuth flow does not work or you prefer direct token authentication, you can use a project-level configuration file instead.
 
-1. Get your Bearer token from [Settings → API](https://app.osaas.io/dashboard/profile/api) in the OSC web console.
+1. Get your Bearer token from [API Access](https://app.osaas.io/dashboard/profile/api) in the OSC web console.
 2. Create `.vscode/mcp.json` in your project root and add:
 
 ```json
@@ -335,7 +335,7 @@ When you first interact with your AI agent in Cursor, it will prompt you to auth
 
 If authentication via browser doesn't work, you can use your personal access token:
 
-1. Navigate to [Settings/API](https://app.osaas.io/dashboard/settings/api) in the OSC web console
+1. Navigate to [API Access](https://app.osaas.io/dashboard/profile/api) in the OSC web console
 2. Copy your personal access token
 3. Update `~/.cursor/mcp.json`:
 
@@ -376,7 +376,7 @@ Create or edit the file at `~/.codeium/windsurf/mcp_config.json` with the follow
 }
 ```
 
-Replace `<your-personal-access-token>` with the token from [Settings/API](https://app.osaas.io/dashboard/settings/api) in the OSC web console.
+Replace `<your-personal-access-token>` with the token from [API Access](https://app.osaas.io/dashboard/profile/api) in the OSC web console.
 
 ### Step 2: Restart Windsurf
 
@@ -401,7 +401,7 @@ url = "https://mcp.osaas.io/mcp"
 headers = { Authorization = "Bearer YOUR_TOKEN" }
 ```
 
-Replace `YOUR_TOKEN` with your personal access token from [Settings → API](https://app.osaas.io/dashboard/settings/api) in the OSC web console.
+Replace `YOUR_TOKEN` with your personal access token from [API Access](https://app.osaas.io/dashboard/profile/api) in the OSC web console.
 
 ## For ChatGPT Desktop Users
 
@@ -441,7 +441,7 @@ Create or edit `~/.aws/amazonq/mcp.json` and add:
 }
 ```
 
-Replace `<replace_with_your_personal_access_token>` with the token from [Settings/API](https://app.osaas.io/dashboard/settings/api).
+Replace `<replace_with_your_personal_access_token>` with the token from [API Access](https://app.osaas.io/dashboard/profile/api).
 
 ### Step 3: Use Amazon Q with OSC
 

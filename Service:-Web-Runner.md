@@ -79,7 +79,7 @@ Enter the URL to your source code. It can be an URL to a GitHub repository or an
 
 
 <br/><br/>
-When setting up your instance, you are also able to enter `OscAccessToken` and `ConfigService` - these are both optional parameters. OscAccessToken is a personal access token you need to set if the code you want to run in your Web Runner interacts with other Eyevinn Open Source Cloud services. If you wish to set the `OscAccessToken`, you can locate it in your user settings in Eyevinn Open Source Cloud, under the "API" tab. 
+When setting up your instance, you are also able to enter `OscAccessToken` and `ConfigService` - these are both optional parameters. OscAccessToken is a personal access token you need to set if the code you want to run in your Web Runner interacts with other Eyevinn Open Source Cloud services. If you wish to set the `OscAccessToken`, create one on the [API Access](https://app.osaas.io/dashboard/profile/api) page in Eyevinn Open Source Cloud (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)).
 
 <table>
   <tr>

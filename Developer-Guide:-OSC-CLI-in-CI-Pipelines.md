@@ -30,7 +30,7 @@ All user-facing commands require a Personal Access Token (PAT). This covers ever
 export OSC_ACCESS_TOKEN=<your-pat>
 ```
 
-You obtain a PAT from [Settings / API](https://app.osaas.io/dashboard/settings/api) in the OSC web console. In a GitHub Actions workflow, store it as a repository secret (`OSC_PAT`) and expose it to the step:
+You obtain a PAT from the [API Access](https://app.osaas.io/dashboard/profile/api) page in the OSC web console (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token) for the full steps). In a GitHub Actions workflow, store it as a repository secret (`OSC_PAT`) and expose it to the step:
 
 ```yaml
 env:

@@ -68,7 +68,7 @@ Here are some examples of use cases that Codex Runner can handle and how to crea
 % export OSC_ACCESS_TOKEN=<your-personal-access-token>
 ```
 
-You find your personal access token in the Open Source Cloud web console ([Settings/API](https://app.osaas.io/dashboard/settings/api)).
+You find your personal access token on the [API Access](https://app.osaas.io/dashboard/profile/api) page in the Open Source Cloud web console (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)).
 
 ### Code Review
 

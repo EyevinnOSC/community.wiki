@@ -29,12 +29,7 @@ Browser-based apps should use the OAuth 2.0 authorization-code flow. This gives 
 
 ### Server-to-server / headless clients
 
-Generate a long-lived PAT from the OSC console:
-
-1. Sign in to [app.osaas.io](https://app.osaas.io).
-2. Go to **Settings** in the left sidebar.
-3. Click the **{ } API** tab.
-4. Copy the personal access token.
+Generate a long-lived PAT from the [API Access](https://app.osaas.io/dashboard/profile/api) page in the OSC console. See [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token) for the full steps.
 
 Store the PAT in an environment variable or secret store. Never commit it to source control.
 
@@ -135,7 +130,7 @@ async function getSat(serviceId: string): Promise<string> {
 
 | Step | What to do |
 |---|---|
-| 1. Get a PAT | OAuth flow (interactive) or Settings / API in the console (headless) |
+| 1. Get a PAT | OAuth flow (interactive) or API Access page in the console (headless) |
 | 2. Exchange for SAT | CLI, TypeScript SDK, or `POST /servicetoken` |
 | 3. Call the service | `Authorization: Bearer <sat>` header |
 | 4. Refresh | Re-exchange PAT every ~50 min or on 401 |

@@ -7,7 +7,7 @@ Encore Transfer is an open source worker service from [Eyevinn Technology](https
 - If you have not already done so, [sign up for an OSC account](https://app.osaas.io).
 - A running [SVT Encore](https://app.osaas.io/dashboard/service/encore) instance for transcoding.
 - A [Valkey](https://app.osaas.io/dashboard/service/valkey-io-valkey) instance to use as the job queue (shared with your Encore instance).
-- An OSC access token (available from **Workspace Settings → API Tokens** in the OSC dashboard).
+- An OSC access token (create one on the [API Access](https://app.osaas.io/dashboard/profile/api) page, see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)).
 - A destination URL for the transferred files (S3 bucket or OSC storage).
 
 ## Step 1: Store credentials as secrets

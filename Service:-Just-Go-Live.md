@@ -5,7 +5,7 @@ Just Go Live is a one-click live streaming setup tool that uses your OSC account
 ## Prerequisites
 
 - If you have not already done so, [sign up for an OSC account](https://app.osaas.io).
-- Your OSC personal access token from [Settings → API](https://app.osaas.io/dashboard/settings/api).
+- Your OSC personal access token, created on the [API Access](https://app.osaas.io/dashboard/profile/api) page (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)).
 
 ## Step 1: Store your access token as a secret
 

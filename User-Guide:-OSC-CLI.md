@@ -41,7 +41,7 @@ Options:
 
 ### Step 2: Configure the OSC CLI
 
-Before you can do anything you need to provide the CLI with your personal access token (PAT) through an environment variable. To obtain the PAT you go to the OSC web console and click on the menu item "Settings" down to the left. Then click on the tab "{ } API" and copy the personal access token to the clipboard. Set this value in the environment variable `OSC_ACCESS_TOKEN`:
+Before you can do anything you need to provide the CLI with your personal access token (PAT) through an environment variable. To obtain the PAT, sign in at [app.osaas.io](https://app.osaas.io), click your avatar/email in the top-right corner and select **API Access** (or go directly to [app.osaas.io/dashboard/profile/api](https://app.osaas.io/dashboard/profile/api)), then click **Create New Token** to create one and copy it to the clipboard (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token) for the full steps). Set this value in the environment variable `OSC_ACCESS_TOKEN`:
 
 Linux or MacOS:
 

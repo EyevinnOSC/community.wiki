@@ -21,7 +21,7 @@ Set your personal access token:
 export OSC_ACCESS_TOKEN=<your-personal-access-token>
 ```
 
-You find your token under [Settings / API](https://app.osaas.io/dashboard/settings/api) in the OSC console.
+You find your token on the [API Access](https://app.osaas.io/dashboard/profile/api) page in the OSC console (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)).
 
 ### Download from a web server to S3
 

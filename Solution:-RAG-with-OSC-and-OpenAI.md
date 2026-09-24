@@ -127,7 +127,7 @@ The last step is to trigger the actual syncing of data. And to do this we will u
 
 For this step we need the OSC command line tool.
 
-You will also need you OSC Personal Access Token. This you can find by clicking on the Settings link, down on your left side. This will display your Account-page. To the right of the Account-tab is a tab called `{ } API`, and when you click there you will see your Personal Access Token. Click the copy-symbol.
+You will also need your OSC Personal Access Token. Create one on the [API Access](https://app.osaas.io/dashboard/profile/api) page (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)) and click the copy icon.
 
 In the terminal type this:
 ```

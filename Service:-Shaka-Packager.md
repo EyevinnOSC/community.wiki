@@ -30,7 +30,7 @@ Create an ABR bundle by following the [SVT Encore tutorial](https://docs.osaas.i
 
 ## Step 2: Use Shaka Packager to create a streaming package
 
-We will use this Shaka Packager service to create a streaming package that can be placed on a CDN origin for streaming delivery. Create a job in Open Source Cloud using the CLI. You obtain the `<personal-access-token>` on Settings/API in the Open Source Cloud web console.
+We will use this Shaka Packager service to create a streaming package that can be placed on a CDN origin for streaming delivery. Create a job in Open Source Cloud using the CLI. You obtain the `<personal-access-token>` on the [API Access](https://app.osaas.io/dashboard/profile/api) page in the Open Source Cloud web console (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)).
 
 As it is recommended to store the username and password to the Minio storage as service secrets we have stored the username in a secret called `accesskeyid` and the password in a secret called `secretkey`. Read section [How to work with secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for more information on how to create a secret for a service.
 

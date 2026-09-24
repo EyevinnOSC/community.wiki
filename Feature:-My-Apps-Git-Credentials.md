@@ -60,7 +60,7 @@ curl -X PUT "https://deploy.svc.prod.osaas.io/mytenantsecrets/user.gitcred.ci-gi
   -d '{"value":"YOUR_GITHUB_PAT_HERE"}'
 ```
 
-Run this command in your own terminal. Replace `YOUR_GITHUB_PAT_HERE` with your actual PAT and set `$OSC_PAT_JWT` to your OSC Personal Access Token (from [Settings → API](https://app.osaas.io/dashboard/settings/api)). Do **not** paste the command back into AI chat.
+Run this command in your own terminal. Replace `YOUR_GITHUB_PAT_HERE` with your actual PAT and set `$OSC_PAT_JWT` to your OSC Personal Access Token (from [API Access](https://app.osaas.io/dashboard/profile/api), see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)). Do **not** paste the command back into AI chat.
 
 ## Deploy a My App Using a Git Credential
 

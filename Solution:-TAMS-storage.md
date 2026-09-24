@@ -56,7 +56,7 @@ terraform apply \
 
 On OSC the gateway runs behind the OSC ingress **access gate**, which authenticates every request by validating a Service Access Token (SAT) before it reaches the gateway. The gateway does not use its own API token in this deployment.
 
-Open **Settings** (bottom left of the OSC console), go to the **API** tab, and copy your **Personal Access Token (PAT)**. Then, with [npm](https://www.npmjs.com/) installed, mint a SAT:
+Create a **Personal Access Token (PAT)** on the [API Access](https://app.osaas.io/dashboard/profile/api) page of the OSC console (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)). Then, with [npm](https://www.npmjs.com/) installed, mint a SAT:
 
 ```bash
 export OSC_ACCESS_TOKEN=<YOUR_PAT>

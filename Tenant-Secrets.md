@@ -14,7 +14,7 @@ Every tenant secret key must start with either `system.` or `user.`.
 
 ## Managing tenant secrets via the API
 
-All endpoints require a valid personal access token in the `x-pat-jwt: Bearer <token>` header. Replace `$OSC_PAT_JWT` with your OSC Personal Access Token from [Settings → API](https://app.osaas.io/dashboard/settings/api).
+All endpoints require a valid personal access token in the `x-pat-jwt: Bearer <token>` header. Replace `$OSC_PAT_JWT` with your OSC Personal Access Token from [API Access](https://app.osaas.io/dashboard/profile/api).
 
 Base URL: `https://deploy.svc.prod.osaas.io`
 
@@ -156,4 +156,4 @@ Both types are encrypted at rest and never returned in plaintext by the API afte
 
 - [My Apps: Git Credentials](Feature:-My-Apps-Git-Credentials) — credential management for private git repositories
 - [Developer Guide: Environment Variables](Developer-Guide:-Environment-Variables) — injecting secrets and config into My Apps
-- [Settings → API](https://app.osaas.io/dashboard/settings/api) — your OSC Personal Access Token
+- [API Access](https://app.osaas.io/dashboard/profile/api) — your OSC Personal Access Token

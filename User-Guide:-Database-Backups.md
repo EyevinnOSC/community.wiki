@@ -27,7 +27,7 @@ Backups are stored in OSC-managed object storage (MinIO). Automatic backups run 
 
 To disable automatic backups, toggle the switch back to off.
 
-> **Note:** The Auto Backup toggle is disabled on the Free plan. The text "Paid plan required" appears next to the toggle. [Upgrade your plan](https://app.osaas.io/dashboard/settings) to enable it.
+> **Note:** The Auto Backup toggle is disabled on the Free plan. The text "Paid plan required" appears next to the toggle. [Upgrade your plan](https://app.osaas.io/dashboard/pricing) to enable it.
 
 ### Configure backup schedule and retention
 

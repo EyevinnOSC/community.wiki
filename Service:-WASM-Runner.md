@@ -47,7 +47,7 @@ It is now time to create your WASM runner. Navigate to the [WASM runner service]
 | OscAccessToken | (Optional) Access token required if the Web Runner needs to interact with other Eyevinn OSC services. | |
 | ConfigService | (Optional) The name of your Application Config Service instance used to configure the app. | |
 
-When setting up your instance, you are also able to enter OscAccessToken and ConfigService - these are both optional parameters. OscAccessToken is a personal access token you need to set if the code you want to run in your WASM Runner interacts with other Eyevinn Open Source Cloud services. If you wish to set the OscAccessToken, you can locate it in your user settings in Eyevinn Open Source Cloud, under the "API" tab.
+When setting up your instance, you are also able to enter OscAccessToken and ConfigService - these are both optional parameters. OscAccessToken is a personal access token you need to set if the code you want to run in your WASM Runner interacts with other Eyevinn Open Source Cloud services. If you wish to set the OscAccessToken, create one on the [API Access](https://app.osaas.io/dashboard/profile/api) page in Eyevinn Open Source Cloud (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)).
 
 ![442736212-499bcf8c-577c-4248-8ec1-b1c29458c71b](https://github.com/user-attachments/assets/9ae4c755-f2e9-4fd2-876f-d8653b2a616e)
 

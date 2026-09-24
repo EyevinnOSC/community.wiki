@@ -16,10 +16,11 @@ Visit [app.osaas.io](https://app.osaas.io) and register with your email address.
 
 Your MCP token lets Claude Desktop act on your OSC account.
 
-1. Log in to [app.osaas.io](https://app.osaas.io)
-2. Click **Settings** in the left sidebar
-3. Select **API**
-4. Click **Generate token** if you have not done so before, then click the copy icon next to your Personal Access Token
+1. Sign in at [app.osaas.io](https://app.osaas.io)
+2. Click your avatar/email in the top-right corner and select **API Access**, or go directly to [app.osaas.io/dashboard/profile/api](https://app.osaas.io/dashboard/profile/api)
+3. In **Access Tokens**, click **Create New Token**
+4. Enter a **Token Name** (Description and Purpose are optional), pick an expiry date, and click **Create Token**
+5. Copy the token immediately, you will not be able to see it again
 
 Keep this token somewhere safe. You will paste it in the next step.
 

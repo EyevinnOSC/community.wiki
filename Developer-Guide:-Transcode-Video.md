@@ -17,7 +17,7 @@ Video file transcoding in your media supply chain using open web services in fiv
 
 ## Get an API Access Token and setup project
 
-Navigate to [Settings / API](https://app.osaas.io/dashboard/settings/api) in the Eyevinn Open Source Cloud web console.
+Sign in to [app.osaas.io](https://app.osaas.io), click your avatar/email in the top-right corner and select **API Access** (or go directly to [app.osaas.io/dashboard/profile/api](https://app.osaas.io/dashboard/profile/api)), then click **Create New Token** to create a personal access token. See [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token) for the full steps.
 
 ![Skärmavbild 2025-01-30 kl  22 54 07](https://github.com/user-attachments/assets/e72f85e4-c740-4183-9f16-14c8c8b95b31)
 

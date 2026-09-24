@@ -70,7 +70,7 @@ Further information regarding the different events and the SEPA specification de
 ## Step 2: Smooth MQ setup
 [SmoothMQ](https://app.osaas.io/dashboard/service/poundifdef-smoothmq) is a drop-in-replacement for SQS and it is used by the Player Analytics Eventsink as a messageing queue. 
 
-You will need your OSC Personal Access Token since we are going to use the OSC CLI. This you can find by clicking on the Settings link, down on your left side. This will display your Account-page. To the right of the Account-tab is a tab called `{ } API`, and when you click there you will see your Personal Access Token. Click the copy-symbol.
+You will need your OSC Personal Access Token since we are going to use the OSC CLI. Create one on the [API Access](https://app.osaas.io/dashboard/profile/api) page (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)) and click the copy icon.
 
 In the terminal type this:
 ```

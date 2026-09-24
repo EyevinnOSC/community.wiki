@@ -14,12 +14,13 @@ The authoritative implementation is `@osaas/client-core`. The following describe
 
 ### Step 1: Obtain Your Personal Access Token (PAT)
 
-Generate a long-lived PAT from the OSC console:
+Generate a long-lived PAT:
 
-1. Sign in to [app.osaas.io](https://app.osaas.io).
-2. Go to **Settings** in the left sidebar.
-3. Click the **{ } API** tab.
-4. Copy the personal access token.
+1. Sign in to [app.osaas.io](https://app.osaas.io)
+2. Click your avatar/email in the top-right corner and select **API Access**, or go directly to [app.osaas.io/dashboard/profile/api](https://app.osaas.io/dashboard/profile/api)
+3. In **Access Tokens**, click **Create New Token**
+4. Enter a **Token Name** (Description and Purpose are optional), pick an expiry date, and click **Create Token**
+5. Copy the token immediately, you will not be able to see it again
 
 Store it in an environment variable. Never commit it to source control.
 
@@ -232,7 +233,7 @@ const data = await fetch(`${apiUrl}/myinstance`, {
 
 | Token | Lifetime | How to refresh |
 |---|---|---|
-| PAT (console-generated) | Long-lived | Rotate manually in Settings / API |
+| PAT (console-generated) | Long-lived | Revoke and create a new one on the API Access page |
 | PAT (from runner-token/refresh) | 3600 seconds | Repeat Step A |
 | SAT | ~1 hour | Repeat Step 3 (or Steps A+B from My Apps) |
 

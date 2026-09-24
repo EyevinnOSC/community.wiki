@@ -13,7 +13,7 @@ There are three main approaches for publishing web applications and servers in O
 
 Before you begin, ensure you have:
 - An account on Eyevinn Open Source Cloud (sign up at https://app.osaas.io)
-- An API Access Token from Settings/API section in your OSC dashboard
+- An API Access Token, created on the [API Access](https://app.osaas.io/dashboard/profile/api) page in your OSC dashboard (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token))
 - Your token stored as environment variable: `OSC_ACCESS_TOKEN`
 - Node.js and npm installed (for CLI usage)
 - Git installed (for repository management)
@@ -65,7 +65,7 @@ npm install -g @osaas/cli@latest
 
 ### Step 3: Set Up Authentication
 ```bash
-# Set your access token (get from OSC dashboard Settings/API)
+# Set your access token (get from the API Access page in the OSC dashboard)
 export OSC_ACCESS_TOKEN=your_token_here
 
 # Verify authentication

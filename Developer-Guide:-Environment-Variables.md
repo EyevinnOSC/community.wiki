@@ -20,11 +20,7 @@ This reference documents the environment variables used in Eyevinn Open Source C
 
 Your Personal Access Token (PAT) for authenticating with OSC APIs. This is required by the CLI and the TypeScript SDK.
 
-**How to obtain it:**
-
-1. Log in to [app.osaas.io](https://app.osaas.io)
-2. Navigate to **Settings** > **{ } API**
-3. Copy the personal access token
+**How to obtain it:** See [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token) for the full steps to create one.
 
 **Where to use it:**
 

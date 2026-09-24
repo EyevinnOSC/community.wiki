@@ -37,14 +37,15 @@ If the connection is working, you will see a list of services available on the p
 
 ## Finding Your API Token
 
-Several troubleshooting steps and manual configuration options require your personal access token. Here is how to find it:
+Several troubleshooting steps and manual configuration options require your personal access token. Here is how to create one:
 
 1. Sign in at [app.osaas.io](https://app.osaas.io)
-2. Click **Settings** in the left navigation menu
-3. Select the **API** tab at the top of the settings page
-4. Your personal access token is displayed on this page. Click the copy icon to copy it to your clipboard.
+2. Click your avatar/email in the top-right corner and select **API Access**, or go directly to [app.osaas.io/dashboard/profile/api](https://app.osaas.io/dashboard/profile/api)
+3. In **Access Tokens**, click **Create New Token**
+4. Enter a **Token Name** (Description and Purpose are optional), pick an expiry date, and click **Create Token**
+5. Copy the token immediately, you will not be able to see it again
 
-> Keep your token private. Anyone with this token can access your OSC account. If you suspect it has been exposed, regenerate it from the same Settings/API page.
+> Keep your token private. Anyone with this token can access your OSC account. If you suspect it has been exposed, revoke it and create a new one on the API Access page.
 
 ## Troubleshooting Common Issues
 
@@ -53,8 +54,8 @@ Several troubleshooting steps and manual configuration options require your pers
 **Symptom:** Tools stop responding, or you see authentication errors like `401 Unauthorized`.
 
 **Fix:**
-1. Go to [Settings/API](https://app.osaas.io/dashboard/settings/api) in the OSC web console
-2. If your token has expired, click **Regenerate** to create a new one
+1. Go to [API Access](https://app.osaas.io/dashboard/profile/api) in the OSC web console
+2. If your token has expired, revoke it and click **Create New Token** to create a new one
 3. Update your MCP client configuration with the new token (see the client-specific setup guides for where to paste it)
 4. For Claude Desktop, remove the MCP connector and re-add it to trigger a fresh OAuth flow
 

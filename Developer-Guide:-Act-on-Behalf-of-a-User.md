@@ -6,7 +6,7 @@ OSC provides an OAuth 2.0 authorization flow that lets third-party applications 
 
 | Approach | Best for |
 |---|---|
-| **Personal PAT** (from dashboard Settings / API) | Your own scripts and local tooling |
+| **Personal PAT** (from [API Access](https://app.osaas.io/dashboard/profile/api)) | Your own scripts and local tooling |
 | **Platform API key** | Server-to-server calls that operate in your own workspace |
 | **OAuth act-on-behalf** | Apps you publish for other OSC users to sign in to and use their own workspaces |
 

@@ -7,7 +7,7 @@ VMAF is Netflix's open source quality metric, widely used to validate encoded re
 ## Prerequisites
 
 - An OSC account ([sign up here](https://app.osaas.io/))
-- Your OSC personal access token (from [Settings → API](https://app.osaas.io/dashboard/settings/api)) — VMAF Studio uses it to call the EasyVMAF service on your behalf
+- Your OSC personal access token (created on the [API Access](https://app.osaas.io/dashboard/profile/api) page, see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)); VMAF Studio uses it to call the EasyVMAF service on your behalf
 - Video files accessible via a URL or stored in a MinIO bucket on OSC
 
 ## Step 1: Create a VMAF Studio instance

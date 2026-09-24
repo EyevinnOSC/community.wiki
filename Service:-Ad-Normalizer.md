@@ -24,7 +24,7 @@ Once it is running, the ad server service is available at https://eyevinnlab-dem
 
 Setup an [SVT Encore video file transcoder](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html) and a storage bucket.
 
-- Open your OSC account and navigate to Settings->API->Personal access token. Copy the token to the clipboard. We call it `$OSC_TOKEN`.
+- Create a personal access token from the [API Access](https://app.osaas.io/dashboard/profile/api) page (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)) and copy it to the clipboard. We call it `$OSC_TOKEN`.
 
 - Create a [minio storage](https://app.osaas.io/dashboard/service/minio-minio) instance over OSC. Name it as "guide" and set RootUser/RootPassword as "root"/"abc123456" for example. We call the credentials $USER and $PASSWORD. Once it is running, the minio service is available at https://eyevinnlab-guide.minio-minio.auto.prod.osaas.io. We call it $IO_SERVICE.
 

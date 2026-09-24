@@ -99,7 +99,7 @@ The steps above show how to use the API through the Swagger docs UI in your brow
 
 ### Generate a Service Access Token
 
-Go to the Eyevinn OSC web console Settings/API page and copy your Personal Access Token. Store it in your terminal:
+Create a personal access token on the [API Access](https://app.osaas.io/dashboard/profile/api) page of the Eyevinn OSC web console (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)). Store it in your terminal:
 
 ```bash
 % export OSC_ACCESS_TOKEN=<personal-access-token>
