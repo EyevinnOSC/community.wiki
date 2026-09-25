@@ -48,6 +48,17 @@ Click the switch icon on a workspace row to activate that workspace. The dashboa
 
 To return to your main account, switch back from the workspace using the same mechanism.
 
+### Sending a Checkout Link to a Workspace
+
+If a sub workspace needs to move onto a paid plan, you can generate a Stripe checkout link for it without ever seeing or handling that workspace's own billing details.
+
+1. On the **Workspaces** tab, click the link icon on the workspace's row.
+2. Select the **Plan** you want to offer (FREE and ENTERPRISE are not available here — FREE needs no checkout, and ENTERPRISE cannot be assigned to a sub workspace).
+3. Optionally note the workspace owner's email for your own reference. This field is not sent anywhere; the checkout email is always derived from the workspace ID.
+4. Click **Create checkout link**, then copy the generated URL and send it to the workspace owner yourself. OSC does not email it on your behalf.
+
+The link expires 24 hours after it is created. Once the owner completes checkout, receipts, dunning notices, and the Stripe billing portal go directly to that workspace, not to you. Creating a link fails if the target workspace already has a plan or payment method on file, or if your own account no longer has an active ENTERPRISE subscription.
+
 ### Deleting a Workspace
 
 Click the delete icon on a workspace row to remove it. Deletion is blocked if the workspace has running service instances. Stop all running instances first, then retry.

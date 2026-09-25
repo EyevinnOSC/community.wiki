@@ -12,7 +12,7 @@ Getting from a new instance to a playable asset takes five steps: create the ins
 
 - An OSC account on a paid plan ([sign up at app.osaas.io](https://app.osaas.io))
 - A [Parameter Store](Service:-App-Config-Svc) instance (required for configuration)
-- An OSC Personal Access Token (PAT) — create one at [app.osaas.io/dashboard/tokens](https://app.osaas.io/dashboard/tokens)
+- An OSC Personal Access Token (PAT) — create one on the [API Access](https://app.osaas.io/dashboard/profile/api) page (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token))
 
 ## Configuration Options
 

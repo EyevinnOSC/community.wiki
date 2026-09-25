@@ -172,3 +172,7 @@ If you have a voucher code, you can redeem it when activating a subscription:
 You can also redeem a voucher on an existing paid subscription from **Workspace Settings → Subscriptions**. After a successful redemption, the dashboard shows the number of months added and the exact date your plan converts to paid — for example, "3 months added. Your subscription converts to a paid plan on October 5, 2026." The same date is shown on the **Subscription Plans** page while the extended trial is active.
 
 Voucher codes grant free months on eligible self-serve subscriptions. If your code is not accepted, contact support at osc@eyevinn.se.
+
+# Business VAT Numbers (EU)
+
+If you are checking out as an EU business, Stripe Checkout now lets you enter your VAT number during subscription or token pack purchase. Providing a valid VAT number applies the reverse charge mechanism instead of Swedish consumer VAT. Entering a VAT number may update the legal business name on your saved Stripe customer record, since Stripe requires this to enable VAT ID collection.
