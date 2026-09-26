@@ -161,7 +161,7 @@ const result = await removeInstance(ctx, "eyevinn-test-adserver", "myadserver", 
 
 ## My Apps: Runner Token to PAT Refresh
 
-My Apps (custom code deployed via web-runner, python-runner, wasm-runner, or golang-runner) receive a runner refresh token, not a PAT, in the `OSC_ACCESS_TOKEN` environment variable. To call a catalog service instance from inside a My App, exchange the runner token for a PAT first.
+My Apps (custom code deployed via web-runner, python-runner, wasm-runner, golang-runner, dotnet-runner, or php-runner) receive a runner refresh token, not a PAT, in the `OSC_ACCESS_TOKEN` environment variable. To call a catalog service instance from inside a My App, exchange the runner token for a PAT first.
 
 ### Step A: Exchange the runner refresh token for a PAT
 

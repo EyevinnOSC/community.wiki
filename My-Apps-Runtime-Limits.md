@@ -13,6 +13,7 @@ Each runtime type has its own memory allocation. The limit is a hard cap enforce
 | wasm-runner | WebAssembly | 512 Mi | 256 Mi |
 | golang-runner | Go | 2 Gi | 256 Mi |
 | dotnet-runner | .NET / ASP.NET Core | 512 Mi | 256 Mi |
+| php-runner | PHP | 2 Gi | 256 Mi |
 
 The **memory limit** is the ceiling. The **memory request** is the amount of memory the scheduler reserves for your container on the underlying node. Your container can use anywhere between the request and the limit; it is only terminated if it exceeds the limit.
 
@@ -38,6 +39,8 @@ The maximum request body size enforced at the ingress layer varies by runtime. R
 The 1 MiB limit on wasm-runner and golang-runner reflects the nginx ingress default — these runtimes do not have a per-namespace override on the combined ingress. If your Go or WASM app needs to accept larger uploads, route the upload through a separate web-runner or python-runner service, or use a pre-signed URL pattern so the file goes directly to an OSC-hosted object store (such as [Garage S3](https://app.osaas.io/dashboard/service/garage-garage)) rather than through your application.
 
 For web-runner and python-runner, the 64 MiB ceiling covers most API payloads. If your application needs to handle very large file uploads, consider chunked uploads or the same pre-signed URL approach.
+
+**php-runner** and **dotnet-runner** are not yet listed in this table. Use the `get-runtime-limits` MCP tool (see below) to check the authoritative current value for either runtime.
 
 ## Request timeout
 
@@ -66,6 +69,8 @@ Resource limits are determined by your application's runtime type, not by your s
 **Go (golang-runner, 2 Gi):** Go's garbage collector is efficient with heap memory. The 2 Gi limit gives substantial headroom; the lower memory request (256 Mi) means the scheduler places Go containers more aggressively on smaller nodes.
 
 **NET / ASP.NET Core (dotnet-runner, 512 Mi):** The 512 Mi limit is tight for some dotnet workloads. Keep an eye on the default GC heap size, which the .NET runtime sizes relative to total available memory. If you hit OOM restarts, trim the heap ceiling with the `DOTNET_GCHeapHardLimit` environment variable via your [Parameter Store](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Parameter-Store.html).
+
+**PHP (php-runner, 2 Gi):** PHP Runner serves your app with Apache and mod_php, which has more memory overhead per request than the plain single-process servers used by the other runtimes. The 2 Gi limit matches golang-runner and gives comfortable headroom for typical Composer-based apps (Laravel, Symfony, Slim).
 
 ## Checking if your app is hitting limits
 

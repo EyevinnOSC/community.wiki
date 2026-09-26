@@ -39,6 +39,8 @@ The values below are the authoritative nginx ingress settings applied to each My
 | wasm-runner | 60s | 60s | 5s | 1 MiB |
 | golang-runner | 60s | 60s | 5s | 1 MiB |
 
+**php-runner** and **dotnet-runner** are not yet listed in this table. Use the `get-runtime-limits` MCP tool to check the authoritative current values for either runtime once it is live.
+
 **What these mean:**
 - `proxy-read-timeout` — how long nginx waits for your app to produce the first response byte after sending the request. If your app takes longer than 60 s to respond, the client receives a 504 Gateway Timeout. This is the limit that matters for SSE endpoints, long-running webhooks, and streaming APIs.
 - `proxy-send-timeout` — how long nginx waits between successive writes from your app once it has started responding.
