@@ -69,6 +69,8 @@ Two things worth knowing:
 - **A reference must be the entire value of a field.** You cannot embed it inside a longer string. So instead of `redis://:{{secrets.password}}@host`, store the whole line as one secret and reference that. (Plain English: put the full "address plus password" line in as a single secret, not just the password.)
 - **Trade-off:** because the whole line is one secret, when the password changes you update the entire entry, not just the password part.
 
+If you reference a secret name that does not exist (a typo, or a secret that was never created), instance creation is rejected immediately with a 400 error naming the missing secret, instead of creating an instance that gets stuck and never starts. Create the missing secret first, then retry.
+
 Because the value is never returned, it is safe to inspect the service over the AI or the API: you see the reference name, never the real value.
 
 ### OSC Access Token (let something act on your behalf)

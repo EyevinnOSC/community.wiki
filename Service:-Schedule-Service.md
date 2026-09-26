@@ -4,7 +4,7 @@ Schedule Service is an open-source, modular service that automatically populates
 
 ## Prerequisites
 
-- An [Eyevinn OSC account](https://app.osaas.io/) (free trial or paid plan)
+- An [Eyevinn OSC account](https://app.osaas.io/) (Free plan or paid plan)
 - An AWS account with DynamoDB access (you will need an IAM user with `dynamodb:*` permissions)
 - A running [FAST Channel Engine](Service:-FAST-Channel-Engine) instance that reads from the same DynamoDB table
 

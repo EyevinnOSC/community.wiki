@@ -4,7 +4,7 @@ SRS (Simple Realtime Server) is a high-performance, open-source live streaming s
 
 ## Prerequisites
 
-- An [Eyevinn OSC account](https://app.osaas.io/) (free trial or paid plan)
+- An [Eyevinn OSC account](https://app.osaas.io/) (Free plan or paid plan)
 
 ## Step 1: Create an SRS instance
 

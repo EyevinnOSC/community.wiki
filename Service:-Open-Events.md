@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-- An [Eyevinn OSC account](https://app.osaas.io). If you have not already signed up, the free trial gives you 15 days of access.
+- An [Eyevinn OSC account](https://app.osaas.io). If you have not already signed up, the Free plan gives you 100 one-time tokens to explore the platform, no credit card required.
 - A [Stripe account](https://stripe.com) for payment processing. Free to create; you need both secret and publishable API keys plus a webhook endpoint secret.
 - A MinIO or S3-compatible bucket for storing event images and media.
 

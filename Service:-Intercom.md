@@ -13,7 +13,7 @@ This guide walks you through deploying Open Intercom on [Eyevinn Open Source Clo
 
 ## Prerequisites
 
-- An [Eyevinn OSC account](https://app.osaas.io). If you have not already signed up, the free trial gives you 15 days of access
+- An [Eyevinn OSC account](https://app.osaas.io). If you have not already signed up, the Free plan gives you 100 one-time tokens to explore the platform, no credit card required
 - 3 available service slots for the manual setup (SMB + CouchDB + Intercom). For continued usage, see the [paid-plan alternatives](https://www.osaas.io/pricing)
 - A supported browser: **Chrome 115+**, **Edge 115+**, **Firefox 113+**, **Safari 16.4+**, or **Opera 101+**
 - A microphone (built-in or external) — the app will request microphone permission on first visit
@@ -22,7 +22,7 @@ This guide walks you through deploying Open Intercom on [Eyevinn Open Source Clo
 
 The fastest way to get started is the **dedicated Intercom portal** at [intercom.apps.osaas.io](https://intercom.apps.osaas.io). It handles all backend setup (database, media bridge) automatically — you just pick a name and go.
 
-1. Go to [intercom.apps.osaas.io](https://intercom.apps.osaas.io) and sign in with your OSC account (or start a **14-day free trial**)
+1. Go to [intercom.apps.osaas.io](https://intercom.apps.osaas.io) and sign in with your OSC account (or sign up for the **Free plan**)
 2. Click **Create New Site**
 3. Enter a **site name** — lowercase letters and numbers only (e.g. `myintercom`)
 4. Click **Create** and wait for deployment (usually about 2 minutes)

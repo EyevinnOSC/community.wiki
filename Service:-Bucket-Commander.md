@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-- An [Eyevinn OSC account](https://app.osaas.io). If you have not already signed up, the free trial gives you 15 days of access.
+- An [Eyevinn OSC account](https://app.osaas.io). If you have not already signed up, the Free plan gives you 100 one-time tokens to explore the platform, no credit card required.
 - An OSC Personal Access Token. You can create one on the [API Access](https://app.osaas.io/dashboard/profile/api) page (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)).
 
 ## Step 1: Store your access token as a secret

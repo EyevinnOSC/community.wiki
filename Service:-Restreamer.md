@@ -4,7 +4,7 @@ Restreamer (by datarhei) is a free, open-source live streaming solution that let
 
 ## Prerequisites
 
-- An [Eyevinn OSC account](https://app.osaas.io/) (free trial or paid plan)
+- An [Eyevinn OSC account](https://app.osaas.io/) (Free plan or paid plan)
 
 ## Step 1: Create a Restreamer instance
 
