@@ -72,6 +72,7 @@ Run your application on OSC infrastructure without open sourcing it. No public r
 - **Go** — Go modules with standard project layouts (`main.go`, `cmd/server/main.go`, etc.). See [Deploy a Go App](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Deploy-a-Go-App.html) for the full guide.
 - **.NET** — ASP.NET Core applications. See [Deploy a .NET App](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Deploy-a-dotnet-App.html) for the full guide.
 - **WebAssembly** — Compiled `.wasm` modules
+- **PHP** — Composer-based projects (Laravel, Symfony, Slim, or plain PHP). See [Service: PHP Runner](https://docs.osaas.io/osaas.wiki/Service%3A-PHP-Runner.html) for details.
 
 ### Requirements
 
@@ -91,7 +92,7 @@ Run your application on OSC infrastructure without open sourcing it. No public r
 5. Provide:
    - A unique application name (alphanumeric only, no hyphens or special characters)
    - Your git repository URL (e.g. `https://github.com/youruser/yourrepo` or `https://gitlab.com/youruser/yourrepo`)
-   - The runtime type (Node.js, Python, Go, or WebAssembly)
+   - The runtime type (Node.js, Python, Go, .NET, WebAssembly, or PHP)
    - An access token (required for private repositories)
    - A repository sub-path (optional) — if your app source lives in a subdirectory (e.g. `/packages/app` for a monorepo), enter the path here. Leave blank to use the repository root.
 6. Click **Deploy**
@@ -183,7 +184,7 @@ When helping a user decide which path to take, consider these factors:
 | Code is open source | Required | Not required | Not required |
 | Wants to earn revenue | Yes | No | No |
 | Needs managed hosting | Yes (via catalog) | Yes (via My Apps) | No (self-managed) |
-| Supported stacks | Any (with Dockerfile) | Node.js, Python, Go, .NET, WASM | Any |
+| Supported stacks | Any (with Dockerfile) | Node.js, Python, Go, .NET, WASM, PHP | Any |
 | OSC services accessible | Yes | Yes | Yes |
 
 ### Recommended Flow
