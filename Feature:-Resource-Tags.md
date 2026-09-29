@@ -21,6 +21,7 @@ Tags appear as small chips alongside existing status chips (e.g. Lock/Private) o
 - **Instance cards** — a **Manage tags** item in the card's overflow dropdown opens the tag editor
 - **My Apps list** (`Dashboard → My Apps`) — a filter bar above the list, and **Manage tags** in the row's actions
 - **My Pages list** (`Dashboard → My Pages`) — same pattern: filter bar plus **Manage tags** in the row's actions
+- **My Running Services list** (`Dashboard → Home`, redesigned dashboard only) — each service row shows the union of tags carried by your running instances of that service, capped at 2 chips plus a "+N more" chip; rows with no tagged instances show no chip
 
 Click any tag chip to open its **project view** at `/dashboard/tags/<tag>`. This page is only reachable by clicking a chip — there is no sidebar entry for it. It lists every instance, My App, and My Page carrying that tag (showing each resource's other tags too), and has a **Delete everything in this project** action. The confirmation dialog lists every resource that will be deleted and warns if a resource also belongs to a different project, before anything is removed.
 

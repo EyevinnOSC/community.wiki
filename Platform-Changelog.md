@@ -4,6 +4,22 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-28
+
+### osaas-app v8.15.0
+- Preserve query string on signed-out /dashboard/* redirect fallback
+- Surface switch-channel failures and gate modal dismiss during switch
+- Round token values displayed on admin tenant pages
+- Add admin tenant notification-emails lookup endpoint
+- Remove comma-grouping from admin token value display
+- Real HTTP redirect for anonymous /browse/:serviceId?create=1 in middleware
+
+### osaas-deploy-manager v8.8.0
+- Wire memoryMiB into orchestrator ConfigMap and Deployment env
+- Resource tag registry — storage, API, delete hooks, orphan sweep
+
+---
+
 ## 2026-09-25
 
 ### osaas-app v8.14.1
@@ -970,26 +986,6 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Fix proxy service creation on new app deployments to use the correct public instance URL
 - Revert custom app URL to the default `apps.osaas.io` address when a custom domain mapping is deleted
 - Fan out Agentic SDLC task secrets to the secondary cluster — agent tasks now work correctly on both Linode and Elastx without manual secret replication
-
----
-
-## 2026-06-30
-
-### osaas-app v7.81.0
-- Add explicit Cancel Subscription button to the subscriptions page — users can now cancel directly from the web console without needing to contact support
-- Show a Swedish flag badge on custom apps running on Elastx, indicating the app is hosted in a Swedish-owned data centre
-- Fix restart flow to send a valid JSON body, resolving intermittent 422 errors when restarting a custom app
-- Fix graceful degradation on Terraform deployments page when the backend times out
-- Fix stale magic-link redirect — expired magic-link emails now redirect to the login page instead of showing a blank screen
-
-### osaas-ai v7.57.0
-- Add `supportsUpdate` flag to `get-service-schema` — AI agents can now determine whether a service supports in-place updates before attempting one
-- Deliver Personal Access Tokens and parameter-store API keys via a one-time secure download link instead of displaying them inline in the chat
-- Fix JDBC connection URL for PostgreSQL and MariaDB — the `jdbcUrl` field in connection templates now returns `jdbc:postgresql://` and `jdbc:mariadb://` format, resolving XWiki startup failures
-- Fix MinIO storage operations to surface a clear recovery hint when the request signature does not match — previously this appeared as a generic error
-
-### osaas-landing-app v3.27.0
-- Replace the enterprise "Contact us" email link with a structured inquiry form on the pricing page
 
 
 

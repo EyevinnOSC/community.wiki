@@ -40,7 +40,17 @@ The 1 MiB limit on wasm-runner and golang-runner reflects the nginx ingress defa
 
 For web-runner and python-runner, the 64 MiB ceiling covers most API payloads. If your application needs to handle very large file uploads, consider chunked uploads or the same pre-signed URL approach.
 
-**php-runner** and **dotnet-runner** are not yet listed in this table. Use the `get-runtime-limits` MCP tool (see below) to check the authoritative current value for either runtime.
+**php-runner** has no per-namespace nginx body size override either, so it falls back to the same 1 MiB nginx default — but live testing has shown requests up to 50 MiB reaching the app with no nginx-level rejection, so nginx is *not* the binding constraint for php-runner uploads. The binding constraint is PHP's own upload settings:
+
+| PHP setting | Value |
+|---|---|
+| `upload_max_filesize` | 2M |
+| `post_max_size` | 8M |
+| Max file uploads per request | 20 |
+
+These are PHP's built-in defaults on php-runner; there is no documented way to override them per app. If your app needs to accept larger file uploads, route the upload through a separate web-runner or python-runner service, or use the pre-signed URL pattern described above.
+
+**dotnet-runner** is not yet listed in this table. Use the `get-runtime-limits` MCP tool (see below) to check the authoritative current value.
 
 ## Request timeout
 

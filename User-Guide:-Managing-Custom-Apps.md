@@ -354,6 +354,10 @@ To manage environment variables for your application, use a [Parameter Store](ht
 
 Changes to the parameter store take effect on the next restart or rebuild.
 
+### Local Disk Is Not Persistent
+
+Local disk storage on My Apps is not persistent. Files your app saves itself — uploads, session files, SQLite databases — do not survive a restart, rebuild, or configuration change. To keep data across restarts, connect a managed OSC instance (PostgreSQL, Valkey, or MinIO) via Parameter Store and use it from your app's own code, rather than writing to the local filesystem.
+
 ### Changing or Removing the Parameter Store Binding
 
 You can add, change, or remove a parameter store binding on an existing app **without deleting and recreating it**. The app is rolling-restarted automatically to pick up the new configuration.
