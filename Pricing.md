@@ -172,7 +172,7 @@ If you have a voucher code, you can redeem it when activating a subscription:
 - **Stripe billing**: Enter your voucher code in the **Have a voucher code?** field inside the plan activation modal before clicking the Stripe Checkout button. The code is passed through the checkout flow and applied automatically after your payment is confirmed. Note that Stripe does not display applied vouchers on the Stripe checkout page — the confirmation appears in the OSC dashboard after payment completes.
 - **Invoice billing**: The same **Have a voucher code?** toggle appears in the invoice activation flow. Expand it, enter your code, and the free months are applied after the subscription is activated.
 
-You can also redeem a voucher on an existing paid subscription from **Workspace Settings → Subscriptions**. After a successful redemption, the dashboard shows the number of months added and the exact date your plan converts to paid — for example, "3 months added. Your subscription converts to a paid plan on October 5, 2026." The same date is shown on the **Subscription Plans** page while the extended trial is active.
+You can also redeem a voucher on an existing paid subscription from **Workspace Settings → Subscriptions**. After a successful redemption, the dashboard shows the number of months added and the exact date your plan converts to paid — for example, "3 months added. Your subscription converts to a paid plan on October 5, 2026." The same date is shown on the **Subscription Plans** page while the free months are active.
 
 Voucher codes grant free months on eligible self-serve subscriptions. If your code is not accepted, contact support at osc@eyevinn.se.
 
