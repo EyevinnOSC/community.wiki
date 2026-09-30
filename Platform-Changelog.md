@@ -4,6 +4,39 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-09-29
+
+### osaas-app v8.16.1
+- Fix My Running Services tag-editor popovers to open reliably, both on mobile and desktop and from the overflow dropdown and the Instance Card
+- Pin favorited sub-workspaces in the mobile hamburger menu regardless of parent collapse
+- Show empty sensitive/list fields as "Not set" in the instance parameters modal
+- Add an explicit 60s timeout override to the My App creation request to avoid premature timeouts
+
+### osaas-ai v8.11.2
+- Correct PHP runner upload limits reported by the get-runtime-limits MCP tool
+- Raise the setup-parameter-store timeout to 55s and correct its tool description
+- Fix the wait-for-parameter-store readiness probe misreporting auth rejections as not-yet-listening
+- Fix create-my-domain to no longer duplicate an existing mapping
+- Gate the resume-suspended-instance MCP tool behind the FREE-plan zero-balance check
+
+### osaas-deploy-manager v8.9.1
+- Add bounded retry to per-runtime instance listing in GET /myapps for resilience against transient runner errors
+- Surface per-runtime listing failures via response headers on GET /myapps
+- Fix the My Apps health-poll to fail fast only on a genuine runner build failure, not any transient HTTP 500
+- Preserve existing origin-path routing when updating a custom domain via PUT /mydomains/:instanceName
+- Fix DELETE of a My App to correctly distinguish "already removed" from "never existed" and clean up orphaned secondary-domain resources
+- Harden asynchronous My App creation with a shared creation-window record and timeout reconciliation, preventing stuck "building" states
+- My App creation now warns, rather than blocks, when a referenced parameter store is unreachable
+- Fix ghost/failed My App build records to show the real attempted runtime type instead of defaulting to nodejs
+
+### osaas-lib-orchestrator v4.12.1
+- Instance status now reports "running" only once the container is actually ready, not just scheduled
+- Reject instance creation when a {{secrets.X}} reference has no matching Secret
+- Fix NodePort Service and UDP gateway re-provisioning when toggling an instance between private and public access
+- GET /internal-endpoint/:id now returns 404 when the instance does not exist
+
+---
+
 ## 2026-09-28
 
 ### osaas-app v8.15.0

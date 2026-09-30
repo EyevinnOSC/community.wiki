@@ -166,6 +166,8 @@ There is no autoscaler or scale-to-zero mechanism. Replica count stays fixed at 
 
 Suspension is reversible. Only the running pod is stopped — configuration, parameter store bindings, and git ref settings are all preserved.
 
+> **Note:** On the Free plan, resuming a suspended app is blocked once your token balance is zero or negative, the same as creating a new app — see [Pricing](Pricing#free-plan). Upgrade to a paid plan to resume.
+
 ## Collaborators
 
 You can invite external collaborators to your app. Collaborators get their own Gitea account scoped to your repository — they can clone, browse, and open issues without sharing your admin credentials. They also have access to the **Collaborator Portal**, a lightweight web interface where they can submit feature requests and bug reports and track the status of their submissions.

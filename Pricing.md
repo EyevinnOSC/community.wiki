@@ -11,7 +11,7 @@ The pricing model for Eyevinn Open Source Cloud is subscription based. A subscri
 * * Personal plan: 40 tokens per day
 * * Professional plan: 300 tokens per day
 * * Business plan: 1000 tokens per day
-* **On the Free plan**, once your token balance reaches zero or goes negative, you can't create new service instances until your balance is positive again (the Free plan has no daily refill, so this requires upgrading or a token top-up). This also applies to creating a [My App](https://app.osaas.io/dashboard/my-apps), creating a My Page, and deploying a multi-service solution template — all are blocked at zero balance the same way a new service instance is.
+* **On the Free plan**, once your token balance reaches zero or goes negative, you can't create new service instances until your balance is positive again (the Free plan has no daily refill, so this requires upgrading to a paid plan — token packs are not available on the Free plan). This also applies to creating a [My App](https://app.osaas.io/dashboard/my-apps), creating a My Page, deploying a multi-service solution template, and resuming a previously suspended app or instance — all are blocked at zero balance the same way a new service instance is.
 * **On paid plans**, running out of tokens does not block new instance creation — a grace period applies before existing instances are affected. See [Low Token Warning](#low-token-warning) below.
 
 <img width="1212" height="564" alt="Screenshot 2025-08-19 at 05 36 20" src="https://github.com/user-attachments/assets/cf4aa0ec-28aa-4640-ad43-35b71582e51d" />
@@ -42,7 +42,7 @@ The Free plan is free with no time limit. You get 100 tokens (one-time) to explo
 
 The Free plan does not include custom domains, database backups, or the IMAP/SMTP mail server. These features are available on paid plans.
 
-Since the Free plan has no daily token refill, once your one-time 100 tokens are used up you can't create new service instances until you upgrade to a paid plan or buy a token pack. The same limit applies to creating a My App, creating a My Page, or deploying a multi-service solution template, since all provision a billable resource. Instances you already have running are not immediately affected — they continue until your balance is exhausted, at which point they are eventually suspended.
+Since the Free plan has no daily token refill, once your one-time 100 tokens are used up you can't create new service instances until you upgrade to a paid plan. Token packs are not available on the Free plan — see [Token Packs](#token-packs) below. The same limit applies to creating a My App, creating a My Page, or deploying a multi-service solution template, since all provision a billable resource. Instances you already have running are not immediately affected — they continue until your balance is exhausted, at which point they are eventually suspended.
 
 ## Personal plan
 
@@ -117,7 +117,7 @@ If you need extra tokens without changing your subscription plan, you can purcha
 | **Starter** | 100 tokens | €9.90 |
 | **Builder** | 300 tokens | €25.00 |
 
-Token packs are a one-time purchase (not a recurring subscription) and expire after **12 months**. Active token packs are listed in the Budget Summary card on the Usage page, each showing its expiry date.
+Token packs are a one-time purchase (not a recurring subscription) and do not expire. Active token packs are listed in the Budget Summary card on the Usage page.
 
 > **Tip:** If you run services regularly, a Personal subscription (40 tokens/day for €15/month) is more cost-effective than repeatedly buying token packs.
 
