@@ -311,6 +311,8 @@ To add a second (or further) custom domain, use the same flow as adding the firs
 
 To change the domain mapped to an existing instance (single-domain instances only):
 
+> **Note:** Switching an existing mapping to a custom domain requires the **Professional plan** or higher, the same as creating a new custom domain mapping. If you are on the Free or Personal plan, swapping a managed domain to a custom one is rejected; re-saving the same domain or switching between managed domains is unaffected.
+
 ### Via Web Console
 
 1. Navigate to My Apps and click the **Domains** tab
