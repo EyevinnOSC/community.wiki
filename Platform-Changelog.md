@@ -4,6 +4,23 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-01
+
+### osaas-app v8.17.0
+- Surface evicted pod count on the instance health UI
+- Scope TagFilterBar tag counts to the correct resource type, fixing a mismatch where a tag chip's count didn't match the filtered list
+- Add submit and close buttons to the Manage tags popover
+
+### osaas-ai v8.11.3
+- Give `delete-my-app` a neutral orphan message with accurate orphan-check labels
+- Cap `get-my-app-logs` and `diagnose-my-app` output size by default (defaults to the most recent 300 lines with a byte-size backstop, reporting `truncated: true` when capped)
+- Gate `create-my-job` and `create-database` behind the FREE-plan zero-balance check
+
+### osaas-deploy-manager v8.10.0
+- Scope the storage utilization PromQL selector to the exact namespace and PVC name, fixing cross-instance bleed in reported storage usage
+
+---
+
 ## 2026-09-29
 
 ### osaas-app v8.16.1
@@ -34,6 +51,17 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Reject instance creation when a {{secrets.X}} reference has no matching Secret
 - Fix NodePort Service and UDP gateway re-provisioning when toggling an instance between private and public access
 - GET /internal-endpoint/:id now returns 404 when the instance does not exist
+
+### osaas-landing-app v3.50.0
+- Add a data pipeline stack recipe to the data pipelines page
+- Fix pricing page token-pack copy: packs do not expire and require a paid plan
+
+### osaas-maker v4.10.1
+- Thread the memoryMiB config env var into instance service options
+- Make Job `activeDeadlineSeconds` configurable in templates
+
+### osaas-token-service v8.0.1
+- Close a PAT revocation bypass in the service delegation endpoint (`POST /delegate/:serviceId`)
 
 ---
 
@@ -998,27 +1026,6 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ### osaas-deploy-manager v7.69.0
 - Add support for EXTRA_TOLERATIONS configuration — allows service orchestrators to be scheduled on dedicated Kubernetes node pools
-
----
-
-## 2026-07-02
-
-### osaas-app v7.82.0
-- Show a user-friendly error during app creation when the GitHub repository URL is wrong or the repository is private — the error message now instructs users to add a Personal Access Token instead of showing a generic 404
-- Add an "Ask the assistant" affordance to the Intent Recovery Banner — users who haven't deployed yet can click through to the AI assistant from the service suggestion cards
-- Improve contrast for the empty-state CTA button in the first-deploy card to meet accessibility standards
-
-### osaas-ai v7.58.0
-- Return a clear error when an unknown service ID is passed to `estimate-service-cost` instead of silently failing
-- Add Chatwoot live-chat integration to the Connect flow — the AI assistant can now register a website widget inbox in a Chatwoot instance when setting up live chat
-- Accept domains with `http://` or `https://` prefix in `create-my-domain` and `update-my-domain` — the scheme is stripped automatically so users no longer need to enter a bare hostname
-- Fix Valkey connection URL generation — a `null` or literal-`undefined` password no longer produces a malformed `redis://undefined@host:6379` URL
-
-### osaas-deploy-manager v7.68.1
-- Fix app count metrics to fan out to Elastx — the `/myapps/count` endpoint now returns accurate totals across both clusters
-- Fix proxy service creation on new app deployments to use the correct public instance URL
-- Revert custom app URL to the default `apps.osaas.io` address when a custom domain mapping is deleted
-- Fan out Agentic SDLC task secrets to the secondary cluster — agent tasks now work correctly on both Linode and Elastx without manual secret replication
 
 
 

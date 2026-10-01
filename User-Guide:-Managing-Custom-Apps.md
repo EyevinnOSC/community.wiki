@@ -344,6 +344,8 @@ The `get-my-app-logs` MCP tool is the dedicated way to retrieve logs from custom
 | `since` | Return only logs after this ISO 8601 timestamp | `since="2026-02-24T10:00:00Z"` |
 | `level` | Filter to a specific log level (`error`, `warn`, or `info`) | `level=error` |
 
+If you omit `tail`, the tool defaults to the most recent 300 lines, with an additional byte-size cap so a handful of very long lines can't overflow the response either. When the output was capped, the response includes a `truncated: true` advisory — pass an explicit `tail` or `since` to retrieve more.
+
 Or via CLI:
 
 ```bash
