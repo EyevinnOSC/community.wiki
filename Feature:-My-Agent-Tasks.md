@@ -168,6 +168,17 @@ Click **Create** to save the task.
 
 > **Scheduling note:** New cron tasks do not fire immediately on creation. The first execution occurs at the first scheduled cron slot that falls *after* the task was created. For example, a task created at 9:05 UTC with a daily `0 9 * * *` schedule will first run the following day at 9:00 UTC.
 
+#### Overlapping runs
+
+Each task has at most one active run at a time. Different tasks run independently of each other.
+
+1. **Manual runs are rejected while a run is active.** If you click **Run Now**, call `run-agent-task`, or call the run endpoint while the task's previous run is still running, the request fails with HTTP 409 `Task is already running (job: <jobName>)`. The UI shows "This task is already running — check the logs for progress." No second run starts, nothing is queued, and the active run is not aborted.
+2. **Scheduled runs are skipped, not queued.** If a cron slot comes due while the previous run is still running, that slot is skipped. A task becomes due when the next cron slot after the start time of its last run has passed, so if one or more slots pass during a long run, exactly one catch-up run starts after the active run finishes, not one per missed slot.
+3. **Manual tasks never start on their own.** Tasks with schedule type Manual only run when you trigger them.
+4. **A manual run counts as the last run.** The next scheduled run is the first cron slot after the manual run started.
+5. **How the block is released.** The active run reaches a terminal state (Completed or Failed), or you cancel it with `stop-agent-task-run`.
+6. **Choosing a schedule.** Because runs cannot overlap, pick a cron interval longer than the expected run duration, or accept that an overlapping slot is skipped and followed by a single catch-up run.
+
 ### Step 4: Run or Monitor Tasks
 
 Tasks run automatically on their schedule. You can also:
