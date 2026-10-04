@@ -174,7 +174,11 @@ If you have a voucher code, you can redeem it when activating a subscription:
 
 You can also redeem a voucher on an existing paid subscription from **Workspace Settings → Subscriptions**. After a successful redemption, the dashboard shows the number of months added and the exact date your plan converts to paid — for example, "3 months added. Your subscription converts to a paid plan on October 5, 2026." The same date is shown on the **Subscription Plans** page while the free months are active.
 
-Voucher codes grant free months on eligible self-serve subscriptions. If your code is not accepted, contact support at osc@eyevinn.se.
+Vouchers give free months on a paid plan, so redeeming one requires a paid card subscription. If you try to redeem a code on the Free plan, the dashboard asks you to choose a paid plan on the Pricing page first and enter the code at checkout. While free months are active, the dashboard shows "Free months are active. You will not be billed until {date}."
+
+Vouchers can only be used on card payments. Workspaces billed by invoice cannot redeem them. If your code is not accepted, the message tells you whether it is not valid, has expired, or has already been used. Only one voucher can be redeemed per 30 days.
+
+If your code is still not accepted, contact support at osc@eyevinn.se.
 
 # Business VAT Numbers (EU)
 

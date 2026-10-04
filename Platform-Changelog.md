@@ -4,6 +4,43 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-03
+
+### osaas-app v8.19.0
+- Add upgrade buttons to the Add Domain and Edit Domain dialogs and to My Page custom-domain attachment when the Professional plan is required
+- Accept an access token from any git host on the credential paste page
+- Say "free months" instead of "free trial" in dashboard banners, the Token Usage tile and the downgrade feedback modal
+- Add checkout return screens to the managed-tenants page
+- Infer the Liivo brand from the resource parameter on OAuth authorize
+
+### osaas-ai v8.13.0
+- Return the plan refusal with an upgrade link from the domain MCP tools when custom domains require the Professional plan
+
+### osaas-money-manager v8.8.0
+- Add an endpoint to set the sub-workspace billing exception without a full plan update
+
+## 2026-10-02
+
+### osaas-app v8.18.0
+- Require typing the project name to confirm deleting everything in a project
+- Gate non-Free sub-workspace creation on delegated Stripe checkout
+- Make the Create My App, Jobs and Add Domain dialogs scroll so all fields are reachable
+- Point the cookie banner privacy link at www.osaas.io/privacy
+
+### osaas-ai v8.12.0
+- Mask connection-URL passwords in create-database and describe-service-instance responses
+- Stop setup-git-repo from echoing the Gitea admin token
+- Gate create-agent-task and create-storage-bucket behind the Free-plan zero-balance check
+- Make wait-for-app-ready more reliable with a generation gate and 404 debounce
+
+### osaas-deploy-manager v8.11.0
+- Add a swap-primary route for custom domains
+- Plan-gate switching a domain to a custom domain, while managed domains stay available on every plan
+- Fall back to the secondary domain slot for the My App URL when the primary slot is empty
+- Remove secondary custom-domain slots when a My App is suspended
+
+---
+
 ## 2026-10-01
 
 ### osaas-app v8.17.0

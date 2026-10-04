@@ -138,6 +138,8 @@ create-my-domain
 
 The tool returns the domain details including the `dnsTarget` value you need for the next step.
 
+If your workspace is on the Free or Personal plan, the tool returns an error explaining that custom domains require the Professional plan or above, together with a link to the pricing page. In the web console, the Add Domain and Edit Domain dialogs show an **Upgrade** button in the same situation, and so does attaching a custom domain to a My Page. Managed `apps.osaas.io` domains are not plan-gated.
+
 ### Step 2: Get the DNS Target
 
 After creating a custom domain, OSC returns a `dnsTarget` value. This is the hostname or IP address of the OSC load balancer, dynamically provided by the platform.
