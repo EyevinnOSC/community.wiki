@@ -4,6 +4,7 @@ This page is a rolling changelog of user-visible OSC platform changes, organized
 
 ## My Apps
 
+- 2026-10-02: `setup-git-repo` no longer prints the Gitea push token. Push instructions show a `<GITEA_PUSH_TOKEN>` placeholder and the token is delivered through a one-time download link (valid 60 minutes, up to 3 downloads). For repeat deploys, register a named credential once and use `gitCredential` in `create-my-app`; `commit-files-to-repo` works without local git. See [My Apps: Git Credentials](Feature:-My-Apps-Git-Credentials) and [osaas-ai#2221](https://github.com/Eyevinn/osaas-ai/pull/2221).
 - 2026-08-04: Web Runner (`eyevinn-web-runner`) default Node.js version bumped from 22 to 24; apps can now select Node 18, 20, or 22 via `engines.node` in `package.json`, and opt in to pnpm or yarn via a Corepack `packageManager` field. Apps without either field are unaffected other than now running on Node 24. See [Eyevinn/web-runner#50](https://github.com/Eyevinn/web-runner/pull/50).
 - 2026-07-25: MyJob manual trigger now updates `lastRunStatus` once the run completes, matching scheduled-run behavior. See [osaas-deploy-manager#1186](https://github.com/Eyevinn/osaas-deploy-manager/pull/1186).
 - 2026-07-23: Edit job modal added — scheduled My Jobs can now be updated in place (cron schedule, source URL, worker command, parameter store binding) from the web console without deleting and recreating the job. See [osaas-app#4943](https://github.com/Eyevinn/osaas-app/pull/4943).

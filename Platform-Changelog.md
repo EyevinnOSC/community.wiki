@@ -29,7 +29,7 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ### osaas-ai v8.12.0
 - Mask connection-URL passwords in create-database and describe-service-instance responses
-- Stop setup-git-repo from echoing the Gitea admin token
+- Stop setup-git-repo from echoing the Gitea admin token; push instructions now use a `<GITEA_PUSH_TOKEN>` placeholder with a one-time download link (60 minutes, up to 3 downloads)
 - Gate create-agent-task and create-storage-bucket behind the Free-plan zero-balance check
 - Make wait-for-app-ready more reliable with a generation gate and 404 debounce
 

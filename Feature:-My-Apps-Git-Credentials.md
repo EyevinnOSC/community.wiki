@@ -141,9 +141,38 @@ The `No such device or address` error is a TTY-style failure that git emits in c
 
 This guidance applies to GitHub, GitLab, Bitbucket, and any non-OSC git host. Managed OSC Gitea repositories use a different credential path.
 
+## Managed Gitea Repositories: `setup-git-repo`
+
+If you do not have GitHub or another git host, `setup-git-repo` creates a repository for your app on a private Gitea instance that OSC runs for your workspace. The repository starts empty, and you push your code to it before running `create-my-app`.
+
+### What `setup-git-repo` returns
+
+The response contains the clone URL, the web URL, and push instructions. The push instructions no longer contain the access token itself. Instead they show a `<GITEA_PUSH_TOKEN>` placeholder, and the response includes a one-time download link for the real token:
+
+- The link is valid for 60 minutes.
+- It can be used for up to 3 downloads.
+- After it expires or is used up, call `setup-git-repo` again with the same app name to get a new link.
+
+Download the token from the link and substitute it for `<GITEA_PUSH_TOKEN>` in the push commands. This keeps the token out of the chat history and MCP logs.
+
+The token is the Gitea admin token for your whole workspace Gitea instance. It is not limited to one repository, so treat it like a password and do not share it.
+
+If a download link cannot be created, `setup-git-repo` leaves out the push instructions rather than showing the token. In that case use `commit-files-to-repo` (see below) to add your files.
+
+### Recommended flow for repeat deploys
+
+Instead of downloading the token each time, register a named git credential once and reuse it:
+
+1. Call `start-git-credential-registration` and register the Gitea token under a name of your choice (see [Register a Git Credential](#register-a-git-credential)).
+2. Pass that name as `gitCredential` in `create-my-app` for each app you deploy from the managed repository.
+
+### Commit without a local git install
+
+`commit-files-to-repo` writes files straight to the managed repository, so you do not need a local git client or the push token at all. This works well when an AI assistant writes the code for you.
+
 ## Deprecated Inline Tokens
 
-The `gitToken` and `gitHubToken` parameters on `create-my-app` and `update-my-app-github-token` are deprecated. They still work for one release cycle but will be removed in Phase 4. Migrate to `gitCredential` to keep PATs out of MCP arguments.
+The `gitToken` and `gitHubToken` parameters on `create-my-app` and `update-my-app-github-token` are deprecated. They still work for now, and removal is planned in a later phase. Migrate to `gitCredential` to keep PATs out of MCP arguments.
 
 ## Available MCP Tools
 
