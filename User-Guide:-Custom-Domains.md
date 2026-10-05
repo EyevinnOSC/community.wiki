@@ -505,7 +505,7 @@ Custom and wildcard domains require the **Professional plan** (€69/mo) or high
 
 You can add HTTP Basic Auth to any My App instance that has a custom or managed domain. When enabled, the browser prompts visitors for a username and password before they can reach your application. This is useful for protecting staging environments, admin panels, or any app you want to restrict to known users.
 
-Basic Auth is enforced at the nginx ingress layer — no changes to your application code are required.
+Basic Auth is enforced at the nginx ingress layer — no changes to your application code are required. It applies to every domain attached to the app, including a second or later custom domain, and to domains added after Basic Auth was enabled. Responses from protected apps are sent with `Cache-Control: private, no-store`, so shared caches and CDNs do not store them.
 
 ### Enabling Basic Auth
 

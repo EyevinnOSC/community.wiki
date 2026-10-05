@@ -19,6 +19,8 @@ A restart pulls the latest code from your git repository and restarts the applic
 
 A rebuild fully recreates the application instance from scratch. It deletes the running instance and creates a new one, clearing all caches and rebuilding from the latest source code and container image. This is slower than a restart because no caches are reused.
 
+> **Warning:** Without High Availability, the app is stopped and removed before the new build starts, so a failed rebuild leaves the app down. With High Availability (Node.js apps on a paid plan), the old version keeps serving during a rebuild. The **Recreate app** option in the update dialog shows this warning.
+
 > **Note:** When rebuilding via the `restart-my-app` MCP tool, any parameter store (ConfigService) binding is automatically preserved and re-applied to the new instance.
 
 **Only use rebuild when:**
@@ -300,7 +302,7 @@ By default, when you deploy an app via My Apps it receives a URL like `https://<
 
 You can add HTTP Basic Auth to any My App that has a custom or managed domain. When enabled, the browser prompts visitors for a username and password before serving your application. This is useful for protecting staging environments, admin panels, or any app you want to restrict to a known set of users.
 
-Basic Auth is enforced at the nginx ingress layer — no changes to your application code are required.
+Basic Auth is enforced at the nginx ingress layer — no changes to your application code are required. It applies to every domain attached to the app, including a second or later custom domain, and to domains added after Basic Auth was enabled. Responses from protected apps are sent with `Cache-Control: private, no-store`, so shared caches and CDNs do not store them.
 
 ### Enabling Basic Auth
 

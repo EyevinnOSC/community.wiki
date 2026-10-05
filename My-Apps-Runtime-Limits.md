@@ -13,7 +13,7 @@ Each runtime type has its own memory allocation. The limit is a hard cap enforce
 | wasm-runner | WebAssembly | 512 Mi | 256 Mi |
 | golang-runner | Go | 2 Gi | 256 Mi |
 | dotnet-runner | .NET / ASP.NET Core | 512 Mi | 256 Mi |
-| php-runner | PHP | 2 Gi | 256 Mi |
+| php-runner | PHP | 512 Mi | 256 Mi |
 
 The **memory limit** is the ceiling. The **memory request** is the amount of memory the scheduler reserves for your container on the underlying node. Your container can use anywhere between the request and the limit; it is only terminated if it exceeds the limit.
 
@@ -80,7 +80,7 @@ Resource limits are determined by your application's runtime type, not by your s
 
 **NET / ASP.NET Core (dotnet-runner, 512 Mi):** The 512 Mi limit is tight for some dotnet workloads. Keep an eye on the default GC heap size, which the .NET runtime sizes relative to total available memory. If you hit OOM restarts, trim the heap ceiling with the `DOTNET_GCHeapHardLimit` environment variable via your [Parameter Store](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Parameter-Store.html).
 
-**PHP (php-runner, 2 Gi):** PHP Runner serves your app with Apache and mod_php, which has more memory overhead per request than the plain single-process servers used by the other runtimes. The 2 Gi limit matches golang-runner and gives comfortable headroom for typical Composer-based apps (Laravel, Symfony, Slim).
+**PHP (php-runner, 512 Mi):** PHP Runner serves your app with Apache and mod_php, which has more memory overhead per request than the plain single-process servers used by the other runtimes. The limit is 512 Mi (measured from the container cgroup), so keep Composer-based apps (Laravel, Symfony, Slim) lean. If `setup.sh` compiles PHP extensions, cap build parallelism with `-j2`: `nproc` reports the node's 8 CPUs, and an out-of-memory kill during the build leaves no log line.
 
 ## Checking if your app is hitting limits
 

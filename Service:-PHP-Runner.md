@@ -114,7 +114,7 @@ The runner fetches all parameters from the config service on startup and injects
 
 ## Resource Limits
 
-PHP Runner instances have a 2 Gi memory limit, matching Golang Runner. See [My Apps Runtime Limits](My-Apps-Runtime-Limits) for the full breakdown across all runtimes.
+PHP Runner instances have a 512 Mi memory limit (256 Mi requested), measured from the container's cgroup on production. Note that `nproc` inside the container reports the node's CPU count (8), not your share of it, so when `setup.sh` compiles PHP extensions (for example `intl`), cap build parallelism with `-j2`. A build killed for running out of memory leaves no log line. See [My Apps Runtime Limits](My-Apps-Runtime-Limits) for the full breakdown across all runtimes.
 
 ## Good to Know
 

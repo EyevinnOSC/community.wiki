@@ -4,6 +4,29 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-05
+
+### osaas-ai v8.13.1
+- Accept any git host in the git credential registration MCP tools
+- Rank and cap osc_search_tools query results
+- Correct the php-runner memory limit to the measured 512Mi in get-runtime-limits
+
+### osaas-deploy-manager v8.12.0
+- Apply My App basic auth to all domain slots, including secondary custom domains
+- Apply My Page basic auth to custom domains attached after auth is enabled
+- Send Cache-Control private, no-store on basic-auth protected My App and My Page ingresses
+- Return 503 instead of 402 when the plan lookup fails on the custom-domain gate
+- Remove orphan custom-domain proxies after a failed My App create or build timeout
+- Report build status as unknown for a non-signature healthz 500
+
+### osaas-money-manager v8.9.0
+- Apply a voucher as a Stripe Checkout free trial and add a voucher validation endpoint
+- Return 401/403 with a reason for missing or revoked PATs on voucher and Stripe routes
+- Add Enterprise plan custom pricing and Enterprise Checkout at the tenant's custom price
+- Close open invoice bills when switching from INVOICE to STRIPE checkout
+
+---
+
 ## 2026-10-03
 
 ### osaas-app v8.19.0

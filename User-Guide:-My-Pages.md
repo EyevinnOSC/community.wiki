@@ -51,6 +51,8 @@ HTTP Basic Auth lets you restrict access to a My Pages site so only visitors who
 
 The section shows an eye toggle to reveal the password before submitting. Once enabled, the section displays an "Enabled" chip alongside the configured username.
 
+Basic auth also covers custom domains attached to the site, including ones attached after auth was enabled, and responses are sent with `Cache-Control: private, no-store` so shared caches do not keep them.
+
 To disable, click **Remove auth** and confirm. The site is publicly accessible again immediately.
 
 > **Note:** If you lose the password, enable auth again with a new password. The old credentials are overwritten.
