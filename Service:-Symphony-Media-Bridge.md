@@ -14,10 +14,18 @@ Navigate to the [Symphony Media Bridge service in the Eyevinn OSC web console](h
 |---|---|
 | **Name** | Short alphanumeric name for your instance |
 | **ApiKey** | API key for authenticating HTTP API requests. The default value is `eyevinn` — change this for any production deployment. |
+| **VideoCodec** | Optional. Video codec used by the bridge: `VP8` (default) or `H264`. |
+| **H264ProfileLevelId** | Optional. H264 profile-level-id. Default `42001f`. Use `42e01f` (Constrained Baseline), which WebRTC mandates and Safari expects. |
+| **H264PacketizationMode** | Optional. H264 packetization mode. Default `1`. |
+| **RctlInitialEstimate** | Optional. Initial bandwidth estimate in kbps. Default `1200`. Consumers that do not send REMB (for example GStreamer webrtcbin) stay at this estimate. |
+| **RctlFloor** | Optional. Rate control floor in kbps. Default `300`. |
+| **RctlCeiling** | Optional. Rate control ceiling in kbps. Default `9000`. |
 
 Click the instance card once the status turns green and **running**.
 
 > Store your ApiKey as an OSC Service Secret and reference it with `{{secrets.apikey}}` rather than entering it in plaintext. See [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html).
+
+> **Video codec and rate control:** Leave the optional fields empty to keep the defaults (VP8). Set **VideoCodec** to `H264` when you need to bridge to H264-based tooling such as SRT/MPEG-TS gateways. These settings are read when the instance starts and cannot be changed on a running instance. To change them, delete and recreate the instance.
 
 ## Step 2: Verify the instance is running
 
@@ -64,6 +72,15 @@ See the [Symphony Media Bridge documentation](https://github.com/Eyevinn/docker-
 
 ```bash
 osc create eyevinn-docker-wrtc-sfu mysfu -o ApiKey="mysecretkey"
+```
+
+To use H264 instead of VP8:
+
+```bash
+osc create eyevinn-docker-wrtc-sfu mysfu \
+  -o ApiKey="mysecretkey" \
+  -o VideoCodec="H264" \
+  -o H264ProfileLevelId="42e01f"
 ```
 
 ## Resources
