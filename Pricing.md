@@ -70,7 +70,7 @@ This plan enables you to build larger solutions consisting of many open source s
 
 ## Enterprise plan
 
-All self-service plans run instances on shared resources. If you wish to have reserved processing nodes contact us at osc@eyevinn.se and we will provide you with a quote for the Enterprise plan that is tailored to your needs.
+All self-service plans run instances on shared resources. If you wish to have reserved processing nodes use the **Request Enterprise** button on the pricing page (also offered in the upgrade dialog when you need more tokens than your current plan includes), or contact us at osc@eyevinn.se, and we will provide you with a quote for the Enterprise plan that is tailored to your needs.
 
 # Estimating Token Costs
 

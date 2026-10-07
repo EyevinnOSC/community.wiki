@@ -4,7 +4,47 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-07
+
+### osaas-ai v8.14.1
+- Exempt My Page file upload tools from the secret-entropy scanner so uploaded site files are no longer blocked
+
+### osaas-deploy-manager v8.15.0
+- Serialize HA state for Python My Apps, hide the standby instance from listings and clean it up
+
+### osaas-money-manager v8.9.1
+- Persist the trial end date on the tenant plan when Stripe Checkout completes
+
+---
+
+## 2026-10-06
+
+### osaas-app v8.21.0
+- Replace the Enterprise "Contact Sales" link with a Request Enterprise button on the pricing page
+- Keep the Stripe confirmation modal open after the URL parameter is removed
+- Show a single Manage tags popover anchored to the Actions icon on My Pages
+- Point terms links to www.osaas.io/terms
+
+### osaas-ai v8.14.0
+- Return a brand-aware upgrade link for Liivo sessions from the custom domain plan gate and the mailbox creation refusal
+- Wire the shared SFU key for Intercom setup in AI chat and re-verify startup status
+- Ask for confirmation in AI chat before restarting instances not created in the conversation
+
+### osaas-deploy-manager v8.14.0
+- Preserve the orchestrator environment when a service is remade and align certificate names with it
+
+### osaas-landing-app v3.51.0
+- Link the Keycloak user-migration guide from /baas in all five locales
+
+---
+
 ## 2026-10-05
+
+### osaas-app v8.20.0
+- Apply a voucher in the purchase modal and show the active voucher after checkout
+- Warn that a failed non-HA My App rebuild leaves the app down
+- Correct the Run Logs unavailable copy in Agent Tasks and set log availability from live polling
+- Hydrate the inline AI chat from the saved conversation
 
 ### osaas-ai v8.13.1
 - Accept any git host in the git credential registration MCP tools
@@ -1006,86 +1046,4 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ### osaas-landing-app v3.30.0
 - Internationalise agentic-kit page and add MCP-to-agentic-engineering CTA
-
----
-
-## 2026-07-08
-
-### osaas-app v7.86.0
-- Guard unauthenticated errors in Terraform server actions — returns a clear sign-in prompt instead of an unhandled exception
-- Emit a structured `billing_degraded` signal when money-manager times out — the degradation is now tracked in the telemetry pipeline for faster incident detection
-
-### osaas-ai v7.63.0
-- Add `download-service-secret` MCP tool — retrieve a stored service secret value via a secure one-time download link
-- Remove commit SHA from `update-my-app-source-ref` tool description — the tool now clearly communicates it only accepts branch names, not commit SHAs, to prevent misconfiguration
-
-### osaas-deploy-manager v7.71.1
-- Clarify that `sourceRef` fields accept branch names only — commit SHAs are not supported
-- Route backup credential lookups through the secondary orchestrator domain for Elastx-hosted instances — fixes credential fetch failures when backing up migrated apps
-
-### osaas-landing-app v3.29.0
-- Add paste-prompt kit to the /agentic-engineering page — Step 0 connect blocks and three copy-ready prompt cards for Claude Code and Codex onboarding
-
----
-
-## 2026-07-07
-
-### osaas-app v7.85.0
-- Show a proactive AI assistant offer during a first session with no engagement — helps new users get started faster
-- Forward dashboard UI deploys to the activation audit cohort for conversion tracking
-
-### osaas-ai v7.62.0
-- Add MCP tools for My Jobs management — create, list, run, suspend, resume, and delete scheduled background jobs directly from AI agents
-- Auto-nest flat `opts.*` dot-notation keys in `create-service-instance` — no need to manually construct nested objects for services like channel-engine
-- Guard against unresolved `{{secrets.*}}` placeholders in `create-storage-bucket` — returns an actionable error instead of forwarding the literal placeholder to the backend
-- Resolve `{{secrets.*}}` references server-side in `create-storage-bucket` — credentials are injected at tool execution time within the trust boundary
-- Reject commit SHAs in `update-my-app-source-ref` with an actionable error message explaining that only branch names are accepted
-- Surface agent-runner credential prerequisite in `enable-agentic-sdlc` tool description to guide users before they hit the prerequisite check at runtime
-- Guide users to check prerequisites before calling `enable-agentic-sdlc`
-
-### osaas-deploy-manager v7.71.0
-- Add My Jobs API for scheduled background Python jobs — create, list, run, suspend, resume, and delete cron-scheduled jobs that run on ephemeral Python job runners
-
----
-
-## 2026-07-06
-
-### osaas-app v7.84.0
-- Add voucher confirmation messages and free-period display during checkout — shows the discount amount and free trial period before payment
-- Add REST endpoints for user notifications — platform notifications are now accessible programmatically
-
-### osaas-ai v7.61.0
-- Add workspace member management MCP tools — invite members, list current members, remove members, and update roles directly from AI agents
-
-### osaas-deploy-manager v7.70.0
-- Add support for optional `originPath` when creating a custom domain — requests to the domain root are forwarded to the instance at the specified sub-path (e.g. `/my-bucket`), enabling path-prefix routing for services like MinIO
-- Improve build status detection to prevent a false "ready" state when apps are still building or showing loading pages
-
-### osaas-maker-manager v7.0.8
-- Surface a clear `MISSING_PACKAGE_JSON` error when a service build fails because no package.json was found — the termination reason is now mapped and returned to the caller
-
-### osaas-money-manager v7.13.3
-- Fix VAT calculation timeouts by increasing connection pool size and adding write guards — eliminates sporadic billing failures under load
-
----
-
-## 2026-07-03
-
-### osaas-app v7.83.0
-- Add repository sub-path field to My Apps create form — specify a subdirectory within your repository when deploying monorepo apps
-- Live log viewer for agent task runs now auto-enables and auto-scrolls when the run is currently in progress
-- Fix dashboard to show a retry option and user-visible error when instance data fails to load
-- Fix custom app domain update to surface domain ambiguity errors clearly
-- Fix managed tenant creation to show the correct error when a display name is already taken
-
-### osaas-ai v7.60.0
-- Add `rotate-parameter-store-key` MCP tool — rotates the parameter store API key and automatically updates all linked agent tasks and My Apps
-- Auto-retrieve `configApiKey` from the parameter store when `configService` is specified in agent task creation — no need to paste the key manually when using MCP
-- Add cursor-based incremental log fetch to `get-agent-task-logs` — reduces payload size for long-running tasks by fetching only new entries since the last call
-- Add server-level instructions to the MCP `initialize` response — AI tools like Claude Code and Cursor now receive OSC platform context for every tool session without needing a chat session
-
-### osaas-deploy-manager v7.69.0
-- Add support for EXTRA_TOLERATIONS configuration — allows service orchestrators to be scheduled on dedicated Kubernetes node pools
-
-
 
