@@ -6,6 +6,12 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ## 2026-10-07
 
+### osaas-app v8.22.0
+- Use net runway for low-token and first-deploy customer emails
+- Restore the saved conversation in the inline AI chat
+- Show generic usage meter rows in the Workspace Usage view
+- Request Enterprise in-app from the upgrade dialog instead of opening a mail client
+
 ### osaas-ai v8.14.1
 - Exempt My Page file upload tools from the secret-entropy scanner so uploaded site files are no longer blocked
 
@@ -18,6 +24,13 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 ---
 
 ## 2026-10-06
+
+### osaas-deploy-manager v8.14.0
+- Preserve the orchestrator ENVIRONMENT on remake and align certificate names with it
+- Keep shared service ingresses non-empty
+
+### osaas-landing-app v3.51.0
+- Link the Keycloak user-migration guide from the /baas page in all five locales
 
 ### osaas-app v8.21.0
 - Replace the Enterprise "Contact Sales" link with a Request Enterprise button on the pricing page
