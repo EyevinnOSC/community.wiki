@@ -4,6 +4,16 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-08
+
+### osaas-deploy-manager v8.16.0
+- Fix false 409 conflicts on My Agents with a stale Running status and guard against overlapping manual runs
+- Pass the stored runner token and config API key when a My Job is run manually
+- Store the config API key per My Job, with fallback to the legacy tenant key
+- Add CDN provisioning, traffic caps, plan reconciliation and usage reporting (behind the CDN feature flag)
+
+---
+
 ## 2026-10-07
 
 ### osaas-app v8.22.0
