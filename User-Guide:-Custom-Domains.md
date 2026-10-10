@@ -171,6 +171,20 @@ Example DNS record (using the target provided by OSC after domain creation):
 
 Do not use a hardcoded hostname — always copy the actual `dnsTarget` value from OSC, as it reflects the live load balancer address.
 
+#### Root (apex) domains
+
+A CNAME record is not allowed at the root of a domain (for example `example.com`), so the subdomain instructions above do not work for root domains. Use one of these options instead:
+
+| Domain type | DNS record |
+|-------------|------------|
+| Subdomain (for example `www.example.com`) | CNAME pointing to the DNS target |
+| Root domain (for example `example.com`) | A record pointing to the current IP address of the DNS target |
+| Root domain, if your DNS provider supports it | ALIAS or ANAME record pointing to the DNS target |
+
+The MCP tools `list-my-domains`, `create-my-domain` and `update-my-domain` print these options for every custom domain, including the current IP address to use for the A record. If the address cannot be resolved, the tools tell you to look it up with `dig +short <dns-target>`.
+
+Let's Encrypt certificates are issued automatically with either record type once the domain resolves to OSC. OSC intends to keep the address stable and will announce any change in advance. An A record does not follow changes automatically, so update it if you are notified of a new address. ALIAS and ANAME records follow address changes on their own.
+
 ### Step 4: Wait for DNS Propagation
 
 DNS changes can take anywhere from a few minutes to 48 hours to propagate globally. Typically, it takes 5-15 minutes.

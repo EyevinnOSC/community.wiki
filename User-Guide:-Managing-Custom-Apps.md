@@ -101,6 +101,8 @@ The update flow:
 3. The proxy switches traffic from the active to the standby
 4. The previously active instance becomes the new standby
 
+> **Note:** HA gives zero-downtime deployments, not automatic failover. If the active instance crashes or runs out of memory, traffic is not moved to the standby. HA is only available for Node.js apps on paid plans.
+
 ### Enabling HA
 
 **Via the Web Console:**

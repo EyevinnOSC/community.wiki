@@ -4,6 +4,33 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-09
+
+### osaas-app v8.23.0
+- Add a step down to the next lower paid plan in the Cancel Subscription flow
+- Show a free months status panel on the pricing and subscriptions pages
+- Add agent-aware sign-in copy when an AI agent connects to OSC
+- Add direct Personal plan checkout links on token exhaustion surfaces
+- Honour per-workspace token refill overrides
+- Fix the Change Secret dialog crash
+- Fix secret picker to reference the exact name a workspace secret was created under, with clearer failure messages
+- Fix upgrade links in the Create Instance modal and custom domain prompt so they navigate
+- Hide the token percentage in the account menu when the balance is zero or negative
+- Fix sitemap.xml access and advertise it in robots.txt
+- Send Liivo sign-in, welcome and plan-change emails from the Liivo sender
+
+### osaas-ai v8.14.2
+- Fix readiness probing in wait-for-service-ready so a missing instance ends the wait instead of retrying
+
+### osaas-deploy-manager v8.17.0
+- Fix My Job runner secret names so long job names no longer collide
+- Fix My Pages so an existing MinIO root password secret is not overwritten when a page is created
+
+### osaas-money-manager v8.10.0
+- Add CDN meter configuration for usage billing
+
+---
+
 ## 2026-10-08
 
 ### osaas-deploy-manager v8.16.0
@@ -1034,39 +1061,4 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ### osaas-app v7.89.0
 - Remove OSC_CONNECT_CLIENT_SECRET startup warning — eliminates a noisy log entry on startup for environments where the OAuth client secret has not been customised
-
----
-
-## 2026-07-11
-
-### osaas-app v7.88.0
-- Add personal-use-only note for Claude OAuth token in agent task setup — warns users that subscription tokens are for personal use; recommends API key for automated tasks
-- Add crash-at-startup detection to MyApp creation — surfaces "Startup failed" status and log prompt when an app stays in Building state for more than 2 minutes
-- Add parameter store API key field to MyJobs create modal — allows encrypted parameter stores to be bound to jobs
-- Move Jobs tab to second position in My Apps navigation
-
-### osaas-ai v7.65.0
-- Add `diagnose-my-app-orphan` MCP tool — diagnoses a vanished app by inspecting K8s state, last-known config, and parameter store bindings directly, bypassing the app registry
-- Improve parameter store tool error messages with Levenshtein-based did-you-mean suggestions and mandatory `list-parameter-stores` prerequisite in tool descriptions
-
-### osaas-deploy-manager v7.73.0
-- Add `GET /myapps/:appId/orphan-check` diagnostic endpoint — inspects K8s runner namespace directly, returns registry state, deployment health, last-known config (secrets redacted), and parameter store bindings
-
----
-
-## 2026-07-10
-
-### osaas-app v7.87.0
-- Replace env vars field in Create Job modal with parameter store selector — jobs now bind to a parameter store instance for configuration instead of inline key/value pairs
-- Return RFC 6749 `invalid_grant` JSON on expired refresh token — headless OAuth clients now get a parseable error instead of an HTML redirect
-- Move Jobs to top-level tab under My Apps
-- Disable Agentic SDLC switch for FREE plan users
-
-### osaas-deploy-manager v7.72.0
-- Add MyJobs config API key support — parameter store API key is now persisted and forwarded to the job runner at trigger time
-- Fan out git credential updates to all associated app K8s secrets when a credential is rotated
-- Add retry-with-backoff to MyApp rebuild POST to prevent permanent deletion on transient errors
-
-### osaas-landing-app v3.30.0
-- Internationalise agentic-kit page and add MCP-to-agentic-engineering CTA
 
