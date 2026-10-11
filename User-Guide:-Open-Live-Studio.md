@@ -208,7 +208,7 @@ Outputs, like sources, cannot be edited or deleted while they are part of an act
 Go to **Productions** and click **+ New Production**. The dialog has two columns: **Setup** on the left, **Configuration** on the right.
 
 <div align="center">
-  <img width="966" alt="Production dialog — Setup column (general, sources, graphics, outputs) beside the Configuration column" src="https://github.com/user-attachments/assets/bebcb3c4-8ab6-4b70-b332-1f942308f5b0" />
+  <img width="915" alt="Production Options dialog — Setup column (general, sources including a clip, graphics, three guest slots, outputs) beside the Configuration column" src="images/open-live-studio/production-options-guest-slots.png" />
 </div>
 
 ### Setup — General
@@ -325,10 +325,10 @@ Now click **Studio**.
 The studio is a single screen made of **panels**. Along the top, next to the production name, is a row of icons — one per panel. Click an icon to show or hide that panel; active panels are orange.
 
 <div align="center">
-  <img width="391" alt="Top-left of the studio — the Open Live logo, the production name, and the six panel toggle icons; five are lit orange and the PiP Editor icon is grey because that panel is hidden" src="https://github.com/user-attachments/assets/a5158e5e-518b-497c-9593-800a235fbc99" />
+  <img width="371" alt="Top-left of the studio — the production name and the eight panel toggle icons, all lit orange: Multiviewer, PGM, Controller, PiP Editor, Clips, Guests, Audio, Looks" src="images/open-live-studio/panel-toggles.png" />
 </div>
 
-They appear in this order, left to right. The screenshot above shows a production without clips; **Clips** appears only when a clip source is assigned, and **Guests** sits just before **Audio**:
+They appear in this order, left to right, exactly as in the screenshot above. **PiP Editor** and **Clips** only appear when the production uses them:
 
 | Icon | Panel | What it is for |
 | --- | --- | --- |
@@ -530,7 +530,9 @@ Set an effect to **None** to remove it.
 
 ## Playing clips
 
-<!-- screenshot: Clips panel with one clip cued and one playing -->
+<div align="center">
+  <img width="316" alt="Clips panel — one clip, BBB, Playing at 6:13 of 9:56, with Cue, Play (greyed), Pause, and Stop buttons above the scrub bar" src="images/open-live-studio/clips-panel.png" />
+</div>
 
 A clip is a pre-recorded video file on one of your mixer inputs: a package, a sting, a VT insert. Create it under **I/O → Sources** with Stream Type **Clip** (see [Step 1](#clip-reference)), assign it to an input in the production form, and the **Clips** panel becomes available in the studio. Turn it on with its icon in the top bar; it is off by default.
 
@@ -570,7 +572,9 @@ A cued clip, and its position, is remembered with the production. If you deactiv
 
 ## Guest calling
 
-<!-- screenshot: Guests panel with one free slot, one pending invite, and one guest on air -->
+<div align="center">
+  <img width="326" alt="Guests panel — Slot 1 with a joined guest and the PGM / PGM-N1 return toggle, Slot 2 free with a pending invite and a Copy link button, Slot 3 free" src="images/open-live-studio/guests-panel.png" />
+</div>
 
 Guest calling lets a remote contributor join your show from a web browser, with no app to install. You send them a link; they open it, allow their camera and mic, and press **Go live**. Their picture and sound land on a mixer input, and they hear the programme back so they can follow the show.
 
