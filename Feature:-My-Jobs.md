@@ -9,6 +9,8 @@ My Jobs is a feature in OSC that lets you create and schedule background Python 
 - Trigger a job immediately with a single API call
 - Suspend a job without deleting it, and resume it later
 - Bind a parameter store to a job so its contents are injected as environment variables at runtime
+- Review the run history of a job and read the logs of each run
+- Clone private GitHub, GitLab or Gitea repositories by referencing a stored [Git Credential](Feature:-My-Apps-Git-Credentials) by name
 
 ## Prerequisites
 
@@ -24,7 +26,8 @@ My Jobs is accessible from the top-level **Jobs** tab in the My Apps section:
 2. Click the **Jobs** tab (alongside the Apps tab)
 3. All scheduled jobs across your workspace are listed here, regardless of which app they belong to
 4. Click **Create job** to add a new scheduled job. The create form includes a **Parameter store** selector (optional) — choose an existing parameter store instance to inject its values as environment variables when the job runs. Use the action buttons to run, suspend, or delete an existing job.
-5. To modify an existing job, click the **pencil icon** next to it. The edit modal lets you update the cron schedule, source URL, worker command, and parameter store binding without deleting and recreating the job.
+5. Click the **View runs** icon (or the **Last run** status chip) on a job to open its run history. Each run shows its status and whether it was started by the schedule or manually. Open a run to read its logs.
+6. To modify an existing job, click the **pencil icon** next to it. The edit modal lets you update the cron schedule, source URL, worker command, and parameter store binding without deleting and recreating the job.
 
 ## How It Works
 
@@ -67,6 +70,7 @@ curl -s -X POST \
 | `workerCmd` | No | Command to run (defaults to the runner's built-in entrypoint) |
 | `configService` | No | Name of a Parameter Store service instance whose values are injected as environment variables at runtime |
 | `configApiKey` | No | API key for the parameter store. Required only if the store was set up with encryption (encrypted secrets); leave blank for plain parameter stores |
+| `gitCredentialRef` | No | Name of a stored [Git Credential](Feature:-My-Apps-Git-Credentials) used to clone a private repository. Only the name is stored; the token is resolved each time the job runs. Returns 404 if no credential with that name exists. Send `null` on update to clear it |
 
 ### Get a job
 
@@ -103,6 +107,24 @@ curl -s -X POST \
 
 The response is returned immediately (HTTP 201) once the job runner is started. OSC polls the runner in the background and updates `lastRunStatus` to `success` or `failed` once the job completes — the same behavior as a scheduled run. Poll `GET /myjobs/dailysync` to check the outcome.
 
+### List run history
+
+```bash
+curl -s -H "x-pat-jwt: Bearer $PAT" \
+  "https://deploy.svc.prod.osaas.io/myjobs/dailysync/runs?limit=20&offset=0"
+```
+
+Runs are returned newest first, for both scheduled and manual runs. `limit` is 1 to 100 (default 20) and `offset` starts at 0. The `X-Total-Count` response header holds the total number of runs. A run that is still in progress is refreshed with its current status when you list it. Jobs that ran before run history was introduced show a single entry for their last run.
+
+### Get the logs of a run
+
+```bash
+curl -s -H "x-pat-jwt: Bearer $PAT" \
+  "https://deploy.svc.prod.osaas.io/myjobs/dailysync/runs/$RUN_ID/logs"
+```
+
+Secrets, bearer tokens and credentials embedded in URLs are redacted from the log text. The runner pod is removed by Kubernetes some time after the run ends, so logs of older runs may be unavailable. In that case the response has `logsAvailable: false`. Use the optional `cursor` query parameter (a line offset) to read from a given line.
+
 ### Suspend a job (disable without deleting)
 
 ```bash
@@ -138,6 +160,7 @@ curl -s -X DELETE \
 | `sourceUrl` | string | Git repository URL |
 | `workerCmd` | string | Worker command (if set) |
 | `configService` | string | Name of the bound parameter store instance (if set) |
+| `gitCredentialRef` | string | Name of the Git Credential used to clone the repository (if set) |
 | `enabled` | boolean | Whether the job is active |
 | `lastRunAt` | number | Unix timestamp of the last run (or `null`) |
 | `lastRunStatus` | string | Status of the last run (or `null`) |
