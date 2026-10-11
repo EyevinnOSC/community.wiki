@@ -179,6 +179,14 @@ In Next.js, `NEXT_PUBLIC_*` variables are baked into the client bundle at build 
 
 If you update a `NEXT_PUBLIC_*` value in App Config after your instance is already running, restart the instance so the new value is picked up at build time.
 
+## NODE_ENV and tests during the build
+
+By default, install, build and start all run with `NODE_ENV=production`. The platform never runs `npm test` for you, so your tests only run during a deploy if one of your own `package.json` scripts invokes them while the instance is installing or building. That includes the `build` and `build:app` scripts, their `pre` and `post` hooks (for example `prebuild` and `postbuild`), and the install hooks `preinstall`, `postinstall` and `prepare`. On the npm path, dependencies are installed with `npm install --include=dev`, so dev dependencies such as your test runner are present during the build.
+
+Vitest and Jest only set `NODE_ENV=test` when it is not already set. Under `NODE_ENV=production` they therefore see "production", and tests that expect the test environment can fail. If a build fails for this reason, either keep tests out of the scripts that run during install and build, or set the variable explicitly in the test script itself, for example `NODE_ENV=test vitest run` (or use `cross-env` for portability).
+
+Do not add `NODE_ENV=test` to your parameter store as a fix. A `NODE_ENV` value in the parameter store overrides the default for install and build, but it also applies to the running app, which would then start in test mode.
+
 ## Customizing build and start commands
 
 Web Runner does not provide `OSC_BUILD_CMD` or `OSC_START_CMD` environment variables for overriding these commands. The build step is controlled by your `package.json`: if a `build` script exists, it runs automatically. The start command is fixed at the container level and always invokes `npm start` (or the equivalent for your chosen package manager).

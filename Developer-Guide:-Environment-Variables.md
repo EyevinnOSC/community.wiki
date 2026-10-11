@@ -192,6 +192,7 @@ Understanding when variables are available matters for build-time vs. runtime us
 1. **Parameter store values** — loaded from the App Config Service (if `ConfigService` is set). Available for both `npm install`, `npm run build`, and runtime.
 2. **`APP_URL` and `AUTH_URL`** — injected by the runner after parameter store loading. If you set these in the parameter store, your values take precedence.
 3. **`PORT`** — available throughout. Always set by OSC.
+4. **`NODE_ENV`**: by default `NODE_ENV=production` for install, build and start. A `NODE_ENV` key in the parameter store overrides this default, but it then applies to the running app as well, so setting `NODE_ENV=test` there is not a fix for failing tests. See [NODE_ENV and tests during the build](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html#nodeenv-and-tests-during-the-build) in the Web Runner guide.
 
 **Key implication for Next.js:** `NEXT_PUBLIC_*` variables are baked into the client bundle at build time. OSC injects parameter-store variables **before** the build runs, so `NEXT_PUBLIC_*` values set in the parameter store reach client-side code — you do not need to commit them to `.env.production`. Committing to `.env.production` still works as an alternative, but it means storing those values in your repository.
 
