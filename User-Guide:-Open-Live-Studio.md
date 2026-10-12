@@ -26,15 +26,17 @@ This guide follows the order you will actually work in: first you configure your
 12. [Downstream keyers (DSK)](#downstream-keyers-dsk)
 13. [Picture-in-Picture](#picture-in-picture)
 14. [Looks — per-source effects](#looks--per-source-effects)
-15. [The audio mixer](#the-audio-mixer)
-16. [Controller options](#controller-options)
-17. [The program clock](#the-program-clock)
-18. [Pop-out panels and multi-operator working](#pop-out-panels-and-multi-operator-working)
-19. [Tally for camera operators](#tally-for-camera-operators)
-20. [Keyboard shortcuts](#keyboard-shortcuts)
-21. [Ending the production](#ending-the-production)
-22. [Troubleshooting](#troubleshooting)
-23. [Stream Deck control](#stream-deck-control)
+15. [Playing clips](#playing-clips)
+16. [Guest calling](#guest-calling)
+17. [The audio mixer](#the-audio-mixer)
+18. [Controller options](#controller-options)
+19. [The program clock](#the-program-clock)
+20. [Pop-out panels and multi-operator working](#pop-out-panels-and-multi-operator-working)
+21. [Tally for camera operators](#tally-for-camera-operators)
+22. [Keyboard shortcuts](#keyboard-shortcuts)
+23. [Ending the production](#ending-the-production)
+24. [Troubleshooting](#troubleshooting)
+25. [Stream Deck control](#stream-deck-control)
 
 ---
 
@@ -81,9 +83,9 @@ Green means everything is reachable, orange means a partial outage, red means th
 
 ## Step 1 — Add your sources (Optional)
 
-Go to **I/O → Sources**. A source is one incoming feed: a camera, a remote guest, a graphics machine, or a test pattern.
+Go to **I/O → Sources**. A source is one incoming feed: a camera, a graphics machine, a pre-recorded clip, or a test pattern.
 
-> **Skip this step** if you only want the built-in **Pinwheel**, **Colors**, or **WHIP** inputs — those are assigned directly in the production form and need nothing defined here. Come back when you have real SRT, EFP, or HTML feeds to add.
+> **Skip this step** if you only want the built-in **Pinwheel**, **Colors**, or **WHIP** inputs — those are assigned directly in the production form and need nothing defined here. Come back when you have real SRT, EFP, HTML, or clip sources to add. Remote guests joining from a browser do not need a source either; see [Guest calling](#guest-calling).
 
 <div align="center">
   <img width="462" alt="New Source dialog — name, stream type, address, latency" src="https://github.com/user-attachments/assets/86d10d2e-e4d1-45a7-9ab7-643abcd15adb" />
@@ -102,6 +104,7 @@ A human-readable name — this is what appears on the multiviewer tile, the sour
 | **MPEG-TS/SRT** | Standard SRT contribution feeds — hardware encoders, OBS, ffmpeg, cloud encoders |
 | **EFP/SRT** | EFP-wrapped SRT from synchronised camera transmitters. Use this when you need frame-accurate multi-camera sync |
 | **HTML** | A web page rendered as a video source — scoreboards, clocks, browser-based graphics |
+| **Clip** | A pre-recorded video file played out from a URL or object storage — packages, stings, VT inserts. See [Playing clips](#playing-clips) |
 
 Two more types exist but are not created here:
 
@@ -120,11 +123,20 @@ The address must start with `srt://` and include a port. If it does not, you wil
 
 For HTML sources, enter an `http://` or `https://` URL, or a `data:text/html` URI for inline markup.
 
+### Clip reference
+
+Clip sources have no address. Instead, a **Reference Type** toggle chooses where the file comes from:
+
+- **URL** — enter the file's `http://` or `https://` address in **Clip URL**, for example `https://example.com/clip.mp4`. The URL must be reachable from the Open Live server. Addresses on private or internal networks are refused.
+- **S3** — enter a **Bucket** and an **Object Key**, for example `my-clips` and `highlights/clip.mp4`. Open Live creates a temporary signed link to the object using the object storage configured on the server. The key must not start with `/`.
+
+One clip source plays one file. Create a source per clip you want available in the show.
+
 > **Never hardcode a port that something else is already using.** Each SRT source needs its own port.
 
 ### Latency (ms, default 125)
 
-The SRT receive buffer, in milliseconds. Valid range is **20 – 8000**; leave it blank to use the default of **125 ms**.
+SRT and EFP sources only. The SRT receive buffer, in milliseconds. Valid range is **20 – 8000**; leave it blank to use the default of **125 ms**.
 
 Higher latency survives worse networks; lower latency gets you closer to the glass. For a 5G camera on a public network, 200–500 ms is realistic. For a wired feed on the same LAN, 60–125 ms is plenty.
 
@@ -196,7 +208,7 @@ Outputs, like sources, cannot be edited or deleted while they are part of an act
 Go to **Productions** and click **+ New Production**. The dialog has two columns: **Setup** on the left, **Configuration** on the right.
 
 <div align="center">
-  <img width="966" alt="Production dialog — Setup column (general, sources, graphics, outputs) beside the Configuration column" src="https://github.com/user-attachments/assets/bebcb3c4-8ab6-4b70-b332-1f942308f5b0" />
+  <img width="915" alt="Production Options dialog — Setup column (general, sources including a clip, graphics, three guest slots, outputs) beside the Configuration column" src="images/open-live-studio/production-options-guest-slots.png" />
 </div>
 
 ### Setup — General
@@ -212,13 +224,30 @@ Use the dropdowns to assign a source to each slot. Sources are grouped by type, 
 
 - Click **+ New Input** to add a slot
 - Click the **✕** next to a slot to remove it
-- **Minimum 2 inputs, maximum 16**
+- **Minimum 2 inputs, maximum 16**, shared with any guest slots (see below)
+
+Clip sources are listed under **CLIP** in the dropdown. Assign one to an input and the **Clips** panel appears in the studio.
 
 > **Tip for a first run:** assign **Pinwheel** and **Colors** to inputs 1 and 2 and activate. You will have a working programme output in seconds and can confirm your whole chain before touching a camera.
 
 ### Setup — Graphics (DSK)
 
 Two fixed slots, **DSK 1** and **DSK 2**. Pick a graphic for each, or leave them **— none —**.
+
+### Setup — Guest Slots
+
+A guest slot is a mixer input reserved for a remote guest. Set **Guest Slots** to **None** or **1**–**4**. Each slot takes one of the 16 mixer inputs, so if you are already using most of them you will see **Reduce Source inputs to add more guest slots**.
+
+Guest slots are placed at the top of the input range, after your sources. Each slot has a source choice:
+
+| Choice | The guest sends | The guest receives |
+| --- | --- | --- |
+| **WHIP (guest camera)** *(default)* | Camera and mic from their browser | A return feed of programme |
+| An **MPEG-TS/SRT** or **EFP/SRT** source *(return only)* | Nothing from the browser. Picture and sound come from that encoder, for example a phone on a cellular bonding app | A return feed of programme |
+
+Use **return only** when the guest's picture comes from a better camera than their laptop, but they still need to hear the show.
+
+Guest slots cannot be changed while the production is active. Inviting guests happens later, in the studio; see [Guest calling](#guest-calling).
 
 ### Setup — Outputs
 
@@ -296,10 +325,10 @@ Now click **Studio**.
 The studio is a single screen made of **panels**. Along the top, next to the production name, is a row of icons — one per panel. Click an icon to show or hide that panel; active panels are orange.
 
 <div align="center">
-  <img width="391" alt="Top-left of the studio — the Open Live logo, the production name, and the six panel toggle icons; five are lit orange and the PiP Editor icon is grey because that panel is hidden" src="https://github.com/user-attachments/assets/a5158e5e-518b-497c-9593-800a235fbc99" />
+  <img width="371" alt="Top-left of the studio — the production name and the eight panel toggle icons, all lit orange: Multiviewer, PGM, Controller, PiP Editor, Clips, Guests, Audio, Looks" src="images/open-live-studio/panel-toggles.png" />
 </div>
 
-They appear in this order, left to right, exactly as in the screenshot above:
+They appear in this order, left to right, exactly as in the screenshot above. **PiP Editor** and **Clips** only appear when the production uses them:
 
 | Icon | Panel | What it is for |
 | --- | --- | --- |
@@ -307,6 +336,8 @@ They appear in this order, left to right, exactly as in the screenshot above:
 | <img width="20" alt="Plain monitor icon" src="https://github.com/user-attachments/assets/77b5b2ef-daf2-4d72-8730-8d37981381bc" /> | **PGM** | The live programme output, exactly what is going to air |
 | <img width="20" alt="Stacked fader lines icon" src="https://github.com/user-attachments/assets/94d3d9f1-6f2e-4055-aded-600328b2a101" /> | **Controller** | The vision mixer — source buses, TAKE, AUTO, FTB, transitions, and DSK |
 | <img width="20" alt="Frame with an inset box icon" src="https://github.com/user-attachments/assets/f81f43a2-b431-4db3-aba7-c178752723c4" /> | **PiP Editor** (only if PiP Slots > 0) | Build picture-in-picture layouts — zones, source assignment, crop and zoom |
+| *(film strip with a play triangle)* | **Clips** (only if a clip source is assigned) | Cue, play, pause, stop, and scrub clips |
+| *(two people)* | **Guests** | Invite remote guests, watch their status, and set what they hear |
 | <img width="20" alt="Speaker icon" src="https://github.com/user-attachments/assets/a99d9d38-478d-42cf-b6b0-ee4fb36d9ce1" /> | **Audio** | The audio console — faders, groups, AUX sends, monitoring, and metering |
 | <img width="20" alt="Camera aperture ring icon" src="https://github.com/user-attachments/assets/f8981dae-8979-44c5-b375-fc9c300ef4bf" /> | **Looks** | Per-source GPU shader effects, plus a master effect over programme |
 
@@ -497,6 +528,121 @@ Set an effect to **None** to remove it.
 
 ---
 
+## Playing clips
+
+<div align="center">
+  <img width="316" alt="Clips panel — one clip, BBB, Playing at 6:13 of 9:56, with Cue, Play (greyed), Pause, and Stop buttons above the scrub bar" src="images/open-live-studio/clips-panel.png" />
+</div>
+
+A clip is a pre-recorded video file on one of your mixer inputs: a package, a sting, a VT insert. Create it under **I/O → Sources** with Stream Type **Clip** (see [Step 1](#clip-reference)), assign it to an input in the production form, and the **Clips** panel becomes available in the studio. Turn it on with its icon in the top bar; it is off by default.
+
+The panel has one row per clip source, showing its name, its current state, a scrub bar, and the position as `m:ss / m:ss`.
+
+### Cue, play, pause, stop
+
+| Button | What it does |
+| --- | --- |
+| **Cue** | Preloads the clip so it is ready to roll. Cueing does **not** put anything on air |
+| **Play** | Starts playback. Available once the clip is cued, paused, stopped, or completed |
+| **Pause** | Holds the clip where it is |
+| **Stop** | Stops playback and clears the cue |
+
+Drag the **scrub bar** and release to jump to a position. The state and the playhead come from the server, so every operator sees the same thing.
+
+The state label reads **Idle**, **Cued**, **Playing**, **Paused**, **Stopped**, **Completed**, or **Error**. On **Error**, the reason is shown under the row (see [Troubleshooting](#a-clip-shows-error)).
+
+### Taking a clip to air
+
+The clip is an ordinary input on the vision mixer, so you put it on air the same way as a camera. A typical roll-in:
+
+1. **Cue** the clip in the Clips panel while you are still on the presenter.
+2. Select the clip's input on the **PVW** row.
+3. On the presenter's cue, press **Play** and **TAKE** (or **AUTO**).
+4. When the clip ends it reads **Completed**. Cut back to the studio.
+
+> **Taking a clip does not start it.** Playback only runs when you press **Play**, so you can choose to roll it a beat before or after the cut. Clips play once; there is no loop.
+
+The clip's sound arrives in the **Audio** panel as its own channel strip, named after the source. Turn on **AFV** on that strip if you want the clip's audio to open and close with the picture.
+
+### Cues survive a restart
+
+A cued clip, and its position, is remembered with the production. If you deactivate and reactivate, or the server restarts, the clip comes back as **Cued** at the same position the next time an operator opens the studio. It never starts playing on its own. **Stop**, or the clip reaching its end, clears the cue.
+
+---
+
+## Guest calling
+
+<div align="center">
+  <img width="326" alt="Guests panel — Slot 1 with a joined guest and the PGM / PGM-N1 return toggle, Slot 2 free with a pending invite and a Copy link button, Slot 3 free" src="images/open-live-studio/guests-panel.png" />
+</div>
+
+Guest calling lets a remote contributor join your show from a web browser, with no app to install. You send them a link; they open it, allow their camera and mic, and press **Go live**. Their picture and sound land on a mixer input, and they hear the programme back so they can follow the show.
+
+Before you start, give the production one or more **Guest Slots** (see [Step 4](#setup--guest-slots)). Then open the **Guests** panel with its icon in the top bar; it is off by default.
+
+### Inviting a guest
+
+The panel shows one card per slot. A free slot reads **Free** and has an **Invite** button.
+
+1. Click **Invite**.
+2. Optionally type a name in **Guest label (optional)**. This is what the guest will be called on the multiviewer, on the mixer buttons, and in the panel, so use something your crew will recognise, such as `Anna, Gothenburg`.
+3. Choose how long the link stays valid: **1 hour**, **4 hours**, **1 day** (default), or **1 week**.
+4. Click **Create**.
+5. Click **Copy link** and send it to the guest by email, chat, or text message.
+
+While the invite is waiting, the card shows the label and when the link expires. Click **✕** to revoke it. A slot holds one invite at a time; creating a new invite for the slot cancels the old link.
+
+> **Treat the link like a key.** Anyone who has it can join the slot until it expires or you revoke it. The production must be active for the guest to join.
+
+### What the guest sees
+
+The link opens a page titled **Join the broadcast**. The guest:
+
+1. Allows camera and microphone access when the browser asks.
+2. Checks themselves in the self-preview (muted, so they do not hear themselves) and can pick a different **Camera** or **Microphone**.
+3. Presses **Go live**.
+
+Once live, the page shows **You are live. The studio can see and hear you.** and plays a **return feed** from the studio. Under **What you hear** the guest can choose between **Program without you** (recommended) and **Full program**, in which they hear their own voice about half a second late. They also have **Mute mic** and **Leave**.
+
+If the guest's connection drops, the page tells them and offers **Rejoin**. If their camera or mic stops working, for example because they unplugged a headset, the page alerts them and offers to reconnect the device.
+
+The guest page needs a recent Chrome, Safari, or Firefox.
+
+For a **return only** slot, the page does not ask for a camera or mic. The guest presses **Join** to hear the studio, while their picture comes from the encoder you assigned to the slot.
+
+### Running guests in the show
+
+As soon as a guest joins, their card shows their name and a status:
+
+| Status | Meaning |
+| --- | --- |
+| **JOINED** | Connected, not on either bus |
+| **PREVIEW** | On the PVW row |
+| **ON AIR** | On programme |
+| **LEFT** | The guest has left |
+| **ERROR** | The connection failed |
+
+Guests go straight into their slot when they join; there is no waiting room. A muted-mic icon appears when the guest has muted themselves, emphasised while they are on PVW or PGM so you do not cut to a silent guest. A **Talkback** chip shows when the production has an intercom line for the guest.
+
+Each guest is an ordinary mixer input. Free slots appear on the PVW and PGM rows as **GUEST 1**, **GUEST 2**, …; once someone joins, the button and the multiviewer tile show their label. Select them on **PVW** and **TAKE** or **AUTO** as usual. Their audio has its own strip in the **Audio** panel, labelled **Guest 1**, **Guest 2**, …, with the usual **ON** and **AFV** controls.
+
+### What the guest hears
+
+The **Return** toggle on each guest card sets their return feed:
+
+- **PGM-N1** *(default)* — mix-minus: the programme without the guest's own audio. This is what you normally want, because it avoids echo and the delay of hearing yourself.
+- **PGM** — the full programme mix, including themselves.
+
+The guest's choice under **What you hear** and your **Return** toggle control the same setting, so either side can change it. The guest page picks up a change made in the studio within a few seconds.
+
+### Removing a guest
+
+Click **✕ Remove guest** on the card. This ends the guest's session and frees the slot for a new invite. For a return-only slot, it ends only the return feed; the encoder keeps sending its picture until you stop it.
+
+> **Invites do not survive deactivation.** Deactivating the production cancels every invite and disconnects every guest, so send new links after you reactivate.
+
+---
+
 ## The audio mixer
 
 The **Audio** panel is a full broadcast console. Tabs run vertically down its left edge: **MAIN**, then one per AUX bus (**AUX 1**, **AUX 2**, …).
@@ -643,6 +789,8 @@ Every major panel has a **pop-out** icon in its header. Clicking it opens that p
 | Audio | `/pane/audio?production=<id>` |
 | PiP Editor | `/pane/pip?production=<id>` |
 
+The **Clips** and **Guests** panels cannot be popped out yet; use them in the full studio.
+
 This is what makes Open Live a real gallery rather than a one-person tool. Drag the multiviewer to a second display as a confidence monitor. Give the audio panel to your sound operator on their own machine. Put the controller on a laptop next to the director.
 
 Every operator sees the same state in real time — faders, tally, DSK, PiP — because it is all synchronised through the backend. The production card shows how many operators are connected.
@@ -683,6 +831,8 @@ Numbering follows your mixer inputs, with PiP slots after the real sources. Pres
 Go back to **Productions** and click **Deactivate** on the card. You will be asked to confirm — and if other operators are still connected, their count is called out in orange, so you do not pull the flow out from under your own crew.
 
 Deactivating stops and deletes the Strom flow. That releases the GPU and CPU resources, and on OSC it stops the meter. **Deactivate when you are done.**
+
+Deactivating also disconnects any guests and cancels all guest invites. Cued clips are kept and come back cued when you reactivate.
 
 ### Idle timeout
 
@@ -734,6 +884,29 @@ Those need a GPU-backed Strom node. Check the Looks panel — if it shows the GP
 Expected. Group and monitor metering is post-fader, so pulling that bus's fader to zero makes its meter read silence even though signal is arriving. The channels feeding it are fine — check their own meters, or use **PFL** to listen.
 
 Note this does *not* apply to muting an input channel with **ON**: that closes the routing rather than the fader, so the channel keeps metering while muted. Which is useful — you can see a mic is live and healthy before you open it.
+
+### A clip shows Error
+
+The reason is shown under the clip's row. The common ones:
+
+| Message | What to do |
+| --- | --- |
+| **Production is not activated** | Activate the production first; clips can only be cued on a live production |
+| **Clip URL could not be reached** / **Clip URL returned HTTP …** | Check the URL opens from outside your own network. Links that need a login, or point at a private address, will not work |
+| **Clip URL redirect blocked** / **Clip URL exceeded the redirect limit (3)** | Use the final address of the file rather than a redirecting short link |
+| **Clip media could not be loaded** | The file was reached but could not be opened within 5 seconds. Check it is a playable video file, such as an MP4 |
+| **Clip playback stalled — position has not advanced** | The file stopped arriving or decoding. Stop, cue again, and play |
+| **Object storage is not configured — cannot resolve s3 clip reference** | The Open Live server has no object storage set up. Use a URL clip instead, or ask whoever runs the instance |
+
+### A guest cannot join
+
+The guest page tells them why. **This invite link is invalid or has expired** or **This invite has expired**: create a new invite. **The production has ended**: the production was deactivated; reactivate and send a new link. **Your slot is not available right now**: someone else is already in that slot; check the Guests panel. **This link is missing its access token**: the link was cut short when it was pasted; copy it again with **Copy link** and send the whole thing.
+
+If the guest sees **Could not access your camera or microphone**, they need to allow access in their browser's site settings and reload.
+
+### A guest's picture or sound is missing
+
+Check the guest's card in the **Guests** panel. A muted-mic icon means they muted themselves; ask them to press **Unmute mic**. If the card reads **LEFT** or **ERROR**, they have dropped; their page offers **Rejoin**. If they are on a strict corporate network, try a phone on mobile data.
 
 ---
 
