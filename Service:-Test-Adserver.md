@@ -55,7 +55,7 @@ Log on to Open Source Cloud and navigate to the "Test Adserver" page. Take help 
 
 ## Step 2: Create your Test Adserver Service
 
-Enter the name of the Test Adserver, for example `demo`. When created, the Test Adserver is available at `https://<tenant>-demo.eyevinn-test-adserver.auto.prod.osaas.io` where `<tenant>` is the id of your tenant.
+Enter the name of the Test Adserver, for example `demo`. When created, the Test Adserver is available at `https://<tenant>-demo.eyevinn-test-adserver.auto.prod-se.osaas.io` where `<tenant>` is the id of your tenant.
 
 ![image](https://github.com/user-attachments/assets/98cf912f-4d55-49cd-8422-ac4dd5eef166)
 
@@ -100,7 +100,7 @@ OK, so the origin URL goes in `MRSS_ORIGIN`, but what about the rest? The actual
 ## Step 3: Making a VAST Request
 
 Once you have created your Test Adserver, the interactive Swagger documentation of the Test Adserver API will be available at 
-`https://<tenant>-demo.eyevinn-test-adserver.auto.prod.osaas.io/api/docs/static/index.html`. Useful for trying out API calls on the Test Adserver. To test these endpoints, you will need to retrieve your API key from OSC which is located in Settings > API, and then authorize in the Swagger documentation page.
+`https://<tenant>-demo.eyevinn-test-adserver.auto.prod-se.osaas.io/api/docs/static/index.html`. Useful for trying out API calls on the Test Adserver. To test these endpoints, you will need to retrieve your API key from OSC which is located in Settings > API, and then authorize in the Swagger documentation page.
 
 Try out making a VAST request on the `/vast` endpoint. The required parameters are:
 - dur
@@ -122,7 +122,7 @@ Execute the API call and you should receive something like this:
   <VAST version="4.0">
     <Ad id="POD_AD-ID_001" sequence="1">
       <InLine>
-        <Impression id="IMPRESSION-ID_001"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=vast]]></Impression>
+        <Impression id="IMPRESSION-ID_001"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=vast]]></Impression>
         <AdSystem><![CDATA[Test Adserver]]></AdSystem>
         <AdTitle><![CDATA[Ad That Test-Adserver Wants Player To See #1]]></AdTitle>
         <Creatives>
@@ -130,11 +130,11 @@ Execute the API call and you should receive something like this:
             <UniversalAdId idRegistry="test-ad-id.eyevinn" idValue="AAA%2FBBBB123%2F1"><![CDATA[AAA%2FBBBB123%2F1]]></UniversalAdId>
             <Linear>
               <TrackingEvents>
-                <Tracking event="start"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=0]]></Tracking>
-                <Tracking event="firstQuartile"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=25]]></Tracking>
-                <Tracking event="midpoint"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=50]]></Tracking>
-                <Tracking event="thirdQuartile"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=75]]></Tracking>
-                <Tracking event="complete"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=100]]></Tracking>
+                <Tracking event="start"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=0]]></Tracking>
+                <Tracking event="firstQuartile"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=25]]></Tracking>
+                <Tracking event="midpoint"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=50]]></Tracking>
+                <Tracking event="thirdQuartile"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=75]]></Tracking>
+                <Tracking event="complete"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=alvedon-10s_1&progress=100]]></Tracking>
               </TrackingEvents>
               <VideoClicks>
                 <ClickThrough id="Eyevinn Test AdServer"><![CDATA[https://github.com/Eyevinn/test-adserver]]></ClickThrough>
@@ -150,7 +150,7 @@ Execute the API call and you should receive something like this:
     </Ad>
     <Ad id="POD_AD-ID_002" sequence="2">
       <InLine>
-        <Impression id="IMPRESSION-ID_002"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=vast]]></Impression>
+        <Impression id="IMPRESSION-ID_002"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=vast]]></Impression>
         <AdSystem><![CDATA[Test Adserver]]></AdSystem>
         <AdTitle><![CDATA[Ad That Test-Adserver Wants Player To See #2]]></AdTitle>
         <Creatives>
@@ -158,11 +158,11 @@ Execute the API call and you should receive something like this:
             <UniversalAdId idRegistry="test-ad-id.eyevinn" idValue="AAA%2FDDDD123%2F2"><![CDATA[AAA%2FDDDD123%2F2]]></UniversalAdId>
             <Linear>
               <TrackingEvents>
-                <Tracking event="start"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=0]]></Tracking>
-                <Tracking event="firstQuartile"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=25]]></Tracking>
-                <Tracking event="midpoint"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=50]]></Tracking>
-                <Tracking event="thirdQuartile"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=75]]></Tracking>
-                <Tracking event="complete"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=100]]></Tracking>
+                <Tracking event="start"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=0]]></Tracking>
+                <Tracking event="firstQuartile"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=25]]></Tracking>
+                <Tracking event="midpoint"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=50]]></Tracking>
+                <Tracking event="thirdQuartile"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=75]]></Tracking>
+                <Tracking event="complete"><![CDATA[http://tv4-prism.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/sessions/51a93676-a194-47b6-bb9a-e4df29c1569a/tracking?adId=bromwel-15s_2&progress=100]]></Tracking>
               </TrackingEvents>
               <VideoClicks>
                 <ClickThrough id="Eyevinn Test AdServer"><![CDATA[https://github.com/Eyevinn/test-adserver]]></ClickThrough>

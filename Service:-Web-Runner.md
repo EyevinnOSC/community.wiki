@@ -62,7 +62,7 @@ Enter the URL to your source code. It can be an URL to a GitHub repository or an
     <tr>
       <td><strong>S3EndpointUrl</strong></td>
       <td>S3 Endpoint URL when S3 bucket on on AWS.</td>
-      <td><code>https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io</code></td>
+      <td><code>https://eyevinnlab-birme.minio-minio.auto.prod-se.osaas.io</code></td>
     </tr>
     <tr>
       <td><strong>OscAccessToken</strong></td>

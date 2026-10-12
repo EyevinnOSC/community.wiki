@@ -90,7 +90,7 @@ Now when we run the script it will return the following.
 % node vod.js
 {
   id: '52e124b8-ebe8-4dfe-9b59-8d33abb359ca',
-  vodUrl: 'https://eyevinnlab-devguide.minio-minio.auto.prod.osaas.io/devguide/VINN/52e124b8-ebe8-4dfe-9b59-8d33abb359ca/index.m3u8'
+  vodUrl: 'https://eyevinnlab-devguide.minio-minio.auto.prod-se.osaas.io/devguide/VINN/52e124b8-ebe8-4dfe-9b59-8d33abb359ca/index.m3u8'
 }
 ```
 

@@ -27,7 +27,7 @@ Provide a name of the instance and a reference to the secret containing the pass
 To verify it works and we can access the store we can use the Redis CLI. Use the IP and port that you obtain in previous step.
 
 ```
-% redis-cli -h 172.232.131.169 -p 10523 INCR mycounter
+% redis-cli -h 203.0.113.10 -p 10523 INCR mycounter
 (error) NOAUTH Authentication required.
 ```
 
@@ -35,7 +35,7 @@ As we have set a password it requires us to first authenticate. We can provide t
 
 ```
 % export REDISCLI_AUTH=secret
-% redis-cli -h 172.232.131.169 -p 10523 INCR mycounter
+% redis-cli -h 203.0.113.10 -p 10523 INCR mycounter
 (integer) 1
 ```
 
@@ -49,11 +49,11 @@ You can also create a store using the [OSC CLI](https://docs.osaas.io/osaas.wiki
 Instance created:
 {
   name: 'guide',
-  url: 'https://eyevinnlab-guide.valkey-io-valkey.auto.prod.osaas.io',
+  url: 'https://eyevinnlab-guide.valkey-io-valkey.auto.prod-se.osaas.io',
   resources: {
-    license: { url: 'https://api-valkey-io-valkey.auto.prod.osaas.io/license' },
+    license: { url: 'https://api-valkey-io-valkey.auto.prod-se.osaas.io/license' },
     app: {
-      url: 'https://eyevinnlab-guide.valkey-io-valkey.auto.prod.osaas.io/'
+      url: 'https://eyevinnlab-guide.valkey-io-valkey.auto.prod-se.osaas.io/'
     }
   },
   Password: '{{secrets.mypwd}}'
@@ -65,7 +65,7 @@ To obtain the IP and port we use the command `describe` to get details for an in
 ```
 % npx @osaas/cli describe valkey-io-valkey guide
 name: guide
-url: https://eyevinnlab-guide.valkey-io-valkey.auto.prod.osaas.io
+url: https://eyevinnlab-guide.valkey-io-valkey.auto.prod-se.osaas.io
 Password: '{{secrets.mypwd}}'
-172.232.131.169:10523 => 6379
+203.0.113.10:10523 => 6379
 ```

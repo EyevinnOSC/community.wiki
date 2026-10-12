@@ -30,12 +30,12 @@ Obtain the IP and port on the service instance card.
 
 ![Skärmavbild 2024-09-27 kl  22 34 39](https://github.com/user-attachments/assets/e7b2880a-ecc4-429c-a7dd-507f5dd81cef)
 
-In this case we have IP `172.232.131.169` and port `10504`
+In this case we have IP `203.0.113.10` and port `10504`
 
 To test a connection launch the mysql client with the following options:
 
 ```
-% mysql -h 172.232.131.169 -P 10504 -p
+% mysql -h 203.0.113.10 -P 10504 -p
 Enter password: guide
 Welcome to the MySQL monitor.  Commands end with ; or \g.
 Your MySQL connection id is 8

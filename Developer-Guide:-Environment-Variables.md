@@ -81,7 +81,7 @@ This variable is required for both the [Web Runner](https://docs.osaas.io/osaas.
 
 The public HTTPS URL of your deployed application.
 
-**Example value:** `https://yourapp-yourname.eyevinn-web-runner.auto.prod.osaas.io`
+**Example value:** `https://yourapp-yourname.eyevinn-web-runner.auto.prod-se.osaas.io`
 
 **When it is set:** OSC injects `APP_URL` automatically based on the app's assigned hostname. If you set `APP_URL` yourself (via the parameter store), your value takes precedence and OSC will not override it. This is useful when you use a [custom domain](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html).
 
@@ -155,7 +155,7 @@ async function main() {
 main();
 ```
 
-The App Config Service URL format is: `https://{instance-name}.eyevinn-app-config-svc.auto.prod.osaas.io`
+The App Config Service URL format is: `https://{instance-name}.eyevinn-app-config-svc.auto.prod-se.osaas.io`
 
 **Monorepo apps:** See [Managing Custom Apps](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html#monorepo-apps-with-subpath-and-configservice) for a detailed explanation of the problem and solution.
 

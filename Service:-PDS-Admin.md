@@ -13,7 +13,7 @@ You must have a running PDS instance before deploying PDS Admin. See [Service: B
 
 ### Step 1: Get the URL of your PDS instance
 
-Navigate to [My Active Services](https://app.osaas.io/dashboard) and click on your PDS instance card. Copy the instance URL — it looks like `https://myname.bluesky-social-pds.auto.prod.osaas.io`.
+Navigate to [My Active Services](https://app.osaas.io/dashboard) and click on your PDS instance card. Copy the instance URL — it looks like `https://myname.bluesky-social-pds.auto.prod-se.osaas.io`.
 
 ### Step 2: Create a PDS Admin instance
 
@@ -42,7 +42,7 @@ Once the admin UI is open you can:
 
 ```bash
 npx -y @osaas/cli create eyevinn-pds-admin myadmin \
-  -o PdsUrl="https://myname.bluesky-social-pds.auto.prod.osaas.io"
+  -o PdsUrl="https://myname.bluesky-social-pds.auto.prod-se.osaas.io"
 ```
 
 ## Resources

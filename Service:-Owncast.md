@@ -36,7 +36,7 @@ In OBS Studio, open **Settings → Stream** and configure:
 | Field | Value |
 |---|---|
 | **Service** | Custom |
-| **Server** | `rtmp://<instance>.owncast-owncast.auto.prod.osaas.io/live` |
+| **Server** | `rtmp://<instance>.owncast-owncast.auto.prod-se.osaas.io/live` |
 | **Stream Key** | The key you set in Step 3 |
 
 Click **Start Streaming**. Your stream will appear on the Owncast landing page within a few seconds.

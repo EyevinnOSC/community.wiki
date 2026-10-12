@@ -18,7 +18,7 @@ Enter a name for the instance (alphanumeric, no spaces) and click **Create**. On
 In the UI, enter the base URL of your Test Adserver instance:
 
 ```
-https://<tenant>-<name>.eyevinn-test-adserver.auto.prod.osaas.io
+https://<tenant>-<name>.eyevinn-test-adserver.auto.prod-se.osaas.io
 ```
 
 You can then browse sessions, inspect VAST responses, and check which tracking events fired for each ad session — without writing a single API call by hand.

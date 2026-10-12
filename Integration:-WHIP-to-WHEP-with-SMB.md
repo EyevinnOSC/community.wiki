@@ -17,7 +17,7 @@ Both gateways must use the same `SmbUrl` (and the same `SmbApiKey` if your SMB i
 Use a WHIP-compatible client (for example [web.whip.eyevinn.technology](https://web.whip.eyevinn.technology/)) to push media to your WHIP gateway endpoint:
 
 ```
-https://{tenant}-{name}.eyevinn-smb-whip-bridge.auto.prod.osaas.io/api/v2/whip/sfu-broadcaster
+https://{tenant}-{name}.eyevinn-smb-whip-bridge.auto.prod-se.osaas.io/api/v2/whip/sfu-broadcaster
 ```
 
 Replace `{tenant}` with your OSC tenant name and `{name}` with the name you gave your WHIP gateway instance.
@@ -29,7 +29,7 @@ A successful WHIP session causes SMB to create a conference with an endpoint who
 Once the WHIP client is streaming, point a WHEP-compatible player at:
 
 ```
-https://{name}.eyevinn-wrtc-egress.auto.prod.osaas.io/api/v2/whep/ingest
+https://{name}.eyevinn-wrtc-egress.auto.prod-se.osaas.io/api/v2/whep/ingest
 ```
 
 Replace `{name}` with your WHEP gateway instance name. The endpoint id `ingest` is the one that SMB creates when the WHIP client publishes. Use exactly `ingest` here, not any other value.
@@ -38,8 +38,8 @@ Replace `{name}` with your WHEP gateway instance name. The endpoint id `ingest` 
 
 | Component | URL pattern |
 |---|---|
-| WHIP ingest | `https://{tenant}-{name}.eyevinn-smb-whip-bridge.auto.prod.osaas.io/api/v2/whip/sfu-broadcaster` |
-| WHEP playback | `https://{name}.eyevinn-wrtc-egress.auto.prod.osaas.io/api/v2/whep/ingest` |
+| WHIP ingest | `https://{tenant}-{name}.eyevinn-smb-whip-bridge.auto.prod-se.osaas.io/api/v2/whip/sfu-broadcaster` |
+| WHEP playback | `https://{name}.eyevinn-wrtc-egress.auto.prod-se.osaas.io/api/v2/whep/ingest` |
 
 The conference endpoint id created by the WHIP gateway (`ingest`) is the value used in the WHEP URL.
 
@@ -53,7 +53,7 @@ Both gateways surface most configuration and sequencing problems as HTTP 400 res
 
 **Cause:** The `SmbUrl` configured on the gateway contains a typo, is missing a trailing slash, or points to the wrong SMB instance.
 
-**Fix:** Verify the URL is correct and reachable. SMB URLs typically end with a trailing slash, for example `https://mysmb.eyevinn-docker-wrtc-sfu.auto.prod.osaas.io/`. Update the instance configuration and restart.
+**Fix:** Verify the URL is correct and reachable. SMB URLs typically end with a trailing slash, for example `https://mysmb.eyevinn-docker-wrtc-sfu.auto.prod-se.osaas.io/`. Update the instance configuration and restart.
 
 ### Missing or wrong SmbApiKey
 

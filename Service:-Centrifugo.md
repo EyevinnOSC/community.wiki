@@ -27,7 +27,7 @@ Click **Create**. Once the instance is running, you'll see the public URL in the
 
 | Interface | URL | Credential |
 |---|---|---|
-| Admin web UI | `https://{name}.centrifugal-centrifugo.auto.prod.osaas.io/` | Username: *(none)*, Password: your `AdminPassword` |
+| Admin web UI | `https://{name}.centrifugal-centrifugo.auto.prod-se.osaas.io/` | Username: *(none)*, Password: your `AdminPassword` |
 
 Visit the admin UI to monitor channels, active connections, and message history.
 
@@ -59,7 +59,7 @@ Client-side connection:
 ```javascript
 import { Centrifuge } from 'centrifuge';
 
-const client = new Centrifuge('wss://mycentrifugo.centrifugal-centrifugo.auto.prod.osaas.io/connection/websocket', {
+const client = new Centrifuge('wss://mycentrifugo.centrifugal-centrifugo.auto.prod-se.osaas.io/connection/websocket', {
   token: '<token-from-backend>'
 });
 
@@ -74,7 +74,7 @@ client.connect();
 Use the HTTP API (set `ApiKey` first):
 
 ```bash
-curl -X POST https://mycentrifugo.centrifugal-centrifugo.auto.prod.osaas.io/api/publish \
+curl -X POST https://mycentrifugo.centrifugal-centrifugo.auto.prod-se.osaas.io/api/publish \
   -H "Content-Type: application/json" \
   -H "X-API-Key: your-api-key" \
   -d '{"channel": "news", "data": {"text": "Breaking news!"}}'

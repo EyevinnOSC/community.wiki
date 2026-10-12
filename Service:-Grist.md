@@ -26,7 +26,7 @@ Go to the tab "Grist cores" and click "Create grist-core". Fill in:
 |---|---|
 | Name | Instance name, alphanumeric only |
 | DatabaseUrl | `{{secrets.griststdb}}` |
-| S3Endpoint | Full URL of the S3 storage, for example `https://<tenant>-guide.minio-minio.auto.prod.osaas.io` |
+| S3Endpoint | Full URL of the S3 storage, for example `https://<tenant>-guide.minio-minio.auto.prod-se.osaas.io` |
 | S3Bucket | Name of the versioned bucket |
 | S3AccessKey | `{{secrets.grists3access}}` |
 | S3SecretKey | `{{secrets.grists3secret}}` |
@@ -42,7 +42,7 @@ Click on the instance card when the status is green and "running". Open `/login`
 ```bash
 osc create gristlabs-grist-core mygrist \
   -o DatabaseUrl="{{secrets.griststdb}}" \
-  -o S3Endpoint="https://<tenant>-guide.minio-minio.auto.prod.osaas.io" \
+  -o S3Endpoint="https://<tenant>-guide.minio-minio.auto.prod-se.osaas.io" \
   -o S3Bucket="grist-docs" \
   -o S3AccessKey="{{secrets.grists3access}}" \
   -o S3SecretKey="{{secrets.grists3secret}}" \

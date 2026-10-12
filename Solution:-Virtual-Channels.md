@@ -36,7 +36,7 @@ Give the stitcher a name, in this case we name it `guide`.
 
 <img width="458" alt="image" src="https://github.com/user-attachments/assets/0ce115eb-bd7b-4ad3-8820-df8563e92785">
 
-Note down the URL to this instance, in our case it is `https://eyevinnlab-guide.eyevinn-lambda-stitch.auto.prod.osaas.io`.
+Note down the URL to this instance, in our case it is `https://eyevinnlab-guide.eyevinn-lambda-stitch.auto.prod-se.osaas.io`.
 
 ### Step 2: Provide a webhook
 
@@ -80,7 +80,7 @@ app.get('/ads/nextVod', async (request, reply) => {
   const channelId = request.query.channelId;
   console.log(`Requesting next VOD for channel ${channelId}`);
 
-  const STITCH_URL = 'https://eyevinnlab-guide.eyevinn-lambda-stitch.auto.prod.osaas.io'
+  const STITCH_URL = 'https://eyevinnlab-guide.eyevinn-lambda-stitch.auto.prod-se.osaas.io'
   const response = await fetch(new URL('/stitch/', STITCH_URL),
     {
       method: 'POST',
@@ -134,11 +134,11 @@ Navigate to the FAST Engine Sample Webhook service and launch an instance.
 
 ![Skärmavbild 2024-11-26 kl  00 03 42](https://github.com/user-attachments/assets/c08ef680-493b-49e6-a02b-8c1124c9e72e)
 
-Take a note of the URL to the created instance. In this case it is https://eyevinnlab-guide.eyevinn-ce-sample-webhook.auto.prod.osaas.io. We can test it with this curl command to verify that it is operational:
+Take a note of the URL to the created instance. In this case it is https://eyevinnlab-guide.eyevinn-ce-sample-webhook.auto.prod-se.osaas.io. We can test it with this curl command to verify that it is operational:
 
 ```
-% curl -v https://eyevinnlab-guide.eyevinn-ce-sample-webhook.auto.prod.osaas.io/ads/nextVod
-{"id":"d7de378c-3f45-45ed-82cc-02fd8e9f1714","title":"Example with ads","hlsUrl":"https://eyevinnlab-guide.eyevinn-lambda-stitch.auto.prod.osaas.io/stitch/master.m3u8?payload=eyJ1cmkiOiJodHRwczovL2xhYi5jZG4uZXlldmlubi50ZWNobm9sb2d5L29zYy9WSU5OLTEwLzMzOWJkNmY3LTVkYjEtNGZhZi05Yjk1LWViNWM5MGYwMTdmNS9pbmRleC5tM3U4IiwiYnJlYWtzIjpbeyJwb3MiOjAsImR1cmF0aW9uIjoxMDAwMCwidXJsIjoiaHR0cHM6Ly9sYWIuY2RuLmV5ZXZpbm4udGVjaG5vbG9neS9vc2MvcHJvYmFibHlfdGhlX2Jlc3QvMDA2Mzg2YjctN2FhOC00NmEyLTg2Y2UtM2YyZWNmYjdlMWE3L2luZGV4Lm0zdTgifSx7InBvcyI6MjAwMDAsImR1cmF0aW9uIjoxMDAwMCwidXJsIjoiaHR0cHM6Ly9sYWIuY2RuLmV5ZXZpbm4udGVjaG5vbG9neS9vc2MvcHJvYmFibHlfdGhlX2Jlc3QvMDA2Mzg2YjctN2FhOC00NmEyLTg2Y2UtM2YyZWNmYjdlMWE3L2luZGV4Lm0zdTgifV19"}
+% curl -v https://eyevinnlab-guide.eyevinn-ce-sample-webhook.auto.prod-se.osaas.io/ads/nextVod
+{"id":"d7de378c-3f45-45ed-82cc-02fd8e9f1714","title":"Example with ads","hlsUrl":"https://eyevinnlab-guide.eyevinn-lambda-stitch.auto.prod-se.osaas.io/stitch/master.m3u8?payload=eyJ1cmkiOiJodHRwczovL2xhYi5jZG4uZXlldmlubi50ZWNobm9sb2d5L29zYy9WSU5OLTEwLzMzOWJkNmY3LTVkYjEtNGZhZi05Yjk1LWViNWM5MGYwMTdmNS9pbmRleC5tM3U4IiwiYnJlYWtzIjpbeyJwb3MiOjAsImR1cmF0aW9uIjoxMDAwMCwidXJsIjoiaHR0cHM6Ly9sYWIuY2RuLmV5ZXZpbm4udGVjaG5vbG9neS9vc2MvcHJvYmFibHlfdGhlX2Jlc3QvMDA2Mzg2YjctN2FhOC00NmEyLTg2Y2UtM2YyZWNmYjdlMWE3L2luZGV4Lm0zdTgifSx7InBvcyI6MjAwMDAsImR1cmF0aW9uIjoxMDAwMCwidXJsIjoiaHR0cHM6Ly9sYWIuY2RuLmV5ZXZpbm4udGVjaG5vbG9neS9vc2MvcHJvYmFibHlfdGhlX2Jlc3QvMDA2Mzg2YjctN2FhOC00NmEyLTg2Y2UtM2YyZWNmYjdlMWE3L2luZGV4Lm0zdTgifV19"}
 ```
 
 ### Step 4: Create a virtual channel
@@ -151,7 +151,7 @@ Navigate to [FAST Channel Engine](https://app.osaas.io/dashboard/service/channel
 
 - Name: guide
 - Type: `Webhook`
-- URL: `https://eyevinnlab-guide.eyevinn-ce-sample-webhook.auto.prod.osaas.io/ads/nextVod`
+- URL: `https://eyevinnlab-guide.eyevinn-ce-sample-webhook.auto.prod-se.osaas.io/ads/nextVod`
 
 Make sure you have set the option Demuxed to true as the VOD in this example have separated audio and video files. You should now have a channel up and running with a program on loop and with ads inserted.
 

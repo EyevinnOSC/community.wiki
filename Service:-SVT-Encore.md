@@ -26,7 +26,7 @@ Create an input and output storage bucket at your storage provider by following 
 In this tutorial we have created the two buckets `input` and `output` in a MinIO storage instance in Eyevinn Open Source Cloud. We have uploaded an example video to the input bucket using the MinIO client.
 
 ```
-% mc alias set encore https://eyevinnlab-encore.minio-minio.auto.prod.osaas.io *** ***
+% mc alias set encore https://eyevinnlab-encore.minio-minio.auto.prod-se.osaas.io *** ***
 % mc put VINN.mp4 encore/input/
 ...loads/VINN.mp4: 29.40 MiB / 29.40 MiB  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  10.79 MiB/s 2s
 ```
@@ -90,7 +90,7 @@ Navigate to [SVT Encore service](https://app.osaas.io/dashboard/service/encore) 
     <tr>
       <td>S3 Endpoint</td>
       <td>Endpoint URL of the S3-compatible object storage</td>
-      <td>https://eyevinn-demo.minio-minio.auto.prod.osaas.io</td>
+      <td>https://eyevinn-demo.minio-minio.auto.prod-se.osaas.io</td>
     </tr>
   </tbody>
 </table>

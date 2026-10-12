@@ -245,10 +245,10 @@ Sign in to [GitHub](https://github.com) and [create a repository](https://docs.g
 - GitHubUrl: `<link-to-your-github-repository>`
 - GitHubToken: `<your-github-token>`
 
-The URL to the webhook is found on the instance card, for example `https://eyevinnlab-mywebhook.eyevinn-web-runner.auto.prod.osaas.io`. Verify that the webhook is up and running with `curl`.
+The URL to the webhook is found on the instance card, for example `https://eyevinnlab-mywebhook.eyevinn-web-runner.auto.prod-se.osaas.io`. Verify that the webhook is up and running with `curl`.
 
 ```bash
-% curl "https://eyevinnlab-mywebhook.eyevinn-web-runner.auto.prod.osaas.io/nextVod?channelId=foo"
+% curl "https://eyevinnlab-mywebhook.eyevinn-web-runner.auto.prod-se.osaas.io/nextVod?channelId=foo"
 {"id":"e08d4ff6-b125-4795-80df-de037896bbbe","title":"Example","hlsUrl":"https://lab.cdn.eyevinn.technology/Channel-Engine-Promo-Mar-2023-PnA8E-jw5x.mp4/manifest.m3u8","prerollUrl":"https://maitv-vod.lab.eyevinn.technology/VINN.mp4/master.m3u8","prerollDurationMs":105000}
 ```
 
@@ -256,7 +256,7 @@ Now you have a webhook available that can provide the engine on what to play nex
 
 ### Step 3: Create channel
 
-When we now create the channel we choose the plugin `WebHook` and the URL to the endpoint provided by the Web Runner above, which in this case is `https://eyevinnlab-mywebhook.eyevinn-web-runner.auto.prod.osaas.io/nextVod`
+When we now create the channel we choose the plugin `WebHook` and the URL to the endpoint provided by the Web Runner above, which in this case is `https://eyevinnlab-mywebhook.eyevinn-web-runner.auto.prod-se.osaas.io/nextVod`
 
 ![Skärmavbild 2025-05-15 kl  21 42 22](https://github.com/user-attachments/assets/59dbb26d-f8e5-45d1-abe9-2f1ec9cff356)
 
@@ -306,7 +306,7 @@ ewogICJ1cmkiOiAiaHR0cHM6Ly9tYWl0di12b2QubGFiLmV5ZXZpbm4udGVjaG5vbG9neS9VTkhJTkdF
 We can test this payload by providing it to the stitcher we created. Open up the following URL in an HLS video player:
 
 ```
-https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod.osaas.io/stitch/master.m3u8?payload=ewogICJ1cmkiOiAiaHR0cHM6Ly9tYWl0di12b2QubGFiLmV5ZXZpbm4udGVjaG5vbG9neS9VTkhJTkdFRF9UcmFpbGVyXzIwMjAubXA0L21hc3Rlci5tM3U4IiwKICAiYnJlYWtzIjogWwogICAgeyAicG9zIjogMjAwMDAsICJkdXJhdGlvbiI6IDE1MDAwLCAidXJsIjogImh0dHBzOi8vbWFpdHYtdm9kLmxhYi5leWV2aW5uLnRlY2hub2xvZ3kvVklOTi5tcDQvbWFzdGVyLm0zdTgiIH0KICBdCn0=
+https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod-se.osaas.io/stitch/master.m3u8?payload=ewogICJ1cmkiOiAiaHR0cHM6Ly9tYWl0di12b2QubGFiLmV5ZXZpbm4udGVjaG5vbG9neS9VTkhJTkdFRF9UcmFpbGVyXzIwMjAubXA0L21hc3Rlci5tM3U4IiwKICAiYnJlYWtzIjogWwogICAgeyAicG9zIjogMjAwMDAsICJkdXJhdGlvbiI6IDE1MDAwLCAidXJsIjogImh0dHBzOi8vbWFpdHYtdm9kLmxhYi5leWV2aW5uLnRlY2hub2xvZ3kvVklOTi5tcDQvbWFzdGVyLm0zdTgiIH0KICBdCn0=
 ```
 
 When playing this you will see that around 20 seconds in the VOD you see the house ad.
@@ -316,7 +316,7 @@ When playing this you will see that around 20 seconds in the VOD you see the hou
 As an example we will create channel where we use the stitched VOD as the source VOD. Create a playlist containing the URL above:
 
 ```
-https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod.osaas.io/stitch/master.m3u8?payload=ewogICJ1cmkiOiAiaHR0cHM6Ly9tYWl0di12b2QubGFiLmV5ZXZpbm4udGVjaG5vbG9neS9VTkhJTkdFRF9UcmFpbGVyXzIwMjAubXA0L21hc3Rlci5tM3U4IiwKICAiYnJlYWtzIjogWwogICAgeyAicG9zIjogMjAwMDAsICJkdXJhdGlvbiI6IDE1MDAwLCAidXJsIjogImh0dHBzOi8vbWFpdHYtdm9kLmxhYi5leWV2aW5uLnRlY2hub2xvZ3kvVklOTi5tcDQvbWFzdGVyLm0zdTgiIH0KICBdCn0=
+https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod-se.osaas.io/stitch/master.m3u8?payload=ewogICJ1cmkiOiAiaHR0cHM6Ly9tYWl0di12b2QubGFiLmV5ZXZpbm4udGVjaG5vbG9neS9VTkhJTkdFRF9UcmFpbGVyXzIwMjAubXA0L21hc3Rlci5tM3U4IiwKICAiYnJlYWtzIjogWwogICAgeyAicG9zIjogMjAwMDAsICJkdXJhdGlvbiI6IDE1MDAwLCAidXJsIjogImh0dHBzOi8vbWFpdHYtdm9kLmxhYi5leWV2aW5uLnRlY2hub2xvZ3kvVklOTi5tcDQvbWFzdGVyLm0zdTgiIH0KICBdCn0=
 ```
 
 Provide this playlist when creating the channel.
@@ -349,7 +349,7 @@ exports.handler = async (event) => {
     body: {
       id: randomUUID(),
       title: 'Example',
-      hlsUrl: 'https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod.osaas.io/stitch/master.m3u8?payload=' + encodedPayload
+      hlsUrl: 'https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod-se.osaas.io/stitch/master.m3u8?payload=' + encodedPayload
     }
   };
 };

@@ -30,7 +30,7 @@ Analyze a video file for EBU R128 audio compliance and generate a JSON report:
 % npx -y @osaas/cli create eyevinn-audio-qc audiocheck1 \
   -o s3AccessKeyId="{{secrets.accesskeyid}}" \
   -o s3SecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io" \
+  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod-se.osaas.io" \
   -o cmdLineArgs="analyze s3://input/video.mp4 --json --s3-bucket output --s3-key reports/audiocheck1/compliance.json"
 ```
 
@@ -46,7 +46,7 @@ Check compliance for a specific audio stream with detailed verbose output:
 % npx -y @osaas/cli create eyevinn-audio-qc audiocheck2 \
   -o s3AccessKeyId="{{secrets.accesskeyid}}" \
   -o s3SecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io" \
+  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod-se.osaas.io" \
   -o cmdLineArgs="analyze s3://input/multichannel.mov --audio-stream 1 --verbose --json --s3-bucket output --s3-key reports/audiocheck2/detailed.json"
 ```
 
@@ -60,7 +60,7 @@ Analyze broadcast content using specific EBU R128 broadcast standards:
 % npx -y @osaas/cli create eyevinn-audio-qc audiocheck3 \
   -o s3AccessKeyId="{{secrets.accesskeyid}}" \
   -o s3SecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io" \
+  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod-se.osaas.io" \
   -o cmdLineArgs="analyze s3://input/broadcast.mxf --broadcast --json --s3-bucket output --s3-key reports/audiocheck3/broadcast-compliance.json"
 ```
 
@@ -85,7 +85,7 @@ Analyze music content with different loudness targets:
 % npx -y @osaas/cli create eyevinn-audio-qc audiocheck5 \
   -o s3AccessKeyId="{{secrets.accesskeyid}}" \
   -o s3SecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io" \
+  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod-se.osaas.io" \
   -o cmdLineArgs="analyze s3://input/music.wav --music --json --s3-bucket output --s3-key reports/audiocheck5/music-analysis.json"
 ```
 

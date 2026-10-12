@@ -36,7 +36,7 @@ Optionally note your SMB API key if your Symphony Media Bridge instance requires
 
 ```bash
 npx -y @osaas/cli create eyevinn-wrtc-egress myegress \
-  -o SmbUrl="https://mysmb.eyevinn-docker-wrtc-sfu.auto.prod.osaas.io"
+  -o SmbUrl="https://mysmb.eyevinn-docker-wrtc-sfu.auto.prod-se.osaas.io"
 ```
 
 ## Step 3: Pull a stream via WHEP
@@ -44,7 +44,7 @@ npx -y @osaas/cli create eyevinn-wrtc-egress myegress \
 With the WHEP gateway running, any WHEP-compatible player can subscribe to a conference stream. The WHEP endpoint URL follows this pattern:
 
 ```
-https://myegress.eyevinn-wrtc-egress.auto.prod.osaas.io/api/v2/whep/<endpoint-id>
+https://myegress.eyevinn-wrtc-egress.auto.prod-se.osaas.io/api/v2/whep/<endpoint-id>
 ```
 
 Replace `myegress` with your instance name and `<endpoint-id>` with the conference endpoint ID from your Symphony Media Bridge.

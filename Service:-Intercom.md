@@ -105,7 +105,7 @@ Fill in the following values:
 | **DbUrl**          | `https://admin:<password>@<url>/intercom` | Your CouchDB URL including credentials and database name (from Step 2) |
 | **OscAccessToken** | _(your PAT)_                              | Personal access token for sharing lines with external users            |
 
-**About DbUrl:** The URL should follow this format: `https://admin:<password>@<tenant>-intercom.apache-couchdb.auto.prod.osaas.io/intercom`. For example: `https://admin:secret@eyevinnlab-intercom.apache-couchdb.auto.prod.osaas.io/intercom`.
+**About DbUrl:** The URL should follow this format: `https://admin:<password>@<tenant>-intercom.apache-couchdb.auto.prod-se.osaas.io/intercom`. For example: `https://admin:secret@eyevinnlab-intercom.apache-couchdb.auto.prod-se.osaas.io/intercom`.
 
 **About OscAccessToken:** This is needed to share production lines with external users (Step 8). You can store the token in a [secret](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) called `osctoken` for security. You can leave it empty for now, but sharing will not work without it.
 

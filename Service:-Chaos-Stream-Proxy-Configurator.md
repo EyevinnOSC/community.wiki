@@ -18,7 +18,7 @@ Enter a name for the instance (alphanumeric, no spaces) and click **Create**. On
 In the configurator UI, enter the base URL of your Chaos Stream Proxy instance. The proxy URL follows the format:
 
 ```
-https://<tenant>-<name>.eyevinn-chaos-stream-proxy.auto.prod.osaas.io
+https://<tenant>-<name>.eyevinn-chaos-stream-proxy.auto.prod-se.osaas.io
 ```
 
 Use the interface to build corruption rules (delays, status codes, throttles, timeouts) and apply them to your target stream URL.

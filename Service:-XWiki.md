@@ -70,7 +70,7 @@ curl -u Admin:admin -X PUT \
 
 ```bash
 osc create xwiki-xwiki-platform mywiki \
-  -o DatabaseUrl="jdbc:postgresql://postgres:mypassword@172.232.0.1:10505/postgres"
+  -o DatabaseUrl="jdbc:postgresql://postgres:mypassword@203.0.113.10:10505/postgres"
 ```
 
 ## Resources

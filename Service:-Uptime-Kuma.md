@@ -19,7 +19,7 @@ mysql://<user>:<password>@<IP>:<PORT>/<database>
 For example:
 
 ```
-mysql://kuma:mypassword@172.232.131.169:10520/uptimekuma
+mysql://kuma:mypassword@203.0.113.10:10520/uptimekuma
 ```
 
 ## Step 2: Store the connection URL as a secret
@@ -60,7 +60,7 @@ Go to **Settings > Notifications** to configure alert channels. Uptime Kuma supp
 
 ```bash
 osc create louislam-uptime-kuma mymonitoring \
-  -o DatabaseUrl="mysql://kuma:mypassword@172.232.131.169:10520/uptimekuma"
+  -o DatabaseUrl="mysql://kuma:mypassword@203.0.113.10:10520/uptimekuma"
 ```
 
 ## Resources

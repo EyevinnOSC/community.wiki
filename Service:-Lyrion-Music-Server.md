@@ -56,7 +56,7 @@ osc create lms-community-slimserver mylms
 # With MinIO S3 backend
 osc create lms-community-slimserver mylms \
   -o MusicBucketUrl="s3://music" \
-  -o S3EndpointUrl="https://<minio-instance>.minio-minio.auto.prod.osaas.io" \
+  -o S3EndpointUrl="https://<minio-instance>.minio-minio.auto.prod-se.osaas.io" \
   -o S3AccessKeyId="minioadmin" \
   -o S3SecretAccessKey="<password>" \
   -o S3Region="us-east-1"

@@ -46,7 +46,7 @@ The code returned in the response is the invitation code, in this case `demo-blo
 
 ## Step 4: Create an account
 
-Download the Bluesky social app on your appstore. When registering a new account select a custom hosting provider and enter the URL to the PDS created. Use the invitation code and enter email and password. Now you will have an account created with a handle @.demo-blog.bluesky-social-pds.auto.prod.osaas.io and you are ready to go!
+Download the Bluesky social app on your appstore. When registering a new account select a custom hosting provider and enter the URL to the PDS created. Use the invitation code and enter email and password. Now you will have an account created with a handle @.demo-blog.bluesky-social-pds.auto.prod-se.osaas.io and you are ready to go!
 
 ## Advanced: Custom domain via OSC Wildcard Domains
 
@@ -67,7 +67,7 @@ If you prefer to front your PDS with a CDN (for caching, DDoS protection, or oth
 2. Decide what domain name you will use for the PDS, e.g. pds.my.org
 3. Create an SSL certificate for *.pds.my.org and pds.my.org
 4. Create a PDS in OSC as before with the addition that you set DNS_NAME to pds.my.org
-5. Setup a CDN property / distribution where origin is the URL to the PDS created above, e.g. demo-blog.bluesky-social-pds.auto.prod.osaas.io and use the SSL cert created in 3. It is important that the CDN uses the origin host in the request to the origin. Consult your CDN provider for how to configure this.
+5. Setup a CDN property / distribution where origin is the URL to the PDS created above, e.g. demo-blog.bluesky-social-pds.auto.prod-se.osaas.io and use the SSL cert created in 3. It is important that the CDN uses the origin host in the request to the origin. Consult your CDN provider for how to configure this.
 6. Create DNS records *.pds.my.org and pds.my.org to point to the CDN distribution created in 5.
 
 ### AWS Cloudfront CDN

@@ -13,7 +13,7 @@ Open Live Studio is the frontend component of the Open Live stack. It connects t
 Navigate to the [Open Live service](https://app.osaas.io/dashboard/service/eyevinn-open-live) and click on your running instance. Copy the instance URL — it will look like:
 
 ```
-https://<name>.eyevinn-open-live.auto.prod.osaas.io
+https://<name>.eyevinn-open-live.auto.prod-se.osaas.io
 ```
 
 ## Step 2: Create an Open Live Studio instance

@@ -112,7 +112,7 @@ In OSC navigate to [S3 Sync Vectorstore](https://app.osaas.io/dashboard/service/
 | OpenaiApiKey | < OpenaiApiKey > | - |
 | Purpose | | You can leave this blank. Default is `assistants`|
 | AwsRegion | | You can leave this blank. Our S3 is not on AWS |
-| S3Endpoint | https://eyevinnlab-< myminio >.minio-minio.auto.prod.osaas.io | The url to the S3 endpoint |
+| S3Endpoint | https://eyevinnlab-< myminio >.minio-minio.auto.prod-se.osaas.io | The url to the S3 endpoint |
 | AwsAccessKeyId | < myuser > | The user name for the MinIO-instance |
 | AwsSecretAccessKey | < mypwd > | The password for the MinIO-instance |
 

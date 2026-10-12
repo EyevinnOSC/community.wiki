@@ -18,7 +18,7 @@ Based on the IP and port the URI to your PostgreSQL database is `postgres://post
 
 ![Skärmavbild 2025-03-08 kl  00 32 10](https://github.com/user-attachments/assets/173b9e5c-1309-4704-9f6c-a602526d129a)
 
-In our example it is `postgres://postgres:logflare@172.232.131.169:10528/postgres`.
+In our example it is `postgres://postgres:logflare@203.0.113.10:10528/postgres`.
 
 ## Step 2: Store connection URL as a secret
 
@@ -26,7 +26,7 @@ It is a good practice to store the database credentials as a secret and refer to
 
 ![Skärmavbild 2025-03-08 kl  00 34 49](https://github.com/user-attachments/assets/f8fad859-8567-4f42-b248-33333b25c71f)
 
-In our example it was `postgres://postgres:logflare@172.232.131.169:10528/postgres` and we will store it in the a secret named `dburl`.
+In our example it was `postgres://postgres:logflare@203.0.113.10:10528/postgres` and we will store it in the a secret named `dburl`.
 
 ## Step 3: Create Logflare instance
 
@@ -70,7 +70,7 @@ import { createWriteStream } from "pino-logflare"
 
 const stream = createWriteStream({
   apiKey: "<your-api-key>",
-  apiBaseUrl: "https://<your-instance>.logflare-logflare.auto.prod.osaas.io",
+  apiBaseUrl: "https://<your-instance>.logflare-logflare.auto.prod-se.osaas.io",
   sourceToken: "<your-source-id>",
 });
 

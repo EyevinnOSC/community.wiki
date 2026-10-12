@@ -37,7 +37,7 @@ osc create linuxserver-docker-mariadb mymariadb \
 
 ```bash
 osc create matomo-org-matomo mymatomo \
-  -o DatabaseHost="mymariadb.auto.prod.osaas.io" \
+  -o DatabaseHost="mymariadb.auto.prod-se.osaas.io" \
   -o DatabaseAdapter="PDO_MYSQL" \
   -o DatabaseUsername="user" \
   -o DatabasePassword="{{secrets.mariadb-password}}" \
@@ -67,7 +67,7 @@ After setup, Matomo provides a JavaScript tracking snippet. Add it to the `<head
   _paq.push(['trackPageView']);
   _paq.push(['enableLinkTracking']);
   (function() {
-    var u="https://mymatomo.auto.prod.osaas.io/";
+    var u="https://mymatomo.auto.prod-se.osaas.io/";
     _paq.push(['setTrackerUrl', u+'matomo.php']);
     _paq.push(['setSiteId', '1']);
     var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
@@ -77,7 +77,7 @@ After setup, Matomo provides a JavaScript tracking snippet. Add it to the `<head
 <!-- End Matomo Code -->
 ```
 
-Replace `mymatomo.auto.prod.osaas.io` with your actual instance URL and `1` with your site ID.
+Replace `mymatomo.auto.prod-se.osaas.io` with your actual instance URL and `1` with your site ID.
 
 ## Usage Example
 
@@ -85,7 +85,7 @@ Query the Matomo Reporting API:
 
 ```bash
 # Get visits for the last 7 days
-curl "https://mymatomo.auto.prod.osaas.io/index.php?module=API&method=VisitsSummary.get&idSite=1&period=day&date=last7&format=JSON&token_auth=<your-token>"
+curl "https://mymatomo.auto.prod-se.osaas.io/index.php?module=API&method=VisitsSummary.get&idSite=1&period=day&date=last7&format=JSON&token_auth=<your-token>"
 ```
 
 Find your API token in **Settings → Personal → Security → Auth Token**.

@@ -14,7 +14,7 @@ It is good practice to store database credentials as a secret and reference them
 
 Create the following secret:
 
-* `dburl` with the PostgreSQL connection URL from Step 1 (e.g. `postgres://postgres:mypassword@172.232.131.169:10505/postgres`)
+* `dburl` with the PostgreSQL connection URL from Step 1 (e.g. `postgres://postgres:mypassword@203.0.113.10:10505/postgres`)
 
 ## Step 3: Create the OpenProject instance
 Go to the tab "My openprojects" and click on "Create openproject". Fill in:

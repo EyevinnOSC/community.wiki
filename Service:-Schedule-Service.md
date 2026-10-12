@@ -36,7 +36,7 @@ Click **Create**. Once the instance is running, the service exposes a REST API f
 The Schedule Service exposes a REST API at your instance URL. Use it to add VOD assets to the channel schedule:
 
 ```bash
-SCHEDULE_URL=https://myschedule.eyevinn-schedule-service.auto.prod.osaas.io
+SCHEDULE_URL=https://myschedule.eyevinn-schedule-service.auto.prod-se.osaas.io
 
 # Add a VOD asset to a channel's schedule
 curl -X POST "${SCHEDULE_URL}/api/v1/schedules/mychannel" \
@@ -55,7 +55,7 @@ curl -X POST "${SCHEDULE_URL}/api/v1/schedules/mychannel" \
 Point your FAST Engine instance at the Schedule Service API so it reads the populated schedules:
 
 ```bash
-SCHEDULE_URL=https://myschedule.eyevinn-schedule-service.auto.prod.osaas.io
+SCHEDULE_URL=https://myschedule.eyevinn-schedule-service.auto.prod-se.osaas.io
 
 osc create eyevinn-fast-engine myfastchannel \
   -o ChannelsConfigUrl="${SCHEDULE_URL}/api/v1/channels" \

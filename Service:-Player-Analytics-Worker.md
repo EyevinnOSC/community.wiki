@@ -29,19 +29,19 @@ Click the Create worker button to configure the Worker. (Note: in order of displ
 `Name` is your name for the worker, here set to testingplayeranalyticsworker.
 To get the `ClickHouseUrl` you have to click the three dots on the card of your ClickHouse Server Instance, and then click Copy URL. You will then get the url to your ClickHouse Server Instance:
 ```
-https://eyevinnlab-eventsinker.clickhouse-clickhouse.auto.prod.osaas.io
+https://eyevinnlab-eventsinker.clickhouse-clickhouse.auto.prod-se.osaas.io
 ```
 However we have to modify this in order to use it. We need to enter the User and Password according to this formula: `https://User:Password@<rest of url>` so it will look like this:
 
 
-https://`event_db_user`:`event_db_secret`@eyevinnlab-eventsinker.clickhouse-clickhouse.auto.prod.osaas.io
+https://`event_db_user`:`event_db_secret`@eyevinnlab-eventsinker.clickhouse-clickhouse.auto.prod-se.osaas.io
 
 
 `SqsQueueUrl` this is the AWS url that identifies the queue. 
 You can get hold of this by sending this query:
 ```
 AWS_ACCESS_KEY_ID=wiki1test_user AWS_SECRET_ACCESS_KEY=wiki1test_secret AWS_REGION=osc \
-aws sqs create-queue --queue-name=events --endpoint-url=https://eyevinnlab-wiki1test.poundifdef-smoothmq.auto.prod.osaas.io
+aws sqs create-queue --queue-name=events --endpoint-url=https://eyevinnlab-wiki1test.poundifdef-smoothmq.auto.prod-se.osaas.io
 Result:
 https://sqs.us-east-1.amazonaws.com/1/events
 ``` 

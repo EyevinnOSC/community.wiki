@@ -47,12 +47,12 @@ Click the running instance URL to open the GlitchTip web UI. GlitchTip does not 
 
 ```python
 import sentry_sdk
-sentry_sdk.init(dsn="https://<key>@<your-instance>.burke-software-glitchtip.auto.prod.osaas.io/1")
+sentry_sdk.init(dsn="https://<key>@<your-instance>.burke-software-glitchtip.auto.prod-se.osaas.io/1")
 ```
 
 ```javascript
 import * as Sentry from "@sentry/browser";
-Sentry.init({ dsn: "https://<key>@<your-instance>.burke-software-glitchtip.auto.prod.osaas.io/1" });
+Sentry.init({ dsn: "https://<key>@<your-instance>.burke-software-glitchtip.auto.prod-se.osaas.io/1" });
 ```
 
 Any uncaught exception or manually captured event will appear in the GlitchTip issues list within seconds.

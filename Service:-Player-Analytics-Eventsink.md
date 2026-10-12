@@ -18,7 +18,7 @@ When the SmoothMQ instance is up and running we can create a queue that we want 
 
 ```bash
 % AWS_ACCESS_KEY_ID=guide AWS_SECRET_ACCESS_KEY=secret AWS_REGION=osc \
-  aws sqs create-queue --queue-name=events --endpoint-url=https://eyevinnlab-guide.poundifdef-smoothmq.auto.prod.osaas.io
+  aws sqs create-queue --queue-name=events --endpoint-url=https://eyevinnlab-guide.poundifdef-smoothmq.auto.prod-se.osaas.io
 {
     "QueueUrl": "https://sqs.us-east-1.amazonaws.com/1/events"
 }
@@ -36,18 +36,18 @@ Now navigate to the [Player Analytics Eventsink in Eyevinn Open Source Cloud](ht
 - SqsQueueUrl: `https://sqs.us-east-1.amazonaws.com/1/events`
 - AwsAccessKeyId: `guide`
 - AwsSecretAccessKey: `secret`
-- SqsEndpoint: `https://eyevinnlab-guide.poundifdef-smoothmq.auto.prod.osaas.io` - replace this with the URL to your SmoothMQ instance.
+- SqsEndpoint: `https://eyevinnlab-guide.poundifdef-smoothmq.auto.prod-se.osaas.io` - replace this with the URL to your SmoothMQ instance.
 
 ## Step 3: Send a test event
 
 We can now test sending an init event for a session to the eventsink using curl.
 
 ```bash
-% curl -X POST --json '{ "event": "init", "sessionId": "3", "timestamp": 1740411580982, "playhead": -1, "duration": -1 }' https://eyevinnlab-guide.eyevinn-player-analytics-eventsink.auto.prod.osaas.io
+% curl -X POST --json '{ "event": "init", "sessionId": "3", "timestamp": 1740411580982, "playhead": -1, "duration": -1 }' https://eyevinnlab-guide.eyevinn-player-analytics-eventsink.auto.prod-se.osaas.io
 {"sessionId":"3","heartbeatInterval":5000}
 ```
 
-where `https://eyevinnlab-guide.eyevinn-player-analytics-eventsink.auto.prod.osaas.io` is the URL to your eventsink.
+where `https://eyevinnlab-guide.eyevinn-player-analytics-eventsink.auto.prod-se.osaas.io` is the URL to your eventsink.
 
 We can now use the AWS command line tool to check that the message was placed in the queue.
 
@@ -55,7 +55,7 @@ We can now use the AWS command line tool to check that the message was placed in
 % AWS_ACCESS_KEY_ID=guide AWS_SECRET_ACCESS_KEY=secret AWS_REGION=osc \
   aws sqs receive-message 
   --queue-url=https://sqs.us-east-1.amazonaws.com/1/events \
-  --endpoint-url https://eyevinnlab-guide.poundifdef-smoothmq.auto.prod.osaas.io
+  --endpoint-url https://eyevinnlab-guide.poundifdef-smoothmq.auto.prod-se.osaas.io
 {
     "Messages": [
         {

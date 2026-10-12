@@ -44,7 +44,7 @@ Click **Create** and wait for the instance to reach **Running** status.
 Once running, the instance is accessible at:
 
 ```
-https://<name>.eyevinn-dotnet-runner.auto.prod.osaas.io
+https://<name>.eyevinn-dotnet-runner.auto.prod-se.osaas.io
 ```
 
 Click the instance card in the dashboard to see the full URL.

@@ -17,16 +17,15 @@ The HTTPS URL is what the OSC dashboard and `describe-service-instance` return. 
 
 ## Region affinity
 
-OSC runs on two infrastructure regions:
+OSC production runs on Elastx (prod-se). All new instances get the DNS suffix below.
 
 | Region | DNS suffix | Notes |
 |---|---|---|
-| Linode (primary prod) | `auto.prod.osaas.io` | Default for new instances |
-| Elastx (prod-se) | `auto.prod-se.osaas.io` | Sweden region |
+| Elastx (prod-se) | `auto.prod-se.osaas.io` | Sweden region, default for new instances |
 
-The two DNS suffixes resolve to different public IP addresses. A WebRTC client must use the suffix that matches the region where the instance is deployed. Using the wrong suffix causes the STUN/TURN exchange to reach the wrong IP, and the relay will not be found.
+A WebRTC client must use the suffix shown for your instance. Using a hostname from another environment causes the STUN/TURN exchange to reach the wrong IP, and the relay will not be found.
 
-You can confirm which region your instance is on from the URL shown in the OSC dashboard or returned by `describe-service-instance`.
+You can confirm the hostname of your instance from the URL shown in the OSC dashboard or returned by `describe-service-instance`.
 
 ## ICE server configuration
 
@@ -34,11 +33,11 @@ Use the `Realm` and `Users` values returned by `describe-service-instance` to bu
 
 ```javascript
 // Values from describe-service-instance:
-//   url  -> "https://myrelay-srperens-uturn.myorg.auto.prod.osaas.io"
+//   url  -> "https://myrelay-srperens-uturn.myorg.auto.prod-se.osaas.io"
 //   Realm -> "myrealm"
 //   Users -> "alice:secretpass"
 
-const turnHost = 'myrelay-srperens-uturn.myorg.auto.prod.osaas.io';
+const turnHost = 'myrelay-srperens-uturn.myorg.auto.prod-se.osaas.io';
 
 const peerConnection = new RTCPeerConnection({
   iceServers: [
@@ -66,7 +65,7 @@ If you configured multiple users in the **Users** field (separated by commas or 
 
 ```bash
 # Send a STUN binding request (requires stun-client or similar tool)
-stun myrelay-srperens-uturn.myorg.auto.prod.osaas.io:3478
+stun myrelay-srperens-uturn.myorg.auto.prod-se.osaas.io:3478
 ```
 
 ### Wrong region / connection drops after relay is selected

@@ -69,7 +69,7 @@ To describe the details of an instance you use the `describe` command
 ```
 % osc describe linuxserver-docker-mariadb mydb
 name: mydb
-url: https://eyevinnlab-mydb.linuxserver-docker-mariadb.auto.prod.osaas.io
+url: https://eyevinnlab-mydb.linuxserver-docker-mariadb.auto.prod-se.osaas.io
 RootPassword: demo
 Database: undefined
 User: undefined
@@ -129,7 +129,7 @@ Obtain the logs for an open web service instance.
 % osc logs eyevinn-ad-normalizer demo
 2025-01-23T14:49:56.640Z [info] : starting server 
 2025-01-23T14:49:56.653Z [info] : Service access token provided. You should be able to access the API. 
-2025-01-23T14:49:56.654Z [info] : Connecting to Redis {"url":"redis://172.232.131.169:10513"}
+2025-01-23T14:49:56.654Z [info] : Connecting to Redis {"url":"redis://203.0.113.10:10513"}
 2025-01-23T14:49:56.807Z [info] : Server listening on http://0.0.0.0:8080
 ```
 

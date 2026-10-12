@@ -81,7 +81,7 @@ scrape_configs:
       username: 'myuser'
       password: 'changeme'
     static_configs:
-      - targets: ['eyevinnlab-myadapter.eyevinn-web-runner.auto.prod.osaas.io']
+      - targets: ['eyevinnlab-myadapter.eyevinn-web-runner.auto.prod-se.osaas.io']
 ```
 
 Replace the hostname in the target to the address of the Web Runner containing your Basic Auth adapter.
@@ -123,7 +123,7 @@ Now we can start the Prometheus and Grafana containers.
 1. Open Prometheus in your browser: http://localhost:9090
 2. Navigate to Status -> Targets
 3. Verify that the hls-monitor target is showing as "UP"
-   - If it's not UP, check that you can reach the metrics endpoint `https://eyevinnlab-myadapter.eyevinn-web-runner.auto.prod.osaas.io/test/metrics` where `test` is the name of the HLS Stream Monitor instance.
+   - If it's not UP, check that you can reach the metrics endpoint `https://eyevinnlab-myadapter.eyevinn-web-runner.auto.prod-se.osaas.io/test/metrics` where `test` is the name of the HLS Stream Monitor instance.
    - Verify the prometheus.yml configuration matches your setup
 
 ### Configure Grafana

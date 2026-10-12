@@ -35,7 +35,7 @@ Copy to clipboard the URL to the instance.
 
 Now that we have a WHIP endpoint up and running we can use a WHIP compatible client to send media to Symphony Media Bridge. An example of a web browser based WHIP client is available at https://web.whip.eyevinn.technology/ that we can use.
 
-Enter the address `https://demo-guide.eyevinn-smb-whip-bridge.auto.prod.osaas.io/api/v2/whip/sfu-broadcaster` as WHIP URL in the client. Replace `demo` with the name of your tenant. Enter the api-key `guide` that we chosen in the Authorization field.
+Enter the address `https://demo-guide.eyevinn-smb-whip-bridge.auto.prod-se.osaas.io/api/v2/whip/sfu-broadcaster` as WHIP URL in the client. Replace `demo` with the name of your tenant. Enter the api-key `guide` that we chosen in the Authorization field.
 
 ![Skärmavbild 2024-08-15 kl  20 00 28](https://github.com/user-attachments/assets/7f1cf946-6af3-4fbd-863a-b9359e2cdba6)
 

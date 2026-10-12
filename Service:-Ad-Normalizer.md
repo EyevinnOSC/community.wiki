@@ -16,7 +16,7 @@ The normalizer also works as an orchestrator for ad asset processing; it handles
 
 If you do not have an ad server, you can use the [test ad server](https://app.osaas.io/dashboard/service/eyevinn-test-adserver) available in OSC. Click on the "create test-adserver" button and name your instance (f.ex. demo).
 
-Once it is running, the ad server service is available at https://eyevinnlab-demo.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/vast. We call it $AD_SERVER_VAST.
+Once it is running, the ad server service is available at https://eyevinnlab-demo.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/vast. We call it $AD_SERVER_VAST.
 
 ![image](https://github.com/user-attachments/assets/28230792-c501-439d-8e77-fcf141707eda)
 
@@ -26,7 +26,7 @@ Setup an [SVT Encore video file transcoder](https://docs.osaas.io/osaas.wiki/Ser
 
 - Create a personal access token from the [API Access](https://app.osaas.io/dashboard/profile/api) page (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)) and copy it to the clipboard. We call it `$OSC_TOKEN`.
 
-- Create a [minio storage](https://app.osaas.io/dashboard/service/minio-minio) instance over OSC. Name it as "guide" and set RootUser/RootPassword as "root"/"abc123456" for example. We call the credentials $USER and $PASSWORD. Once it is running, the minio service is available at https://eyevinnlab-guide.minio-minio.auto.prod.osaas.io. We call it $IO_SERVICE.
+- Create a [minio storage](https://app.osaas.io/dashboard/service/minio-minio) instance over OSC. Name it as "guide" and set RootUser/RootPassword as "root"/"abc123456" for example. We call the credentials $USER and $PASSWORD. Once it is running, the minio service is available at https://eyevinnlab-guide.minio-minio.auto.prod-se.osaas.io. We call it $IO_SERVICE.
 
 - Create a [SVT Encore](https://app.osaas.io/dashboard/service/encore) instance and name it as "blog" for example. Once it is running, the instance is accessible from https://eyevinnlab-blog.encore.prod.osaas.io. We call it $ENCORE.
 
@@ -38,15 +38,15 @@ Click on the "Create normalizer" button.
 
 1. Name your instance (f.ex. "demo").
 2. Set EncoreUrl as $ENCORE, e.g. `https://eyevinnlab-demo.encore.prod.osaas.io`
-3. Set AdServerUrl as $AD_SERVER_VAST, e.g. `https://eyevinnlab-demo.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/vast`
+3. Set AdServerUrl as $AD_SERVER_VAST, e.g. `https://eyevinnlab-demo.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/vast`
 4. Set PackagingQueueName as the name of the redis queue used for packaging jobs, e.g. `package`
 5. Set OutputBucketUrl as the S3 URL, f.ex. `s3://demoassets`.
 8. Set EncoreProfile to `x264-1080p-medium` or other supported profiles. Any profile that your encore instance knows will work here.
-9. Set RedisUrl to $REDIS but with `redis://` protocol, e.g. `redis://172.232.131.169:10507`
-10. Set AssetServerUrl to $IO_SERVICE and the bucket name as path, e.g. `https://eyevinnlab-guide.minio-minio.auto.prod.osaas.io/demoassets`
+9. Set RedisUrl to $REDIS but with `redis://` protocol, e.g. `redis://203.0.113.10:10507`
+10. Set AssetServerUrl to $IO_SERVICE and the bucket name as path, e.g. `https://eyevinnlab-guide.minio-minio.auto.prod-se.osaas.io/demoassets`
 11. Set OscAccessToken to $OSC_TOKEN.
 
-Once it is up and running, the service can be accessed from https://eyevinnlab-demo.eyevinn-ad-normalizer.auto.prod.osaas.io. We call it $AD_NORMALIZER.
+Once it is up and running, the service can be accessed from https://eyevinnlab-demo.eyevinn-ad-normalizer.auto.prod-se.osaas.io. We call it $AD_NORMALIZER.
 
 ![Skärmavbild 2025-03-28 kl  13 23 13](https://github.com/user-attachments/assets/4f96f61e-0204-49d3-ab39-f4d7b5389a07)
 
@@ -55,12 +55,12 @@ Once it is up and running, the service can be accessed from https://eyevinnlab-d
 Create an [Encore Packager](https://app.osaas.io/dashboard/service/eyevinn-encore-packager) instance
 
 1. Name your instance (f.ex. "vod").
-2. Set RedisUrl to $REDIS but with `redis://` protocol, e.g. `redis://172.232.131.169:10507`
+2. Set RedisUrl to $REDIS but with `redis://` protocol, e.g. `redis://203.0.113.10:10507`
 3. Set RedisQueue to the name of the redis queue used for packaging jobs, e.g. `package`
 4. Set OutputFolder as the S3 URL, f.ex. `s3://demoassets/`. Trailing slash here is important.
 5. Set PersonalAccessToken to $OSC_TOKEN.
 6. Set AwsAccessKeyId/AwsSecretAccessKey to $USER and $PASSWORD.
-7. Set S3EndpointUrl to $IO_SERVICE, e.g. `https://eyevinnlab-guide.minio-minio.auto.prod.osaas.io`
+7. Set S3EndpointUrl to $IO_SERVICE, e.g. `https://eyevinnlab-guide.minio-minio.auto.prod-se.osaas.io`
 8. Set callback URL to $AD_NORMALIZER
 
 ## Step 4: Create S3 bucket
@@ -72,7 +72,7 @@ Follow the steps from [tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-Min
 % brew install minio/stable/mc
 
 # Create an alias 'guide' for the storage service by passing it your tenant (e.g., eyevinnlab) and credentials
-% mc alias set guide https://<tenant>-guide.minio-minio.auto.prod.osaas.io root abc123456
+% mc alias set guide https://<tenant>-guide.minio-minio.auto.prod-se.osaas.io root abc123456
 Added `guide` successfully.
 
 # Add a bucket
@@ -89,7 +89,7 @@ Once your deployment is up and running, you can verify that it works as intended
 For example
 
 ```
-% curl -v -H 'accept: application/json' "https://eyevinnlab-demo.eyevinn-ad-normalizer.auto.prod.osaas.io/api/v1/vast?dur=30"
+% curl -v -H 'accept: application/json' "https://eyevinnlab-demo.eyevinn-ad-normalizer.auto.prod-se.osaas.io/api/v1/vast?dur=30"
 ```
 
 If the instance is brand new, and your redis instance is unpopulated, you should get the following response:
@@ -105,5 +105,5 @@ You can also verify that transcoding jobs were created by checking the logs:
 To get a VAST XML instead of an asset-list json you provide this content-type in the `accept` HTTP header.
 
 ```
-% curl -v -H 'accept: application/xml' "https://eyevinnlab-demo.eyevinn-ad-normalizer.auto.prod.osaas.io/api/v1/vast?dur=30"
+% curl -v -H 'accept: application/xml' "https://eyevinnlab-demo.eyevinn-ad-normalizer.auto.prod-se.osaas.io/api/v1/vast?dur=30"
 ```

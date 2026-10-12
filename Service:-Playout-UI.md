@@ -10,7 +10,7 @@
 
 Playout UI requires an Apache CouchDB instance. Navigate to the [CouchDB service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/apache-couchdb). Click **Create couchdb**, enter a name and an admin password, and wait for the status to show **Running**.
 
-Once running, click the instance card and note the **HTTPS URL** (e.g. `https://mycouchdb.apache-couchdb.auto.prod.osaas.io`).
+Once running, click the instance card and note the **HTTPS URL** (e.g. `https://mycouchdb.apache-couchdb.auto.prod-se.osaas.io`).
 
 ## Step 2: Store credentials as secrets
 
@@ -44,7 +44,7 @@ osc create apache-couchdb myplayoutdb -o AdminPassword="mypassword"
 
 # Create the Playout UI instance
 osc create birme-playout-ui myplayout \
-  -o DbUrl="https://myplayoutdb.apache-couchdb.auto.prod.osaas.io" \
+  -o DbUrl="https://myplayoutdb.apache-couchdb.auto.prod-se.osaas.io" \
   -o Username="admin" \
   -o Password="mypassword"
 ```

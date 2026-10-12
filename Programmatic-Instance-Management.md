@@ -44,7 +44,7 @@ Response is an array of service entries:
 [
   {
     "serviceId": "eyevinn-test-adserver",
-    "apiUrl": "https://eyevinn-test-adserver.auto.prod.osaas.io",
+    "apiUrl": "https://eyevinn-test-adserver.auto.prod-se.osaas.io",
     "serviceType": "instance"
   }
 ]

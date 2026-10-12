@@ -30,7 +30,7 @@ Now you have a file called `main.wasm`.
 
 Next step is to make the file `main.wasm` available for download. In this tutorial we will create a bucket on a [MinIO service](https://app.osaas.io/dashboard/service/minio-minio) where we will upload the file. Read the [MinIO tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) for a guide on how to create a bucket.
 
-In this example we have uploaded the file to a bucket and it is accessible on the address `https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io/code/main.wasm`.
+In this example we have uploaded the file to a bucket and it is accessible on the address `https://eyevinnlab-birme.minio-minio.auto.prod-se.osaas.io/code/main.wasm`.
 
 ## Step 3: Create WASM runner
 
@@ -43,7 +43,7 @@ It is now time to create your WASM runner. Navigate to the [WASM runner service]
 | Field | Description | Example Value |
 | ----- | ----------- | ------------- |
 | Name  | The name of your WASM Runner instance. | `guide` |
-| WasmUrl | The URL to your WASM code. | `https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io/code/main.wasm` |
+| WasmUrl | The URL to your WASM code. | `https://eyevinnlab-birme.minio-minio.auto.prod-se.osaas.io/code/main.wasm` |
 | OscAccessToken | (Optional) Access token required if the Web Runner needs to interact with other Eyevinn OSC services. | |
 | ConfigService | (Optional) The name of your Application Config Service instance used to configure the app. | |
 
@@ -58,7 +58,7 @@ When you have entered the settings you want for your WASM Runner instance, press
 To access the application click on the instance card or copy the URL and use for example `curl` to test your application. In this example we can run on the command line.
 
 ```bash
-% curl https://eyevinnlab-guide.eyevinn-wasm-runner.auto.prod.osaas.io
+% curl https://eyevinnlab-guide.eyevinn-wasm-runner.auto.prod-se.osaas.io
 Hello, world!
 ```
 
@@ -93,7 +93,7 @@ Create a WASM runner with the URL to this WASM file.
 Now we can do an HTTP POST to the runner and what we send in the body will be received on STDIN by the application and it will write the same thing on STDOUT and return to us.
 
 ```bash
-% curl -X POST -H 'Content-Type: text/plain' -d 'Hello' https://eyevinnlab-echo.eyevinn-wasm-runner.auto.prod.osaas.io
+% curl -X POST -H 'Content-Type: text/plain' -d 'Hello' https://eyevinnlab-echo.eyevinn-wasm-runner.auto.prod-se.osaas.io
 Hello
 ```
 
@@ -133,7 +133,7 @@ Then upload the WASM code to a bucket.
 ```yaml
       - name: Upload WebAssembly artifact to bucket
         run: |
-          aws s3 cp --endpoint-url https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io main.wasm s3://artifacts/main.wasm
+          aws s3 cp --endpoint-url https://eyevinnlab-birme.minio-minio.auto.prod-se.osaas.io main.wasm s3://artifacts/main.wasm
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}

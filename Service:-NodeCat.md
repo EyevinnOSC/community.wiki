@@ -19,7 +19,7 @@ Once running, click the instance card to see the instance URL. NodeCat exposes a
 **Issue a token:**
 
 ```bash
-curl -X POST https://<your-instance>.andersnas-nodecat.auto.prod.osaas.io/token \
+curl -X POST https://<your-instance>.andersnas-nodecat.auto.prod-se.osaas.io/token \
   -H "Content-Type: application/json" \
   -d '{"sub": "user123", "exp": 3600}'
 ```
@@ -27,7 +27,7 @@ curl -X POST https://<your-instance>.andersnas-nodecat.auto.prod.osaas.io/token 
 **Validate a token:**
 
 ```bash
-curl https://<your-instance>.andersnas-nodecat.auto.prod.osaas.io/validate \
+curl https://<your-instance>.andersnas-nodecat.auto.prod-se.osaas.io/validate \
   -H "Authorization: Bearer <token>"
 ```
 

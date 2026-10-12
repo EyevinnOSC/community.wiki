@@ -15,7 +15,7 @@ Enter a name for the instance. If you want to connect an S3-compatible store for
 
 | Field | Description |
 |---|---|
-| `s3Endpoint` | S3-compatible endpoint URL (e.g. `https://<minio-instance>.auto.prod.osaas.io`) |
+| `s3Endpoint` | S3-compatible endpoint URL (e.g. `https://<minio-instance>.auto.prod-se.osaas.io`) |
 | `s3Region` | AWS region or `us-east-1` for MinIO |
 | `s3AccessKeyId` | S3 access key ID |
 | `s3SecretAccessKey` | S3 secret access key |

@@ -17,7 +17,7 @@ Click on the instance card and open the web user interface for the database. In 
 
 ![User database](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/bxmvhig9f6jb1wfhae77.png)
 
-Note down the URL to the database instance, in our example it is `https://eyevinnlab-blog.apache-couchdb.auto.prod.osaas.io`.
+Note down the URL to the database instance, in our example it is `https://eyevinnlab-blog.apache-couchdb.auto.prod-se.osaas.io`.
 
 ## Step 2 (optional): Setup a fake SMTP mailer
 
@@ -34,12 +34,12 @@ Now navigate to the [OpenAuth Password](https://app.osaas.io/dashboard/service/e
 Enter the following in the create dialog:
 
 - Name: `blog`
-- UserDbUrl: `https://<db-user>:<db-password>@<db-url>/<db-name>` where `<db-url>` is the hostname for the database instance you created and `<db-name>` the name of the database you created. In this example this is `https://admin:secret@eyevinnlab-blog.apache-couchdb.auto.prod.osaas.io/users`
+- UserDbUrl: `https://<db-user>:<db-password>@<db-url>/<db-name>` where `<db-url>` is the hostname for the database instance you created and `<db-name>` the name of the database you created. In this example this is `https://admin:secret@eyevinnlab-blog.apache-couchdb.auto.prod-se.osaas.io/users`
 - SmtpMailerUrl: `smtp://<smtp-user>:<smtp-password>@<smtp-host>:<smtp-port>`. In our example with a fake SMTP mailer we have `smtp://giovani.sporer@ethereal.email:NSjjETSjAYD7vKECF9@smtp.ethereal.email:587`
 
 ![Create password auth service](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/oh6snzwcukng10xi70ju.png)
 
-Note down the URL to the password authentication service available on the instance card. In our example it is `https://eyevinnlab-blog.eyevinn-openauth-pwd.auto.prod.osaas.io`.
+Note down the URL to the password authentication service available on the instance card. In our example it is `https://eyevinnlab-blog.eyevinn-openauth-pwd.auto.prod-se.osaas.io`.
 
 ## Step 4: Develop a simple NextJS application
 
@@ -108,7 +108,7 @@ Then change the `issuer` URL `http://localhost:3000` to the URL to the password 
 ```javascript
 export const client = createClient({
   clientID: "nextjs",
-  issuer: "https://eyevinnlab-blog.eyevinn-openauth-pwd.auto.prod.osaas.io",
+  issuer: "https://eyevinnlab-blog.eyevinn-openauth-pwd.auto.prod-se.osaas.io",
 })
 ```
 

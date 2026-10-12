@@ -54,7 +54,7 @@ You will land on the Nextcloud dashboard where you can upload files, install app
 osc create nextcloud-server mycloud \
   -o AdminUser="admin" \
   -o AdminPassword="mysecretpassword" \
-  -o DatabaseUrl="mysql://nextcloud:mypassword@172.232.131.169:10520/nextcloud"
+  -o DatabaseUrl="mysql://nextcloud:mypassword@203.0.113.10:10520/nextcloud"
 ```
 
 ## Resources

@@ -26,9 +26,9 @@ Go to **My gitea-backupers** and click **Create gitea-backuper**. Fill in:
 
 * **Name**: a name for this run (alphanumeric only, e.g. `mybackup`)
 * **Operation**: `backup`
-* **GiteaUrl**: the URL of your Gitea instance (e.g. `https://myorg-mygitea.go-gitea-gitea.auto.prod.osaas.io`)
+* **GiteaUrl**: the URL of your Gitea instance (e.g. `https://myorg-mygitea.go-gitea-gitea.auto.prod-se.osaas.io`)
 * **GiteaToken**: `{{secrets.giteatoken}}`
-* **S3Endpoint**: the URL of your MinIO instance (e.g. `https://myminio.minio-minio.auto.prod.osaas.io`)
+* **S3Endpoint**: the URL of your MinIO instance (e.g. `https://myminio.minio-minio.auto.prod-se.osaas.io`)
 * **S3Bucket**: the name of your backup bucket (e.g. `backups`)
 * **S3ObjectKey**: a path for the backup archive (e.g. `gitea/2026-05-12T08:00:00Z.tar.gz.enc`)
 * **S3AccessKey**: `{{secrets.s3accesskey}}`
@@ -59,9 +59,9 @@ osc secret create eyevinn-gitea-backuper encryptionkey --value "<passphrase>"
 # Run a backup
 osc create eyevinn-gitea-backuper mybackup \
   -o Operation="backup" \
-  -o GiteaUrl="https://myorg-mygitea.go-gitea-gitea.auto.prod.osaas.io" \
+  -o GiteaUrl="https://myorg-mygitea.go-gitea-gitea.auto.prod-se.osaas.io" \
   -o GiteaToken="{{secrets.giteatoken}}" \
-  -o S3Endpoint="https://myminio.minio-minio.auto.prod.osaas.io" \
+  -o S3Endpoint="https://myminio.minio-minio.auto.prod-se.osaas.io" \
   -o S3Bucket="backups" \
   -o S3ObjectKey="gitea/2026-05-12T08:00:00Z.tar.gz.enc" \
   -o S3AccessKey="{{secrets.s3accesskey}}" \

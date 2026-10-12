@@ -44,22 +44,22 @@ You will create one encoder instance for each live stream you want to distribute
 
 ### Step 3: Start encoder
 
-Once the instance is up and running you can use the REST API it provides to start and stop the encoder. API documentation is available at `https://<instance-url>/api/docs` for example https://demo-guide.eyevinn-live-encoding.auto.prod.osaas.io/api/docs
+Once the instance is up and running you can use the REST API it provides to start and stop the encoder. API documentation is available at `https://<instance-url>/api/docs` for example https://demo-guide.eyevinn-live-encoding.auto.prod-se.osaas.io/api/docs
 
 You can also use the OSC command line tool to start and stop the encoder.
 
 ```bash
 % osc live start-multi guide
-Start streaming to rtmp://172.232.131.169:10500/live/mysecretkey and watch at https://demo-guide.eyevinn-live-encoding.auto.prod.osaas.io/origin/hls/index.m3u8
+Start streaming to rtmp://203.0.113.10:10500/live/mysecretkey and watch at https://demo-guide.eyevinn-live-encoding.auto.prod-se.osaas.io/origin/hls/index.m3u8
 ```
 
 In the above example `guide` is the name of the encoder instance.
 
-Now you can configure your live production software (for example OBS) to send the RTMP stream to, in this example,  `rtmp://172.232.131.169:10500/live/mysecretkey`.
+Now you can configure your live production software (for example OBS) to send the RTMP stream to, in this example,  `rtmp://203.0.113.10:10500/live/mysecretkey`.
 
 ### Step 4: Watch the stream
 
-You can play the HLS stream directly from the origin by opening an HLS capable video player to the address returned by the OSC tool. In this example it was `https://demo-guide.eyevinn-live-encoding.auto.prod.osaas.io/origin/hls/index.m3u8`.
+You can play the HLS stream directly from the origin by opening an HLS capable video player to the address returned by the OSC tool. In this example it was `https://demo-guide.eyevinn-live-encoding.auto.prod-se.osaas.io/origin/hls/index.m3u8`.
 
 ![Skärmavbild 2024-07-11 kl  07 47 36](https://github.com/Eyevinn/osaas/assets/7220788/d4eaab16-b2b9-49f4-8e52-56852ecb78f0)
 
@@ -114,17 +114,17 @@ You will create one encoder instance for each live stream you want to distribute
 
 ### Step 3: Start encoder
 
-Once the instance is up and running you can use the REST API it provides to start and stop the encoder. API documentation is available at `https://<instance-url>/api/docs` for example https://demo-guide.eyevinn-live-encoding.auto.prod.osaas.io/api/docs
+Once the instance is up and running you can use the REST API it provides to start and stop the encoder. API documentation is available at `https://<instance-url>/api/docs` for example https://demo-guide.eyevinn-live-encoding.auto.prod-se.osaas.io/api/docs
 
 You can also use the OSC command line tool to start and stop the encoder.
 
 ```bash
 % osc live start-multi guide
-Start streaming to rtmp://172.232.131.169:10500/live/mysecretkey and watch at https://demo-guide.eyevinn-live-encoding.auto.prod.osaas.io/origin/hls/index.m3u8
+Start streaming to rtmp://203.0.113.10:10500/live/mysecretkey and watch at https://demo-guide.eyevinn-live-encoding.auto.prod-se.osaas.io/origin/hls/index.m3u8
 ```
 In the above example `guide` is the name of the encoder instance.
 
-Now you can configure your live production software (for example OBS) to send the RTMP stream to, in this example,  `rtmp://172.232.131.169:10500/live/mysecretkey`.
+Now you can configure your live production software (for example OBS) to send the RTMP stream to, in this example,  `rtmp://203.0.113.10:10500/live/mysecretkey`.
 
 ### Step 4: Setup origin endpoints
 

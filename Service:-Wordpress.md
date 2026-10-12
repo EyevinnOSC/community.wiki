@@ -47,7 +47,7 @@ It is recommended to configure a CDN for accelerated delivery and possibility to
 
 ### AWS Cloudfront
 
-In the Cloudfront service on the AWS console, click “Create Distribution”. Set the origin domain as `<tenantId>-guide.wordpress-wordpress.auto.prod.osaas.io`, the one you just created and where `<tenantId>` is the id of your tenant. Set the origin protocol policy to “HTTPS only”, to enforce only https between CloudFront and the origin (your instance in Open Source Cloud).
+In the Cloudfront service on the AWS console, click “Create Distribution”. Set the origin domain as `<tenantId>-guide.wordpress-wordpress.auto.prod-se.osaas.io`, the one you just created and where `<tenantId>` is the id of your tenant. Set the origin protocol policy to “HTTPS only”, to enforce only https between CloudFront and the origin (your instance in Open Source Cloud).
 
 For the viewer behavior, set “Redirect http to https”. Allow all HTTP methods (GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE). For the Cache settings, leave the defaults. We’ll update these later. Now tap the “Create distribution” button to create your CloudFront distribution.
 

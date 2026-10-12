@@ -23,7 +23,7 @@ http://admin:<password>@<IP>:<PORT>
 For example:
 
 ```
-http://admin:mypassword@172.232.131.169:10400
+http://admin:mypassword@203.0.113.10:10400
 ```
 
 Navigate to the [Vacay Planner service page](https://app.osaas.io/dashboard/service/birme-vacay-planner), go to the **Service Secrets** tab, and click **New Secret**. Enter a name such as `dburl` and paste the full connection URL as the value.

@@ -10,7 +10,7 @@ flyimg is an on-the-fly image processing microservice. Give it a source image UR
 
 Navigate to the [flyimg service in Eyevinn OSC](https://app.osaas.io/dashboard/service/flyimg-flyimg), click **Create flyimg**, and enter a name. The instance starts within a few seconds.
 
-Click the instance card when the status indicator is green to copy the base URL — it will look like `https://{name}.flyimg-flyimg.auto.prod.osaas.io`.
+Click the instance card when the status indicator is green to copy the base URL — it will look like `https://{name}.flyimg-flyimg.auto.prod-se.osaas.io`.
 
 ## Step 2: Process an image
 
@@ -49,7 +49,7 @@ Use flyimg as an image CDN proxy in your application:
 
 ```javascript
 function imgUrl(src, width, height) {
-  const base = 'https://myimages.flyimg-flyimg.auto.prod.osaas.io';
+  const base = 'https://myimages.flyimg-flyimg.auto.prod-se.osaas.io';
   return `${base}/upload/w_${width},h_${height},c_1,o_webp/${encodeURIComponent(src)}`;
 }
 

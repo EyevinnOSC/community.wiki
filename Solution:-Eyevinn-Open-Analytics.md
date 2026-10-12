@@ -150,7 +150,7 @@ We can now use AWS CLI to check the message was placed in the queue, with the fo
 
 It can look like this:
 ```
-%  aws sqs receive-message --queue-url=https://sqs.us-east-1.amazonaws.com/1/events --endpoint-url https://eyevinnlab-myqueuename.poundifdef-smoothmq.auto.prod.osaas.io --region eu-west-1
+%  aws sqs receive-message --queue-url=https://sqs.us-east-1.amazonaws.com/1/events --endpoint-url https://eyevinnlab-myqueuename.poundifdef-smoothmq.auto.prod-se.osaas.io --region eu-west-1
 ```
 
 If the call is successful you will get an answer like below:
@@ -222,7 +222,7 @@ _Figure 10: Player Analytics Worker setup dialog_
 | Field name | Description | 
 | - | - |
 | `Name` | _The name you want for your instance_ |
-| `ClickHouseUrl` | _URL to your ClickHouse instance._ **NOTE: ClickHouseUser@ClickHousePassword in the address** `https://myclickdbuservalue:myclickdbsecretvalue@eyevinnlab-myclickdbinstance.clickhouse-clickhouse.auto.prod.osaas.io` |
+| `ClickHouseUrl` | _URL to your ClickHouse instance._ **NOTE: ClickHouseUser@ClickHousePassword in the address** `https://myclickdbuservalue:myclickdbsecretvalue@eyevinnlab-myclickdbinstance.clickhouse-clickhouse.auto.prod-se.osaas.io` |
 | `SqsQueueUrl` | _SmoothMQ QueueURL from figure 4_ |
 | `AwsAccessKeyId` | _User name of the SmoothMQ instance_ (AccessKey) |
 | `AwsSecretAccessKey` | _User password of the SmoothMQ instance_ (SecretKey) |
@@ -261,7 +261,7 @@ In the event that the file does not exist you can create it and add the followin
             "mcp-clickhouse"
           ],
           "env": {
-            "CLICKHOUSE_HOST": "eyevinnlab-myclickdbinstance.clickhouse-clickhouse.auto.prod.osaas.io",
+            "CLICKHOUSE_HOST": "eyevinnlab-myclickdbinstance.clickhouse-clickhouse.auto.prod-se.osaas.io",
             "CLICKHOUSE_PORT": "443",
             "CLICKHOUSE_USER": "myclickdbuservalue",
             "CLICKHOUSE_PASSWORD": "myclickdbsecretvalue",
@@ -380,7 +380,7 @@ docker run -d \
 
 1. Grafana sidebar: **+ → Import**
 2. Upload `/sample-grafana-dashboard/Clickhouse-1745399875287.json` or paste its JSON
-3. **Or import directly using the raw JSON** from [this link](https://eyevinnlab-grafana3.grafana-grafana.auto.prod.osaas.io/d/aekgm1nvquozkd/counting-events?orgId=1&from=now-6h&to=now&timezone=browser&shareView=export)
+3. **Or import directly using the raw JSON** from [this link](https://eyevinnlab-grafana3.grafana-grafana.auto.prod-se.osaas.io/d/aekgm1nvquozkd/counting-events?orgId=1&from=now-6h&to=now&timezone=browser&shareView=export)
    
 
 

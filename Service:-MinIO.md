@@ -21,7 +21,7 @@ Wait for the server instance to be created. Once created a new card will be show
 
 <img width="406" alt="Skärmavbild 2025-01-10 kl  09 42 17" src="https://github.com/user-attachments/assets/d5a5a4a5-e0e9-45d5-a52e-6aa80784d2d3" />
 
-For example https://demo-guide.minio-minio.auto.prod.osaas.io
+For example https://demo-guide.minio-minio.auto.prod-se.osaas.io
 
 This URL is the S3 endpoint that you will use. Now you are ready to create a storage bucket on this server.
 
@@ -36,7 +36,7 @@ We will now create a storage bucket in the storage service we created in step 1.
 Create an alias for the storage service you created where `<tenant>` is the id of your tenant. Provide the admin username and password that you used when created the server instance.
 
 ```
-% mc alias set guide https://<tenant>-guide.minio-minio.auto.prod.osaas.io root abC12345678
+% mc alias set guide https://<tenant>-guide.minio-minio.auto.prod-se.osaas.io root abC12345678
 Added `guide` successfully.
 ```
 
@@ -53,7 +53,7 @@ To upload an image we have on local disk to the bucket we will the AWS command l
 ```
 % export AWS_ACCESS_KEY_ID=root
 % export AWS_SECRET_ACCESS_KEY=abC12345678
-% aws --endpoint-url https://<tenant>-guide.minio-minio.auto.prod.osaas.io \
+% aws --endpoint-url https://<tenant>-guide.minio-minio.auto.prod-se.osaas.io \
   s3 cp images.jpeg s3://tutorial/
 upload: ./images.jpeg to s3://tutorial/images.jpeg
 ```
@@ -61,7 +61,7 @@ upload: ./images.jpeg to s3://tutorial/images.jpeg
 And when we list the content on this bucket we should find the file we just uploaded.
 
 ```
-% aws --endpoint-url https://<tenant>-guide.minio-minio.auto.prod.osaas.io s3 ls s3://tutorial/
+% aws --endpoint-url https://<tenant>-guide.minio-minio.auto.prod-se.osaas.io s3 ls s3://tutorial/
 ```
 **Be aware that removing a storage service means that the data will be lost.**
 
@@ -70,7 +70,7 @@ And when we list the content on this bucket we should find the file we just uplo
 To access an object in a bucket you can use the AWS CLI command `presign` to generate an HTTP url.
 
 ```
-% aws --endpoint-url=https://demo-guide.minio-minio.auto.prod.osaas.io \
+% aws --endpoint-url=https://demo-guide.minio-minio.auto.prod-se.osaas.io \
   s3 presign s3://tutorial/images.jpeg
 ```
 
@@ -84,16 +84,16 @@ To enable public (anonymous) read-only access to the contents of a bucket we can
 % mc anonymous set download guide/tutorial
 ```
 
-Now you can access the images.jpeg you uploaded directly in your browser https://demo-guide.minio-minio.auto.prod.osaas.io/tutorial/images.jpeg
+Now you can access the images.jpeg you uploaded directly in your browser https://demo-guide.minio-minio.auto.prod-se.osaas.io/tutorial/images.jpeg
 
 ## Web acceleration with a CDN
 
 When using the MinIO storage for public distribution over the Internet you want to use a Content Distribution Network (CDN) for the delivery. When you setup your distribution property at your CDN provider you will use the following:
 
-- Origin: Your MinIO instance hostname, e.g. `demo-guide.minio-minio.auto.prod.osaas.io`
+- Origin: Your MinIO instance hostname, e.g. `demo-guide.minio-minio.auto.prod-se.osaas.io`
 - Protocol: HTTPS
 - Port: 443
-- Origin Host Header: demo-guide.minio-minio.auto.prod.osaas.io
+- Origin Host Header: demo-guide.minio-minio.auto.prod-se.osaas.io
 
 Important here is that the `Host` header in the HTTPS request to the origin is the hostname of the MinIO storage instance and not the hostname in the viewer request.
 

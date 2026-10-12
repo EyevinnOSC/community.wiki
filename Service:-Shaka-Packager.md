@@ -48,7 +48,7 @@ Instance created:
   cmdLineArgs: '-s s3://output/tutorial -d s3://output/tutorial/vod/ -i a:audio=tutorial_STEREO.mp4 -i v:324=tutorial_x264_324.mp4 -i v:806=tutorial_x264_806.mp4 -i v:1312=tutorial_x264_1312.mp4 -i v:2069=tutorial_x264_2069.mp4 -i v:3100=tutorial_x264_3100.mp4',
   awsAccessKeyId: '{{secrets.accesskeyid}}',
   awsSecretAccessKey: '{{secrets.secretkey}}',
-  s3EndpointUrl: 'https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io'
+  s3EndpointUrl: 'https://eyevinnlab-birme.minio-minio.auto.prod-se.osaas.io'
 }
 ```
 

@@ -60,7 +60,7 @@ Instance created:
 {
   id: 'demo-channel-scheduler',
   name: 'channel-scheduler',
-  url: 'https://demo-channel-scheduler.eyevinn-channel-scheduler.auto.prod.osaas.io'
+  url: 'https://demo-channel-scheduler.eyevinn-channel-scheduler.auto.prod-se.osaas.io'
 }
 ```
 

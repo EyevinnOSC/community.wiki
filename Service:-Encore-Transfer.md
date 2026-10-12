@@ -34,7 +34,7 @@ Click **Create encore-transfer** and fill in:
 | Field | Description | Example |
 |---|---|---|
 | **Name** | Name for this worker instance | `my-transfer` |
-| **RedisUrl** | Redis URL for the shared Encore job queue | `redis://172.232.131.169:12345` |
+| **RedisUrl** | Redis URL for the shared Encore job queue | `redis://203.0.113.10:12345` |
 | **RedisQueue** | Queue name (optional, defaults to the Encore default queue) | `encore-jobs` |
 | **Output** | Destination URL for transferred files | `s3://my-bucket/output/` |
 | **OscAccessToken** | OSC access token | `{{secrets.oscat}}` |
@@ -47,7 +47,7 @@ Click **Create** and the worker will start listening for completed Encore jobs o
 
 ```bash
 npx -y @osaas/cli create eyevinn-encore-transfer my-transfer \
-  -o RedisUrl="redis://172.232.131.169:12345" \
+  -o RedisUrl="redis://203.0.113.10:12345" \
   -o Output="s3://my-bucket/output/" \
   -o OscAccessToken="{{secrets.oscat}}" \
   -o AwsAccessKeyIdSecret="{{secrets.awsaccesskeyid}}" \

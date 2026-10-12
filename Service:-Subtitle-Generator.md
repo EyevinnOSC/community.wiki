@@ -121,7 +121,7 @@ Use the service token in the `Authorization` header:
   -H 'Authorization: Bearer <service-token>' \
   -H 'Content-Type: application/json' \
   -d '{"url": "s3://input/osc-reel.mp4", "language": "en", "format": "srt", "bucket": "subs", "key": "osc-reel_en1"}' \
-  "https://<your-instance>.eyevinn-auto-subtitles.auto.prod.osaas.io/transcribe/s3"
+  "https://<your-instance>.eyevinn-auto-subtitles.auto.prod-se.osaas.io/transcribe/s3"
 ```
 
 All API endpoints are protected by an authentication gate. Without a valid Bearer token, requests will be rejected with an authentication error.

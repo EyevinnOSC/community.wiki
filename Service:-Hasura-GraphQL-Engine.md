@@ -65,7 +65,7 @@ Query your database via the GraphQL endpoint using the `x-hasura-admin-secret` h
 
 ```bash
 curl -X POST \
-  https://<instance>.hasura-graphql-engine.auto.prod.osaas.io/v1/graphql \
+  https://<instance>.hasura-graphql-engine.auto.prod-se.osaas.io/v1/graphql \
   -H "x-hasura-admin-secret: <your-admin-secret>" \
   -H "Content-Type: application/json" \
   -d '{"query": "{ users { id name email } }"}'

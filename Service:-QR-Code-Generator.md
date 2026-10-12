@@ -23,7 +23,7 @@ Click **Create**. Once the status turns green, click the instance card to open i
 The service exposes the QR code at the root path of the instance URL. For an instance named `myqr`, the image URL looks like:
 
 ```
-https://myqr.eyevinn-qr-generator.auto.prod.osaas.io/
+https://myqr.eyevinn-qr-generator.auto.prod-se.osaas.io/
 ```
 
 You can embed this directly in an `<img>` tag or download the image for offline use.
@@ -38,7 +38,7 @@ Embed the QR code in a web page:
 
 ```html
 <img
-  src="https://myqr.eyevinn-qr-generator.auto.prod.osaas.io/"
+  src="https://myqr.eyevinn-qr-generator.auto.prod-se.osaas.io/"
   alt="QR code"
   width="200"
   height="200"

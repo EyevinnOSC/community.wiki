@@ -91,7 +91,7 @@ Connect to Chatwoot from your application using its REST API:
 
 ```bash
 # List all conversations (replace with your instance URL and API token)
-curl https://mychatwoot.auto.prod.osaas.io/api/v1/accounts/1/conversations \
+curl https://mychatwoot.auto.prod-se.osaas.io/api/v1/accounts/1/conversations \
   -H "api_access_token: <your-api-token>"
 ```
 

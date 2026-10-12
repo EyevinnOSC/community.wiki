@@ -173,7 +173,7 @@ We can verify that the transcoded files are available in the output bucket with 
 
 ```
 % AWS_ACCESS_KEY_ID=admin AWS_SECRET_ACCESS_KEY=abC12345678 \
-  aws --endpoint https://eyevinnlab-devguide.minio-minio.auto.prod.osaas.io \
+  aws --endpoint https://eyevinnlab-devguide.minio-minio.auto.prod-se.osaas.io \
   s3 ls s3://output/
 2025-01-30 23:46:23     531182 vinn_12x20_160x90_thumbnail_map.jpg
 2025-01-30 23:46:24    1755553 vinn_STEREO.mp4

@@ -121,7 +121,7 @@ Then we can run the subscriber.
 
 ```bash
 % node subscriber.js
-redis://default@172.232.131.169:10518
+redis://default@203.0.113.10:10518
 Waiting for messages...
 ```
 
@@ -152,7 +152,7 @@ Then when we run this script we get.
 
 ```bash
 % node publisher.js
-redis://default@172.232.131.169:10518
+redis://default@203.0.113.10:10518
 Sent message to 1 subscribers
 ```
 
@@ -305,10 +305,10 @@ Then run our script.
 
 ```bash
 % node warehouse.js
-https://default:secret@eyevinnlab-warehouse.clickhouse-clickhouse.auto.prod.osaas.io/
+https://default:secret@eyevinnlab-warehouse.clickhouse-clickhouse.auto.prod-se.osaas.io/
 ```
 
-We can now verify that we have inserted records in the table by going to the database web user interface available at `https://eyevinnlab-warehouse.clickhouse-clickhouse.auto.prod.osaas.io/play` or by clicking on the database instance card in the Eyevinn Open Source Cloud web console.
+We can now verify that we have inserted records in the table by going to the database web user interface available at `https://eyevinnlab-warehouse.clickhouse-clickhouse.auto.prod-se.osaas.io/play` or by clicking on the database instance card in the Eyevinn Open Source Cloud web console.
 
 ![ClickHouse instance card](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/x3p98e2xlzvh8tytsbke.png)
 

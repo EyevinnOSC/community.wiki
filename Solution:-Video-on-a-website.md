@@ -136,7 +136,7 @@ Navigate to the Valkey service and create your Valkey queue, you only need to pr
 <img width="406" alt="image" src="https://github.com/user-attachments/assets/35fed08e-8be6-4c52-a27c-7d8e92efb03d">
 
 
-The URL will in our case be `redis://172.232.131.169:10513`, save our URL for later.
+The URL will in our case be `redis://203.0.113.10:10513`, save our URL for later.
 
 ### Setup Encore Callback Listener
 

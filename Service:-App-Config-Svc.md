@@ -95,7 +95,7 @@ GET /api/v1/config/:key
 Example:
 
 ```bash
-curl https://myconfig.eyevinn-app-config-svc.auto.prod.osaas.io/api/v1/config/API_ENDPOINT
+curl https://myconfig.eyevinn-app-config-svc.auto.prod-se.osaas.io/api/v1/config/API_ENDPOINT
 ```
 
 Response:
@@ -122,7 +122,7 @@ Content-Type: application/json
 Example:
 
 ```bash
-curl -X POST https://myconfig.eyevinn-app-config-svc.auto.prod.osaas.io/api/v1/config \
+curl -X POST https://myconfig.eyevinn-app-config-svc.auto.prod-se.osaas.io/api/v1/config \
   -H "Content-Type: application/json" \
   -d '{"key":"API_ENDPOINT","value":"https://api.example.com"}'
 ```
@@ -136,7 +136,7 @@ GET /api/v1/config
 Example:
 
 ```bash
-curl https://myconfig.eyevinn-app-config-svc.auto.prod.osaas.io/api/v1/config
+curl https://myconfig.eyevinn-app-config-svc.auto.prod-se.osaas.io/api/v1/config
 ```
 
 Response:
@@ -163,7 +163,7 @@ DELETE /api/v1/config/:key
 Example:
 
 ```bash
-curl -X DELETE https://myconfig.eyevinn-app-config-svc.auto.prod.osaas.io/api/v1/config/API_ENDPOINT
+curl -X DELETE https://myconfig.eyevinn-app-config-svc.auto.prod-se.osaas.io/api/v1/config/API_ENDPOINT
 ```
 
 ## Using with Web Runner and WASM Runner

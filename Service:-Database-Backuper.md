@@ -61,7 +61,7 @@ Store the full connection URL as a service secret and reference it as `{{secrets
 osc create eyevinn-db-backuper pgbackup20260425 \
   -o Operation="backup" \
   -o DatabaseUrl="{{secrets.dburl}}" \
-  -o S3Endpoint="https://myminio.minio-minio.auto.prod.osaas.io" \
+  -o S3Endpoint="https://myminio.minio-minio.auto.prod-se.osaas.io" \
   -o S3Bucket="backups" \
   -o S3ObjectKey="mydb/2026-04-25.dump" \
   -o S3AccessKey="myrootuser" \
@@ -78,7 +78,7 @@ Run a new Database Backuper job with `Operation=restore` pointing to the same S3
 osc create eyevinn-db-backuper pgrestore20260425 \
   -o Operation="restore" \
   -o DatabaseUrl="{{secrets.dburl}}" \
-  -o S3Endpoint="https://myminio.minio-minio.auto.prod.osaas.io" \
+  -o S3Endpoint="https://myminio.minio-minio.auto.prod-se.osaas.io" \
   -o S3Bucket="backups" \
   -o S3ObjectKey="mydb/2026-04-25.dump" \
   -o S3AccessKey="myrootuser" \

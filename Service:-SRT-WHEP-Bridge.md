@@ -27,7 +27,7 @@ Enter the following details:
 
 When the bridge is up and running you can use a WebRTC player that implements the WHEP protocol, for example the [WebRTC player](https://github.com/Eyevinn/webrtc-player) here: https://webrtc.player.eyevinn.technology/ (which is by the way also open source).
 
-Enter the URL to the SRT WHEP bridge followed by the path `/channel` in the WebRTC player for playback to start. You find the URL to the bridge on the instance card. In this example it is `https://eyevinnlab-guide.eyevinn-srt-whep.auto.prod.osaas.io` so for the player we provide the URL `https://eyevinnlab-guide.eyevinn-srt-whep.auto.prod.osaas.io/channel`.
+Enter the URL to the SRT WHEP bridge followed by the path `/channel` in the WebRTC player for playback to start. You find the URL to the bridge on the instance card. In this example it is `https://eyevinnlab-guide.eyevinn-srt-whep.auto.prod-se.osaas.io` so for the player we provide the URL `https://eyevinnlab-guide.eyevinn-srt-whep.auto.prod-se.osaas.io/channel`.
 
 Startup time may vary depending on your location but you will find that the latency is very low. The bridge does not transcode any video.
 

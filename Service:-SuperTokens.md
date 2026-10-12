@@ -38,7 +38,7 @@ Click **Create** and wait for the instance status to turn green.
 Click the instance card to get the URL, then test the `/hello` endpoint:
 
 ```bash
-curl https://<tenant>-myauth.supertokens-supertokens-core.auto.prod.osaas.io/hello
+curl https://<tenant>-myauth.supertokens-supertokens-core.auto.prod-se.osaas.io/hello
 ```
 
 You should receive a response of `Hello`.
@@ -55,7 +55,7 @@ import EmailPassword from 'supertokens-node/recipe/emailpassword';
 supertokens.init({
   framework: 'express',
   supertokens: {
-    connectionURI: 'https://<tenant>-myauth.supertokens-supertokens-core.auto.prod.osaas.io',
+    connectionURI: 'https://<tenant>-myauth.supertokens-supertokens-core.auto.prod-se.osaas.io',
   },
   appInfo: {
     appName: 'My App',

@@ -14,7 +14,7 @@ It is a good practice to store credentials as secrets and refer to them when cre
 
 Create the following secrets:
 
-* `dburl` with the PostgreSQL connection URL from Step 1 (e.g. `postgres://postgres:mypassword@172.232.131.169:10505/postgres`)
+* `dburl` with the PostgreSQL connection URL from Step 1 (e.g. `postgres://postgres:mypassword@203.0.113.10:10505/postgres`)
 * `frontendtoken` with a token string for frontend SDK authentication (e.g. `my-frontend-token`)
 * `backendtoken` with a token string for backend/server-side SDK authentication (e.g. `my-backend-token`)
 

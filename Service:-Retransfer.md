@@ -29,7 +29,7 @@ You find your token on the [API Access](https://app.osaas.io/dashboard/profile/a
 npx -y @osaas/cli create eyevinn-docker-retransfer mycopy \
   -o awsAccessKeyId="{{secrets.accesskeyid}}" \
   -o awsSecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o s3EndpointUrl="https://myminio.minio-minio.auto.prod.osaas.io" \
+  -o s3EndpointUrl="https://myminio.minio-minio.auto.prod-se.osaas.io" \
   -o cmdLineArgs="https://example.com/video.mp4 s3://mybucket/incoming/video.mp4"
 ```
 
@@ -41,7 +41,7 @@ To copy from one S3 location to another, supply the S3 source URL as the first a
 npx -y @osaas/cli create eyevinn-docker-retransfer s3copy \
   -o awsAccessKeyId="{{secrets.accesskeyid}}" \
   -o awsSecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o s3EndpointUrl="https://myminio.minio-minio.auto.prod.osaas.io" \
+  -o s3EndpointUrl="https://myminio.minio-minio.auto.prod-se.osaas.io" \
   -o cmdLineArgs="s3://sourcebucket/archive/clip.mp4 s3://destbucket/publish/clip.mp4"
 ```
 

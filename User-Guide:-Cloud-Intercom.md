@@ -476,6 +476,6 @@ Finally, to send the stream to your Open Intercom call, run this command but rep
 `./whip-mpegts -a "127.0.0.1" -p 9998 -u "<YOUR_WHIP_URL>" -s`
 
 For example, the command for the WHIP URL in this tutorial would be:
-`./whip-mpegts -a "127.0.0.1" -p 9998 -u "https://eyevinnlab-beta.eyevinn-intercom-manager.auto.prod.osaas.io/api/v1/whip/16/1/pgm" -s`
+`./whip-mpegts -a "127.0.0.1" -p 9998 -u "https://eyevinnlab-beta.eyevinn-intercom-manager.auto.prod-se.osaas.io/api/v1/whip/16/1/pgm" -s`
 
 The WHIP Session should now show up on the call's participant list.

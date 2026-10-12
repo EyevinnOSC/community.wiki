@@ -26,7 +26,7 @@ Stateful mode is a configuration option in the Chaos Stream Proxy that allows th
 
 When ready, press "Create". You will then shortly have an instance of the Chaos Stream Proxy running.
 
-Once your instance is created, you can find your chaos proxy URL in the OSC dashboard. The URL will be displayed in the instance details and typically follows the format: `https://<instance-name>.eyevinn-chaos-stream-proxy.auto.prod.osaas.io`
+Once your instance is created, you can find your chaos proxy URL in the OSC dashboard. The URL will be displayed in the instance details and typically follows the format: `https://<instance-name>.eyevinn-chaos-stream-proxy.auto.prod-se.osaas.io`
 
 ## Simulate errors
 To simulate different errors, append a stringified JSON as a query parameter to the proxy URL. Each corruption type uses its own format and targets specific segments:

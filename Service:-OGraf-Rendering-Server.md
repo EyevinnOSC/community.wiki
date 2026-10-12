@@ -37,10 +37,10 @@ Once running, access the OGraf REST API at your instance URL. The API lets you u
 
 ```bash
 # List available graphics templates
-curl https://mygfx.superflytv-ograf-server.auto.prod.osaas.io/api
+curl https://mygfx.superflytv-ograf-server.auto.prod-se.osaas.io/api
 
 # Upload a template
-curl -X POST https://mygfx.superflytv-ograf-server.auto.prod.osaas.io/api/graphic \
+curl -X POST https://mygfx.superflytv-ograf-server.auto.prod-se.osaas.io/api/graphic \
   -H "Content-Type: application/json" \
   -d '{"id": "lowerthird", "url": "https://my-bucket.s3.amazonaws.com/graphics/lowerthird.html"}'
 ```

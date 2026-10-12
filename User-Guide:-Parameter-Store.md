@@ -147,7 +147,7 @@ The agent calls `setup-parameter-store`, which:
 Callers use `CONFIG_API_KEY` as a bearer token to read decrypted values:
 
 ```bash
-curl https://myconfig.eyevinn-app-config-svc.auto.prod.osaas.io/api/v1/config/API_KEY \
+curl https://myconfig.eyevinn-app-config-svc.auto.prod-se.osaas.io/api/v1/config/API_KEY \
   -H "Authorization: Bearer <CONFIG_API_KEY>"
 ```
 
@@ -314,7 +314,7 @@ npx @osaas/cli create eyevinn-wasm-runner mywasm \
 #### Get a value
 
 ```bash
-curl https://myconfig.eyevinn-app-config-svc.auto.prod.osaas.io/api/v1/config/DATABASE_URL
+curl https://myconfig.eyevinn-app-config-svc.auto.prod-se.osaas.io/api/v1/config/DATABASE_URL
 ```
 
 Response:
@@ -329,7 +329,7 @@ Response:
 #### Set a value
 
 ```bash
-curl -X POST https://myconfig.eyevinn-app-config-svc.auto.prod.osaas.io/api/v1/config \
+curl -X POST https://myconfig.eyevinn-app-config-svc.auto.prod-se.osaas.io/api/v1/config \
   -H "Content-Type: application/json" \
   -d '{"key":"API_KEY","value":"sk_live_abc123"}'
 ```
@@ -337,7 +337,7 @@ curl -X POST https://myconfig.eyevinn-app-config-svc.auto.prod.osaas.io/api/v1/c
 #### List all values
 
 ```bash
-curl https://myconfig.eyevinn-app-config-svc.auto.prod.osaas.io/api/v1/config
+curl https://myconfig.eyevinn-app-config-svc.auto.prod-se.osaas.io/api/v1/config
 ```
 
 ### Using in Application Code

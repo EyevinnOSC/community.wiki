@@ -28,7 +28,7 @@ Wait for the instance to reach **Running** state. From the instance menu, click 
 Use the REST API to register a DASH stream. The `stale_limit` (milliseconds) controls how long a manifest can go without updating before the monitor reports a staleness error.
 
 ```bash
-curl -X POST https://mymonitor.eyevinn-dash-monitor.auto.prod.osaas.io/monitor \
+curl -X POST https://mymonitor.eyevinn-dash-monitor.auto.prod-se.osaas.io/monitor \
   -H "Content-Type: application/json" \
   -d '{
     "streams": ["https://example.com/live/stream.mpd"],
@@ -44,7 +44,7 @@ You can register multiple streams in a single request by listing them in the `st
 Poll the metrics endpoint to see current stream health in OpenMetrics format:
 
 ```bash
-curl https://mymonitor.eyevinn-dash-monitor.auto.prod.osaas.io/metrics
+curl https://mymonitor.eyevinn-dash-monitor.auto.prod-se.osaas.io/metrics
 ```
 
 The response includes per-stream error counts and status indicators suitable for scraping with Prometheus.
@@ -57,7 +57,7 @@ The metrics endpoint is compatible with Prometheus. Add a scrape config pointing
 scrape_configs:
   - job_name: 'dash-monitor'
     static_configs:
-      - targets: ['mymonitor.eyevinn-dash-monitor.auto.prod.osaas.io']
+      - targets: ['mymonitor.eyevinn-dash-monitor.auto.prod-se.osaas.io']
 ```
 
 See the [HLS Stream Monitor guide](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-Stream-Monitor.html) for a complete Prometheus and Grafana setup walkthrough — the process is identical for DASH streams.

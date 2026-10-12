@@ -28,7 +28,7 @@ Go to the **My mp4ffs** tab and click **Create mp4ff**. Fill in:
 - **cmdLineArgs**: the full mp4ff command and arguments (see examples below)
 - **awsAccessKeyId**: `{{secrets.accesskeyid}}` (if using S3/MinIO)
 - **awsSecretAccessKey**: `{{secrets.secretaccesskey}}` (if using S3/MinIO)
-- **s3EndpointUrl**: your MinIO endpoint URL, e.g. `https://myminio.minio-minio.auto.prod.osaas.io` (if using MinIO on OSC)
+- **s3EndpointUrl**: your MinIO endpoint URL, e.g. `https://myminio.minio-minio.auto.prod-se.osaas.io` (if using MinIO on OSC)
 
 Click **Create**. The instance runs the job and exits automatically.
 
@@ -41,7 +41,7 @@ osc create eyevinn-mp4ff inspectclip \
   -o cmdLineArgs="mp4ff-info -l s3://mybucket/clip.mp4" \
   -o awsAccessKeyId="{{secrets.accesskeyid}}" \
   -o awsSecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o s3EndpointUrl="https://myminio.minio-minio.auto.prod.osaas.io"
+  -o s3EndpointUrl="https://myminio.minio-minio.auto.prod-se.osaas.io"
 ```
 
 ## Available tools

@@ -40,7 +40,7 @@ Go to **My encore-packagers** and click **Create encore-packager**. Fill in:
 | Field | Description |
 |---|---|
 | **Name** | Alphanumeric name (e.g. `mypackager`) |
-| **RedisUrl** | URL of your Valkey instance (e.g. `redis://packagerqueue.valkey-io-valkey.auto.prod.osaas.io:6379`) |
+| **RedisUrl** | URL of your Valkey instance (e.g. `redis://packagerqueue.valkey-io-valkey.auto.prod-se.osaas.io:6379`) |
 | **OutputFolder** | Output path — local folder or S3 bucket (e.g. `s3://my-output-bucket`) |
 | **PersonalAccessToken** | `{{secrets.oscpat}}` |
 | **AwsAccessKeyId** | `{{secrets.awskey}}` |
@@ -73,7 +73,7 @@ Encore Packager subscribes to the Valkey queue and waits for job completion mess
 
 ```bash
 osc create eyevinn-encore-packager mypackager \
-  -o RedisUrl="redis://packagerqueue.valkey-io-valkey.auto.prod.osaas.io:6379" \
+  -o RedisUrl="redis://packagerqueue.valkey-io-valkey.auto.prod-se.osaas.io:6379" \
   -o OutputFolder="s3://my-output-bucket" \
   -o PersonalAccessToken="{{secrets.oscpat}}" \
   -o AwsAccessKeyId="{{secrets.awskey}}" \

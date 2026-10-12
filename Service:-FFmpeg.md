@@ -28,11 +28,11 @@ You find your personal access token on the [API Access](https://app.osaas.io/das
 % npx -y @osaas/cli create eyevinn-ffmpeg-s3 example1 \
   -o awsAccessKeyId="{{secrets.accesskeyid}}" \
   -o awsSecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io" \
+  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod-se.osaas.io" \
   -o cmdLineArgs="-i s3://input/VINN.mp4 -ss 0 -t 30 -c:v copy -c:a copy s3://output/example1/trailer-30sec.mov"
 ```
 
-The source file is on the bucket called `input` on the MinIO instance with the address `https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io`. The output is stored in the bucket called `output` on the same MinIO instance.
+The source file is on the bucket called `input` on the MinIO instance with the address `https://eyevinnlab-birme.minio-minio.auto.prod-se.osaas.io`. The output is stored in the bucket called `output` on the same MinIO instance.
 
 <img width="1130" alt="Skärmavbild 2025-06-29 kl  15 38 01" src="https://github.com/user-attachments/assets/15791b6e-ff37-41d9-b2f8-753e98f6c77b" />
 
@@ -51,7 +51,7 @@ This example downloads an HLS package and repackage that into one MP4 video file
 % npx -y @osaas/cli create eyevinn-ffmpeg-s3 example2 \
   -o awsAccessKeyId="{{secrets.accesskeyid}}" \
   -o awsSecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io" \
+  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod-se.osaas.io" \
   -o cmdLineArgs="-i https://vod.demo.osaas.io/osc-reel-9dd16/index.m3u8 -c:v copy -c:a copy s3://output/example2/osc-reel.mp4"
 ```
 
@@ -70,7 +70,7 @@ Here's an example command cropping a video to a width of 640 pixels, a height of
 % npx -y @osaas/cli create eyevinn-ffmpeg-s3 example3 \
   -o awsAccessKeyId="{{secrets.accesskeyid}}" \
   -o awsSecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io" \
+  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod-se.osaas.io" \
   -o cmdLineArgs="-i https://vod.demo.osaas.io/osc-reel-9dd16/index.m3u8 -filter:v "crop=640:640:900:50" s3://output/example3/osc-reel-cropped.mp4"
 ```
 
@@ -84,7 +84,7 @@ In this example we convert the OSC reel to an animated GIF.
 % npx -y @osaas/cli create eyevinn-ffmpeg-s3 example4 \
   -o awsAccessKeyId="{{secrets.accesskeyid}}" \
   -o awsSecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod.osaas.io" \
+  -o s3EndpointUrl="https://eyevinnlab-birme.minio-minio.auto.prod-se.osaas.io" \
   -o cmdLineArgs="-i https://vod.demo.osaas.io/osc-reel-9dd16/index.m3u8 -vf "fps=10,scale=320:-1:flags=lanczos" -c:v gif  s3://output/example4/osc-reel.gif"
 ```
 

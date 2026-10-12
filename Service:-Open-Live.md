@@ -20,7 +20,7 @@ Fill in the configuration fields:
 | Field | Description | Example | Required |
 | --- | --- | --- | --- |
 | **Name** | A name for your Open Live instance | `myprod` | Required |
-| **DatabaseUrl** | CouchDB connection URL including credentials and database name | `https://admin:mypassword@myname.apache-couchdb.auto.prod.osaas.io/open-live` | Required |
+| **DatabaseUrl** | CouchDB connection URL including credentials and database name | `https://admin:mypassword@myname.apache-couchdb.auto.prod-se.osaas.io/open-live` | Required |
 | **StromUrl** | URL of your Strom instance | _(URL from your Strom instance)_ | Required |
 | **StromAccessToken** | Access token for your Strom instance | _(token from your Strom instance)_ | Required |
 
@@ -39,10 +39,10 @@ Where:
 - `{hostname}` is the CouchDB instance hostname, **without** the `https://` prefix
 - `{database-name}` is the database you created inside CouchDB (for example `open-live`)
 
-**Example:** If your CouchDB URL is `https://myname.apache-couchdb.auto.prod.osaas.io`, then your `DatabaseUrl` should be:
+**Example:** If your CouchDB URL is `https://myname.apache-couchdb.auto.prod-se.osaas.io`, then your `DatabaseUrl` should be:
 
 ```
-https://admin:mypassword@myname.apache-couchdb.auto.prod.osaas.io/open-live
+https://admin:mypassword@myname.apache-couchdb.auto.prod-se.osaas.io/open-live
 ```
 
 ## Troubleshooting
@@ -57,20 +57,20 @@ The most common cause of startup failure is an incorrectly formatted `DatabaseUr
 
 ```
 # Wrong — double https:// prefix
-https://admin:mypassword@https://myname.apache-couchdb.auto.prod.osaas.io/open-live
+https://admin:mypassword@https://myname.apache-couchdb.auto.prod-se.osaas.io/open-live
 
 # Correct — hostname only, no https:// inside the credentials section
-https://admin:mypassword@myname.apache-couchdb.auto.prod.osaas.io/open-live
+https://admin:mypassword@myname.apache-couchdb.auto.prod-se.osaas.io/open-live
 ```
 
 **Check 2: Database name included in the path**
 
 ```
 # Wrong — no database path
-https://admin:mypassword@myname.apache-couchdb.auto.prod.osaas.io
+https://admin:mypassword@myname.apache-couchdb.auto.prod-se.osaas.io
 
 # Correct — database name included
-https://admin:mypassword@myname.apache-couchdb.auto.prod.osaas.io/open-live
+https://admin:mypassword@myname.apache-couchdb.auto.prod-se.osaas.io/open-live
 ```
 
 **Check 3: The database exists in CouchDB**
@@ -88,9 +88,9 @@ Passwords containing `@`, `:`, `/`, or `#` break URL parsing. Use only letters a
 | Scheme | `https://` |
 | Username | `admin` |
 | Password | `mypassword` |
-| Hostname | `myname.apache-couchdb.auto.prod.osaas.io` |
+| Hostname | `myname.apache-couchdb.auto.prod-se.osaas.io` |
 | Database | `open-live` |
-| **Full URL** | `https://admin:mypassword@myname.apache-couchdb.auto.prod.osaas.io/open-live` |
+| **Full URL** | `https://admin:mypassword@myname.apache-couchdb.auto.prod-se.osaas.io/open-live` |
 
 ## Additional Reading
 

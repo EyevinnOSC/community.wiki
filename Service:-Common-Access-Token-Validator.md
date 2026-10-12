@@ -27,8 +27,8 @@ Go to the **My cat-validates** tab and click **Create cat-validate**. Fill in:
 | **Name** | Name for this instance | `myvalidator` |
 | **Keys** | Signing key(s) for token verification | `{{secrets.keys}}` |
 | **Issuer** | Expected token issuer claim (optional) | `https://auth.example.com` |
-| **RedisUrl** | Redis/Valkey connection URL for revocation (optional) | `redis://172.232.131.169:6379` |
-| **ClickHouseUrl** | ClickHouse URL for audit logging (optional) | `http://172.232.131.169:8123` |
+| **RedisUrl** | Redis/Valkey connection URL for revocation (optional) | `redis://203.0.113.10:6379` |
+| **ClickHouseUrl** | ClickHouse URL for audit logging (optional) | `http://203.0.113.10:8123` |
 
 Click **Create** and wait for the instance status to turn green.
 
@@ -38,7 +38,7 @@ Send a `GET` request to the validator with the token in the `Authorization` head
 
 ```bash
 curl -H "Authorization: Bearer <your-cat-token>" \
-  https://myvalidator.eyevinn-cat-validate.auto.prod.osaas.io/validate
+  https://myvalidator.eyevinn-cat-validate.auto.prod-se.osaas.io/validate
 ```
 
 A `200 OK` response means the token is valid. A `401` means it is invalid or expired.

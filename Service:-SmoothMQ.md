@@ -39,7 +39,7 @@ Create a message queue service with this command in your terminal. We will refer
 % osc create poundifdef-smoothmq guide -o AccessKey="{{secrets.accesskey}}" -o SecretKey="{{secrets.secretkey}}"
 ```
 
-The message queue service is now created and available at the endpoint `https://<tenant>-guide.poundifdef-smoothmq.auto.prod.osaas.io/` (where `<tenant>` is your tenant id).
+The message queue service is now created and available at the endpoint `https://<tenant>-guide.poundifdef-smoothmq.auto.prod-se.osaas.io/` (where `<tenant>` is your tenant id).
 
 ## Step 4: Create queue and send message with Python
 
@@ -60,7 +60,7 @@ Create a Python script we call `send.py` containing:
 
 ```
 import boto3
-sqs = boto3.client("sqs", endpoint_url="https://<tenant>-guide.poundifdef-smoothmq.auto.prod.osaas.io/")
+sqs = boto3.client("sqs", endpoint_url="https://<tenant>-guide.poundifdef-smoothmq.auto.prod-se.osaas.io/")
 sqs.create_queue(QueueName='guide')
 response = sqs.list_queues()
 url = response['QueueUrls'][0]
@@ -81,7 +81,7 @@ Let us now develop a script we call `recv.py` containing:
 
 ```
 import boto3
-sqs = boto3.client("sqs", endpoint_url="https://<tenant>-guide.poundifdef-smoothmq.auto.prod.osaas.io/")
+sqs = boto3.client("sqs", endpoint_url="https://<tenant>-guide.poundifdef-smoothmq.auto.prod-se.osaas.io/")
 response = sqs.list_queues()
 url = response['QueueUrls'][0]
 msg = sqs.receive_message(QueueUrl=url)

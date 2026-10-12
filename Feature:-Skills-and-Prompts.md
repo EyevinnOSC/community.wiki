@@ -41,7 +41,7 @@ After submission, a share URL is shown that links to the public skill page on OS
 Each skill card also displays a **Clone URL** — the anonymous HTTPS git clone URL for the Gitea repository backing the skill. Click the copy button next to it to copy the URL to your clipboard, then use it with any standard git client:
 
 ```bash
-git clone https://auto.prod.osaas.io/oscadmin/skills-{tenantId}-{skillName}.git
+git clone https://auto.prod-se.osaas.io/oscadmin/skills-{tenantId}-{skillName}.git
 ```
 
 ### Editing a Skill

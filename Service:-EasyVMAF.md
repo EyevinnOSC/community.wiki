@@ -31,7 +31,7 @@ Create an EasyVMAF instance with the analysis arguments in `cmdLineArgs`:
 npx -y @osaas/cli create eyevinn-easyvmaf-s3 myvmafrun \
   -o AwsAccessKeyId="{{secrets.accesskeyid}}" \
   -o AwsSecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o S3EndpointUrl="https://myminio.minio-minio.auto.prod.osaas.io" \
+  -o S3EndpointUrl="https://myminio.minio-minio.auto.prod-se.osaas.io" \
   -o cmdLineArgs="-r s3://videos/reference.mp4 -d s3://videos/distorted_1080p.mp4 -o s3://videos/distorted_1080p_vmaf.json"
 ```
 
@@ -55,7 +55,7 @@ The `cmdLineArgs` value is passed directly to the easyVmaf tool:
 npx -y @osaas/cli create eyevinn-easyvmaf-s3 vmaf4k \
   -o AwsAccessKeyId="{{secrets.accesskeyid}}" \
   -o AwsSecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o S3EndpointUrl="https://myminio.minio-minio.auto.prod.osaas.io" \
+  -o S3EndpointUrl="https://myminio.minio-minio.auto.prod-se.osaas.io" \
   -o cmdLineArgs="-r s3://videos/source_4k.mp4 -d s3://videos/transcoded_4k.mp4 -o s3://videos/result_4k_vmaf.json --model 4K"
 ```
 

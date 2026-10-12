@@ -49,7 +49,7 @@ Deploy DAGs by placing Python files in the `dags/` directory of a repository and
 curl -X POST \
   -H "Content-Type: application/json" \
   -u admin:<password> \
-  https://<instance>.apache-airflow.auto.prod.osaas.io/api/v1/dags/<dag_id>/dagRuns \
+  https://<instance>.apache-airflow.auto.prod-se.osaas.io/api/v1/dags/<dag_id>/dagRuns \
   -d '{"conf": {}}'
 ```
 

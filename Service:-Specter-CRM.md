@@ -22,7 +22,7 @@ Navigate to the [Specter CRM service page](https://app.osaas.io/dashboard/servic
 
 Create the following secrets:
 
-- `dburl` — the PostgreSQL connection URL from Step 1 (e.g. `postgres://postgres:mypassword@172.232.131.169:10505/postgres`)
+- `dburl` — the PostgreSQL connection URL from Step 1 (e.g. `postgres://postgres:mypassword@203.0.113.10:10505/postgres`)
 - `jwtsecret` — a random string used to sign access tokens (e.g. generate with `openssl rand -base64 32`)
 - `refreshsecret` — a separate random string used to sign refresh tokens
 

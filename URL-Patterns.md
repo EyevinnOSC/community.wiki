@@ -10,7 +10,7 @@ Service instances are accessed via URLs that include your tenant ID:
 {tenantId}-{instanceName}.{serviceId}.auto.{env}.osaas.io
 ```
 
-**Example:** `myteam-redis1.valkey-io-valkey.auto.prod.osaas.io`
+**Example:** `myteam-redis1.valkey-io-valkey.auto.prod-se.osaas.io`
 
 The tenant ID is your account identifier. The instance name is what you chose when creating the instance. The service ID identifies which service it is.
 
@@ -22,7 +22,7 @@ Apps deployed via My Apps use the web-runner service:
 {tenantId}-{appName}.eyevinn-web-runner.auto.{env}.osaas.io
 ```
 
-**Example:** `myteam-mywebapp.eyevinn-web-runner.auto.prod.osaas.io`
+**Example:** `myteam-mywebapp.eyevinn-web-runner.auto.prod-se.osaas.io`
 
 You can also configure a custom domain for your app.
 
@@ -50,7 +50,7 @@ The `{hash}` is generated at deployment time and is shown in the My Apps dashboa
 
 **Example:** `https://abc123def.apps.osaas.io/mcp`
 
-> **Note:** This is distinct from the internal runner service URL (`{tenantId}-{appName}.eyevinn-web-runner.auto.prod.osaas.io`). MCP clients should always use the `apps.osaas.io` endpoint.
+> **Note:** This is distinct from the internal runner service URL (`{tenantId}-{appName}.eyevinn-web-runner.auto.prod-se.osaas.io`). MCP clients should always use the `apps.osaas.io` endpoint.
 
 ## TCP Service Endpoints
 
@@ -82,8 +82,7 @@ Internal platform services (not user-facing) use:
 |---|---|
 | Development | `.dev.osaas.io` |
 | Staging | `.stage.osaas.io` |
-| Production (Linode) | `.prod.osaas.io` |
-| Production (Elastx) | `.prod-se.osaas.io` |
+| Production | `.prod-se.osaas.io` |
 
 ## Finding Your Instance URL
 

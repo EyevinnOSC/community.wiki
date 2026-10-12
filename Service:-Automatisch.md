@@ -31,7 +31,7 @@ Next step is to create a Valkey store that you will use. Navigate to the [Valkey
 
 <img width="470" alt="Skärmavbild 2025-07-04 kl  08 38 27" src="https://github.com/user-attachments/assets/8d6eaac1-743f-4041-abb4-e5623f5a3b1f" />
 
-Note down the URL to this store that is constructed as `redis://<instance-ip>:<instance-port>`. In this example it is `redis://172.232.131.169:10545`
+Note down the URL to this store that is constructed as `redis://<instance-ip>:<instance-port>`. In this example it is `redis://203.0.113.10:10545`
 
 <img width="407" alt="Skärmavbild 2025-07-04 kl  08 40 42" src="https://github.com/user-attachments/assets/5e3413c6-0569-46a2-a333-84a2f3e2acc7" />
 
@@ -42,7 +42,7 @@ Now it is time to create your Automatisch instance. Navigate to its [service pag
 Click on the button "Create automatisch" and enter the following parameters.
 
 - **Name:** `guide`
-- **RedisUrl:** `redis://172.232.131.169:10545` - the URL to the valkey store
+- **RedisUrl:** `redis://203.0.113.10:10545` - the URL to the valkey store
 - **PostgresUrl:** `{{secrets.psql}}`
 
 <img width="439" alt="Skärmavbild 2025-07-04 kl  08 47 46" src="https://github.com/user-attachments/assets/57588eb8-5bee-455c-b52f-b66f279762db" />

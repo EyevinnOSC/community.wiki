@@ -12,7 +12,7 @@ MariaDB Backup to S3 is a utility service that exports a MariaDB database and up
 
 Navigate to the [MariaDB Backup to S3 service](https://app.osaas.io/dashboard/service/birme-mariadb-backup-s3), open the **Service Secrets** tab, and create secrets for your sensitive values. At minimum create one for the MariaDB connection URL:
 
-- `mariadburl` — the full MariaDB connection URL, e.g. `mysql://root:password@172.232.131.169:10504/mydb`
+- `mariadburl` — the full MariaDB connection URL, e.g. `mysql://root:password@203.0.113.10:10504/mydb`
 
 If your S3 bucket uses access-key authentication, also create:
 

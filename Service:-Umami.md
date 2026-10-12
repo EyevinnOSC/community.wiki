@@ -16,14 +16,14 @@ Based on the IP and port the URI to your PostgreSQL database is `postgres://post
 
 ![Skärmavbild 2025-04-10 kl  14 51 00](https://github.com/user-attachments/assets/32d8efbc-0410-48f9-be9f-8a3d9664965a)
 
-In our example it is `postgres://postgres:umami@172.232.131.169:10505/postgres`.
+In our example it is `postgres://postgres:umami@203.0.113.10:10505/postgres`.
 
 # Step 2: Store connection URL as a secret
 It is a good practice to store the database credentials as a secret and refer to it when creating an instance. Before we setup a Umami instance, we will create a secret where we will store the URI with credentials to the database. Navigate to the [Umami service in Eyevinn Open Source Cloud web console](https://app.osaas.io/dashboard/service/umami-software-umami). Go to the tab "Service Secrets" and click on "New Secret".
 
 ![Skärmavbild 2025-04-10 kl  14 57 49](https://github.com/user-attachments/assets/d3e33b57-eae8-480e-a775-bfe325fa42e7)
 
-In our example it was `postgres://postgres:umami@172.232.131.169:10505/postgres` and we will store it in the a secret named `dburl`.
+In our example it was `postgres://postgres:umami@203.0.113.10:10505/postgres` and we will store it in the a secret named `dburl`.
 
 ## Step 3: Create Umami instance
 Now we can create the Umami instance by going to the tab "My umamis" and click on "Create umamis".
@@ -65,11 +65,11 @@ You can also add the url and site ID as environment variables, if you want to be
 
 ![Skärmavbild 2025-04-10 kl  15 37 05](https://github.com/user-attachments/assets/867800cb-640e-44af-a76a-069578ac73b3)
 
-In our example the url is `https://eyevinnlab-guide.umami-software-umami.auto.prod.osaas.io/script.js` and the site ID is `5bddefd1-1d89-4a19-a895-44edee1e2d0d`.
+In our example the url is `https://eyevinnlab-guide.umami-software-umami.auto.prod-se.osaas.io/script.js` and the site ID is `5bddefd1-1d89-4a19-a895-44edee1e2d0d`.
 
 Your environment variables could then look something like this: 
 
-`UMAMI_URL=https://eyevinnlab-guide.umami-software-umami.auto.prod.osaas.io/script.js`
+`UMAMI_URL=https://eyevinnlab-guide.umami-software-umami.auto.prod-se.osaas.io/script.js`
 
 `UMAMI_SITE_ID=5bddefd1-1d89-4a19-a895-44edee1e2d0d`
 

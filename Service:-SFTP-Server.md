@@ -31,7 +31,7 @@ sftp -P <PORT> <username>@<host>
 For example:
 
 ```bash
-sftp -P 10522 upload@mysftp-atmoz-sftp.auto.prod.osaas.io
+sftp -P 10522 upload@mysftp-atmoz-sftp.auto.prod-se.osaas.io
 ```
 
 Enter the password when prompted. You land in the user's home directory at `/home/<username>/upload/`.

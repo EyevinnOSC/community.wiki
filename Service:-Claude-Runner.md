@@ -64,7 +64,7 @@ Or use the [setup-parameter-store](https://docs.osaas.io/osaas.wiki/User-Guide%3
 2. Set the environment variables your job needs:
 
 ```bash
-curl -X PUT "https://<tenant>-myagentconfig.eyevinn-app-config-svc.auto.prod.osaas.io/api/v1/config/SLACK_WEBHOOK_URL" \
+curl -X PUT "https://<tenant>-myagentconfig.eyevinn-app-config-svc.auto.prod-se.osaas.io/api/v1/config/SLACK_WEBHOOK_URL" \
   -H "Content-Type: application/json" \
   -d '{"value": "https://hooks.slack.com/services/T00/B00/xxxx"}'
 ```

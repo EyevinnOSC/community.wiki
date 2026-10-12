@@ -17,7 +17,7 @@ Once the status indicator turns green and shows **running**, click the instance 
 SRS listens for RTMP streams on port 1935 by default. Push a stream using OBS, ffmpeg, or any RTMP encoder:
 
 ```bash
-INSTANCE_HOST=mystream.ossrs-srs.auto.prod.osaas.io
+INSTANCE_HOST=mystream.ossrs-srs.auto.prod-se.osaas.io
 
 # Push using ffmpeg
 ffmpeg -re -i input.mp4 \
@@ -41,7 +41,7 @@ Once a stream is being pushed, it is immediately available in multiple formats:
 For example, play the HLS stream in a browser or player:
 
 ```bash
-ffplay https://mystream.ossrs-srs.auto.prod.osaas.io/live/stream.m3u8
+ffplay https://mystream.ossrs-srs.auto.prod-se.osaas.io/live/stream.m3u8
 ```
 
 ## Step 4: View the SRS console
@@ -55,7 +55,7 @@ The SRS web console is available at your instance URL (no login required). It sh
 ## Usage example (Node.js client)
 
 ```javascript
-const INSTANCE_URL = 'https://mystream.ossrs-srs.auto.prod.osaas.io';
+const INSTANCE_URL = 'https://mystream.ossrs-srs.auto.prod-se.osaas.io';
 
 // Fetch SRS API to list active streams
 const response = await fetch(`${INSTANCE_URL}/api/v1/streams/`);

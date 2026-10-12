@@ -55,6 +55,6 @@ Now you can generate the service access token using the OSC command line tool.
 Then you can use for example `curl` or another HTTP client to generate a description.
 
 ```bash
-% curl -H 'Authorization: Bearer <service-token>' "https://eyevinnlab-tutorial.eyevinn-img-alt-gen.auto.prod.osaas.io/image/alt?url=https%3A%2F%2Fblog.osaas.io%2Fwp-content%2Fuploads%2F2025%2F02%2Fimage-1536x851.png&format=text"
+% curl -H 'Authorization: Bearer <service-token>' "https://eyevinnlab-tutorial.eyevinn-img-alt-gen.auto.prod-se.osaas.io/image/alt?url=https%3A%2F%2Fblog.osaas.io%2Fwp-content%2Fuploads%2F2025%2F02%2Fimage-1536x851.png&format=text"
 The image displays a dashboard tracking the status and performance of streaming monitors, showing active status, uptime, and error rates.
 ```

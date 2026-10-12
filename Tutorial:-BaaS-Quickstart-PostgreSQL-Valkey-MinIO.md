@@ -33,7 +33,7 @@ PostgreSQL is where your app stores structured data: user profiles, app content,
 Your PostgreSQL connection details will look like this:
 
 ```
-Host:     <your-tenant>-myapp-db.birme-osc-postgresql.auto.prod.osaas.io
+Host:     <your-tenant>-myapp-db.birme-osc-postgresql.auto.prod-se.osaas.io
 Port:     5432
 Database: appdb
 User:     appuser
@@ -92,12 +92,12 @@ MinIO provides S3-compatible object storage for images, files, and any binary co
 Your MinIO endpoint will look like this:
 
 ```
-Endpoint: https://<your-tenant>-myapp-storage.minio-minio.auto.prod.osaas.io
+Endpoint: https://<your-tenant>-myapp-storage.minio-minio.auto.prod-se.osaas.io
 AccessKey: approot
 SecretKey: <your-root-password>
 ```
 
-Create a bucket for your app's files. You can use the MinIO web console at `https://<your-tenant>-myapp-storage.minio-minio.auto.prod.osaas.io` (log in with your root credentials), or use the AWS CLI:
+Create a bucket for your app's files. You can use the MinIO web console at `https://<your-tenant>-myapp-storage.minio-minio.auto.prod-se.osaas.io` (log in with your root credentials), or use the AWS CLI:
 
 ```bash
 export AWS_ACCESS_KEY_ID=approot

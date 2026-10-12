@@ -46,7 +46,7 @@ Restreamer will push your source stream to all configured destinations simultane
 Ingest with ffmpeg and push to your Restreamer instance over RTMP:
 
 ```bash
-INSTANCE_HOST=mystream.datarhei-restreamer.auto.prod.osaas.io
+INSTANCE_HOST=mystream.datarhei-restreamer.auto.prod-se.osaas.io
 
 ffmpeg -re -i input.mp4 \
   -c:v libx264 -preset veryfast -b:v 3000k \
@@ -87,8 +87,8 @@ For the optional token parameter, append `?streamid=<value>` according to the Re
 Use ffmpeg to receive an SRT stream from an external source (for example an [SRT Stream Generator](Service:-SRT-Stream-Generator.md) instance) and push it into Restreamer via RTMP:
 
 ```bash
-SRT_SOURCE_HOST=my-generator.bjowestman-srt-stream-generator.auto.prod.osaas.io
-RESTREAMER_HOST=mystream.datarhei-restreamer.auto.prod.osaas.io
+SRT_SOURCE_HOST=my-generator.bjowestman-srt-stream-generator.auto.prod-se.osaas.io
+RESTREAMER_HOST=mystream.datarhei-restreamer.auto.prod-se.osaas.io
 
 ffmpeg \
   -i "srt://${SRT_SOURCE_HOST}:9000?mode=caller" \

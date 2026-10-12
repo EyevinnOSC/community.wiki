@@ -100,7 +100,7 @@ Pass the SAT as a bearer token in the `Authorization` header:
 
 ```bash
 curl -H "Authorization: Bearer <sat>" \
-  https://<tenant>-<instance>.eyevinn-test-adserver.auto.prod.osaas.io/api/v1/ads
+  https://<tenant>-<instance>.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/ads
 ```
 
 Alternatively, set the `<serviceId>.sat` cookie for browser-based requests. This is handled automatically by the web console.

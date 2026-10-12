@@ -41,7 +41,7 @@ When you first open Memos, you are prompted to create an admin account. There ar
 Memos exposes a REST API for programmatic access. After signing in, retrieve your API access token from **Settings → My Account → Access Tokens**, then use it to create notes:
 
 ```bash
-curl -X POST https://<your-instance>.auto.prod.osaas.io/api/v1/memos \
+curl -X POST https://<your-instance>.auto.prod-se.osaas.io/api/v1/memos \
   -H "Authorization: Bearer <access-token>" \
   -H "Content-Type: application/json" \
   -d '{"content": "Hello from OSC!", "visibility": "PRIVATE"}'

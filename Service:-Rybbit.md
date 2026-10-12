@@ -24,7 +24,7 @@ Create a ClickHouse instance. **Do not set a user** — leave the user field emp
 **Important:** After your ClickHouse instance is running, note its **instance URL** from the instance card. It will look like:
 
 ```
-https://<name>.clickhouse-clickhouse.auto.prod.osaas.io
+https://<name>.clickhouse-clickhouse.auto.prod-se.osaas.io
 ```
 
 You will need this full URL for the Rybbit configuration (not just the IP address).
@@ -48,7 +48,7 @@ When creating the Rybbit instance, fill in the configuration fields:
 | **PostgresUser** | PostgreSQL username | The user you set when creating the instance |
 | **PostgresPassword** | PostgreSQL password | The password you set when creating the instance |
 | **PostgresDb** | PostgreSQL database name | The database you set when creating the instance |
-| **ClickhouseHost** | Full URL of your ClickHouse instance | **Must be a full URL**, e.g. `https://myinstance.clickhouse-clickhouse.auto.prod.osaas.io`. Do NOT use a bare IP address. |
+| **ClickhouseHost** | Full URL of your ClickHouse instance | **Must be a full URL**, e.g. `https://myinstance.clickhouse-clickhouse.auto.prod-se.osaas.io`. Do NOT use a bare IP address. |
 | **ClickhousePassword** | ClickHouse password | **Required.** Must match the password set on the `default` user of the ClickHouse instance. |
 | **ClickhouseDb** | ClickHouse database name | Optional. Defaults to `default` if not set. |
 | **BetterAuthSecret** | Random secret string | Use the secret you created in Step 2 |
@@ -58,7 +58,7 @@ When creating the Rybbit instance, fill in the configuration fields:
 
 ### Common mistakes
 
-- **ClickhouseHost must be a URL, not an IP**: The ClickHouse client library requires a full URL with protocol (e.g., `https://myinstance.clickhouse-clickhouse.auto.prod.osaas.io`). A bare IP like `172.232.137.101` will cause the app to crash with "ClickHouse URL is malformed".
+- **ClickhouseHost must be a URL, not an IP**: The ClickHouse client library requires a full URL with protocol (e.g., `https://myinstance.clickhouse-clickhouse.auto.prod-se.osaas.io`). A bare IP like `203.0.113.10` will cause the app to crash with "ClickHouse URL is malformed".
 - **Do not set a ClickHouse user**: Rybbit connects as the `default` user and has no config field to change this. If you create the ClickHouse instance with a custom user, Rybbit cannot authenticate. Leave the user field empty when creating the ClickHouse instance.
 - **ClickHouse password is required**: Even though the ClickHouse instance creation does not enforce a password, you must set one because Rybbit requires `ClickhousePassword`. Set the password on the ClickHouse instance (on the `default` user) and use the same password in the Rybbit config.
 

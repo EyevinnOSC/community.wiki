@@ -46,7 +46,7 @@ alias:type:url;username;password
 Multiple datasources can be separated with `|`. For example, to connect to a Prometheus instance:
 
 ```
-prom:prometheus:https://myname.birme-osc-prometheus.auto.prod.osaas.io
+prom:prometheus:https://myname.birme-osc-prometheus.auto.prod-se.osaas.io
 ```
 
 **Option B — Add manually via the UI**: After logging in, go to **Connections → Data Sources → Add new data source** and configure it from the list.

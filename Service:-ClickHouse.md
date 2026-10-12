@@ -195,12 +195,12 @@ Find the IP and Port on the ClickHouse server instance card.
 
 <img width="428" alt="Skärmavbild 2025-02-13 kl  08 42 18" src="https://github.com/user-attachments/assets/1f0f5642-4b84-48b1-963b-074fc29dbcd4" />
 
-The ClickHouse URL in this example is then `clickhouse://myuser:secret@172.232.131.169:10523` and what you specify when you run the client.
+The ClickHouse URL in this example is then `clickhouse://myuser:secret@203.0.113.10:10523` and what you specify when you run the client.
 
 ```
-% clickhouse client clickhouse://myuser:secret@172.232.131.169:10523
+% clickhouse client clickhouse://myuser:secret@203.0.113.10:10523
 ClickHouse client version 25.1.3.23 (official build).
-Connecting to 172.232.131.169:10523 as user myuser.
+Connecting to 203.0.113.10:10523 as user myuser.
 Connected to ClickHouse server version 24.12.3.
 
 eyevinnlab-guide-7cc86668b-wmq57 :)

@@ -54,7 +54,7 @@ If none of these match, set `OSC_BUILD_CMD` to specify an explicit build command
 OSC builds your application and assigns it a public HTTPS URL:
 
 ```
-https://<appname>.auto.prod.osaas.io
+https://<appname>.auto.prod-se.osaas.io
 ```
 
 ### Monorepo support

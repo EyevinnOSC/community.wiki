@@ -20,7 +20,7 @@ It is a good practice to store credentials as secrets and refer to them when cre
 
 Create the following secret:
 
-* `dburl` with the MariaDB connection URL from Step 1 (e.g. `mysql://ghost:mypassword@172.232.131.169:10506/ghost`)
+* `dburl` with the MariaDB connection URL from Step 1 (e.g. `mysql://ghost:mypassword@203.0.113.10:10506/ghost`)
 
 If you plan to send emails (newsletters, member invitations, password resets), also create:
 

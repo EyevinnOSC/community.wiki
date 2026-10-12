@@ -88,7 +88,7 @@ osc create eyevinn-openevents myevents \
   -o stripeSecretKey="{{secrets.stripesk}}" \
   -o stripePublishableKey="pk_live_..." \
   -o stripeWebhookSecret="{{secrets.stripewebhook}}" \
-  -o s3Endpoint="https://myminio.minio-minio.auto.prod.osaas.io" \
+  -o s3Endpoint="https://myminio.minio-minio.auto.prod-se.osaas.io" \
   -o s3Region="us-east-1" \
   -o s3BucketName="events-media" \
   -o s3AccessKeyId="{{secrets.s3key}}" \

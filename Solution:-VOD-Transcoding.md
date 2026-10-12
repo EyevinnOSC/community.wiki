@@ -84,7 +84,7 @@ Go to the web user interface and navigate to the service called [SVT Encore](htt
     <tr>
       <td>S3 Endpoint</td>
       <td>Endpoint URL of the S3-compatible object storage</td>
-      <td>https://eyevinn-demo.minio-minio.auto.prod.osaas.io</td>
+      <td>https://eyevinn-demo.minio-minio.auto.prod-se.osaas.io</td>
     </tr>
   </tbody>
 </table>
@@ -114,7 +114,7 @@ Valkey provides a Redis-compatible key/value store, and we will use it to create
 <image src="https://github.com/user-attachments/assets/ff8d30ec-f7f4-433c-ba6e-61e8500fb2e9" width="500">
 
 Note down the IP and port of the Valkey instance card, and this is what will be the Redis URL that we will refer to later in this blog. The Redis URL is constructed by adding `redis://`in front of the IP and port.
-In this example, it would be `redis://172.232.131.169:10511`. Save this for later.
+In this example, it would be `redis://203.0.113.10:10511`. Save this for later.
 
 <image src="https://github.com/user-attachments/assets/6ebd4ee8-db8b-4024-8ef1-06e3c36645df" width="500">
 
@@ -122,7 +122,7 @@ In this example, it would be `redis://172.232.131.169:10511`. Save this for late
 
 We will now create a separate service that can be used to monitor a transcoding job in SVT Encore, so we know when the file is ready to be packaged. Navigate to the [Encore Callback Listener](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener) in the web user interface. Click on the button “Create callback” and enter the instance parameters according to **Table 2**. In this example:
 
- - Redis URL: `redis://172.232.131.169:10511`
+ - Redis URL: `redis://203.0.113.10:10511`
  - SVT Encore URL. `https://demo-blog.encore.prod.osaas.io`
 
 <image src="https://github.com/user-attachments/assets/22d0593c-79d4-4d12-8e3a-f784a0a5a2e0" width="500">
@@ -144,7 +144,7 @@ We will now create a separate service that can be used to monitor a transcoding 
     <tr>
       <td>RedisUrl</td>
       <td>Redis URL created from your Valkey instance</td>
-      <td>redis://172.232.131.169:10511</td>
+      <td>redis://203.0.113.10:10511</td>
     </tr>
     <tr>
       <td>EncoreUrl</td>
@@ -165,7 +165,7 @@ We will now create a separate service that can be used to monitor a transcoding 
 
 <image src="https://github.com/user-attachments/assets/d29e36cf-6f32-4fff-8dda-5187c4baa5a4" width="500">
 
-The URL to the callback listener in this case is `https://eyevinn-vod.eyevinn-encore-callback-listener.auto.prod.osaas.io/encoreCallback`. Save the URL to your Encore Callback Listener instance for later.
+The URL to the callback listener in this case is `https://eyevinn-vod.eyevinn-encore-callback-listener.auto.prod-se.osaas.io/encoreCallback`. Save the URL to your Encore Callback Listener instance for later.
 
 ### Step 4: Create Encore Packager service
 
@@ -190,7 +190,7 @@ We can now move on with creating the [Encore Packager service](https://app.osaas
     <tr>
       <td>RedisUrl</td>
       <td>Redis URL created from your Valkey instance</td>
-      <td>redis://172.232.131.169:10511</td>
+      <td>redis://203.0.113.10:10511</td>
     </tr>
     <tr>
       <td>RedisQueue</td>
@@ -235,7 +235,7 @@ We can now move on with creating the [Encore Packager service](https://app.osaas
     <tr>
       <td>S3EndpointUrl</td>
       <td>Endpoint URL of the S3-compatible object storage</td>
-      <td>https://eyevinn-demo.minio-minio.auto.prod.osaas.io</td>
+      <td>https://eyevinn-demo.minio-minio.auto.prod-se.osaas.io</td>
     </tr>
     <tr>
       <td>OutputSubfolderTemplate</td>
@@ -245,7 +245,7 @@ We can now move on with creating the [Encore Packager service](https://app.osaas
     <tr>
       <td>CallbackUrl</td>
       <td>URL to your Encore Callback Listener instance</td>
-      <td>https://eyevinn-vod.eyevinn-encore-callback-listener.auto.prod.osaas.io</td>
+      <td>https://eyevinn-vod.eyevinn-encore-callback-listener.auto.prod-se.osaas.io</td>
     </tr>
   </tbody>
 </table>
@@ -273,7 +273,7 @@ Then, enter the following JSON in the Request body and press "Execute". The `pro
   "profile": "program",
   "outputFolder": "/usercontent/",
   "baseName": "tutorial1",
-  "progressCallbackUri": "https://eyevinn-vod.eyevinn-encore-callback-listener.auto.prod.osaas.io/encoreCallback",
+  "progressCallbackUri": "https://eyevinn-vod.eyevinn-encore-callback-listener.auto.prod-se.osaas.io/encoreCallback",
   "inputs": [
     {
       "uri": "https://testcontent.eyevinn.technology/mp4/stswe-tvplus-promo.mp4",
@@ -344,7 +344,7 @@ Create an alias for the storage service you created, where `<tenant>` is the ID 
 
 ```bash
 % mc alias set transcoding\
-  https://<tenant>-transcoding.minio-minio.auto.prod.osaas.io \
+  https://<tenant>-transcoding.minio-minio.auto.prod-se.osaas.io \
   guide \
   guidepassword123
 Added `transcoding` successfully.
@@ -371,11 +371,11 @@ We will be using the AWS command line S3 client to upload the file. You can use 
 Upload video file and generate a signed HTTPS URL pointing to it.
 
 ```bash
-% aws --endpoint-url=https://demo-transcoding.minio-minio.auto.prod.osaas.io \
+% aws --endpoint-url=https://demo-transcoding.minio-minio.auto.prod-se.osaas.io \
   s3 cp ./stswe-tvplus-promo.mp4 s3://input/
 upload: ./stswe-tvplus-promo.mp4 to s3://input/stswe-tvplus-promo.mp4
 
-% aws --endpoint-url=https://demo-transcoding.minio-minio.auto.prod.osaas.io \
+% aws --endpoint-url=https://demo-transcoding.minio-minio.auto.prod-se.osaas.io \
   s3 presign s3://input/stswe-tvplus-promo.mp4 \
   --expires-in 86400
 <signed URL>
@@ -411,7 +411,7 @@ Navigate to the [Valkey service in Open Source Cloud](https://app.osaas.io/dashb
 
 <img width="534" alt="Skarmavbild-2024-10-21-kl -17 28 48" src="https://github.com/user-attachments/assets/4513e965-4634-40f8-8a9b-3c6983cdec55">
 
-Note down the IP and port to the Valkey instance card and this is what will be the Redis URL that we will refer to later in this blog. In this example it would be `redis://172.232.131.169:10507`.
+Note down the IP and port to the Valkey instance card and this is what will be the Redis URL that we will refer to later in this blog. In this example it would be `redis://203.0.113.10:10507`.
 
 <img width="418" alt="Skarmavbild-2024-10-21-kl -17 29 31" src="https://github.com/user-attachments/assets/68ed4ecb-1b81-490b-837a-3002987af841">
 
@@ -455,7 +455,7 @@ Click on the POST /encoreJobs bar and button Try it out and enter the following 
   "profile": "program",
   "outputFolder": "/usercontent/",
   "baseName": "tutorial1",
-  "progressCallbackUri": "https://eyevinn-blog.eyevinn-encore-callback-listener.auto.prod.osaas.io/encoreCallback",
+  "progressCallbackUri": "https://eyevinn-blog.eyevinn-encore-callback-listener.auto.prod-se.osaas.io/encoreCallback",
   "inputs": [
     {
       "uri": "https://testcontent.eyevinn.technology/mp4/stswe-tvplus-promo.mp4",

@@ -73,7 +73,7 @@ The `<instance-url>` is the full URL of the specific service instance you want t
 Never hardcode a service instance URL. Instance URLs are generated at creation time and look like:
 
 ```
-https://<tenant>-<instance>.<serviceId>.auto.prod.osaas.io
+https://<tenant>-<instance>.<serviceId>.auto.prod-se.osaas.io
 ```
 
 The recommended pattern is to store the URL in a **parameter store** and let the platform inject it as an environment variable at startup.

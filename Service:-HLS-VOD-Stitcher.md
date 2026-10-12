@@ -26,7 +26,7 @@ curl -v -X POST -H "Content-Type: application/json" -d '{
   "breaks": [
     { "pos": 0, "duration": 15000, "url": "https://maitv-vod.lab.eyevinn.technology/ads/apotea-15s.mp4/master.m3u8" }
   ]
-}' https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod.osaas.io/stitch/
+}' https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod-se.osaas.io/stitch/
 ```
 
 In response you then get the following JSON object:
@@ -42,7 +42,7 @@ basically what you get is a base64 encoded version of the JSON that you posted a
 To playback the stitched version enter the provided payload as a query parameter to the stitcher, e.g (where `eyevinn` is replaced with your tenant id): 
 
 ```
-https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod.osaas.io/stitch/master.m3u8?payload=eyJ1cmkiOiJodHRwczovL21haXR2LXZvZC5sYWIuZXlldmlubi50ZWNobm9sb2d5L1ZJTk4ubXA0L21hc3Rlci5tM3U4IiwiYnJlYWtzIjpbeyJwb3MiOjAsImR1cmF0aW9uIjoxNTAwMCwidXJsIjoiaHR0cHM6Ly9tYWl0di12b2QubGFiLmV5ZXZpbm4udGVjaG5vbG9neS9hZHMvYXBvdGVhLTE1cy5tcDQvbWFzdGVyLm0zdTgifV19
+https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod-se.osaas.io/stitch/master.m3u8?payload=eyJ1cmkiOiJodHRwczovL21haXR2LXZvZC5sYWIuZXlldmlubi50ZWNobm9sb2d5L1ZJTk4ubXA0L21hc3Rlci5tM3U4IiwiYnJlYWtzIjpbeyJwb3MiOjAsImR1cmF0aW9uIjoxNTAwMCwidXJsIjoiaHR0cHM6Ly9tYWl0di12b2QubGFiLmV5ZXZpbm4udGVjaG5vbG9neS9hZHMvYXBvdGVhLTE1cy5tcDQvbWFzdGVyLm0zdTgifV19
 ```
 
 Provide the URL to the video player

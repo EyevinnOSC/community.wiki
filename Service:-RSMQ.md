@@ -65,7 +65,7 @@ curl -X DELETE https://{instance-url}/queues/tasks/messages/{id}
 ## Usage Example
 
 ```javascript
-const BASE = 'https://myqueue.smrchy-rest-rsmq.auto.prod.osaas.io';
+const BASE = 'https://myqueue.smrchy-rest-rsmq.auto.prod-se.osaas.io';
 
 async function enqueue(job) {
   await fetch(`${BASE}/queues/jobs/messages`, {

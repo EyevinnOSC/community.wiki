@@ -12,7 +12,7 @@ Click on the button "Create lambda" in the web user interface.
 
 ![Skärmavbild 2024-09-20 kl  18 14 39](https://github.com/user-attachments/assets/7481fae7-ed50-4a6f-ac13-aabce5bce32c)
 
-Enter the name of the lambda, for example `guide`. When created the Lambda is available at `https://<tenant>-guide.birme-lambda.auto.prod.osaas.io` where `<tenant>` is the id of your tenant.
+Enter the name of the lambda, for example `guide`. When created the Lambda is available at `https://<tenant>-guide.birme-lambda.auto.prod-se.osaas.io` where `<tenant>` is the id of your tenant.
 
 ## Step 2: Create a sample application
 
@@ -41,7 +41,7 @@ Package the file in a zip file
 Upload the zip file to the server (using curl for example)
 
 ```
-% curl -v -F upload=@example.zip -H 'Authorization: Bearer <SAT>' https://<tenant>-guide.birme-lambda.auto.prod.osaas.io/upload
+% curl -v -F upload=@example.zip -H 'Authorization: Bearer <SAT>' https://<tenant>-guide.birme-lambda.auto.prod-se.osaas.io/upload
 ```
 
 Replace `<SAT>` with the service access token. See [Service Access Tokens](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Service-Access-Tokens.html) for instructions on how to acquire one.
@@ -51,7 +51,7 @@ Replace `<SAT>` with the service access token. See [Service Access Tokens](https
 To run the sample application you send an HTTP request to the `/event` endpoint, e.g.
 
 ```
-% curl -v -X POST -H 'Content-Type: application/json' -d '{ "hej": "hopp" }' https://eyevinn-test.birme-lambda.auto.prod.osaas.io/event
+% curl -v -X POST -H 'Content-Type: application/json' -d '{ "hej": "hopp" }' https://eyevinn-test.birme-lambda.auto.prod-se.osaas.io/event
 {"message":"hello world"}
 ```
 

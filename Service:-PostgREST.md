@@ -16,7 +16,7 @@ Based on the IP and port the URI to your PostgreSQL database is `postgres://post
 
 ![Skärmavbild 2025-03-07 kl  16 53 39](https://github.com/user-attachments/assets/abd2bd18-2fd5-4202-85ad-285ad0c68471)
 
-In our example it is `postgres://postgres:guide@172.232.131.169:10538/postgres`.
+In our example it is `postgres://postgres:guide@203.0.113.10:10538/postgres`.
 
 Use the `psql` command line tool to access the database. The tool can be installed with for example Homebrew.
 
@@ -25,7 +25,7 @@ Use the `psql` command line tool to access the database. The tool can be install
 ```
 
 ```bash
-% psql -h 172.232.131.169 -p 10538 -U postgres
+% psql -h 203.0.113.10 -p 10538 -U postgres
 Password for user postgres:
 ```
 
@@ -75,7 +75,7 @@ It is a good practice to store the database credentials as a secret and refer to
 
 ![Skärmavbild 2025-03-07 kl  17 11 16](https://github.com/user-attachments/assets/a8cfdd4d-8982-4639-b1b0-756e8d125ee1)
 
-In our example the URI is `postgres://authenticator:mysecretpassword@172.232.131.169:10538/postgres` and this is what we will store in the a secret named `dburl`.
+In our example the URI is `postgres://authenticator:mysecretpassword@203.0.113.10:10538/postgres` and this is what we will store in the a secret named `dburl`.
 
 ## Step 3: Create PostgREST instance
 
@@ -85,14 +85,14 @@ Now we can create the PostgREST instance by going to the tab "My Postgrests" and
 
 We give it the name `guide` and reference the secret we created in step 2 as the URI to the database. Provide the `web_anon` role and schema `api` that we created.
 
-When the instance is up and running it is ready to serve web requests at the address shown on the instance card, in our case it is `https://eyevinnlab-guide.postgrest-postgrest.auto.prod.osaas.io`, 
+When the instance is up and running it is ready to serve web requests at the address shown on the instance card, in our case it is `https://eyevinnlab-guide.postgrest-postgrest.auto.prod-se.osaas.io`, 
 
 ![Skärmavbild 2025-03-07 kl  17 14 42](https://github.com/user-attachments/assets/122595aa-6bc9-4da3-8f5f-9b2be24fca2d)
 
 There are many nice graphical API exploration tools you can use, but for this tutorial we’ll use curl because it’s likely to be installed on your system already. Open a new terminal (leaving the one open that PostgREST is running inside). Try doing an HTTP request for the todos.
 
 ```bash
-% curl https://eyevinnlab-guide.postgrest-postgrest.auto.prod.osaas.io/todos
+% curl https://eyevinnlab-guide.postgrest-postgrest.auto.prod-se.osaas.io/todos
 [{"id":1,"done":false,"task":"finish tutorial 0","due":null}, 
  {"id":2,"done":false,"task":"pat self on back","due":null}]
 ```
@@ -102,7 +102,7 @@ With the current role permissions, anonymous requests have read-only access to t
 ```bash
 % curl -X POST -H 'Content-Type: application/json' \
   -d '{"task": "do bad thing"}' \
-  https://eyevinnlab-guide.postgrest-postgrest.auto.prod.osaas.io/todos
+  https://eyevinnlab-guide.postgrest-postgrest.auto.prod-se.osaas.io/todos
 {"code":"42501","details":null,"hint":null,"message":"permission denied for table todos"}
 ```
 

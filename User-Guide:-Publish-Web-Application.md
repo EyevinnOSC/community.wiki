@@ -219,7 +219,7 @@ Ensure your repository has a `Dockerfile` or follows a standard project layout t
 OSC builds and deploys your server automatically. Once running, it receives a public HTTPS URL:
 
 ```
-https://<appname>.auto.prod.osaas.io
+https://<appname>.auto.prod-se.osaas.io
 ```
 
 ### Step 3: Connect AI agents to your MCP server
@@ -227,7 +227,7 @@ https://<appname>.auto.prod.osaas.io
 Use the public URL as the MCP endpoint. For example in Claude Code:
 
 ```bash
-claude mcp add --transport http mymcp https://<appname>.auto.prod.osaas.io/mcp
+claude mcp add --transport http mymcp https://<appname>.auto.prod-se.osaas.io/mcp
 ```
 
 Or in `~/.cursor/mcp.json`:
@@ -237,7 +237,7 @@ Or in `~/.cursor/mcp.json`:
   "mcpServers": {
     "mymcp": {
       "type": "http",
-      "url": "https://<appname>.auto.prod.osaas.io/mcp"
+      "url": "https://<appname>.auto.prod-se.osaas.io/mcp"
     }
   }
 }
