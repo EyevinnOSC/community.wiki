@@ -4,6 +4,57 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-12
+
+### osaas-app v8.25.0
+- Add Liivo first-deploy emails for day 0, 3 and 7
+
+### osaas-ai v8.15.1
+- Fix wait-for-parameter-store so it keeps polling when the route returns a 404 while starting
+
+### osaas-deploy-manager v8.19.0
+- Fix My Apps build status so the ingress default server answer is no longer treated as a ready build
+- Expose the instance service allowlist on GET /mycdn/enabled
+- Fix the CDN fallback domain zone suffix per environment
+
+---
+
+## 2026-10-11
+
+### osaas-app v8.24.0
+- Add a Getting started video to the start page empty state
+- Add a root-domain A record option in the My Apps DNS Configuration dialog
+- Add View runs entry point with run history and logs for My Jobs
+- Add a voucher field under the plan choice when creating a workspace
+- Add an Earlier conversation divider for restored inline AI chat messages
+- Show an upgrade prompt when a free workspace with zero balance is refused a service action or resume
+- Fix token packs so they no longer expire and update the copy
+- Fix the Plan changed title for immediate step-downs
+- Fix the cookie banner placement on mobile landing pages
+- Raise the deploy order timeout so slow deploys no longer show an error
+
+### osaas-ai v8.15.0
+- Add root-domain A-record DNS options to the my-domain MCP tools
+- Add custom-domain DNS guidance for root domains to the AI chat
+- Fix wait-for-app-ready so ingress default-server answers are not reported as ready
+- Fix wait-for-parameter-store retry on transient edge 404 responses
+- Fix CouchDB readiness probe when the database URL includes a database name
+
+### osaas-deploy-manager v8.18.0
+- Add run history and run logs endpoints for My Jobs (GET /myjobs/:name/runs and /runs/:runId/logs)
+- Accept and return gitCredentialRef on POST and PATCH /myjobs
+- Add stable OSC hostnames and certificate renewal for My CDN sites
+
+### osaas-money-manager v8.11.0
+- Fix paid-to-paid downgrade within the billing window
+- Allow /pricing for Stripe tenants whose subscription has ended
+- Add a voucher preview endpoint for the signup plan step
+
+### osaas-landing-app v3.52.1
+- Link the migrate-from-managed-PaaS page from the footer
+
+---
+
 ## 2026-10-09
 
 ### osaas-app v8.23.0
