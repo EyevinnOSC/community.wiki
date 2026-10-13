@@ -95,8 +95,8 @@ Each My Page can have one custom domain mapped to it. This requires a paid OSC p
 
 1. Click the site name in the My Pages list to open its detail view
 2. Under **Custom domain**, enter your domain (e.g. `mysite.example.com`) and click **Attach domain**
-3. The UI shows a DNS target value and a "Certificate being issued" status badge
-4. At your DNS registrar, create a CNAME record pointing your domain to the DNS target shown
+3. The UI shows DNS instructions for your domain type and a "Certificate being issued" status badge
+4. At your DNS registrar, create the record shown: a CNAME record for a subdomain, or an A record for a root domain
 5. Once DNS propagates and the certificate issues (usually 2-10 minutes), the badge updates to **Active**
 
 To remove a custom domain, open the site detail view and click **Remove domain**.
@@ -105,11 +105,16 @@ You can attach only one custom domain per site. Reserved platform domains (`*.pa
 
 ### DNS record example
 
-| Type | Name | Value |
-|------|------|-------|
-| CNAME | mysite | `<dns-target-from-osc>` |
+The site detail view shows the record to create for your domain type:
 
-Use the exact DNS target value shown in the OSC web console. Do not hardcode a hostname.
+| Domain type | Type | Name | Value |
+|-------------|------|------|-------|
+| Subdomain (for example `www.example.com`) | CNAME | www | `<dns-target-from-osc>` |
+| Root domain (for example `example.com`) | A | @ | `<ip-address-from-osc>` |
+
+A CNAME record is not allowed at the root of a domain, so use an A record there. The IP address is resolved from the DNS target and shown in the instructions. If it cannot be resolved, run `dig +short <dns-target>` to look it up. An A record does not follow address changes automatically, so update it if you are notified of a new address. If your DNS provider supports ALIAS or ANAME records you can point those at the DNS target instead.
+
+Use the exact values shown in the OSC web console. Do not hardcode a hostname or address. See [Custom Domains](User-Guide:-Custom-Domains) for the general guide.
 
 > **Note:** Custom domains on My Pages use Let's Encrypt certificates provisioned automatically by the platform once DNS propagates. The certificate status auto-updates in the site detail view.
 
