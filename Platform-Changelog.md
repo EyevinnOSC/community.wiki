@@ -6,7 +6,8 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ## 2026-10-13
 
-### osaas-app v8.25.1
+### osaas-app v8.26.0
+- Skip the captcha for email-verified users when creating a workspace, and fail closed if the status check errors
 - Show CNAME and A-record DNS instructions for My Pages custom domains
 - Show the Getting started video first and larger in the onboarding card
 - Show a poster thumbnail on the Getting started video
@@ -14,16 +15,24 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Show the product tour steps centred on narrow windows when the sidebar is hidden
 - Fix the low-token email so it no longer says to wait for tomorrow's refill
 
-### osaas-ai v8.15.3
+### osaas-ai v8.16.0
 - Keep polling wait-for-app-ready on transient 502, 503 and 504 answers and report a failed build as FAILED
 - Report the measured wait and reset the crash-loop counter per generation in wait-for-app-ready
 - Send the plan type to checkout in the upgrade-plan tool
 - Use the prod-se host in the architect instructions, secrets guide and skill examples
 - List the OSC MCP server in the official MCP Registry
 
-### osaas-deploy-manager v8.19.1
+### osaas-deploy-manager v8.20.0
+- Parse bring-your-own-domain (BYOD) settings for CDN sites from configuration
 - Return the DNS target for My Pages custom domains
 - Fix certificate issuance for wildcard domains with long names
+
+### osaas-landing-app v3.53.0
+- Add use case page on diagnosing and restarting a broken app with an agent
+- Add "build with your own AI, run on open source hosted in Sweden" job to the For Builders page
+- Link the official MCP Registry listing on the /mcp page
+- List Varnish for optional CDN acceleration on the subprocessors page
+- Improve readability of primary call-to-action buttons and the mobile stack table on launch pages
 
 ---
 
