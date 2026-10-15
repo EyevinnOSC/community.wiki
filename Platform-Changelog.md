@@ -4,6 +4,13 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-15
+
+### osaas-money-manager v8.12.0
+- Fix plan swaps within the billing window so they fall back to the canonical price when the product family lacks the target tier
+
+---
+
 ## 2026-10-13
 
 ### osaas-app v8.26.0

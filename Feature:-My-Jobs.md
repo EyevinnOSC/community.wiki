@@ -28,10 +28,20 @@ My Jobs is accessible from the top-level **Jobs** tab in the My Apps section:
 4. Click **Create job** to add a new scheduled job. The create form includes a **Parameter store** selector (optional) — choose an existing parameter store instance to inject its values as environment variables when the job runs. Use the action buttons to run, suspend, or delete an existing job.
 5. Click the **View runs** icon (or the **Last run** status chip) on a job to open its run history. Each run shows its status and whether it was started by the schedule or manually. Open a run to read its logs.
 6. To modify an existing job, click the **pencil icon** next to it. The edit modal lets you update the cron schedule, source URL, worker command, and parameter store binding without deleting and recreating the job.
+7. Both the create and edit dialogs have an optional **Git credential** selector. Pick a stored [Git Credential](Feature:-My-Apps-Git-Credentials) to let the job clone a private GitHub, GitLab or Gitea repository. Choose **None** to clear it. If you have no credentials yet, the dialog links to the page where you can add one. If the selected credential has been deleted, the selector says so and you can choose another. The credential is ignored for OSC-hosted Gitea repositories.
 
 ## How It Works
 
 When a scheduled job is due, deploy-manager spins up an ephemeral [`eyevinn-python-job-runner`](https://app.osaas.io/dashboard/service/eyevinn-python-job-runner) instance, passes your source URL and worker command, and tears it down after execution. Credentials for private OSC Gitea repositories are resolved at trigger time — they are never stored in the job definition.
+
+## Using MCP Tools
+
+AI assistants connected to the OSC MCP server can manage the git credential of a job:
+
+- `create-my-job` accepts an optional `gitCredential` argument with the friendly name of a registered Git Credential. If no credential with that name exists, the tool returns an error and nothing is created.
+- `update-my-job` sets, changes or clears the git credential of an existing job. Pass `gitCredential` to set or change it, or `clearGitCredential` to remove it (pass one of the two, not both).
+- `list-my-jobs` and `get-my-job` show the credential name as `Git Credential`.
+- `list-git-credentials` lists the credential names you can use.
 
 ## API Reference
 
