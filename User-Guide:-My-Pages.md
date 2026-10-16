@@ -19,6 +19,8 @@ Navigate to [My Pages](https://app.osaas.io/dashboard/my-pages) in the OSC web c
 
 Site names are unique across all of OSC, not just your own workspace, so a name may already be taken by another tenant.
 
+Some names are reserved for the platform and cannot be used, for example `edge`. Creating a site with a reserved name returns an error; pick another name.
+
 The site is available at `https://{name}.pages.osaas.io` immediately after publishing.
 
 ## Updating an Existing Site

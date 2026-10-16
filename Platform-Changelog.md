@@ -6,6 +6,23 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ## 2026-10-15
 
+### osaas-app v8.27.0
+- Pick a saved Git Credential in the My Jobs create and edit dialogs, with clearer messages when a credential is not found
+- Switch to the right My Apps tab when the tab link changes on the same page
+- Point Liivo upgrade links in emails at the your-apps page
+- Name the Varnish sub-processor next to Enable CDN before you click
+- Enable CDN for instance services on the allowlist
+- Place the cookie banner at the top at every window width
+
+### osaas-ai v8.17.0
+- Let create-my-job take a gitCredential so scheduled jobs can clone private repositories
+- Add the update-my-job tool to set, change or clear the Git Credential of a job
+- Mark create-service-instance without configuration and failed deploy-solution calls as errors
+
+### osaas-deploy-manager v8.21.0
+- My Domains refuses names held by a CDN site and other workspaces' recently released names
+- Fix orchestrator configuration lookup for owners with hyphenated names
+
 ### osaas-money-manager v8.12.0
 - Fix plan swaps within the billing window so they fall back to the canonical price when the product family lacks the target tier
 

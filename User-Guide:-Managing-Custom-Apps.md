@@ -19,7 +19,7 @@ A restart pulls the latest code from your git repository and restarts the applic
 
 A rebuild fully recreates the application instance from scratch. It deletes the running instance and creates a new one, clearing all caches and rebuilding from the latest source code and container image. This is slower than a restart because no caches are reused.
 
-> **Warning:** Without High Availability, the app is stopped and removed before the new build starts, so a failed rebuild leaves the app down. With High Availability (Node.js apps on a paid plan), the old version keeps serving during a rebuild. The **Recreate app** option in the update dialog shows this warning.
+> **Warning:** Without High Availability, the app is stopped and removed before the new build starts, so a failed rebuild leaves the app down. With High Availability (Node.js and Python apps on a paid plan), the old version keeps serving during a rebuild. The **Recreate app** option in the update dialog shows this warning.
 
 > **Note:** When rebuilding via the `restart-my-app` MCP tool, any parameter store (ConfigService) binding is automatically preserved and re-applied to the new instance.
 
@@ -101,7 +101,7 @@ The update flow:
 3. The proxy switches traffic from the active to the standby
 4. The previously active instance becomes the new standby
 
-> **Note:** HA gives zero-downtime deployments, not automatic failover. If the active instance crashes or runs out of memory, traffic is not moved to the standby. HA is only available for Node.js apps on paid plans.
+> **Note:** HA gives zero-downtime deployments, not automatic failover. If the active instance crashes or runs out of memory, traffic is not moved to the standby. HA is only available for Node.js and Python apps on paid plans.
 
 ### Enabling HA
 
