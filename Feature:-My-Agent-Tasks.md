@@ -222,7 +222,7 @@ The run history modal shows each recorded execution with:
 
 OSC stores up to **50 run history entries** per task. Older entries are pruned automatically when the limit is reached.
 
-Clicking **View Logs** opens the log viewer for that run. Logs are paginated and can be downloaded as a plain text file. If a run's logs have expired (typically 2-7 days after completion), the log viewer shows an expiry notice instead.
+Clicking **View Logs** opens the log viewer for that run. Logs are paginated and can be downloaded as a plain text file. Run logs are kept for 7 days after a run ends, including runs whose pod has been removed. After 7 days the log viewer tells you the logs are no longer available.
 
 **Live mode:** When you open the log viewer for a run that is currently in progress, live mode is enabled automatically — the viewer fetches new log entries every 3 seconds and scrolls to the bottom as they arrive. A red pulsing **LIVE** indicator shows when live mode is active. Click **Stop live** to pause and browse earlier entries at your own pace. For completed or failed runs, live mode is off by default; click **Live** to re-enable it if logs are still streaming.
 
@@ -388,7 +388,7 @@ Get the logs from the latest run of my "daily-report" task.
 Show me the logs for run run-abc123 of task task-xyz.
 ```
 
-The `get-agent-task-logs` tool automatically fetches the most recent run if you omit the `runId`. Logs are truncated to the last 200 lines for very long outputs, with a note indicating how many lines were omitted. If logs have expired the tool returns a friendly message explaining this.
+The `get-agent-task-logs` tool automatically fetches the most recent run if you omit the `runId`. Logs are truncated to the last 200 lines for very long outputs, with a note indicating how many lines were omitted. Logs are kept for 7 days after a run ends; after that the tool returns a message saying the logs are no longer available.
 
 ### Available MCP tools
 

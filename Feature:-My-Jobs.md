@@ -133,7 +133,7 @@ curl -s -H "x-pat-jwt: Bearer $PAT" \
   "https://deploy.svc.prod.osaas.io/myjobs/dailysync/runs/$RUN_ID/logs"
 ```
 
-Secrets, bearer tokens and credentials embedded in URLs are redacted from the log text. The runner pod is removed by Kubernetes some time after the run ends, so logs of older runs may be unavailable. In that case the response has `logsAvailable: false`. Use the optional `cursor` query parameter (a line offset) to read from a given line.
+Secrets, bearer tokens and credentials embedded in URLs are redacted from the log text. Run logs are kept for 7 days after a run ends, including runs whose pod has already been removed. After 7 days the response has `logsAvailable: false`. Use the optional `cursor` query parameter (a line offset) to read from a given line.
 
 ### Suspend a job (disable without deleting)
 
