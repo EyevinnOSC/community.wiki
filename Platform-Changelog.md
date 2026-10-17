@@ -4,6 +4,31 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-16
+
+### osaas-app v8.28.0
+- Explain high availability on the My Apps toggle and show the HA option and Recreate-app copy for Python apps
+- Hint that CDN provisioning can take up to 10 minutes
+- Show the plan name for your brand on the plan picker and the voucher note when creating a workspace
+- Play the Getting started video with sound after pressing play
+- List only published skill pages in sitemap.xml
+- Clear a stale suspension record after creating an instance or job from the console
+
+### osaas-ai v8.18.0
+- Reserve the page name `edge` in create-my-page
+- Clear a stale suspension record after instances are created through MCP
+
+### osaas-deploy-manager v8.22.0
+- Reserve the My Pages name `edge`
+- Restart and rebuild Python My Apps with high availability awareness
+- Clear a stale suspension record when creating or recreating My Apps and service instances, and verify live state before a suspend returns 409
+- Add the first endpoints for adding customer domains to a CDN site
+
+### osaas-money-manager v8.13.0
+- Register a gpu-time meter for shared GPU usage, 40 tokens per shared GPU hour billed per minute
+
+---
+
 ## 2026-10-15
 
 ### osaas-app v8.27.0
