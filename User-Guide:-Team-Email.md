@@ -1,10 +1,10 @@
 # Team Email
 
-Teams on **Professional** and **Business** plans can provision a dedicated workspace mailbox with IMAP/SMTP access. This gives your team a `{tenantId}@users.osaas.io` email address that can be used with any standard email client.
+Teams on Personal plans and above (Personal, Professional, Business, Enterprise and Reseller) can provision a dedicated workspace mailbox with IMAP/SMTP access. This gives your team a `{tenantId}@users.osaas.io` email address that can be used with any standard email client.
 
 ## Prerequisites
 
-- An account with a **Professional** or **Business** plan
+- An account on Personal plans and above (Personal, Professional, Business, Enterprise and Reseller)
 - Tenant admin role (to manage the mailbox)
 
 ## Creating Your Team Mailbox
@@ -108,12 +108,12 @@ The AI agent will use the following MCP tools to interact with the mail provisio
 - `change-mail-password` - Update mailbox password
 - `delete-mailbox` - Remove workspace mailbox
 
-**Note**: Creating a mailbox requires a **Professional** or **Business** plan. If you're on the free tier, the AI agent will suggest upgrading your plan.
+**Note**: Creating a mailbox requires Personal plans and above (Personal, Professional, Business, Enterprise and Reseller). If you're on the free tier, the AI agent will suggest upgrading your plan.
 
 ## Troubleshooting
 
 ### Cannot create mailbox
-- Verify you're on a **Professional** or **Business** plan
+- Verify you're on Personal plans and above (Personal, Professional, Business, Enterprise and Reseller)
 - Ensure you have tenant admin permissions
 - Check that you don't already have a mailbox (only one per team)
 

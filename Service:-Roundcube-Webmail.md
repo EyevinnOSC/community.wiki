@@ -5,7 +5,7 @@ Roundcube Webmail is a browser-based mail client that you can connect with any I
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/).
-- IMAP and SMTP access credentials for your mail service. If you want to use the mail service provided by OSC you upgrade to Professional plan and send an email to contact@support.osaas.io to enable it for you.
+- IMAP and SMTP access credentials for your mail service. If you want to use the mail service provided by OSC you can create a workspace mailbox yourself, see the [Team Email](User-Guide:-Team-Email) user guide. Mailboxes are available on Personal plans and above (Personal, Professional, Business, Enterprise and Reseller).
 
 ## Step 1: Create a web mail instance
 

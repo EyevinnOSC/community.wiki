@@ -47,7 +47,7 @@ Here are some things you might try to ask Claude:
 - Can you help me setup a stream for live streaming?
 - Can you create English subtitles in VTT format for my video file?
 - Can you take my video file and turn it into a black and white movie?
-- Can you create a workspace mailbox for me? (Professional/Business plans only)
+- Can you create a workspace mailbox for me? (Personal plans and above)
 - Can you check the status of my workspace email?
 - What is the status of my eyevinn-test-adserver instance?
 - Restart my eyevinn-subtitle-generator instance called mysubs

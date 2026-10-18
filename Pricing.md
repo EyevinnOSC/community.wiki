@@ -33,7 +33,7 @@ For the need of reserved and dedicated compute nodes we have the Enterprise plan
 | Scheduled AI agent tasks | — | ✓ | ✓ | ✓ |
 | Database backups | — | ✓ | ✓ | ✓ |
 | Custom domains (BYOD) | — | — | ✓ | ✓ |
-| IMAP/SMTP mail server | — | — | ✓ | ✓ |
+| IMAP/SMTP mail server | — | ✓ | ✓ | ✓ |
 | Connect your apps with OSC | — | — | ✓ | ✓ |
 
 ## Free plan
@@ -46,7 +46,7 @@ Since the Free plan has no daily token refill, once your one-time 100 tokens are
 
 ## Personal plan
 
-The Personal plan costs 15 EUR per month. With this plan you get 40 usage tokens added each day, plus scheduled AI agent tasks and database backups for your running service instances.
+The Personal plan costs 15 EUR per month. With this plan you get 40 usage tokens added each day, plus scheduled AI agent tasks, database backups for your running service instances, and IMAP/SMTP mail server access.
 
 When you create a new workspace, you choose between the **Free** plan and the **Personal** plan using an explicit plan picker. Selecting Personal redirects you to Stripe to enter your payment details. No credit card is required for the Free plan.
 
@@ -58,7 +58,7 @@ Custom domains (BYOD) require the Professional plan or higher.
 
 The Professional plan costs 69 EUR per month. With this plan you get 300 usage tokens added each day.
 
-This plan adds custom domains (bring your own domain), IMAP/SMTP mail server access, the ability to connect your own applications with OSC services, scheduled AI agent tasks, and database backups.
+This plan adds custom domains (bring your own domain), the ability to connect your own applications with OSC services, scheduled AI agent tasks, and database backups.
 
 This is the entry-level plan for professional use cases such as a VOD processing pipeline including transcoding, packaging and storage, or hosting services with your own custom domain names.
 
