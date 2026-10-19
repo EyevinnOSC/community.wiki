@@ -176,6 +176,8 @@ If you are building a product with an embedded AI assistant and want to give it 
 - **`osc_call_tool`** — dispatches a call to any OSC tool by name, passing the required arguments. The tool executes with normal user-scoped permissions.
 - **`ask-osc-architect`** — answers platform design and architecture questions without requiring a full tool surface. Accepts either a `question` or a `requirements` field (both are equivalent aliases — use whichever fits your agent's prompting style).
 
+On the full tool surface, the `reset-architect-conversation` tool clears your stored `ask-osc-architect` conversation history so the next question starts with a fresh context. Use it when the architect starts repeating itself or reports that the context window is exceeded.
+
 This minimal surface keeps your assistant's context window lean and avoids exposing the full OSC schema to an external AI client.
 
 Configure your embedded assistant with:

@@ -4,6 +4,36 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-18
+
+### osaas-app v8.29.0
+- Require typing the instance name before a database or Gitea backup restore overwrites the instance
+- Make the workspace mailbox available on Personal plans and above
+- Add CDN custom domain management: CDN domains block, add flow with apex mode, and Move to CDN for My Domains and My Pages
+- Allow `/llms.txt` for crawlers and rewrite its pricing and service content
+- State 7 day log retention in the logs-unavailable copy
+- Show a domain-in-use reason when attaching a My Page domain fails with 409
+
+### osaas-ai v8.19.0
+- Add `reset-architect-conversation` MCP tool to clear stored architect conversation history
+- Bound replayed and stored chat history to avoid context-window and document-size errors
+- State that `restore-backup` overwrites the instance in place and require a fresh backup first
+- Add MCP tools for CDN customer domains
+- State 7-day run log retention in `get-agent-task-logs`
+- Stop creating orphaned personal access tokens on `run-agent-task`
+
+### osaas-deploy-manager v8.23.0
+- Require a paid plan for `POST /mymail` (402 on Free)
+- Add Loki fallback for agent task and My Job run logs
+- Add CDN customer domain API: add, verify, apex handling, per-site and per-tenant limits, move between sites, removal, suspend and resume
+- Refuse attaching My Page names held by My Domains
+
+### osaas-landing-app v3.56.0
+- Mail server listed as included from the Personal plan (pricing, FAQ, structured data, llms.txt)
+- Name Google Ads (Enhanced Conversions) as recipient on /privacy and /subprocessors
+
+---
+
 ## 2026-10-16
 
 ### osaas-app v8.28.0
@@ -1131,66 +1161,3 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ### osaas-money-manager v7.14.1
 - Guard token refill against past_due/unpaid Stripe subscriptions — token top-up requests on accounts with lapsed billing now return a clear error instead of silently failing
-
----
-
-## 2026-07-19
-
-### osaas-ai v7.67.2
-- Fix CouchDB connection URL handling in client libraries — Intercom Manager wiring with CouchDB now resolves database URLs correctly
-
-### osaas-deploy-manager v7.74.2
-- Fan out GET /admin/myapps to Elastx secondary cluster — the admin MyApps listing now aggregates results from both Linode and Elastx, giving a complete view of all tenant custom apps across clusters
-
----
-
-## 2026-07-18
-
-### osaas-app v7.90.1
-- Reduce Skills service fetch timeout to prevent 30 s server-action-failed errors — the Skills list now returns a clear timeout message instead of an opaque failure when the deploy-manager is slow
-
-### osaas-ai v7.67.1
-- Translate ContainerCreating phase to success in `update-my-app-config` — agents receive a `restart_in_progress` status with a prompt to call `wait-for-app-ready` instead of an ambiguous error during rolling restarts
-
----
-
-## 2026-07-17
-
-### osaas-app v7.90.0
-- Add workspace secrets to agent task OSC access token selector — workspace secrets stored in your account are now selectable as a reference option alongside runner service secrets when creating agent tasks
-- Return RFC 6749 503 on money-manager timeout in /api/connect/token — headless OAuth clients now receive a proper structured error response on timeout
-
-### osaas-ai v7.67.0
-- Include diagnostic snapshot on wait-for-app-ready timeout — timeout responses now include pod health status and HTTP probe results to help diagnose why an app did not become ready
-- Return structured not_found envelope on restart-my-app 404 — clients get a clear terminal error instead of a generic failure when the app does not exist
-
-### osaas-deploy-manager v7.74.1
-- Pin SDLC bootstrap source ref to commit SHA to survive branch deletion — Agentic SDLC setups no longer break when the source branch used during setup is later deleted
-
----
-
-## 2026-07-15
-
-### osaas-ai v7.66.0
-- Enforce 20-character max length on service instance names — names exceeding the limit return a clear error with guidance to choose a shorter name
-- Mask parameter values and connection-string passwords in MCP tool results — credential values are redacted before being returned to the AI client
-- Change `get-security-report` default format from summary to detailed — reports now include full finding details without requiring an explicit format argument
-- Return `restart_in_progress` status on transient ContainerCreating phase — agents now get a clear non-terminal status instead of an ambiguous error during rolling restarts
-- Pre-flight source ref check in `enable-agentic-sdlc` — validates that the specified branch exists before attempting to enable Agentic SDLC
-- Respond to "what's new" and changelog queries with live app health state via `list-my-apps`
-
-### osaas-deploy-manager v7.74.0
-- Fix My Jobs scheduler to resolve correct job status — jobs no longer show "unknown" status after running
-- Add `enableSecrets` flag to parameter store creation — parameter stores can now be created with encryption enabled from the start
-
-### osaas-app v7.89.1
-- Fix stream abort race condition in AI chat — improves reliability when multiple AI responses are in flight simultaneously
-- Store PAT identifier instead of raw token in conversation history — reduces credential exposure in stored sessions
-
----
-
-## 2026-07-13
-
-### osaas-app v7.89.0
-- Remove OSC_CONNECT_CLIENT_SECRET startup warning — eliminates a noisy log entry on startup for environments where the OAuth client secret has not been customised
-

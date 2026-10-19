@@ -81,11 +81,11 @@ You can restore a database or Gitea instance from any completed backup directly 
 1. Open the backup history panel for the instance you want to restore (click **View History**)
 2. Find the backup you want to restore from
 3. Click **Restore** next to that backup record
-4. A confirmation prompt appears: "Restore will create a new database or Gitea instance. Continue?"
-5. Click **Yes, Restore** to proceed, or **Cancel** to go back
+4. A confirmation prompt appears: "Restoring will overwrite all current data in \"<instance name>\" with the backup from <date>. Data written after that time will be lost. This cannot be undone. Continue?"
+5. Type the instance name in the **Type the instance name to confirm** field. The **Yes, overwrite** button stays disabled until the name matches exactly. Click it to proceed, or **Cancel** to go back
 6. A restore job starts asynchronously. A status message appears next to the backup record when the job is submitted
 
-> **Note:** Restore creates a **new** database or Gitea instance rather than overwriting the existing one. The original instance and its data remain intact. You will need to update your application's connection string to point to the new instance once it is ready.
+> **Warning:** Restore overwrites the existing database or Gitea instance in place. Data written after the backup was taken is lost and the restore cannot be undone. Create a fresh backup of the instance first if you may need its current state.
 
 ## Using MCP (AI Agent)
 
@@ -113,7 +113,7 @@ The agent uses the `list-backups` tool and returns a table of backup records wit
 Restore my database called mydb from the most recent backup
 ```
 
-The agent uses the `restore-backup` tool. It will identify the correct backup record and trigger a restore job.
+The agent uses the `restore-backup` tool. It will identify the correct backup record and, after you confirm, trigger a restore job that overwrites the instance in place. Before asking for confirmation the tool tells the agent to run `list-backups` and `create-backup` for the same instance and wait for the new backup to finish, so the current state can be recovered.
 
 > **Warning:** Restoring a database overwrites current data with the backup snapshot. Always verify you are restoring the right backup before confirming with the agent.
 
