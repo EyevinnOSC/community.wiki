@@ -18,25 +18,27 @@ This guide follows the order you will actually work in: first you configure your
 4. [Step 1 — Add your sources (Optional)](#step-1--add-your-sources-optional)
 5. [Step 2 — Add graphics (Optional)](#step-2--add-graphics-optional)
 6. [Step 3 — Add outputs (Optional)](#step-3--add-outputs-optional)
-7. [Step 4 — Create a production](#step-4--create-a-production)
-8. [Step 5 — Activate the production](#step-5--activate-the-production)
-9. [Using the studio](#using-the-studio)
-10. [The multiviewer and PGM monitors](#the-multiviewer-and-pgm-monitors)
-11. [The controller — cutting the show](#the-controller--cutting-the-show)
-12. [Downstream keyers (DSK)](#downstream-keyers-dsk)
-13. [Picture-in-Picture](#picture-in-picture)
-14. [Looks — per-source effects](#looks--per-source-effects)
-15. [Playing clips](#playing-clips)
-16. [Guest calling](#guest-calling)
-17. [The audio mixer](#the-audio-mixer)
-18. [Controller options](#controller-options)
-19. [The program clock](#the-program-clock)
-20. [Pop-out panels and multi-operator working](#pop-out-panels-and-multi-operator-working)
-21. [Tally for camera operators](#tally-for-camera-operators)
-22. [Keyboard shortcuts](#keyboard-shortcuts)
-23. [Ending the production](#ending-the-production)
-24. [Troubleshooting](#troubleshooting)
-25. [Stream Deck control](#stream-deck-control)
+7. [Storage connections (Optional)](#storage-connections-optional)
+8. [Step 4 — Create a production](#step-4--create-a-production)
+9. [Step 5 — Activate the production](#step-5--activate-the-production)
+10. [Using the studio](#using-the-studio)
+11. [The multiviewer and PGM monitors](#the-multiviewer-and-pgm-monitors)
+12. [The controller — cutting the show](#the-controller--cutting-the-show)
+13. [Downstream keyers (DSK)](#downstream-keyers-dsk)
+14. [Picture-in-Picture](#picture-in-picture)
+15. [Looks — per-source effects](#looks--per-source-effects)
+16. [Playing clips](#playing-clips)
+17. [Guest calling](#guest-calling)
+18. [The audio mixer](#the-audio-mixer)
+19. [Controller options](#controller-options)
+20. [The program clock](#the-program-clock)
+21. [Pop-out panels and multi-operator working](#pop-out-panels-and-multi-operator-working)
+22. [Tally for camera operators](#tally-for-camera-operators)
+23. [Keyboard shortcuts](#keyboard-shortcuts)
+24. [Ending the production](#ending-the-production)
+25. [Recordings](#recordings)
+26. [Troubleshooting](#troubleshooting)
+27. [Stream Deck control](#stream-deck-control)
 
 ---
 
@@ -66,7 +68,7 @@ A narrow icon rail runs down the left edge of the window. It has two destination
 
 | Icon | Label | What it is for |
 | --- | --- | --- |
-| <img width="20" alt="Bidirectional arrows icon" src="https://github.com/user-attachments/assets/c5d53f96-3553-4f64-9c66-6b568176fd83" /> | **I/O** | Configure sources, graphics, and outputs — everything that exists independently of any one production |
+| <img width="20" alt="Bidirectional arrows icon" src="https://github.com/user-attachments/assets/c5d53f96-3553-4f64-9c66-6b568176fd83" /> | **I/O** | Configure sources, graphics, outputs, and storage connections, and browse your recordings. Everything here exists independently of any one production |
 | <img width="20" alt="Clapperboard icon" src="https://github.com/user-attachments/assets/e557d74c-be21-4f12-ba58-74adb344a281" /> | **Productions** | Create, configure, activate, and enter productions |
 
 At the bottom of the rail is a **globe icon** — the connection indicator. Hover it to see the health of the three things the studio depends on:
@@ -77,7 +79,7 @@ At the bottom of the rail is a **globe icon** — the connection indicator. Hove
 
 Green means everything is reachable, orange means a partial outage, red means the backend is down.
 
-> **The order matters.** Sources, graphics, and outputs are reusable building blocks. You create them once under **I/O**, then assign them to as many productions as you like.
+> **The order matters.** Sources, graphics, outputs, and storage connections are reusable building blocks. You create them once under **I/O**, then assign them to as many productions as you like.
 
 ---
 
@@ -128,11 +130,37 @@ For HTML sources, enter an `http://` or `https://` URL, or a `data:text/html` UR
 Clip sources have no address. Instead, a **Reference Type** toggle chooses where the file comes from:
 
 - **URL** — enter the file's `http://` or `https://` address in **Clip URL**, for example `https://example.com/clip.mp4`. The URL must be reachable from the Open Live server. Addresses on private or internal networks are refused.
-- **S3** — enter a **Bucket** and an **Object Key**, for example `my-clips` and `highlights/clip.mp4`. Open Live creates a temporary signed link to the object using the object storage configured on the server. The key must not start with `/`.
+- **S3**: play a file from an S3-compatible bucket. Pick a **Storage Connection**, check the **Bucket**, and enter the **Object Key**, for example `highlights/clip.mp4`. Or press **Browse** next to **Object Key** and choose the file from a list (see [Browsing a bucket](#browsing-a-bucket)). Open Live creates a temporary signed link to the object in that bucket, using the credentials of the connection you picked. The key must not start with `/`. The bucket name must be 3 to 63 characters: lowercase letters, digits, dots, and hyphens, starting and ending with a letter or digit.
+
+The **Storage Connection** list starts with **Default (instance storage)**, the storage the server was set up with. After it come your own connections that have the role **Clips** or **Clips and recordings**, shown as the connection name with its default bucket in parentheses. You add connections under [Storage connections](#storage-connections-optional). If the server has no default storage, the default entry cannot be cued, so pick one of your own connections.
+
+Choosing a connection that has a default bucket fills in **Bucket** for you. You can still change it, so one connection can serve several buckets.
+
+<div align="center">
+  <img width="460" alt="Edit Source dialog for a clip source: Reference Type S3, Storage Connection ClipsAndRec (clips), Bucket clips, Object Key VINN.mp4 with a Browse button" src="images/open-live-studio/s3-clip-source-form.png" />
+</div>
 
 One clip source plays one file. Create a source per clip you want available in the show.
 
 > **Never hardcode a port that something else is already using.** Each SRT source needs its own port.
+
+### Browsing a bucket
+
+Press **Browse** next to **Object Key** in an S3 clip reference to pick the file from a list instead of typing its key. The **Browse bucket** window is read only: you can look and choose, but not upload, rename, or delete anything.
+
+<div align="center">
+  <img width="560" alt="Browse bucket window on the bucket clips, with the note that playback is fetched by Strom and a list of two files with Name, Size, and Last modified" src="images/open-live-studio/browse-bucket.png" />
+</div>
+
+- If the connection has a default bucket, the window lists that bucket straight away. To browse a different bucket, use a connection that has no default bucket.
+- If it does not (this is always the case for **Default (instance storage)**), type the bucket name, starting from whatever is in **Bucket**, and press **List**.
+- Folders come first. Click one to open it. The path at the top is clickable, so you can step back up.
+- Files show their name, size, and last-modified time. Click a file to choose it. The window closes and fills in **Bucket** and **Object Key**.
+- When a folder has more than 200 entries, a **Load more** button appears below the list. An empty folder reads **No objects here**.
+
+If listing fails, the reason appears in red with a **Retry** button: the storage key lacks list permission, the bucket was not found, or the object store is unreachable.
+
+> **A file in the list is not a promise that it will play.** The list comes from Open Live, but the clip is fetched by Strom, and it has to be a video file Strom can open. If a clip will not cue, see [A clip shows Error](#a-clip-shows-error).
 
 ### Latency (ms, default 125)
 
@@ -201,6 +229,100 @@ Each SRT URI must be unique across your outputs — reuse one and you will get *
 
 Outputs, like sources, cannot be edited or deleted while they are part of an active production.
 
+### Recording outputs
+
+A **Recording** output saves your programme to your own storage, so you can play it back or download it after the show. It needs a storage connection, or the default storage of the server. See [Storage connections](#storage-connections-optional).
+
+Click **+ New Output**, set **Type** to **Recording**, and fill in:
+
+- **Name**, for example `Program recording`
+- **Storage**: where the recording is uploaded
+
+The **Storage** list offers the default storage of the server, if it has one, and your connections that have the role **Recordings** or **Clips and recordings** and a default bucket. A connection without a default bucket is listed greyed out with **(no default bucket)**, because recordings are uploaded into the default bucket.
+
+<div align="center">
+  <img width="460" alt="New Output dialog with Type set to Recording, Storage set to Recs, and the help text under Storage" src="images/open-live-studio/recording-output-dialog.png" />
+</div>
+
+A Recording output has no SRT address. In the outputs list it shows the storage it uses, for example **Storage: Customer clips**, or **Storage: Default**.
+
+If there is nothing to choose, the dialog says **No storage available** and offers **Add one in the Storage tab**. **Save** stays disabled until you have added a connection.
+
+**What is recorded.** The programme picture and the main audio mix, with the sound encoded as AAC, saved as MP4 files. Individual sources are not recorded.
+
+> **The Strom instance must be recent enough to record sound.** A Strom without the audio encoder block, which means one older than 0.6.9, records picture only. The production card then shows an amber warning icon after activation. Hover it to read why.
+
+Recording starts when you activate a production that has a Recording output and stops when you deactivate it. See [Recordings](#recordings) for what happens next.
+
+---
+
+## Storage connections (Optional)
+
+Skip this if you only play clips from public URLs and do not record your shows. Come back when you want to play clips from your own S3 bucket, or save recordings to it.
+
+A storage connection tells Open Live how to reach a bucket on S3-compatible object storage: Amazon S3, MinIO, or any other store that speaks the S3 API. You create it once under **I/O → Storage**, and then pick it by name when you set up an S3 clip source or a Recording output.
+
+<div align="center">
+  <img width="1568" alt="I/O, Storage tab with two connections, Recs and ClipsAndRec, both with the role Clips and recordings, each with Test, Edit, and Delete buttons" src="images/open-live-studio/storage-tab.png" />
+</div>
+
+If the server was set up with its own object storage, the list also shows **Default (instance storage)**, tagged **INSTANCE DEFAULT · READ-ONLY**. You can test it but not edit or delete it. S3 clips that do not name a connection keep using it, so clips you created earlier keep working.
+
+Each row shows the connection name, a role tag (**Clips**, **Recordings**, or **Clips and recordings**), the endpoint, the default bucket, and **Secret key set** once a secret key has been saved. The default entry has no default bucket of its own, so its row reads **bucket (none)**. That is normal: the server's own bucket is used when you test it or record to it.
+
+### Adding a connection
+
+Click **+ New Connection** and fill in the form.
+
+| Field | What to enter |
+| --- | --- |
+| **Name** | Required. How the connection appears in lists, for example `Customer clips` |
+| **Endpoint** | Required. The address of the store, for example `https://s3.eu-north-1.amazonaws.com` |
+| **Region** | Optional, up to 64 characters. Left empty, Open Live uses `us-east-1` |
+| **Use SSL (https)** | Ticked by default. Untick it only for a store that is served over plain http |
+| **Access Key** | Required |
+| **Secret Key** | Required when you add a connection. It is write-only: Studio never shows it again, only **Secret key set** |
+| **Default Bucket** | Optional for clips, required for recordings. Fills in the bucket on S3 clip sources, is the bucket that Browse lists and that Test checks unless you change it in the Test window, and is where recordings are uploaded |
+| **Role** | **Clips**, **Recordings**, or **Clips and recordings** (the default). Decides which pickers list the connection |
+
+The role is how you keep keys narrow. A key for clips needs to read objects, and to list them if you want Browse to work. A key for recordings only needs to write objects. Make one connection per purpose if you want to hand out only the access each one needs.
+
+Click **Save**. If something is wrong, the reason appears in red inside the dialog and nothing is saved.
+
+> **Private addresses are refused by default.** As a safety measure, Open Live rejects an endpoint that points at a private, loopback, or link-local address. If you run your own MinIO on such an address, the dialog tells you that Studio cannot change this. The person who runs the Open Live server has to add the host to the server setting `TRUSTED_STORAGE_HOSTS` first.
+
+> **Open Live and Strom both need to reach the store.** Test and Browse run from the Open Live server. A clip is played by Strom from a signed link, so Strom must be able to reach the endpoint as well.
+
+### Testing a connection
+
+Click **Test** on a row. The **Test** window has a **Bucket** field, filled in with the connection's default bucket. Change it to test another bucket, then click **Test connection**. For **Default (instance storage)** the field starts empty. Leave it empty to test the server's own configured bucket, or type a bucket name to test that one.
+
+<div align="center">
+  <img width="460" alt="Test window for the connection Recs with bucket recordings and a green result: Reachable yes, Credentials ok, Bucket found, Checked from open-live" src="images/open-live-studio/storage-test-result.png" />
+</div>
+
+The result is a coloured box with a one-line message and three checks:
+
+| Check | What it can say |
+| --- | --- |
+| **Reachable** | **yes** or **no**: Open Live could or could not connect to the endpoint |
+| **Credentials** | **ok**, **valid, no list permission**, or **failed** |
+| **Bucket** | **found**, **not found**, or **not checked** |
+
+The box is green when all three are good. It is amber when the credentials are valid but the key cannot list the bucket: the box then warns that browsing objects from Studio will not work. Anything else is red. The box ends with **Checked from open-live**, which tells you the check ran from the Open Live server.
+
+If the endpoint cannot be reached, **Credentials** also reads **failed**. Read **Reachable** first.
+
+If one of your own connections has no default bucket and the **Bucket** field is empty, the test asks you for a bucket.
+
+### Editing and deleting a connection
+
+Click **Edit** to change a connection. Leave **Secret Key** empty to keep the stored key, or type a new one to replace it. A default bucket cannot be removed once it is set, but you can change it to another bucket.
+
+Click **Delete** and confirm to remove a connection. This cannot be undone.
+
+A connection that is in use cannot be deleted. The window then says how many things still use it: **Storage connection is referenced by N source(s), N output(s), N recording(s) and cannot be deleted**. Clip sources that point at it, Recording outputs that use it, and recordings that were uploaded through it all count. Studio has no way to delete a recording, so a connection that has received recordings stays in use. To retire it, create a new connection and point your clip sources and Recording outputs at that one instead.
+
 ---
 
 ## Step 4 — Create a production
@@ -252,6 +374,8 @@ Guest slots cannot be changed while the production is active. Inviting guests ha
 ### Setup — Outputs
 
 Add as many output slots as you need (up to **8**) and assign an output to each.
+
+A Recording output shows a small red tag in its slot. A production records to one place only, so you can assign one Recording output per production. Other Recording outputs are greyed out in the list as **(one Recording per production)**. Recording runs while the production is active, so adding or removing a Recording output takes effect the next time you activate the production.
 
 ### Configuration
 
@@ -834,6 +958,8 @@ Deactivating stops and deletes the Strom flow. That releases the GPU and CPU res
 
 Deactivating also disconnects any guests and cancels all guest invites. Cued clips are kept and come back cued when you reactivate.
 
+If the production has a Recording output, deactivating also closes the recording and uploads it to the storage you chose. Open Live finishes the upload before it finishes deactivating, so deactivating takes longer after a long show. Afterwards, check the [Recordings](#recordings) tab that the file arrived.
+
 ### Idle timeout
 
 If a production is left active with nobody connected, Open Live deactivates it automatically after **5 minutes**. The card shows an amber countdown — **IDLE: De-activating in 4:32** — while it runs down, and afterwards carries an **Idle timeout** badge so you know why it stopped.
@@ -843,6 +969,81 @@ Reconnecting an operator cancels the countdown.
 ### Deleting a production
 
 Click **Delete** on the card and confirm. This cannot be undone, and it is blocked while the production is active. Your sources, graphics, and outputs are not affected — only the production that referenced them.
+
+---
+
+## Recordings
+
+The **Recordings** tab lists the recordings your productions have saved to storage. Open it under **I/O → Recordings**, or press **Recordings** on a production card to open it already filtered to that production.
+
+<div align="center">
+  <img width="1568" alt="I/O, Recordings tab listing three recordings with File, Production, Started, Duration, Size, and Storage columns and a Play and Download button on each row" src="images/open-live-studio/recordings-tab.png" />
+</div>
+
+### How a recording is made
+
+Add a [Recording output](#recording-outputs) to the production, activate it, and run the show as usual. The recording runs while the production is active. When you deactivate, Open Live closes the current file, uploads it to the storage of the Recording output, and only then adds it to the list.
+
+If you have the Recordings tab open in the same browser during that time, it reads **Uploading recordings. They appear here when deactivation finishes.** The list updates when a deactivation you started in this browser finishes. At any other time, press **Refresh**.
+
+Before anything has been recorded, the tab reads **No recordings yet. A recording is saved when a production with a Recording output is deactivated.**
+
+### The list
+
+Recordings are listed newest first. Use the **Production** list at the top to show one production or **All productions**.
+
+| Column | What it shows |
+| --- | --- |
+| File | The name of the file in storage |
+| Production | The production it came from, or **Deleted production** followed by its id if the production has been removed |
+| Started | When the recording started |
+| Duration | The length of the file, or **unknown** if it could not be read |
+| Size | The size of the file |
+| Storage | The connection it was uploaded to, or **Default** |
+
+The tab is read only. You can play and download recordings but not delete or rename them.
+
+### Playing and downloading
+
+Press **Play** to watch a recording in a window inside Studio. Press **Download** to save the file to your computer. It is saved under the last part of its name in storage, with any character other than letters, digits, dot, hyphen and underscore changed to `_`, and always ending in `.mp4`. The button reads **Preparing** while the link is made.
+
+Both buttons ask Open Live for a fresh signed link every time you press them. A link expires after a while, one hour unless whoever runs the server has changed it, so a link you copied earlier may stop working. If the player says the link has expired, press **Reload link**.
+
+Playback and download go straight from the storage to your browser. The storage address must therefore be reachable from your browser, not only from the Open Live server. Because Studio is served over https, the storage address must use https as well.
+
+If a recording cannot be played, its row says **Playback unavailable** and gives the reason, and both buttons are greyed out:
+
+| Reason | What to do |
+| --- | --- |
+| its storage connection no longer exists | The recording is still in the bucket, but Studio can no longer sign a link to it. Add a connection that points at the same store and bucket |
+| its storage connection has no bucket | Edit the connection and set a **Default Bucket** |
+| the instance default storage is not configured | The recording went to the default storage, which the server no longer has set up. Ask whoever runs the instance |
+| it is in a bucket other than the instance default bucket | The default storage now points at a different bucket than the recording. Ask whoever runs the instance |
+| the playback link could not be signed | Try again. If it keeps failing, ask whoever runs the instance |
+
+### When an upload fails
+
+If the upload fails, the production still deactivates, and the recording stays on the Strom server. Studio does not show the failure on the production card. To see it, open **I/O → Recordings** and choose the production in the **Production** list. An amber box appears at the top:
+
+<!-- screenshot: Recordings tab with the amber upload failure box above the list -->
+
+- A headline: **N recording files failed to upload.**, or **Recordings were not uploaded.** when nothing was attempted.
+- The reason, as reported by Open Live.
+- A reminder that the files stay on the Strom server and are tried again the next time this production is activated with a Recording output and then deactivated.
+
+| Reason you may see | What to do |
+| --- | --- |
+| No storage connection is set on the recording output and MINIO_* object storage is not configured | Edit the Recording output and choose a storage connection |
+| Storage connection ... was not found | Edit the Recording output and choose a connection that exists |
+| Storage connection ... has no default bucket | Edit the connection and set a **Default Bucket** |
+| The object store rejected the credentials or permission | Use **Test** on the connection. The key must be allowed to write to the bucket. The upload stops at the first rejection |
+| The storage target could not be resolved | Open Live could not look up the connection. Check the Recording output and the connection, then deactivate again after the next show |
+| MINIO_* object storage is not configured | The Recording output uses the default storage and the server has none. Edit the output and choose a storage connection |
+| The recording upload failed | The message carries the detail from the store. Use **Test** on the connection, then deactivate again after the next show |
+
+The box stays until the next deactivation of that production that had a recording. After you have fixed the cause, run the production again with the Recording output and deactivate it: the files left on Strom are uploaded together with the new recording.
+
+> **Check the Recordings tab after every recorded show.** It is the only place the upload result is shown.
 
 ---
 
@@ -896,7 +1097,44 @@ The reason is shown under the clip's row. The common ones:
 | **Clip URL redirect blocked** / **Clip URL exceeded the redirect limit (3)** | Use the final address of the file rather than a redirecting short link |
 | **Clip media could not be loaded** | The file was reached but could not be opened within 5 seconds. Check it is a playable video file, such as an MP4 |
 | **Clip playback stalled — position has not advanced** | The file stopped arriving or decoding. Stop, cue again, and play |
-| **Object storage is not configured — cannot resolve s3 clip reference** | The Open Live server has no object storage set up. Use a URL clip instead, or ask whoever runs the instance |
+| **Object storage is not configured** | The clip uses **Default (instance storage)** and the server has none. Edit the clip source and pick one of your own storage connections, use a URL clip instead, or ask whoever runs the instance |
+| A message saying a storage connection was not found | The clip source points at a connection that no longer exists. Edit the source and pick another connection |
+| **Clip URL returned HTTP 403** or **HTTP 404**, ending with the bucket and key | For an S3 clip the message names the bucket and key it tried. 403 usually means the key may not read that object. 404 usually means the bucket or key is wrong. Use **Browse** to find the exact key, and **Test** on the connection to check the credentials |
+| **Clip URL could not be reached**, ending with the bucket and key | Open Live could not connect to the storage endpoint. Use **Test** on the connection |
+
+### A storage connection will not save
+
+The reason appears in red inside the dialog. **Name**, **Endpoint**, and **Access Key** are required, and so is **Secret Key** when you add a connection. **Region** can be at most 64 characters. A default bucket cannot be removed once it is set. If the message mentions a private, loopback, or link-local address, or `TRUSTED_STORAGE_HOSTS`, the server administrator has to allow that host first (see [Adding a connection](#adding-a-connection)).
+
+### A storage connection test shows a warning or fails
+
+| Result | What it means |
+| --- | --- |
+| **Endpoint unreachable (DNS/connect/TLS).** | Open Live could not connect. Check the endpoint, the **Use SSL (https)** box, and that the store is reachable from the Open Live server |
+| **Authentication failed**, followed by a code in brackets | The access key or secret key is wrong. Edit the connection and enter the key again |
+| **Bucket ... not found.** | The bucket name is wrong. Check the **Bucket** field in the test window and the endpoint |
+| Amber box, **valid, no list permission** | The key works but may not list the bucket. Browse will not work with this key. Playing a known clip, or uploading a recording, may still work |
+| **Unexpected response from the object store** with a status number | The endpoint answered, but not with a reply Open Live recognises as an S3 error. Check that the endpoint is the S3 address of the store |
+
+### A storage connection will not delete
+
+It is in use. The message counts the sources, outputs, and recordings that still use it. See [Editing and deleting a connection](#editing-and-deleting-a-connection).
+
+### The Storage list says No storage available
+
+The server has no default storage, and you have no connection with the role **Recordings** or **Clips and recordings** that has a default bucket. Press **Add one in the Storage tab**, add a connection with a **Default Bucket**, and come back.
+
+### A recording has no sound
+
+The Strom instance is older than 0.6.9 and cannot encode the audio for the recording. After activation, hover the amber warning icon on the production card to read the message. Upgrade Strom, then record again.
+
+### A recording is missing from the list
+
+Open **I/O → Recordings** and choose the production. If an amber box is shown, the upload failed: see [When an upload fails](#when-an-upload-fails). If there is none, check that the production had a Recording output assigned when it was activated, and that you have pressed **Refresh** since it finished deactivating.
+
+### A recording will not play
+
+If the player says **The playback link has expired or the storage denied access (403)**, press **Reload link**. If it says **The storage host is not reachable from this browser**, the storage address must be reachable from your browser and use https. If it says **This browser cannot play the recording file (unsupported format)**, press **Download** and play the file on your computer.
 
 ### A guest cannot join
 
