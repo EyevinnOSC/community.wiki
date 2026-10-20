@@ -116,6 +116,8 @@ The update flow:
 
 > "Enable HA for my app called myapp"
 
+> **Name reservation:** The standby of an app named `myapp` is called `myappb`. If an instance with that name already exists, enabling HA is refused with a message and no standby is created. If HA is already enabled, the message says so. The standby is hidden from your app list while HA is enabled for the primary.
+
 ### Disabling HA
 
 **Via the Web Console:**

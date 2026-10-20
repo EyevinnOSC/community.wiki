@@ -87,6 +87,27 @@ You can restore a database or Gitea instance from any completed backup directly 
 
 > **Warning:** Restore overwrites the existing database or Gitea instance in place. Data written after the backup was taken is lost and the restore cannot be undone. Create a fresh backup of the instance first if you may need its current state.
 
+### Verify a backup
+
+You can check that a backup can be restored without touching your production data. Verify restores the backup into a temporary scratch instance of the same service, reads the result of the restore job, and deletes the scratch instance.
+
+1. Open the backup history panel for the instance (click **View History**)
+2. Click **Verify** next to the backup record (it sits to the left of **Restore**)
+3. Wait while the progress message is shown. The result appears in the same dialog
+
+The result is one of:
+
+- **Passed**: the backup restored successfully into the scratch instance
+- **Failed**: the restore did not succeed. The message and an optional log excerpt explain why
+- **Inconclusive**: verification could not reach a verdict, for example because the scratch instance was not ready in time or ran out of disk space
+
+Good to know:
+
+- Verification requires a paid plan.
+- The scratch instance is a normal billable instance for its short life and needs one free instance slot for the same service. If you are at your instance limit, verification fails with an instance limit message.
+- Verification is available for PostgreSQL, MariaDB and CouchDB. For other services, such as Gitea, ClickHouse and Valkey, the dialog tells you that verification is not supported.
+- Only one verification per backup runs at a time. Starting a second one attaches to the one in progress.
+
 ## Using MCP (AI Agent)
 
 If you have [OSC connected to an AI agent](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html), you can manage database backups through natural language.
@@ -116,6 +137,14 @@ Restore my database called mydb from the most recent backup
 The agent uses the `restore-backup` tool. It will identify the correct backup record and, after you confirm, trigger a restore job that overwrites the instance in place. Before asking for confirmation the tool tells the agent to run `list-backups` and `create-backup` for the same instance and wait for the new backup to finish, so the current state can be recovered.
 
 > **Warning:** Restoring a database overwrites current data with the backup snapshot. Always verify you are restoring the right backup before confirming with the agent.
+
+### Verify a backup
+
+```
+Verify my latest PostgreSQL backup for mydb without touching production
+```
+
+The agent uses the `verify-backup` tool, which requires your confirmation because the scratch instance is billable and needs a free instance slot. The tool returns a `verificationId` and a status straight away. The agent then uses `get-backup-verification` to read the status, reason, message, log tail and whether the scratch instance was deleted.
 
 ### Configure scheduled backups
 

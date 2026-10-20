@@ -4,6 +4,13 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-19
+
+### osaas-lib-orchestrator v4.13.2
+- Pull mutable image tags with `Always` for jobs, use `IfNotPresent` only for digest-pinned images
+
+---
+
 ## 2026-10-18
 
 ### osaas-app v8.29.0
