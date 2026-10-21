@@ -73,6 +73,14 @@ If you reference a secret name that does not exist (a typo, or a secret that was
 
 Because the value is never returned, it is safe to inspect the service over the AI or the API: you see the reference name, never the real value.
 
+#### Changing a secret's value later
+
+Updating a service secret does not restart or reconfigure running instances. A service reads the value when it starts, and updating the secret does not change a password that a database already stores.
+
+Backups of PostgreSQL, MariaDB, Valkey, ClickHouse and CouchDB instances read the database password from the service secret the instance references each time a backup runs. If that secret no longer matches the password the database accepts, backups fail with an authentication error.
+
+For the steps to change a PostgreSQL password, see [Changing the password](./Service:-PostgreSQL#changing-the-password).
+
 ### OSC Access Token (let something act on your behalf)
 
 An access token lets a script or an AI tool make OSC API calls as you. You create one in the console, choose how long it lasts (up to 90 days), and copy it once, right after creating it.
