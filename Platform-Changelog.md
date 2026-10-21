@@ -4,6 +4,29 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-20
+
+### osaas-app v8.30.0
+- Add a Verify backup action in the Databases tab
+- Add a public `GET /api/version` route that reports the deployed build
+
+### osaas-ai v8.20.0
+- Add `verify-backup` and `get-backup-verification` MCP tools
+- Explain empty output from `get-logs-for-instance` and point the `wait-for-service-ready` timeout to it
+- Store self-improvement consent per user instead of per tenant
+
+### osaas-deploy-manager v8.24.0
+- Verify a backup in a scratch instance without touching production
+- Send customer-domain emails for CDN custom domains, deduplicated per domain
+- Reconcile CDN custom domains each pass so old mappings are detected
+- Return a specific rejection when enabling HA is not possible and hide the standby instance by annotation
+
+### osaas-landing-app v3.57.1
+- Add serverless functions to the OSC runners migration page in all locales
+- Name the RTMP to HLS pipeline in the live streaming page title and heading
+
+---
+
 ## 2026-10-19
 
 ### osaas-lib-orchestrator v4.13.2
