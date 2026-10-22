@@ -69,7 +69,7 @@ Two things worth knowing:
 - **A reference must be the entire value of a field.** You cannot embed it inside a longer string. So instead of `redis://:{{secrets.password}}@host`, store the whole line as one secret and reference that. (Plain English: put the full "address plus password" line in as a single secret, not just the password.)
 - **Trade-off:** because the whole line is one secret, when the password changes you update the entire entry, not just the password part.
 
-If you reference a secret name that does not exist (a typo, or a secret that was never created), instance creation is rejected immediately with a 400 error naming the missing secret, instead of creating an instance that gets stuck and never starts. Create the missing secret first, then retry.
+If you reference a secret name that does not exist (a typo, or a secret that was never created), the instance cannot start, because the container has no value to receive. When you create the instance through the AI or MCP tools, the response includes a warning that names the missing secrets and tells you how to create them. The instance is still created, because some services (for example ones with a persistent volume) are set up first and given their secrets afterwards. Create the missing secret under the same service, then check it with `list-service-secrets`.
 
 Because the value is never returned, it is safe to inspect the service over the AI or the API: you see the reference name, never the real value.
 
@@ -109,6 +109,11 @@ When one catalog service generates credentials that another service needs (for e
 1. Create the first service (e.g. CouchDB). Its auto-generated password is available via `describe-service-instance`.
 2. Call `create-service-secret-from-download-token` with the token and the target service name — this redeems the token server-side and stores the result as a Service Secret on the dependent service, without the raw value passing through the conversation.
 3. Create the dependent service referencing the stored secret as `{{secrets.name}}`.
+
+**Headless clients (no browser, no download link):** `create-personal-access-token` and `setup-parameter-store` accept an optional `storeAsSecret` argument with a `serviceId` (the service that will consume the value) and a `secretName`. When it is set, the platform stores the value as a Service Secret in the same call and returns no token and no download link, so the value never reaches the conversation. You are asked to confirm before anything is created. Notes:
+
+- For `setup-parameter-store`, `storeAsSecret` requires `enableSecrets: true`. If storing the secret fails, the store has still been created: do not run setup again with the same name, use `rotate-parameter-store-key` instead.
+- For `create-personal-access-token`, a failed secret write revokes the new token and reports an error.
 
 This is the recommended pattern for any multi-service setup where service A generates a credential that service B must consume. The tool handles the server-side redemption so neither you nor the AI model ever sees the raw value.
 

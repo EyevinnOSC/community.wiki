@@ -4,6 +4,25 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-21
+
+### osaas-app v8.31.0
+- Allow open-analytics as a signup product
+
+### osaas-ai v8.21.0
+- Add optional `storeAsSecret` to `create-personal-access-token` and `setup-parameter-store` so headless clients store the value as a Service Secret without a download link
+- Warn in `create-service-instance` when a referenced `{{secrets.NAME}}` does not exist
+- Show the kubelet waiting-to-start reason and instance health in `get-logs-for-instance`
+- Fix `create-service-secret-from-download-token` being blocked by the secret scanner
+
+### osaas-deploy-manager v8.24.1
+- Accept origin HSTS headers when attaching a CDN customer domain
+
+### osaas-landing-app v3.57.2
+- Point the Codex card to the ChatGPT app MCPs tab path in all five locales
+
+---
+
 ## 2026-10-20
 
 ### osaas-app v8.30.0
