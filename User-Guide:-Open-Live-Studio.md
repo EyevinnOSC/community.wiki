@@ -248,11 +248,11 @@ A Recording output has no SRT address. In the outputs list it shows the storage 
 
 If there is nothing to choose, the dialog says **No storage available** and offers **Add one in the Storage tab**. **Save** stays disabled until you have added a connection.
 
-**What is recorded.** The programme picture and the main audio mix, with the sound encoded as AAC, saved as MP4 files. Individual sources are not recorded.
+**What is recorded.** The programme picture and the main audio mix, with the sound encoded as AAC, saved as MP4 files. Individual sources are not recorded. A recording is cut into parts of 10 minutes, unless whoever runs the server has set another length, and each part is its own file.
 
 > **The Strom instance must be recent enough to record sound.** A Strom without the audio encoder block, which means one older than 0.6.9, records picture only. The production card then shows an amber warning icon after activation. Hover it to read why.
 
-Recording starts when you activate a production that has a Recording output and stops when you deactivate it. See [Recordings](#recordings) for what happens next.
+Recording starts when you activate a production that has a Recording output and stops when you deactivate it. Each part is uploaded to your storage as soon as it is finished, while the show is still running. See [Recordings](#recordings) for what happens next.
 
 ---
 
@@ -285,7 +285,7 @@ Click **+ New Connection** and fill in the form.
 | **Default Bucket** | Optional for clips, required for recordings. Fills in the bucket on S3 clip sources, is the bucket that Browse lists and that Test checks unless you change it in the Test window, and is where recordings are uploaded |
 | **Role** | **Clips**, **Recordings**, or **Clips and recordings** (the default). Decides which pickers list the connection |
 
-The role is how you keep keys narrow. A key for clips needs to read objects, and to list them if you want Browse to work. A key for recordings only needs to write objects. Make one connection per purpose if you want to hand out only the access each one needs.
+The role is how you keep keys narrow. A key for clips needs to read objects, and to list them if you want Browse to work. A key for recordings needs to write objects, and to delete them if you want to delete recordings from Studio. Make one connection per purpose if you want to hand out only the access each one needs.
 
 Click **Save**. If something is wrong, the reason appears in red inside the dialog and nothing is saved.
 
@@ -321,7 +321,7 @@ Click **Edit** to change a connection. Leave **Secret Key** empty to keep the st
 
 Click **Delete** and confirm to remove a connection. This cannot be undone.
 
-A connection that is in use cannot be deleted. The window then says how many things still use it: **Storage connection is referenced by N source(s), N output(s), N recording(s) and cannot be deleted**. Clip sources that point at it, Recording outputs that use it, and recordings that were uploaded through it all count. Studio has no way to delete a recording, so a connection that has received recordings stays in use. To retire it, create a new connection and point your clip sources and Recording outputs at that one instead.
+A connection that is in use cannot be deleted. The window then says how many things still use it: **Storage connection is referenced by N source(s), N output(s), N recording(s) and cannot be deleted**. Clip sources that point at it, Recording outputs that use it, and recordings that were uploaded through it all count. To free a connection that has received recordings, delete those recordings in the [Recordings](#recordings) tab, or keep it and create a new connection for your clip sources and Recording outputs instead.
 
 ---
 
@@ -958,7 +958,7 @@ Deactivating stops and deletes the Strom flow. That releases the GPU and CPU res
 
 Deactivating also disconnects any guests and cancels all guest invites. Cued clips are kept and come back cued when you reactivate.
 
-If the production has a Recording output, deactivating also closes the recording and uploads it to the storage you chose. Open Live finishes the upload before it finishes deactivating, so deactivating takes longer after a long show. Afterwards, check the [Recordings](#recordings) tab that the file arrived.
+If the production has a Recording output, deactivating also closes the recording and uploads the last part to the storage you chose, together with any earlier part that could not be uploaded during the show. Open Live finishes these uploads before it finishes deactivating. Afterwards, check the [Recordings](#recordings) tab that all parts arrived.
 
 ### Idle timeout
 
@@ -982,9 +982,11 @@ The **Recordings** tab lists the recordings your productions have saved to stora
 
 ### How a recording is made
 
-Add a [Recording output](#recording-outputs) to the production, activate it, and run the show as usual. The recording runs while the production is active. When you deactivate, Open Live closes the current file, uploads it to the storage of the Recording output, and only then adds it to the list.
+Add a [Recording output](#recording-outputs) to the production, activate it, and run the show as usual. The recording runs while the production is active and is cut into parts, 10 minutes each unless whoever runs the server has set another length. Each part is a separate file in storage and a separate row in the list.
 
-If you have the Recordings tab open in the same browser during that time, it reads **Uploading recordings. They appear here when deactivation finishes.** The list updates when a deactivation you started in this browser finishes. At any other time, press **Refresh**.
+When a part is finished, Open Live uploads it to the storage of the Recording output while the show goes on, and adds it to the list. A part is only removed from the Strom server once the upload is complete and the size matches. If an upload fails during the show, the part stays on Strom and is tried again later in the show or when you deactivate. When you deactivate, Open Live closes the part that is being written and uploads it.
+
+The list does not update by itself during the show. Press **Refresh** to see the parts uploaded so far. While a deactivation you started in this browser is running, the tab reads **Uploading recordings. They appear here when deactivation finishes.**, and the list updates when it finishes.
 
 Before anything has been recorded, the tab reads **No recordings yet. A recording is saved when a production with a Recording output is deactivated.**
 
@@ -1001,7 +1003,7 @@ Recordings are listed newest first. Use the **Production** list at the top to sh
 | Size | The size of the file |
 | Storage | The connection it was uploaded to, or **Default** |
 
-The tab is read only. You can play and download recordings but not delete or rename them.
+You can play, download, and delete recordings. You cannot rename them.
 
 ### Playing and downloading
 
@@ -1021,9 +1023,22 @@ If a recording cannot be played, its row says **Playback unavailable** and gives
 | it is in a bucket other than the instance default bucket | The default storage now points at a different bucket than the recording. Ask whoever runs the instance |
 | the playback link could not be signed | Try again. If it keeps failing, ask whoever runs the instance |
 
+### Deleting a recording
+
+Press **Delete** on a row. A window shows the production, when the recording started, and its size, with the warning **This removes the file from storage. It cannot be undone.** Press **Delete** to confirm. The file is deleted from the bucket and the row disappears from the list. Recordings are deleted one at a time.
+
+If the delete fails, the row stays and the reason is shown under the file name:
+
+| Message | What to do |
+| --- | --- |
+| **Cannot delete: ...** followed by **Nothing was deleted.** | The recording's storage can no longer be reached, for the same reasons that make it unplayable. See the table above |
+| **The storage key is not allowed to delete this file. The recording was kept.** | The key of the connection may write but not delete. Give it delete permission, or delete the file in the store itself |
+| **The storage could not delete the file. The recording was kept. Try again.** | Try again. If it keeps failing, use **Test** on the connection |
+| **Recording not found. It may already have been deleted. Refresh the list.** | Press **Refresh** |
+
 ### When an upload fails
 
-If the upload fails, the production still deactivates, and the recording stays on the Strom server. Studio does not show the failure on the production card. To see it, open **I/O → Recordings** and choose the production in the **Production** list. An amber box appears at the top:
+A part that fails to upload during the show is tried again automatically, and Studio shows nothing for it. What Studio reports is the upload at deactivation, which also covers every part still left from the show. If that upload fails, the production still deactivates, and the parts stay on the Strom server. Studio does not show the failure on the production card. To see it, open **I/O → Recordings** and choose the production in the **Production** list. An amber box appears at the top:
 
 <!-- screenshot: Recordings tab with the amber upload failure box above the list -->
 
@@ -1130,7 +1145,7 @@ The Strom instance is older than 0.6.9 and cannot encode the audio for the recor
 
 ### A recording is missing from the list
 
-Open **I/O → Recordings** and choose the production. If an amber box is shown, the upload failed: see [When an upload fails](#when-an-upload-fails). If there is none, check that the production had a Recording output assigned when it was activated, and that you have pressed **Refresh** since it finished deactivating.
+Open **I/O → Recordings** and choose the production. If an amber box is shown, the upload failed: see [When an upload fails](#when-an-upload-fails). If there is none, check that the production had a Recording output assigned when it was activated, and press **Refresh**. A long show is listed as several parts, one row per part, so look for all of them.
 
 ### A recording will not play
 
