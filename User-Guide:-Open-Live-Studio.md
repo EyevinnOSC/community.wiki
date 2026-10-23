@@ -248,11 +248,11 @@ A Recording output has no SRT address. In the outputs list it shows the storage 
 
 If there is nothing to choose, the dialog says **No storage available** and offers **Add one in the Storage tab**. **Save** stays disabled until you have added a connection.
 
-**What is recorded.** The programme picture and the main audio mix, with the sound encoded as AAC, saved as MP4 files. Individual sources are not recorded. A recording is cut into parts of 10 minutes, unless whoever runs the server has set another length, and each part is its own file.
+**What is recorded.** The programme picture and the main audio mix, with the sound encoded as AAC, saved as MP4 files. Individual sources are not recorded. By default a recording is cut into parts of about 10 minutes, and each part is its own file. Whoever runs the server can change the length, or turn parts off so that each show is one file.
 
 > **The Strom instance must be recent enough to record sound.** A Strom without the audio encoder block, which means one older than 0.6.9, records picture only. The production card then shows an amber warning icon after activation. Hover it to read why.
 
-Recording starts when you activate a production that has a Recording output and stops when you deactivate it. Each part is uploaded to your storage as soon as it is finished, while the show is still running. See [Recordings](#recordings) for what happens next.
+Recording starts when you activate a production that has a Recording output and stops when you deactivate it. With parts on, each part is uploaded to your storage shortly after the next one starts, while the show is still running. See [Recordings](#recordings) for what happens next.
 
 ---
 
@@ -321,7 +321,7 @@ Click **Edit** to change a connection. Leave **Secret Key** empty to keep the st
 
 Click **Delete** and confirm to remove a connection. This cannot be undone.
 
-A connection that is in use cannot be deleted. The window then says how many things still use it: **Storage connection is referenced by N source(s), N output(s), N recording(s) and cannot be deleted**. Clip sources that point at it, Recording outputs that use it, and recordings that were uploaded through it all count. To free a connection that has received recordings, delete those recordings in the [Recordings](#recordings) tab, or keep it and create a new connection for your clip sources and Recording outputs instead.
+A connection that is in use cannot be deleted. The window then says how many things still use it: **Storage connection is referenced by N source(s), N output(s), N recording(s) and cannot be deleted**. Clip sources that point at it, Recording outputs that use it, and recordings that were uploaded through it all count. To free such a connection, delete its recordings in the [Recordings](#recordings) tab and move or remove the clip sources and Recording outputs that use it. Or keep it, and create a new connection for your clip sources and Recording outputs instead.
 
 ---
 
@@ -958,7 +958,7 @@ Deactivating stops and deletes the Strom flow. That releases the GPU and CPU res
 
 Deactivating also disconnects any guests and cancels all guest invites. Cued clips are kept and come back cued when you reactivate.
 
-If the production has a Recording output, deactivating also closes the recording and uploads the last part to the storage you chose, together with any earlier part that could not be uploaded during the show. Open Live finishes these uploads before it finishes deactivating. Afterwards, check the [Recordings](#recordings) tab that all parts arrived.
+If the production has a Recording output, deactivating also closes the recording and uploads what is still on the Strom server to the storage you chose: the last part, and any earlier part that could not be uploaded during the show. On a server with parts turned off, that is the whole recording. Open Live finishes these uploads before it finishes deactivating. Afterwards, check the [Recordings](#recordings) tab that everything arrived.
 
 ### Idle timeout
 
@@ -982,9 +982,11 @@ The **Recordings** tab lists the recordings your productions have saved to stora
 
 ### How a recording is made
 
-Add a [Recording output](#recording-outputs) to the production, activate it, and run the show as usual. The recording runs while the production is active and is cut into parts, 10 minutes each unless whoever runs the server has set another length. Each part is a separate file in storage and a separate row in the list.
+Add a [Recording output](#recording-outputs) to the production, activate it, and run the show as usual. The recording runs while the production is active. By default it is cut into parts of about 10 minutes. Each part is a separate file in storage and a separate row in the list.
 
-When a part is finished, Open Live uploads it to the storage of the Recording output while the show goes on, and adds it to the list. A part is only removed from the Strom server once the upload is complete and the size matches. If an upload fails during the show, the part stays on Strom and is tried again later in the show or when you deactivate. When you deactivate, Open Live closes the part that is being written and uploads it.
+Shortly after a new part starts, Open Live uploads the finished one to the storage of the Recording output while the show goes on, and adds it to the list. A part is only removed from the Strom server once the upload is complete and the size matches. If a part cannot be uploaded during the show, it stays on Strom and is tried again later in the show or when you deactivate. When you deactivate, Open Live closes the part that is being written and uploads it.
+
+Whoever runs the server can turn parts off. Each show is then one file, uploaded only when you deactivate, and nothing appears in the list during the show.
 
 The list does not update by itself during the show. Press **Refresh** to see the parts uploaded so far. While a deactivation you started in this browser is running, the tab reads **Uploading recordings. They appear here when deactivation finishes.**, and the list updates when it finishes.
 
@@ -1027,7 +1029,7 @@ If a recording cannot be played, its row says **Playback unavailable** and gives
 
 Press **Delete** on a row. A window shows the production, when the recording started, and its size, with the warning **This removes the file from storage. It cannot be undone.** Press **Delete** to confirm. The file is deleted from the bucket and the row disappears from the list. Recordings are deleted one at a time.
 
-If the delete fails, the row stays and the reason is shown under the file name:
+If the delete fails, the reason is shown under the file name. The most common messages:
 
 | Message | What to do |
 | --- | --- |
@@ -1035,6 +1037,7 @@ If the delete fails, the row stays and the reason is shown under the file name:
 | **The storage key is not allowed to delete this file. The recording was kept.** | The key of the connection may write but not delete. Give it delete permission, or delete the file in the store itself |
 | **The storage could not delete the file. The recording was kept. Try again.** | Try again. If it keeps failing, use **Test** on the connection |
 | **Recording not found. It may already have been deleted. Refresh the list.** | Press **Refresh** |
+| **The database is unavailable, so the recording could not be removed from the list. Try Delete again.** | The file may already be gone from storage; only the list entry is left. Press **Delete** again |
 
 ### When an upload fails
 
