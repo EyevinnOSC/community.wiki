@@ -4,6 +4,20 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-22
+
+### osaas-app v8.32.0
+- Skip the plan picker for Open Live signups
+- Show the Open Live title and production hours in the subscribe box
+- Show custom domains of a CDN site after a page reload
+
+### osaas-landing-app v3.57.3
+- Service pages state cost, deploy steps and exit path, with FAQ and software schema
+- Align llms.txt and llms-full.txt plans, count and links with the pricing page
+- Improve blog meta descriptions and titles
+
+---
+
 ## 2026-10-21
 
 ### osaas-app v8.31.0
