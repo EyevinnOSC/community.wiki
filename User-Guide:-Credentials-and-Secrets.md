@@ -79,7 +79,9 @@ Updating a service secret does not restart or reconfigure running instances. A s
 
 Backups of PostgreSQL, MariaDB, Valkey, ClickHouse and CouchDB instances read the database password from the service secret the instance references each time a backup runs. If that secret no longer matches the password the database accepts, backups fail with an authentication error.
 
-For the steps to change a PostgreSQL password, see [Changing the password](./Service:-PostgreSQL#changing-the-password).
+The console shows the same note where you overwrite a secret: on **Edit value**, in the **Service Secrets** edit dialog, and in the credentials form of an associated instance. It reads: "Changing this secret does not restart running instances (services read secret values when they start) and does not change a password a database already stores." The credentials form words it as: "Submitting replaces any connection URL already stored for this instance. It does not restart running instances and does not change a password a database already stores."
+
+To change a database password, change it in the database first (for PostgreSQL, run `\password` in psql), then update the service secret to the same value. For the full steps, see [Changing the password](./Service:-PostgreSQL#changing-the-password).
 
 ### OSC Access Token (let something act on your behalf)
 
