@@ -87,6 +87,8 @@ You can restore a database or Gitea instance from any completed backup directly 
 
 > **Warning:** Restore overwrites the existing database or Gitea instance in place. Data written after the backup was taken is lost and the restore cannot be undone. Create a fresh backup of the instance first if you may need its current state.
 
+> **Gitea instances:** Backup, restore and backup schedules act on the Gitea instance you select. A request for an instance that does not exist, or for a non-default Gitea instance that has no valid admin credential registered, is rejected with a message explaining why instead of acting on another instance. A restore can use a backup taken from another Gitea instance in your account; the restore always overwrites the instance you chose as the target.
+
 ### Verify a backup
 
 You can check that a backup can be restored without touching your production data. Verify restores the backup into a temporary scratch instance of the same service, reads the result of the restore job, and deletes the scratch instance.

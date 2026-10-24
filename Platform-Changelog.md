@@ -4,6 +4,34 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-23
+
+### osaas-app v8.33.0
+- Add an ad-data consent withdrawal control on the profile page
+- Include ad-data consent records and the upload log in the data export
+- Apply the ad-data retention rule on account and workspace deletion
+- Start Stripe Checkout for Open Live signups that carry a plan hint
+
+### osaas-ai v8.22.0
+- `get-service-schema` returns the image commit sha, tag and channel
+- `create-database` generates credentials for ClickHouse and a password for Valkey
+- `create-service-instance` mints a dedicated per-instance token and revokes it when the instance is deleted
+- `restore-backup` confirmation names the requested Gitea instance
+- Mask connection URLs in `set-instance-public-access`
+
+### osaas-deploy-manager v8.25.0
+- Back up, restore, schedule and set a policy for any Gitea instance of a tenant, using a registered per-instance admin credential
+- Add `GET /mybackups/:serviceId/:instanceName/:backupId/failure` to read why a restore failed
+- Enable backup verification for Valkey
+- Support wildcard names in CDN site claims
+
+### osaas-landing-app v3.58.0
+- Add an AI agent setup recipe to the Swagger Editor page
+- Rebuild the AI dev team use case as running AI agents without vendor lock-in
+- Remove SLA and dedicated resources claims from the self-serve plans
+
+---
+
 ## 2026-10-22
 
 ### osaas-app v8.32.0
