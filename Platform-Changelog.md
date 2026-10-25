@@ -4,6 +4,36 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-24
+
+### osaas-app v8.34.0
+- Record an ad-data consent choice (granted or denied) with a checkbox when creating a workspace
+- Show the latest restore outcome on the database instance row
+- Per-surface CDN panel layout on My App, My Page and the instance modal
+- Hide the generated CDN address until the OSC hostname is ready
+- Revoke per-instance tokens whose instance no longer exists
+- Add a data processing agreement (DPA) acceptance page, status and navigation entry
+- Warn in the secret edit dialogs that saving a secret does not change a password a running database already stores
+
+### osaas-ai v8.23.0
+- MCP tools print the scheduler `statusReason` for an instance that is still starting
+- Secret-overwrite confirmations state that a database password is not changed
+- Keep the underlying error as detail for unclassified orchestrator failures
+- Restrict `get-service-api` `instanceUrl` to instances and My Apps owned by the caller
+- Redact URL credentials from audit logs, logs and tool output
+
+### osaas-deploy-manager v8.26.0
+- Add optional `namePending` to CDN site responses
+- Add `GET /instances/:tenantId/deployments`, which also lists Deployments scaled to zero
+
+### osaas-landing-app v3.59.0
+- Publish the standard data processing agreement at `/dpa`
+- Security, privacy and subprocessors pages state only verified measures
+- The Bluesky PDS page shows how to host it with your agent setting it up
+- Add the callback listener to the stack 2 recipe and VOD page
+
+---
+
 ## 2026-10-23
 
 ### osaas-app v8.33.0
@@ -1190,65 +1220,3 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 - Skills listing loads faster — Gitea session results are cached per tenant for 5 minutes, reducing repeated authentication overhead on the Builders dashboard
 
 ---
-
-## 2026-07-25
-
-### osaas-app v7.92.1
-- Fix token budget warning — the Low Token banner and Usage page now use the same projected runway calculation
-
-### osaas-ai v7.71.0
-- Published skills can now be previewed without authentication via `GET /skills/{tenantId}/{skillName}` on the AI API — useful for embedding skill metadata in external tools and dashboards
-- Add `update-published-skill` MCP tool — update the content of an existing published skill, prompt, or runbook without deleting and recreating it
-- Add `delete-published-skill` MCP tool — permanently delete a published skill, prompt, or runbook from your workspace
-
-### osaas-deploy-manager v7.76.0
-- Manual My Job runs now update `lastRunStatus` once the job completes, matching the behavior of scheduled runs
-- Skill deletion is now backed by an API endpoint — enables the `delete-published-skill` MCP tool to remove the underlying Gitea repository
-
----
-
-## 2026-07-24
-
-### osaas-app v7.92.0
-- Fix stale sidebar menu item permissions after workspace switch
-- Send proactive low-balance email before account token balance reaches zero
-- Token balance warning now based on overall runway rather than today's consumption ratio
-- Workspace secrets are now selectable as OSC access token source when creating agent tasks
-
-### osaas-ai v7.70.0
-- Add `useLatest` parameter to `create-service-instance` MCP tool — deploy the newest available image version without specifying an exact tag
-- Parameter tool descriptions now remind users to call `list-parameter-stores` first to get the correct store name
-- `estimate-service-cost` now includes a disclaimer distinguishing nominal (list price) from observed (actual billed) cost
-
-### osaas-deploy-manager v7.75.0
-- MyJob manual trigger (`POST /myjobs/{name}/run`) now updates `lastRunStatus` once the run completes, matching scheduled-run behavior
-- Block Agentic SDLC auto-merge when a CRITICAL security finding is open — blocked PRs receive a comment explaining the gate
-- More reliable Gitea code pushes — 422 errors on file-push now retry up to 3 times before failing
-
----
-
-## 2026-07-23
-
-### osaas-app v7.91.0
-- Add edit job modal — scheduled My Jobs can now be updated in place (cron schedule, source URL, worker command, parameter store binding) from the web console without deleting and recreating the job
-
-### osaas-ai v7.69.0
-- Add git clone 403 credential-flow guardrail to diagnose-my-app — the assistant now automatically detects authentication failures on private repos and walks through the credential registration and linking steps
-- Surface credential-to-app mapping in list-my-apps and list-git-credentials — each app shows its bound git credential name; each credential shows which apps are using it
-
-### osaas-deploy-manager v7.74.4
-- Generate non-expiring scheduler PAT for MyJob runs — previously short-lived tokens caused auth expiry on long-running or delayed job executions
-- Store MyJobs credentials as K8s service secrets with Elastx fan-out — jobs running on Elastx now reliably receive their OscAccessToken and ConfigApiKey at trigger time
-
----
-
-## 2026-07-21
-
-### osaas-app v7.90.3
-- Fan out PAT expiry reminders to all sub-workspace admins — workspace members with admin role now receive personal access token expiry warnings, not just the primary account holder
-
-### osaas-ai v7.68.0
-- Bump hono transitive dep to resolve HIGH severity CVE (GHSA-88fw-hqm2-52qc) — security patch with no user-facing behavior change
-
-### osaas-money-manager v7.14.1
-- Guard token refill against past_due/unpaid Stripe subscriptions — token top-up requests on accounts with lapsed billing now return a clear error instead of silently failing
