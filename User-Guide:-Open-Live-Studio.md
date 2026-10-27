@@ -36,9 +36,10 @@ This guide follows the order you will actually work in: first you configure your
 22. [Tally for camera operators](#tally-for-camera-operators)
 23. [Keyboard shortcuts](#keyboard-shortcuts)
 24. [Ending the production](#ending-the-production)
-25. [Recordings](#recordings)
-26. [Troubleshooting](#troubleshooting)
-27. [Stream Deck control](#stream-deck-control)
+25. [ISO recording (per-input)](#iso-recording-per-input)
+26. [Recordings](#recordings)
+27. [Troubleshooting](#troubleshooting)
+28. [Stream Deck control](#stream-deck-control)
 
 ---
 
@@ -248,7 +249,7 @@ A Recording output has no SRT address. In the outputs list it shows the storage 
 
 If there is nothing to choose, the dialog says **No storage available** and offers **Add one in the Storage tab**. **Save** stays disabled until you have added a connection.
 
-**What is recorded.** The programme picture and the main audio mix, with the sound encoded as AAC, saved as MP4 files. Individual sources are not recorded. By default a recording is cut into parts of about 10 minutes, and each part is its own file. Whoever runs the server can change the length, or turn parts off so that each show is one file.
+**What is recorded.** The programme picture and the main audio mix, with the sound encoded as AAC, saved as MP4 files. Individual inputs are not recorded unless you switch on **Record this input** for them. See [ISO recording](#iso-recording-per-input). By default a recording is cut into parts of about 10 minutes, and each part is its own file. Whoever runs the server can change the length, or turn parts off so that each show is one file.
 
 > **The Strom instance must be recent enough to record sound.** A Strom without the audio encoder block, which means one older than 0.6.9, records picture only. The production card then shows an amber warning icon after activation. Hover it to read why.
 
@@ -349,6 +350,10 @@ Use the dropdowns to assign a source to each slot. Sources are grouped by type, 
 - **Minimum 2 inputs, maximum 16**, shared with any guest slots (see below)
 
 Clip sources are listed under **CLIP** in the dropdown. Assign one to an input and the **Clips** panel appears in the studio.
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+Inputs from an **MPEG-TS/SRT**, **EFP/SRT**, or **WHIP** source also get a **Record this input** checkbox, so you can save that feed on its own. See [ISO recording](#iso-recording-per-input).
 
 > **Tip for a first run:** assign **Pinwheel** and **Colors** to inputs 1 and 2 and activate. You will have a working programme output in seconds and can confirm your whole chain before touching a camera.
 
@@ -851,6 +856,45 @@ Enable **EBU R128 Meter on Main** in the production configuration and the MAIN s
 
 For broadcast delivery, ride the integrated number to whatever your specification demands (−23 LUFS for EBU R128) and treat a latched true-peak border as something to investigate, not to dismiss.
 
+### Channel strip processing (FX)
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source. Label case (PROCESSING, stage names, OFF/ON, RESET, BAND) follows the CSS uppercase classes in ProcessingPanel.tsx, not seen on screen. Written from the Studio v0.7.0 source only. No human has run this on a live production as of 2026-10-27. Magnus to validate before publishing this section. Delete this comment after that. -->
+
+Each strip in the **OUT** and **IN** sections of the **MAIN** tab has a small **FX** button at the bottom. That means the **MAIN** strip and every input strip. Group masters, **MON**, and the **AUX** tabs do not have one.
+
+Click **FX** to open a **Processing** panel that slides in from the right edge, so the mixer keeps its full height. Its title reads **PROCESSING ·** followed by the strip name, for example **PROCESSING · MAIN**. Click **FX** again, press **Esc**, or press **✕** to close it. The **FX** button turns teal when any processing on that strip is switched on, or when input gain is not 0.
+
+<!-- screenshot: Audio panel, MAIN tab, with the FX button visible on an input strip and on MAIN -->
+
+The panel lists the stages that apply to that strip, top to bottom:
+
+| Stage | On | Settings, range, and default |
+| --- | --- | --- |
+| **INPUT GAIN** | Input strips | **Gain** −20 to +20 dB, default 0 |
+| **HIGH-PASS** | Input strips | **Cutoff** 20 to 500 Hz, default 80 |
+| **GATE** | Input strips | **Threshold** −60 to 0 dB, default −40. **Attack** 0.1 to 200 ms, default 5. **Release** 10 to 1000 ms, default 100 |
+| **COMPRESSOR** | Input strips and MAIN | **Threshold** −60 to 0 dB, default −20. **Ratio** 1 to 20 :1, default 4. **Attack** 0.1 to 200 ms, default 10. **Release** 10 to 1000 ms, default 100. **Makeup** 0 to 24 dB, default 0. **Knee** −24 to 0 dB, default −6 |
+| **EQ** | Input strips and MAIN | Four bands: **BAND 1 · LOW**, **BAND 2 · LOW-MID**, **BAND 3 · HI-MID**, **BAND 4 · HIGH**. Each has **Freq** 20 to 20000 Hz (defaults 80, 400, 2000, 8000), **Gain** −15 to +15 dB (default 0), and **Q** 0.1 to 10 (default 1) |
+| **LIMITER** | MAIN only | **Threshold** −20 to 0 dB, default −3 |
+
+<!-- screenshot: Processing panel open for an input strip, showing the stages -->
+
+How the controls work:
+
+- Every stage except **INPUT GAIN** has an **OFF** / **ON** button. Stages start off. Press the button to switch the stage on. The dot next to the stage name is teal while the stage is doing something.
+- Every setting has a slider and a number box with its unit. Drag the slider, or type a value and press **Enter** or click away. Press **Esc** while typing to cancel. Frequency and time sliders use a logarithmic scale.
+- If you type a value outside the range, the box turns red, a line such as **Must be 20 to 500 Hz** appears, and the value is not sent. Hover the number box to see its range.
+- **RESET** on a stage sets it back to the defaults in the table, which includes switching it off.
+- If Open Live refuses a change, a red message with the reason appears under the stage name.
+- Changes are sent to Open Live as you make them, and the panel shows the values Open Live reports back. Open Live stores the settings on the production.
+
+Two notes about timing and level:
+
+- **High-pass:** the panel carries a note that reads **High-pass on/off applies on the next activation. The cutoff is live.**
+- **Limiter:** the panel also carries a note, which we paraphrase here: the limiter currently acts before the master fader, so raising the master can still clip. This is a known Strom limit.
+
+Channel strip processing needs Open Live v0.6.0 or later, and Open Live Studio v0.7.0 or later.
+
 ---
 
 ## Controller options
@@ -958,7 +1002,9 @@ Deactivating stops and deletes the Strom flow. That releases the GPU and CPU res
 
 Deactivating also disconnects any guests and cancels all guest invites. Cued clips are kept and come back cued when you reactivate.
 
-If the production has a Recording output, deactivating also closes the recording and uploads what is still on the Strom server to the storage you chose: the last part, and any earlier part that could not be uploaded during the show. On a server with parts turned off, that is the whole recording. Open Live finishes these uploads before it finishes deactivating. Afterwards, check the [Recordings](#recordings) tab that everything arrived.
+If the production has a Recording output, deactivating also closes the recording and uploads what is still on the Strom server to the storage you chose: the last part, and any earlier part that could not be uploaded during the show. On a server with parts turned off, that is the whole recording. Open Live finishes these uploads before it finishes deactivating. 
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+If you recorded inputs, their files are uploaded first and the programme files after them. Afterwards, check the [Recordings](#recordings) tab that everything arrived.
 
 ### Idle timeout
 
@@ -969,6 +1015,82 @@ Reconnecting an operator cancels the countdown.
 ### Deleting a production
 
 Click **Delete** on the card and confirm. This cannot be undone, and it is blocked while the production is active. Your sources, graphics, and outputs are not affected — only the production that referenced them.
+
+---
+
+## ISO recording (per-input)
+
+An ISO recording saves one input on its own, next to the programme recording. Use it when you want the uncut feeds after the show, for example to re-edit the show, to cut highlights from angles you never put on air, or to check what a guest really sent.
+
+Each recorded input gets its own MP4 file with picture and sound. Recording is off by default and you choose it per input.
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+The file holds the feed as it arrived at Open Live, before any **V** or **A** delay from [Source timing](#source-timing) is applied.
+
+### What you need
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+- **A Recording output on the production.** It decides where the files are stored, and the inputs use the same storage as the programme. Without one, nothing is recorded for the inputs. See [Recording outputs](#recording-outputs).
+- **An SRT, EFP, or WHIP input.** This includes a guest slot that takes a guest's browser (WHIP). Pinwheel, Colors, HTML, and clip sources cannot be recorded.
+- **Open Live and Open Live Studio v0.7.0 or later.**
+- **A recent Strom.** Recording inputs at all needs Strom v0.7.0 or later, which has the Live Recorder. On a Strom older than that, the programme still records but the inputs do not, and you get a warning. For **picture** in the input files on a GPU Strom you need Strom v0.7.2 or later. On a GPU Strom that is v0.7.0 or v0.7.1, the input files come out with sound but no picture. Ask whoever runs the instance which Strom version you have.
+
+### Switch recording on for an input
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+1. Go to **Productions** and click **Options** on the production card.
+2. Under **Setup**, **Sources**, find the input. For a guest, look under **Guest Slots**.
+3. Tick **Record this input** below that input. Studio saves it straight away and shows **Saving…** while it does.
+4. Under **Outputs**, check that the production has a Recording output.
+5. Click **Done**, then activate the production.
+
+<!-- screenshot: Production Options dialog, Setup column, one source with Record this input ticked and the note "Applies from the next activation." -->
+
+The checkbox is in **Options** on an existing production. It is not in the **New Production** dialog, so create the production first and open **Options** afterwards. An input with no source assigned has no checkbox. If the checkbox is greyed out for a source that is not SRT, EFP, or WHIP, the text under it reads **Only WHIP, SRT and EFP sources can be recorded.**
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+The setting is read when you activate. You can still change it while the production is live, but the note under the checkbox then reads **This production is live: the change applies from the next activation. Inputs record what they were activated with until then.** An input that is recording right now shows **RECORDING NOW** next to its checkbox.
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+By default, up to 4 inputs can be recorded at the same time on one production. Whoever runs the server can change that. If you tick more, the message reads **The maximum number of recorded inputs for this production is reached. At most 4 inputs can be recorded per production (RECORDING_MAX_INPUTS)**, with the number the server is set to. If the server has input recording turned off, the message ends **Input recording is turned off on this instance (RECORDING_MAX_INPUTS=0)** and you cannot record inputs.
+
+### Before you go live: the no-output warning
+
+<!-- UNVALIDATED: Magnus confirmed on a beta that the no-output warning appears. The exact wording and where it shows are code-read only, v0.7.0 source -->
+
+If an input is set to record and the production has no Recording output, you see an amber warning under that input's checkbox: **No Recording output is assigned to this production. Add one, or this input is not recorded when the production is activated.** The same line shows on the production card while the production is not active.
+
+<!-- screenshot: amber no-output warning under the Record this input checkbox -->
+
+### While you are live
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+The source buttons on the **PGM** and **PVW** rows of the controller show a small red dot and **REC** in the lower left corner when that input is being recorded. Hover the button to read **Recording this input**.
+
+<!-- screenshot: controller source buttons, one with the red REC mark -->
+
+If an input was set to record but is not being recorded, the button shows a small amber warning triangle in the lower right corner instead. Hover it to read why. See [An input was not recorded](#an-input-was-not-recorded).
+
+### After the show
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+Recordings of inputs are cut into parts and uploaded in the same way as the programme recording, with the same part length. When you deactivate, the inputs are uploaded first and then the programme. Everything appears in **I/O → Recordings**, grouped by activation, with the programme files first and then one set of files per input. See [Recordings](#recordings).
+
+In your storage, an input file is kept in its own folder under the production, named after the input, for example `<production id>/video_in_2/`. The file name starts with the production id and the input. Input 1 is `video_in_0`, input 2 is `video_in_1`, and so on.
+
+### Limits to know about
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+- **Start times can be about one second off.** The **Started** time of an input file can differ by up to about a second from the programme recording. This is a known limit. If you line files up in an editor, use the picture or the sound to match them, not the start time.
+- **The programme comes first.** Open Live is built so that an input recording may drop frames before the programme does.
+- **Changes apply from the next activation.** Switching recording on or off for an input does not affect a production that is already live.
 
 ---
 
@@ -988,6 +1110,10 @@ Shortly after a new part starts, Open Live uploads the finished one to the stora
 
 Whoever runs the server can turn parts off. Each show is then one file, uploaded only when you deactivate, and nothing appears in the list during the show.
 
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+If you switched on **Record this input** for any inputs, each of them is recorded and uploaded the same way, as its own files. See [ISO recording](#iso-recording-per-input).
+
 The list does not update by itself during the show. Press **Refresh** to see the parts uploaded so far. While a deactivation you started in this browser is running, the tab reads **Uploading recordings. They appear here when deactivation finishes.**, and the list updates when it finishes.
 
 Before anything has been recorded, the tab reads **No recordings yet. A recording is saved when a production with a Recording output is deactivated.**
@@ -1006,6 +1132,19 @@ Recordings are listed newest first. Use the **Production** list at the top to sh
 | Storage | The connection it was uploaded to, or **Default** |
 
 You can play, download, and delete recordings. You cannot rename them.
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+**When inputs were recorded.** Once the list holds files from recorded inputs, the list changes:
+
+- A **Source** column appears after **File**. It reads **Program** for the programme recording. For an input it shows the name the input had in the multiviewer when you activated, with a guest's name in brackets for a guest. A recording in parts shows the part number after it, for example **#2**.
+- The rows are grouped by activation. Each group has a heading with the production name, the time of the activation, and the number of files. The programme files come first, then each input in input order.
+- A **Files** list appears at the top with **Program and inputs**, **Program**, and **Inputs**.
+- When you have chosen one production, an **Input** list appears with **All inputs** and each recorded input, for example **Camera 2 · Input 3**. It is hidden while **Files** is set to **Program**.
+
+<!-- screenshot: Recordings tab for one production with a program group and two inputs, Source column, and the Files and Input lists -->
+
+Play, download, and delete work the same for input files. The delete window also shows the **Source**. A list with no input recordings looks exactly as before.
 
 ### Playing and downloading
 
@@ -1153,6 +1292,27 @@ Open **I/O → Recordings** and choose the production. If an amber box is shown,
 ### A recording will not play
 
 If the player says **The playback link has expired or the storage denied access (403)**, press **Reload link**. If it says **The storage host is not reachable from this browser**, the storage address must be reachable from your browser and use https. If it says **This browser cannot play the recording file (unsupported format)**, press **Download** and play the file on your computer.
+
+### An input was not recorded
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+Hover the amber warning triangle in the lower right corner of the input's button on the **PGM** or **PVW** row. The message says why. The common ones:
+
+| Message | What to do |
+| --- | --- |
+| **Inputs ... are set to record, but the production has no recording output, so nothing is recorded for them. Assign a recording output to record inputs.** | Assign a Recording output in **Options**, deactivate, and activate again |
+| **Inputs ... are not recorded: input recording needs Strom's Live Recorder (builtin.liverecorder, Strom 0.7.0 or later). Program is still recorded.** | The Strom instance is older than v0.7.0 and has no Live Recorder. Ask whoever runs the instance to upgrade it. For picture on a GPU Strom you need v0.7.2 or later, see [An input recording has no picture](#an-input-recording-has-no-picture) |
+| **Inputs ... are not recorded: at most N inputs can be recorded per production (RECORDING_MAX_INPUTS).** (N is the server's limit) | Switch recording off for an input you do not need, or ask whoever runs the instance to raise the limit |
+| **Input ... ("name") is not recorded: only WHIP, SRT and EFP sources can be recorded to their own files.** | The source was changed to another type after you ticked the box. Assign a source of a supported type |
+
+If there is no warning and no **REC** mark, you probably ticked **Record this input** after you activated. The setting applies from the next activation, so deactivate and activate again.
+
+### An input recording has no picture
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+This applies to a GPU Strom older than v0.7.2. Strom v0.7.0 and v0.7.1 record the input files, but without picture on a GPU Strom, so you get sound only. Ask whoever runs the instance to upgrade Strom to v0.7.2 or later, then record again.
 
 ### A guest cannot join
 
