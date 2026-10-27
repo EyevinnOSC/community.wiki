@@ -4,6 +4,36 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-10-26
+
+### osaas-app v8.36.0
+- Warn when a GitHub classic token (`ghp_...`) is pasted into a token field, with steps to create a fine-grained token instead
+- Send a first-deploy email sequence for service instances, with service-instance wording on day 0, 3 and 7
+
+### osaas-ai v8.24.1
+- Never suggest deleting a live or undetermined HA standby
+- Update tenant preferences atomically so legacy consent values no longer cause failures
+
+### osaas-deploy-manager v8.28.0
+- CDN sites accept wildcard domain names and uploaded certificates, and wildcard domains can be migrated from My Domains
+
+### osaas-catalog-manager v8.5.1
+- Published services without an owner team are read, listed, claimed and released correctly
+
+---
+
+## 2026-10-25
+
+### osaas-app v8.35.0
+- Data processing agreement (DPA) contact lookup and a banner when a new DPA version is available
+- Closed tenants: closure model, deletion flow changes, retention purge notice and cancel page
+- Cancel Stripe or PayPal subscriptions before a tenant plan is deleted
+
+### osaas-ai v8.24.0
+- The `create-service-instance` reply names the 20-character name limit when required fields are missing
+
+---
+
 ## 2026-10-24
 
 ### osaas-app v8.34.0
