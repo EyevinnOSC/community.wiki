@@ -101,7 +101,7 @@ Go to **I/O → Sources**. A source is one incoming feed: a camera, a graphics m
 > One catch: while no source exists at all, the **Sources** part of the **New Production** dialog reads **No sources available.** and offers no slots. In that case create the production first, then open **Options** on its card and assign **Pinwheel**, **Colors**, or **WHIP Input** there.
 
 <div align="center">
-  <img width="462" alt="New Source dialog — name, stream type, address, latency" src="https://github.com/user-attachments/assets/86d10d2e-e4d1-45a7-9ab7-643abcd15adb" />
+  <img width="415" alt="New Source dialog: Name, Stream Type (MPEG-TS/SRT, EFP/SRT, HTML, Clip), Direction set to Listener, Port on the Strom server, optional Passphrase, and Latency" src="images/open-live-studio/new-source-dialog.png" />
 </div>
 
 Click **+ New Source** and fill in the form.
@@ -211,7 +211,7 @@ On a phone-sized screen the list is read only.
 The list refreshes itself every 15 seconds; the header shows how long ago.
 
 <div align="center">
-  <img width="480" alt="Edit Source dialog — name, address, and latency of an existing source" src="https://github.com/user-attachments/assets/26c89eac-8ff5-4291-aab6-18e7f5a1e52a" />
+  <img width="415" alt="Edit Source dialog for an MPEG-TS/SRT source: Name, Direction set to Caller, Sender's address, Latency, and Audio stream" src="images/open-live-studio/edit-source-dialog.png" />
 </div>
 
 ### Gateways
@@ -250,7 +250,7 @@ Skip this if you only need to watch programme in the browser — the WHEP endpoi
 Go to **I/O → Outputs**. An output is where your finished programme goes.
 
 <div align="center">
-  <img width="448" alt="New Output dialog — name, type, and SRT URI" src="https://github.com/user-attachments/assets/a3a20023-8890-43f9-894d-3c2e71473798" />
+  <img width="415" alt="New Output dialog: Name, Type (MPEG-TS/SRT, EFP/SRT, RTMP, Recording), Direction set to Listener, Port on the Strom server, and optional Passphrase" src="images/open-live-studio/new-output-dialog.png" />
 </div>
 
 Click **+ New Output**:
@@ -276,6 +276,10 @@ Outputs, like sources, cannot be edited or deleted while they are part of an act
 ### RTMP outputs
 
 <!-- UNVALIDATED: code-read only, v0.7.0 source. Never run end to end by a human against a real platform. -->
+
+<div align="center">
+  <img width="415" alt="New Output dialog with Type set to RTMP: Platform (YouTube, Twitch, Facebook, Custom RTMP) and a masked Stream key field with a Show button" src="images/open-live-studio/rtmp-output-dialog.png" />
+</div>
 
 An **RTMP** output sends your programme to a streaming platform. Click **+ New Output**, set **Type** to **RTMP**, and fill in:
 
