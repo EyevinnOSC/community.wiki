@@ -48,6 +48,7 @@ This guide follows the order you will actually work in: first you configure your
 - A running Open Live instance and Open Live Studio instance — see the [Open Live Setup Guide](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Setup)
 - A Strom media pipeline instance reachable from Open Live
 - A modern Chromium-based browser (Chrome or Edge recommended — WebRTC playback and Stream Deck WebHID both depend on it)
+- A screen at least 768 pixels wide to operate on. On anything narrower, such as a phone, Studio is read only. It shows tally and production status, the mixer and the buttons that change things are hidden, and the page reads **USE A TABLET OR WIDER TO OPERATE** <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 You do **not** need a camera or an encoder to get started. Open Live ships built-in **Pinwheel** and **Colors** test patterns, and HTML sources render a web page as video — any of these will fill a mixer input with no external feed at all. Bring in SRT or WHIP feeds when you have them.
 
@@ -69,8 +70,10 @@ A narrow icon rail runs down the left edge of the window. It has two destination
 
 | Icon | Label | What it is for |
 | --- | --- | --- |
-| <img width="20" alt="Bidirectional arrows icon" src="https://github.com/user-attachments/assets/c5d53f96-3553-4f64-9c66-6b568176fd83" /> | **I/O** | Configure sources, graphics, outputs, and storage connections, and browse your recordings. Everything here exists independently of any one production |
+| <img width="20" alt="Bidirectional arrows icon" src="https://github.com/user-attachments/assets/c5d53f96-3553-4f64-9c66-6b568176fd83" /> | **I/O** | Configure sources, graphics, outputs, and storage connections, see your gateways, and browse your recordings. Everything here exists independently of any one production |
 | <img width="20" alt="Clapperboard icon" src="https://github.com/user-attachments/assets/e557d74c-be21-4f12-ba58-74adb344a281" /> | **Productions** | Create, configure, activate, and enter productions |
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 At the bottom of the rail is a **globe icon** — the connection indicator. Hover it to see the health of the three things the studio depends on:
 
@@ -82,6 +85,10 @@ Green means everything is reachable, orange means a partial outage, red means th
 
 > **The order matters.** Sources, graphics, outputs, and storage connections are reusable building blocks. You create them once under **I/O**, then assign them to as many productions as you like.
 
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+The tabs under **I/O** run in this order: **Sources**, **Gateways**, **Storage**, **Graphics**, **Outputs**, **Recordings**. This guide follows the order you work in, so it describes storage and recordings after outputs.
+
 ---
 
 ## Step 1 — Add your sources (Optional)
@@ -89,6 +96,9 @@ Green means everything is reachable, orange means a partial outage, red means th
 Go to **I/O → Sources**. A source is one incoming feed: a camera, a graphics machine, a pre-recorded clip, or a test pattern.
 
 > **Skip this step** if you only want the built-in **Pinwheel**, **Colors**, or **WHIP** inputs — those are assigned directly in the production form and need nothing defined here. Come back when you have real SRT, EFP, HTML, or clip sources to add. Remote guests joining from a browser do not need a source either; see [Guest calling](#guest-calling).
+>
+> <!-- UNVALIDATED: code-read only, v0.7.0 source -->
+> One catch: while no source exists at all, the **Sources** part of the **New Production** dialog reads **No sources available.** and offers no slots. In that case create the production first, then open **Options** on its card and assign **Pinwheel**, **Colors**, or **WHIP Input** there.
 
 <div align="center">
   <img width="462" alt="New Source dialog — name, stream type, address, latency" src="https://github.com/user-attachments/assets/86d10d2e-e4d1-45a7-9ab7-643abcd15adb" />
@@ -114,17 +124,24 @@ Two more types exist but are not created here:
 - **WHIP** — a WebRTC ingest slot. You assign it directly in the production form (see [Step 4](#step-4--create-a-production)) and Open Live generates the ingest URL for you when the production goes live.
 - **Pinwheel** and **Colors** — built-in test patterns. Also assigned directly in the production form. Extremely useful for checking a pipeline before your cameras arrive.
 
-### Address
+### Direction and address
 
-For SRT and EFP sources, enter the SRT URI, for example:
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+For SRT and EFP sources, **Direction** decides who connects to whom:
+
+- **Listener** *(default)*: Strom waits and your encoder connects to it. You do not type an address. When you save, Open Live gives the source a free port from the range reserved for the instance. The source row then reads **sender dials** followed by the address to give your encoder, and a copy button labelled **INGEST ADDRESS** copies it. **Passphrase** is optional, 10 to 79 characters. If the instance has no managed port range, a **Port on the Strom server** box appears instead: type a UDP port that is open on the Strom server and not in use. While the instance is still waiting for its port range from Strom, wait a minute before you save.
+- **Caller**: Strom connects out to your encoder. Enter its address in **Sender's address**, for example:
 
 ```
 srt://192.168.1.10:9000?mode=caller
 ```
 
-The address must start with `srt://` and include a port. If it does not, you will see **Must be a valid srt:// URI**.
+A caller address must include a host and a port. If it does not, you will see **Enter the sender's host and port, e.g. srt://sender.example.com:9000?mode=caller**. If you leave out `mode=`, Studio adds `mode=caller`.
 
-For HTML sources, enter an `http://` or `https://` URL, or a `data:text/html` URI for inline markup.
+For HTML sources, enter an `http://` or `https://` URL in **Address**. Inline `data:` addresses are not accepted, and addresses on private or internal networks are refused. An empty address gives **Address is required**, and one that is not an http or https URL gives **Must be a valid http:// or https:// URL**.
+
+An HTML source also has an **Interactive (Popup)** option in its **Edit Source** dialog and when you create it. It stores a header credential, for example a bearer token, to send with the page request. Studio notes that the credential is stored but not yet applied when the page is rendered. For a page behind a login, use a signed or expiring link as the address instead.
 
 ### Clip reference
 
@@ -141,7 +158,7 @@ Choosing a connection that has a default bucket fills in **Bucket** for you. You
   <img width="460" alt="Edit Source dialog for a clip source: Reference Type S3, Storage Connection ClipsAndRec (clips), Bucket clips, Object Key VINN.mp4 with a Browse button" src="images/open-live-studio/s3-clip-source-form.png" />
 </div>
 
-One clip source plays one file. Create a source per clip you want available in the show.
+One clip source plays one file. Create a source per clip you want available in the show. A clip slot in the studio can cue any of them, see [Choosing the clip](#choosing-the-clip). <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 > **Never hardcode a port that something else is already using.** Each SRT source needs its own port.
 
@@ -171,17 +188,37 @@ Higher latency survives worse networks; lower latency gets you closer to the gla
 
 Click **Save**.
 
+### Audio stream
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+The **Edit Source** dialog of an SRT or EFP source also has **Audio stream**, for a feed that carries more than one audio track. When the source is live and Open Live can read its streams, a list offers each one as **Stream** with its number, codec, channel count, and language. Otherwise you type the stream number yourself, counted from 0, and a note under the box says why the list is not available. The default is stream 0, and a new choice takes effect the next time the production is activated.
+
+Only an MPEG-TS/SRT source can use a stream other than the first. On an EFP/SRT source, or on a Strom that cannot pick a stream, Open Live falls back to the first stream and the input's button on the **PGM** and **PVW** rows shows an amber warning mark. Hover it to read why.
+
 ### Managing sources
 
-The list shows every source with a status dot, its type badge, and its address. The dot turns **red** when the source is assigned to a production that is live.
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
-Click any row to edit it, or use the delete button to remove it. Both are blocked while the source is in an active production — hover the button and you will see **Cannot edit source in an active production**. Deactivate the production first.
+The list shows every source with a status dot, its type badge, and its address. For a listener source the address line reads **sender dials** followed by the address for your encoder. The dot turns **red** when the source is assigned to a production that is live.
+
+Click any row to edit it, or use the **Delete** button to remove it. Both are blocked while the source is in an active production, so hover the button and you will see **Cannot edit source in an active production**. Deactivate the production first. Clip sources are the exception for **Edit**: you can change one while its production is live, unless the clip is playing or paused, and the change applies the next time you cue it. **Delete** stays blocked.
+
+A source with a chip that reads **via** and a gateway name was registered by a venue gateway and is managed there. Studio locks **Edit** and **Delete** for it. Hover **Edit** to read **Managed by its gateway; edit it on the gateway box**. The row also shows the live uplink: bitrate, round-trip time, and dropped packets. If the gateway has stopped reporting, the dot turns yellow and the row reads **offline gateway**.
+
+On a phone-sized screen the list is read only.
 
 The list refreshes itself every 15 seconds; the header shows how long ago.
 
 <div align="center">
   <img width="480" alt="Edit Source dialog — name, address, and latency of an existing source" src="https://github.com/user-attachments/assets/26c89eac-8ff5-4291-aab6-18e7f5a1e52a" />
 </div>
+
+### Gateways
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+The **Gateways** tab lists the venue gateway boxes that have registered with Open Live. It is read only and refreshes every 5 seconds. Each card shows the gateway's name, **Online**, **Offline**, or **Never seen**, when it was last seen, its host, the Strom version it runs, and its device and streaming counts. A table lists its inputs with the columns **INPUT**, **FLOW**, **STATE**, **UPLINK**, **OPEN LIVE**, and **PRODUCTION**. An input that nothing is pulling shows **no receiver** under **UPLINK**. With no gateway registered, the tab reads **No gateways registered. Register a venue gateway box on Open Live to see it here.**
 
 ---
 
@@ -198,7 +235,7 @@ Go to **I/O → Graphics**. A graphic is an overlay that gets keyed over your pr
 Click **+ New Graphic**:
 
 - **Name** — e.g. `Lower Third`
-- **URL** — an `http://`/`https://` URL, a `data:image/…` URI for an inline image, or a `data:text/html` URI for inline markup
+- **URL**: an `http://` or `https://` address, or a `data:image/png`, `data:image/jpeg`, `data:image/gif`, or `data:image/webp` URI for an inline image. <!-- UNVALIDATED: code-read only, v0.7.0 source --> Inline HTML (`data:text/html`) and SVG are refused, so an HTML graphic must be hosted at an `https://` address, and addresses on private or internal networks are refused when you save. A value that is neither an address nor an image data URI gives **Must be a valid http/https URL or data URI**
 
 Graphics with transparency work as you would expect — an HTML page with a transparent background, or a PNG with an alpha channel, keys cleanly over programme.
 
@@ -218,17 +255,38 @@ Go to **I/O → Outputs**. An output is where your finished programme goes.
 
 Click **+ New Output**:
 
-- **Name** — e.g. `Program SRT`
-- **Type** — **MPEG-TS/SRT** or **EFP/SRT**
-- **SRT URI** — defaults to `srt://:43524?mode=listener`
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
-A **listener** URI (empty host, as in the default) means Strom waits for something to connect and pull the stream. A **caller** URI means Strom pushes to an address you specify. Use listener when your CDN or decoder will pull; use caller when you are pushing to a fixed ingest point.
+- **Name**, for example `Program SRT`
+- **Type**: **MPEG-TS/SRT**, **EFP/SRT**, **RTMP**, or **Recording**. RTMP and Recording are described below, under [RTMP outputs](#rtmp-outputs) and [Recording outputs](#recording-outputs)
+- **Direction** (SRT types): **Listener**, the default, or **Caller**
 
-Each SRT URI must be unique across your outputs — reuse one and you will get **Address already used by "…"**.
+With **Listener**, Strom waits for something to connect and pull the stream. You do not type an address. When you save, Open Live gives the output a free port from the range reserved for the instance. The output row then reads **viewers dial** followed by the address to give your CDN or decoder, and a copy button labelled **VIEWER ADDRESS** copies it. **Passphrase** is optional, 10 to 79 characters, and the row adds **with the passphrase** when one is set. If the instance has no managed port range, a **Port on the Strom server** box appears instead: type a UDP port that is open on the Strom server and not in use.
+
+With **Caller**, Strom pushes to an address you specify. Enter it in **Destination address**, for example `srt://cdn.example.com:9000?mode=caller`. If it does not name a host and a port, you will see **Enter the destination's host and port, e.g. srt://cdn.example.com:9000?mode=caller**.
+
+Use listener when your CDN or decoder will pull; use caller when you are pushing to a fixed ingest point.
+
+A caller address can only be used by one output. Reuse one and you will get **Address already used by "…"**. A listener port can only be held by one source or output. If you name a port that another one holds, Open Live refuses it with a message that starts **SRT listener port** and names the holder.
 
 > **WHEP output is automatic.** You do not need to create an output to watch programme in a browser. Every active production exposes a WHEP endpoint for the multiviewer and the PGM monitor. Outputs are for feeding the world outside Open Live.
 
 Outputs, like sources, cannot be edited or deleted while they are part of an active production.
+
+### RTMP outputs
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source. Never run end to end by a human against a real platform. -->
+
+An **RTMP** output sends your programme to a streaming platform. Click **+ New Output**, set **Type** to **RTMP**, and fill in:
+
+- **Name**
+- **Platform**: **YouTube**, **Twitch**, **Facebook**, or **Custom RTMP**
+- **Ingest URL**: only for **Custom RTMP**. Enter the platform's RTMP or RTMPS address without the stream key, for example `rtmps://example.com/live`. For the three named platforms Open Live fills in the address itself from a fixed list, and **Edit Output** shows it read only
+- **Stream key**: the key from the platform. It is masked while you type, and **Show** reveals what you typed. It can be at most 512 characters and must not contain spaces or line breaks. Open Live stores it encrypted and never shows it again
+
+**Save** stays disabled until there is a stream key, and for **Custom RTMP** also an ingest URL. In **Edit Output** the label tells you whether a key is stored. Leave the box empty to keep it, type a new key to replace it, or tick the box that clears the stored key.
+
+The output row shows the platform, the address, and **key set** or **no key**, plus a health badge: **HEALTHY**, **DOWN**, or **UNKNOWN**. The badge follows the production's flow, not the platform. It reads **HEALTHY** while the production is active and its flow is running, and it does not tell you whether the platform accepted the stream. As with other outputs, you cannot change the platform or the key while the production is live.
 
 ### Recording outputs
 
@@ -343,13 +401,13 @@ Go to **Productions** and click **+ New Production**. The dialog has two columns
 
 This is where you map your sources onto the vision mixer's inputs. Each row is one mixer input, in order — the first row is input 1, which is what keyboard key `1` will select later.
 
-Use the dropdowns to assign a source to each slot. Sources are grouped by type, and the list also offers the virtual sources: **Whip Input**, **Pinwheel**, and **Colors**. Leave a slot as **— unassigned —** to skip it.
+Use the dropdowns to assign a source to each slot. Sources are grouped by type, and the list also offers **WHIP Input**, under **WebRTC**, and **Pinwheel** and **Colors**, under **Virtual Sources**. Leave a slot as **— unassigned —** to skip it. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 - Click **+ New Input** to add a slot
 - Click the **✕** next to a slot to remove it
 - **Minimum 2 inputs, maximum 16**, shared with any guest slots (see below)
 
-Clip sources are listed under **CLIP** in the dropdown. Assign one to an input and the **Clips** panel appears in the studio.
+Clip sources are listed under **CLIP** in the dropdown. Assign one to an input to make it a clip slot in the **Clips** panel. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
@@ -372,13 +430,13 @@ Guest slots are placed at the top of the input range, after your sources. Each s
 | **WHIP (guest camera)** *(default)* | Camera and mic from their browser | A return feed of programme |
 | An **MPEG-TS/SRT** or **EFP/SRT** source *(return only)* | Nothing from the browser. Picture and sound come from that encoder, for example a phone on a cellular bonding app | A return feed of programme |
 
-Use **return only** when the guest's picture comes from a better camera than their laptop, but they still need to hear the show.
+Use **return only** when the guest's picture comes from a better camera than their laptop, but they still need to hear the show. <!-- UNVALIDATED: code-read only, v0.7.0 source --> On the Guests panel such a slot carries a **RETURN ONLY** tag, which changes to **LISTENING** once the guest has joined, and a **FEED:** line with the name of the encoder source.
 
 Guest slots cannot be changed while the production is active. Inviting guests happens later, in the studio; see [Guest calling](#guest-calling).
 
 ### Setup — Outputs
 
-Add as many output slots as you need (up to **8**) and assign an output to each.
+Click **+ New Output** to add an output slot, up to **8**, and assign an output to each. The list groups your outputs by type: **MPEG-TS/SRT**, **EFP/SRT**, **RTMP**, and **Recording**. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 A Recording output shows a small red tag in its slot. A production records to one place only, so you can assign one Recording output per production. Other Recording outputs are greyed out in the list as **(one Recording per production)**. Recording runs while the production is active, so adding or removing a Recording output takes effect the next time you activate the production.
 
@@ -406,6 +464,10 @@ When **AUX Buses** is above 0, each bus also gets a **Pre-fader / Post-fader** c
 
 Every setting has an **i** tooltip explaining it.
 
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+When you open **Options** on an existing production, name, air time, sources, graphics, guest slots, and outputs are saved as you change them. Configuration changes are saved when you click **Done**. If you close the window another way, with **✕**, **Esc**, or a click outside it, they are dropped. While the production is active, **Options** only shows what is assigned and reads **Deactivate this production to make changes.** The one exception is **Record this input**, see [ISO recording](#iso-recording-per-input).
+
 ### Saving configuration as a preset
 
 Tick **Save**, give it a name like `HD Standard`, and the whole right-hand column is stored as a reusable **config**. Next time, pick it from the **— load saved config —** dropdown instead of setting thirteen fields by hand.
@@ -426,7 +488,7 @@ Click **Create** when you are done.
   <img width="1847" alt="An active production card — status dot, source count, endpoint copy pills, and the Studio, Deactivate, Options, and Delete buttons" src="https://github.com/user-attachments/assets/967ea54a-563e-4050-93a1-890c5a6e6f2c" />
 </div>
 
-On the production card, click **Activate**. The button changes to **Activating…** while Open Live clones the flow template, patches in each source address, and starts the flow in Strom. This normally takes a few seconds.
+On the production card, click **Activate**. The button changes to **Activating...** while Open Live clones the flow template, patches in each source address, and starts the flow in Strom. This normally takes a few seconds. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 Once active, the card shows:
 
@@ -436,12 +498,17 @@ Once active, the card shows:
 
 | Pill | What it gives you |
 | --- | --- |
-| **WHIP IN: Input N** | The WebRTC ingest URL for a WHIP source — paste into OBS or a browser WHIP client |
+| **WHIP IN: INPUT N** | The WebRTC ingest URL for a WHIP source. Paste it into OBS or a browser WHIP client |
 | **WHEP OUT: PGM** | A WHEP playback URL for the programme feed |
-| **SRT OUT: Program** | The SRT URI for the programme output |
-| **SRT OUT: <name>** | The SRT URI for each output you assigned |
+| **SRT OUT:** and the output's name | For a listener output, the address your decoder dials. For a caller output, the destination address you entered |
 
-> **The SRT URIs are resolved for you.** Strom emits listener URIs with an empty host (`srt://:43524`), which a caller cannot use. Open Live substitutes the real Strom hostname, so what you copy is what you can connect to.
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+An RTMP or Recording output has no pill. Open Live v0.7.0 does not provide an address for an **SRT OUT: PROGRAM** pill, so you will not see one. To send the programme out over SRT, add an SRT output.
+
+> **The SRT addresses are resolved for you.** Strom listens on an address with an empty host (`srt://:PORT`), which a caller cannot use. Studio fills in the real Strom hostname, so what you copy is what you can connect to. The copied address never includes a passphrase. Give that to the other side separately.
 
 If activation fails, the error appears on the card in red. The most common causes are an unreachable source address and Strom being down — check the globe indicator in the nav rail.
 
@@ -457,7 +524,7 @@ The studio is a single screen made of **panels**. Along the top, next to the pro
   <img width="371" alt="Top-left of the studio — the production name and the eight panel toggle icons, all lit orange: Multiviewer, PGM, Controller, PiP Editor, Clips, Guests, Audio, Looks" src="images/open-live-studio/panel-toggles.png" />
 </div>
 
-They appear in this order, left to right, exactly as in the screenshot above. **PiP Editor** and **Clips** only appear when the production uses them:
+They appear in this order, left to right, exactly as in the screenshot above. **PiP Editor** only appears when the production has PiP slots: <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 | Icon | Panel | What it is for |
 | --- | --- | --- |
@@ -465,16 +532,22 @@ They appear in this order, left to right, exactly as in the screenshot above. **
 | <img width="20" alt="Plain monitor icon" src="https://github.com/user-attachments/assets/77b5b2ef-daf2-4d72-8730-8d37981381bc" /> | **PGM** | The live programme output, exactly what is going to air |
 | <img width="20" alt="Stacked fader lines icon" src="https://github.com/user-attachments/assets/94d3d9f1-6f2e-4055-aded-600328b2a101" /> | **Controller** | The vision mixer — source buses, TAKE, AUTO, FTB, transitions, and DSK |
 | <img width="20" alt="Frame with an inset box icon" src="https://github.com/user-attachments/assets/f81f43a2-b431-4db3-aba7-c178752723c4" /> | **PiP Editor** (only if PiP Slots > 0) | Build picture-in-picture layouts — zones, source assignment, crop and zoom |
-| *(film strip with a play triangle)* | **Clips** (only if a clip source is assigned) | Cue, play, pause, stop, and scrub clips |
+| *(film strip with a play triangle)* | **Clips** | Cue, play, pause, stop, and scrub clips, and add a new clip. See [Playing clips](#playing-clips) |
 | *(two people)* | **Guests** | Invite remote guests, watch their status, and set what they hear |
 | <img width="20" alt="Speaker icon" src="https://github.com/user-attachments/assets/a99d9d38-478d-42cf-b6b0-ee4fb36d9ce1" /> | **Audio** | The audio console — faders, groups, AUX sends, monitoring, and metering |
 | <img width="20" alt="Camera aperture ring icon" src="https://github.com/user-attachments/assets/f8981dae-8979-44c5-b375-fc9c300ef4bf" /> | **Looks** | Per-source GPU shader effects, plus a master effect over programme |
 
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
 Your panel layout is remembered in the browser, so the studio comes back the way you left it. By default, Multiviewer, PGM, Controller, and Audio are on.
 
-Every panel header carries the same set of controls on the right: an **i** tooltip explaining the panel, a **pop-out** icon to open it in its own window, and an **✕** to hide it. Some panels add a **gear** for their options.
+Every panel header carries an **i** tooltip explaining the panel and an **✕** to hide it. Most also have a **pop-out** icon to open the panel in its own window. The **Looks**, **Clips**, and **Guests** panels do not. Some panels add a **gear** for their options. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
-The far right of the top bar has the clocks and the **LIVE** pill, which turns red with a pulsing dot when you are on air.
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+The **Controller** header also has a **?** button that opens a read-only list of the keyboard shortcuts, and a keyboard icon to change them. See [Keyboard shortcuts](#keyboard-shortcuts).
+
+The far right of the top bar has the clocks and the **LIVE** pill. <!-- UNVALIDATED: code-read only, v0.7.0 source --> The pill is red from the production's air time for up to 20 hours, and then grey again. If the production has no air time, it stays grey.
 
 <div align="center">
   <img width="1915" alt="The full studio — multiviewer and PGM monitors above, controller and audio mixer below" src="https://github.com/user-attachments/assets/dab0e4ae-0b2a-41cb-93f3-7b4e58af8a45" />
@@ -537,6 +610,16 @@ Green-tinted. Shows what is queued. Click a source to load it into preview; it l
 
 If the production has PiP slots configured, **PiP 1**, **PiP 2**, … appear as buttons on these rows alongside the source buttons.
 
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+Source buttons show the source name in capitals. When no source is assigned, each row reads **NO SOURCES**. A button can carry small marks:
+
+- A muted-microphone icon, top right, when a guest has muted themselves.
+- A **Guest dropped** warning, top left, when the guest on a live input has left or been removed. It is only a warning. Studio does not cut away for you.
+- A red strip along the bottom, when Strom reports that a guest's input has stopped, naming the problem, for example no audio.
+- A red dot and **REC**, or an amber triangle, for [ISO recording](#iso-recording-per-input). An amber mark also shows when a chosen audio stream was not applied. Hover the button to read why.
+- On a **PiP** button, an amber warning when the PiP has no background and its zones do not cover the frame. Taking it shows black behind the boxes.
+
 ### TAKE, AUTO, FTB
 
 | Button | Action |
@@ -556,16 +639,18 @@ To the right of AUTO is a grid of transition chips. There are **40 transition ty
 | **Mix** | `FADE`, `DIP` (dip to black) |
 | **Slide** | `← SLIDE`, `→ SLIDE`, `↑ SLIDE`, `↓ SLIDE` |
 | **Push** | `← PUSH`, `→ PUSH`, `↑ PUSH`, `↓ PUSH` |
-| **Wipe** *(GPU)* | Four directional wipes plus `IRIS OPEN`, `IRIS CLOSE`, `CLOCK`, `BLINDS`, `CHECKER`, `NOISE`, `LUMA`, `BARN DOORS`, `STAR`, `PINWHEEL`, `CROSSHATCH`, `HEX`, `WARP`, `MELT`, `HEART IRIS` |
-| **FX Takes** *(GPU)* | `GLITCH`, `FLASH`, `← WHIP`, `→ WHIP`, `PUNCH ZOOM`, `PIXELATE`, `ZOOM BLUR`, `SPIN`, `TV ROLL`, `NEGATIVE`, `RIPPLE` |
+| **Wipe** *(GPU)* | `← WIPE`, `→ WIPE`, `↑ WIPE`, `↓ WIPE`, `IRIS IN`, `IRIS OUT`, `CLOCK`, `BLINDS`, `CHECKER`, `NOISE`, `LUMA`, `BARN`, `STAR`, `PINWHEEL`, `CROSS HATCH`, `HEX`, `WARP`, `MELT`, `HEART` |
+| **FX Takes** *(GPU)* | `GLITCH`, `FLASH`, `← WHIP`, `→ WHIP`, `PUNCH`, `PIXELATE`, `ZOOM`, `SPIN`, `ROLL`, `NEGATIVE`, `RIPPLE` |
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 The Wipe and FX Takes families need a GPU-backed Strom node.
 
-Rather than showing all forty at once, the controller shows a chosen subset — up to **16** chips. Pick which ones under [Controller options](#controller-options).
+Rather than showing all forty at once, the controller shows a chosen subset, up to **16** chips. Until you choose, it shows **FADE**, **← SLIDE**, and **→ SLIDE**. Pick which ones under [Controller options](#controller-options). The choice is kept in this browser. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 ### Duration
 
-Presets for **0.5S**, **1S**, and **2S**, plus a custom field. Single-click a preset to select it; double-click the custom value to type an exact duration between **100** and **10000** ms.
+Presets for **0.5S**, **1S**, and **2S**, plus a custom field. Click a preset to select it. Click the custom field to select it, and click it again to type an exact duration between **100** and **10000** ms. A value outside that range is ignored. The custom field starts at **1500** ms. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 ### OVL
 
@@ -617,6 +702,10 @@ Optionally set a **capacity** on a zone to cap how many sources it will hold; le
 
 Select the PiP on the **PVW** row and TAKE it like any other source, or press **Shift + <number>** to hot-cut straight to it. PiPs are numbered after your real sources — with four cameras, PiP 1 is `5`.
 
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+If a PiP has no **Background** and its zones do not cover the frame, the editor shows a warning that starts **NO BG**, the PiP buttons on the controller carry an amber mark, and Studio shows a message when you take it. Programme then shows black behind the boxes.
+
 > **PiP layouts live only while the production is active.** Strom resets its PiP configuration when the flow is torn down, so zones are not preserved across a deactivation. Rebuild them, or script them from Companion, at the start of each session.
 
 ---
@@ -663,39 +752,51 @@ Set an effect to **None** to remove it.
   <img width="316" alt="Clips panel — one clip, BBB, Playing at 6:13 of 9:56, with Cue, Play (greyed), Pause, and Stop buttons above the scrub bar" src="images/open-live-studio/clips-panel.png" />
 </div>
 
-A clip is a pre-recorded video file on one of your mixer inputs: a package, a sting, a VT insert. Create it under **I/O → Sources** with Stream Type **Clip** (see [Step 1](#clip-reference)), assign it to an input in the production form, and the **Clips** panel becomes available in the studio. Turn it on with its icon in the top bar; it is off by default.
+A clip is a pre-recorded video file on one of your mixer inputs: a package, a sting, a VT insert. Create it under **I/O → Sources** with Stream Type **Clip** (see [Step 1](#clip-reference)) and assign it to an input in the production form. That input is a clip slot. Turn the **Clips** panel on with its icon in the top bar; it is off by default. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
-The panel has one row per clip source, showing its name, its current state, a scrub bar, and the position as `m:ss / m:ss`.
+<!-- UNVALIDATED: code-read only, v0.7.0 source. Label case (CUE, PLAY, PAUSE, STOP, + NEW CLIP, state names) follows the CSS uppercase classes in ClipPanel.tsx, not seen on screen. -->
+
+The icon is always there. Without a clip slot the panel reads **NO CLIP SLOTS** and tells you to assign a clip source to a slot in Setup before you activate the production.
+
+The panel has one row per clip slot, showing the name of the clip, its current state, a clip list, the transport buttons, a scrub bar, and the position as `m:ss / m:ss`. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+### Choosing the clip
+
+Each row has a list with every clip source you have created, not only the one assigned to the slot. Pick a clip, then press **CUE**. The list reads **Select clip...** until something is chosen, and **CUE** stays greyed out until you pick one. While the slot is playing, the list and **CUE** are locked, so stop or pause it first. One slot can therefore play a different clip each time.
+
+To add a clip without leaving the studio, press **+ NEW CLIP** at the top of the panel. The **New clip** window asks for a **Name** and a **Reference Type** of URL or S3, with the same fields as in [Step 1](#clip-reference). After **Save** it reads **Clip added** and offers **Cue into slot**, with a **Slot** list, or **Not now**. The new clip joins the list in every row.
 
 ### Cue, play, pause, stop
 
 | Button | What it does |
 | --- | --- |
-| **Cue** | Preloads the clip so it is ready to roll. Cueing does **not** put anything on air |
-| **Play** | Starts playback. Available once the clip is cued, paused, stopped, or completed |
-| **Pause** | Holds the clip where it is |
-| **Stop** | Stops playback and clears the cue |
+| **CUE** | Preloads the selected clip so it is ready to roll. Cueing does **not** put anything on air |
+| **PLAY** | Starts playback. Available when the clip is **CUED** or **PAUSED**. After **STOPPED** or **COMPLETED**, cue the clip again first |
+| **PAUSE** | Holds the clip where it is. Available while it plays |
+| **STOP** | Stops playback and clears the cue |
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 Drag the **scrub bar** and release to jump to a position. The state and the playhead come from the server, so every operator sees the same thing.
 
-The state label reads **Idle**, **Cued**, **Playing**, **Paused**, **Stopped**, **Completed**, or **Error**. On **Error**, the reason is shown under the row (see [Troubleshooting](#a-clip-shows-error)).
+The state label reads **IDLE**, **CUED**, **PLAYING**, **PAUSED**, **STOPPED**, **COMPLETED**, or **ERROR**. On **ERROR**, the reason is shown under the row (see [Troubleshooting](#a-clip-shows-error)). <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 ### Taking a clip to air
 
 The clip is an ordinary input on the vision mixer, so you put it on air the same way as a camera. A typical roll-in:
 
-1. **Cue** the clip in the Clips panel while you are still on the presenter.
+1. **CUE** the clip in the Clips panel while you are still on the presenter. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 2. Select the clip's input on the **PVW** row.
-3. On the presenter's cue, press **Play** and **TAKE** (or **AUTO**).
-4. When the clip ends it reads **Completed**. Cut back to the studio.
+3. On the presenter's cue, press **PLAY** and **TAKE** (or **AUTO**).
+4. When the clip ends it reads **COMPLETED**. Cut back to the studio.
 
-> **Taking a clip does not start it.** Playback only runs when you press **Play**, so you can choose to roll it a beat before or after the cut. Clips play once; there is no loop.
+> **Taking a clip does not start it.** Playback only runs when you press **PLAY**, so you can choose to roll it a beat before or after the cut. Clips play once; there is no loop. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 The clip's sound arrives in the **Audio** panel as its own channel strip, named after the source. Turn on **AFV** on that strip if you want the clip's audio to open and close with the picture.
 
 ### Cues survive a restart
 
-A cued clip, and its position, is remembered with the production. If you deactivate and reactivate, or the server restarts, the clip comes back as **Cued** at the same position the next time an operator opens the studio. It never starts playing on its own. **Stop**, or the clip reaching its end, clears the cue.
+A cued clip, and its position, is remembered with the production. If you deactivate and reactivate, or the server restarts, the clip comes back as **CUED** at the same position the next time an operator opens the studio. It never starts playing on its own. **STOP**, or the clip reaching its end, clears the cue. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 ---
 
@@ -739,6 +840,10 @@ The guest page needs a recent Chrome, Safari, or Firefox.
 
 For a **return only** slot, the page does not ask for a camera or mic. The guest presses **Join** to hear the studio, while their picture comes from the encoder you assigned to the slot.
 
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+Once the return feed is playing on a slot with a camera, the guest also gets a **Show my camera as picture-in-picture** checkbox. It puts their own preview in a corner of the return video, and tapping it moves it to another corner.
+
 ### Running guests in the show
 
 As soon as a guest joins, their card shows their name and a status:
@@ -748,10 +853,15 @@ As soon as a guest joins, their card shows their name and a status:
 | **JOINED** | Connected, not on either bus |
 | **PREVIEW** | On the PVW row |
 | **ON AIR** | On programme |
-| **LEFT** | The guest has left |
 | **ERROR** | The connection failed |
 
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
 Guests go straight into their slot when they join; there is no waiting room. A muted-mic icon appears when the guest has muted themselves, emphasised while they are on PVW or PGM so you do not cut to a silent guest. A **Talkback** chip shows when the production has an intercom line for the guest.
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+When a guest leaves or you remove them, the card goes back to **Free**. If that guest was on a live input, the source button shows a **Guest dropped** warning. If Strom reports that a guest's input has stopped, for example no audio, the card shows a red line such as **GUEST 1: NO AUDIO** and the source button gets a red strip with the same problem.
 
 Each guest is an ordinary mixer input. Free slots appear on the PVW and PGM rows as **GUEST 1**, **GUEST 2**, …; once someone joins, the button and the multiviewer tile show their label. Select them on **PVW** and **TAKE** or **AUTO** as usual. Their audio has its own strip in the **Audio** panel, labelled **Guest 1**, **Guest 2**, …, with the usual **ON** and **AFV** controls.
 
@@ -766,7 +876,7 @@ The guest's choice under **What you hear** and your **Return** toggle control th
 
 ### Removing a guest
 
-Click **✕ Remove guest** on the card. This ends the guest's session and frees the slot for a new invite. For a return-only slot, it ends only the return feed; the encoder keeps sending its picture until you stop it.
+Click the **✕** on the guest's row. Its tooltip reads **Remove guest**. This ends the guest's session and frees the slot for a new invite. For a return-only slot, it ends only the return feed; the encoder keeps sending its picture until you stop it. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 > **Invites do not survive deactivation.** Deactivating the production cancels every invite and disconnects every guest, so send new links after you reactivate.
 
@@ -977,7 +1087,7 @@ This works because the pane connects to the production itself and stays in sync.
 
 ## Keyboard shortcuts
 
-Available whenever the controller has focus and you are not typing in a field.
+Available whenever the controller has focus and you are not typing in a field. The table shows the default keys. You can change them, see [Changing the shortcuts](#changing-the-shortcuts). On a phone-sized screen the shortcuts are switched off. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 | Key | Action |
 | --- | --- |
@@ -992,11 +1102,19 @@ Numbering follows your mixer inputs, with PiP slots after the real sources. Pres
 
 `Shift` + number on a PiP performs an atomic take, bringing the PiP on air in one operation rather than a select-then-take, which avoids any risk of the PiP briefly appearing on both buses.
 
+### Changing the shortcuts
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+Click the keyboard icon in the **Controller** header to open **Keyboard Shortcuts**. Click a shortcut, then press the keys you want. Press **Esc** to cancel. Combinations the browser keeps for itself, **Ctrl** or **Cmd** with 1 to 9, W, or T, cannot be used. Each row has an **✕** to clear its binding, and **Reset to defaults** puts the original keys back. **Import…** and **Export** read and write a JSON file, and **Save** keeps your changes in this browser.
+
+Press **?** on the controller, or click the **?** in its header, to see a read-only list of the shortcuts that are active now.
+
 ---
 
 ## Ending the production
 
-Go back to **Productions** and click **Deactivate** on the card. You will be asked to confirm — and if other operators are still connected, their count is called out in orange, so you do not pull the flow out from under your own crew.
+Go back to **Productions** and click **Deactivate** on the card. You will be asked to confirm. The window shows **Active users** with the number of operators still connected, and the number turns orange when it is above zero, so you do not pull the flow out from under your own crew. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 Deactivating stops and deletes the Strom flow. That releases the GPU and CPU resources, and on OSC it stops the meter. **Deactivate when you are done.**
 
@@ -1008,13 +1126,19 @@ If you recorded inputs, their files are uploaded first and the programme files a
 
 ### Idle timeout
 
-If a production is left active with nobody connected, Open Live deactivates it automatically after **5 minutes**. The card shows an amber countdown — **IDLE: De-activating in 4:32** — while it runs down, and afterwards carries an **Idle timeout** badge so you know why it stopped.
+If a production is left active with nobody connected, Open Live deactivates it automatically after **5 minutes**. Whoever runs the server can change that time. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
-Reconnecting an operator cancels the countdown.
+The countdown is only shown for the last minute. Then the card shows an amber badge such as **IDLE: DE-ACTIVATING IN 0:45**, and an amber bar warns that the production will go idle, with a **Keep active** button in the studio. The browser tab title shows the countdown as well. Afterwards the card carries an **IDLE TIMEOUT** badge so you know why it stopped.
+
+Reconnecting an operator cancels the countdown. Any open Studio tab for the production counts as connected, also when it is on the **Productions** or **I/O** page.
 
 ### Deleting a production
 
 Click **Delete** on the card and confirm. This cannot be undone, and it is blocked while the production is active. Your sources, graphics, and outputs are not affected — only the production that referenced them.
+
+<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+The other way round is allowed too. You can delete a source, graphic, or output that an inactive production uses. The production's card then shows a yellow warning icon, and hovering it lists what was deleted.
 
 ---
 
@@ -1231,7 +1355,7 @@ Usually network. Raise the source **Latency**. Note that reconnects deliberately
 
 ### I cannot edit a source, output, or graphic
 
-It belongs to an active production. Deactivate it first. This is intentional: changing an address under a running flow would break it mid-show.
+It belongs to an active production. Deactivate it first. This is intentional: changing an address under a running flow would break it mid-show. <!-- UNVALIDATED: code-read only, v0.7.0 source --> Two exceptions: a clip source can be edited while its production is live, as long as the clip is not playing or paused, and a source with a **via** chip is managed by its gateway and cannot be edited or deleted in Studio at all.
 
 ### Transitions in the Wipe or FX Takes family do nothing
 
@@ -1322,7 +1446,7 @@ If the guest sees **Could not access your camera or microphone**, they need to a
 
 ### A guest's picture or sound is missing
 
-Check the guest's card in the **Guests** panel. A muted-mic icon means they muted themselves; ask them to press **Unmute mic**. If the card reads **LEFT** or **ERROR**, they have dropped; their page offers **Rejoin**. If they are on a strict corporate network, try a phone on mobile data.
+Check the guest's card in the **Guests** panel. A muted-mic icon means they muted themselves; ask them to press **Unmute mic**. If the slot has gone back to **Free**, or the card reads **ERROR**, they have dropped; their page offers **Rejoin**. If they are on a strict corporate network, try a phone on mobile data. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 ---
 
