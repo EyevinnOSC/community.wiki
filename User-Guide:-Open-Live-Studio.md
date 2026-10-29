@@ -753,7 +753,7 @@ Set an effect to **None** to remove it.
 ## Playing clips
 
 <div align="center">
-  <img width="316" alt="Clips panel — one clip, BBB, Playing at 6:13 of 9:56, with Cue, Play (greyed), Pause, and Stop buttons above the scrub bar" src="images/open-live-studio/clips-panel.png" />
+  <img width="311" alt="Clips panel with the + NEW CLIP button and one clip slot, BBB, PLAYING at 0:06 of 0:10, with the clip picker and CUE and PLAY greyed out, PAUSE and STOP active, above the scrub bar" src="images/open-live-studio/clips-panel.png" />
 </div>
 
 A clip is a pre-recorded video file on one of your mixer inputs: a package, a sting, a VT insert. Create it under **I/O → Sources** with Stream Type **Clip** (see [Step 1](#clip-reference)) and assign it to an input in the production form. That input is a clip slot. Turn the **Clips** panel on with its icon in the top bar; it is off by default. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
