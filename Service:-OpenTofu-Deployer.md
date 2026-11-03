@@ -2,6 +2,8 @@
 
 OpenTofu Deployer is a web-based deployment tool for running [OpenTofu](https://opentofu.org/) (the open source Terraform fork) plans from GitHub repositories. It provides a UI for triggering infrastructure deployments, monitoring real-time progress, and reviewing apply output — without setting up a local OpenTofu environment. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-tf-deployer).
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)

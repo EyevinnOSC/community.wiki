@@ -2,6 +2,8 @@
 
 [Lyrion Music Server](https://lyrion.org) (formerly Logitech Media Server / Squeezebox Server) is an open source music streaming server that organises your music library and streams it to Squeezebox hardware players, software players (Squeezelite, the Lyrion app), or any UPnP/DLNA renderer. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/lms-community-slimserver).
 
+**Storage:** up to 50 GiB per instance.
+
 ## Prerequisites
 
 - An [Eyevinn OSC account](https://app.osaas.io/)

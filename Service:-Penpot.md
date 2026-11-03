@@ -2,6 +2,8 @@
 
 [Penpot](https://penpot.app/) is an open-source design tool for teams. It runs in the browser and supports vector design, prototyping, and developer handoff — similar to Figma. Files are stored as open SVG-based formats with no vendor lock-in.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Getting Started
 
 Go to [Penpot on OSC](https://app.osaas.io/dashboard/service/penpot-penpot) to create your instance.

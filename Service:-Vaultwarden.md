@@ -1,6 +1,8 @@
 # Getting Started
 Vaultwarden is a lightweight, self-hosted Bitwarden-compatible password manager server written in Rust. It implements the Bitwarden server API and works with all official Bitwarden client apps (browser extensions, desktop apps, and mobile apps). Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/dani-garcia-vaultwarden), Vaultwarden lets you keep full control of your passwords and secrets without relying on third-party cloud storage.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 

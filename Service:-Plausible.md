@@ -1,6 +1,8 @@
 # Getting Started
 Plausible Analytics is a lightweight, privacy-friendly alternative to Google Analytics. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/plausible-analytics), Plausible collects only the data you need, stores no cookies, and is fully GDPR-compliant. This tutorial walks you through the steps to get started.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 

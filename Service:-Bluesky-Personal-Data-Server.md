@@ -2,6 +2,8 @@
 
 [Bluesky](https://bsky.social/about) is a decentralized microblogging social media service based on open standards (AT Protocol) and open source infrastructure so that social communication can be as open and interoperable as the web itself. The [AT Protocol](https://atproto.com/guides/overview) (Authenticated Transfer Protocol aka atproto) is a federated protocol for large-scale distributed social applications.
 
+**Storage:** up to 20 GiB per instance.
+
 The three core services in a network are Personal Data Server (PDS), Relays and App Views. A personal data server is your home in the cloud. This is the server that hosts your data, distribute it, manage your identity and orchestrate requests to other services to give you your views. However, the goal of the AT protocol is to ensure that a user on one PDS can move and migrate their account to a new PDS without the server’s involvement.
 
 In this tutorial we will describe how you can setup your own Personal Data Server based on open source made available as a service all for free.

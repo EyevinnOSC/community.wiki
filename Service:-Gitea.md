@@ -2,6 +2,8 @@
 
 Gitea is a lightweight, self-hosted Git service that gives your team a full GitHub-like experience, including repositories, issues, pull requests, and CI/CD, without depending on a third-party platform. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/go-gitea-gitea), Gitea is ideal for teams that want full control over their source code hosting.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)

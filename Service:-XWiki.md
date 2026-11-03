@@ -2,6 +2,8 @@
 
 [XWiki](https://www.xwiki.org/) is a powerful open source wiki and collaboration platform that goes far beyond a standard wiki. It supports structured data, applications built with wiki pages, scripting, a rich extension ecosystem, and fine-grained access controls. You can use it as a company knowledge base, project documentation system, or internal app-building platform. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/xwiki-xwiki-platform).
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)

@@ -2,6 +2,8 @@
 
 [Chatwoot](https://www.chatwoot.com/) is an open-source customer support platform that consolidates conversations from email, live chat, Twitter, Facebook, WhatsApp, and more into a single inbox. It supports multiple agents, teams, labels, canned responses, and automation rules.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Getting Started
 
 Go to [Chatwoot on OSC](https://app.osaas.io/dashboard/service/chatwoot-chatwoot) to create your instance.

@@ -2,6 +2,8 @@
 
 The open source project [Fathom Lite](https://app.osaas.io/dashboard/service/usefathom-fathom) offers simple website analytics. This tutorial walks you through using Fathom Lite in Open Source Cloud as a service for collecting page views and present it on a dashboard.
 
+**Storage:** up to 10 GiB per instance.
+
 ![Skärmavbild 2024-07-08 kl  22 38 08](https://github.com/Eyevinn/osaas/assets/7220788/13d3fffa-60c8-4532-8acd-6afba415b909)
 
 ## Prerequisites

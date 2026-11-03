@@ -2,6 +2,8 @@
 
 Revolutionize user engagement with Formbricks, the open-source Qualtrics alternative! Create conversion-optimized, privacy-first surveys effortlessly. Empower your team with transformational insights today!. Available as an [open web service](https://app.osaas.io/dashboard/service/formbricks-formbricks) you can quickly get started. This guide describes how.
 
+**Storage:** up to 20 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/).

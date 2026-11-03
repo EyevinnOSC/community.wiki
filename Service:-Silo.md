@@ -2,6 +2,8 @@
 
 [Silo](https://app.osaas.io/dashboard/service/pgsty-silo) is an independent, community-maintained fork of the open source MinIO server, published by PGSTY (Pigsty). It provides S3-compatible object storage with a web console. Silo is not affiliated with or endorsed by MinIO, Inc. The project describes itself as a maintained line of the MinIO server, with security fixes and the full web console. The version running on Eyevinn Open Source Cloud is `RELEASE.2026-09-16T00-00-00Z`, licensed under AGPL-3.0. If you want the original upstream build, see [the MinIO service](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html).
 
+**Storage:** up to 50 GiB per instance.
+
 ## Prerequisites
 
 - An [Eyevinn Open Source Cloud](https://www.osaas.io) account

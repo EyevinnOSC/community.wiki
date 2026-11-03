@@ -2,6 +2,8 @@
 
 SearXNG is a free, open source, self-hosted metasearch engine that aggregates results from more than 70 search engines without tracking users or storing search history. It is the privacy-respecting alternative to Google, Bing, and other commercial search engines. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/searxng-searxng), SearXNG is ideal for teams that need a shared internal search tool, developers building search-powered applications, or anyone who wants full control over their search infrastructure. This tutorial walks you through the steps to get started.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)

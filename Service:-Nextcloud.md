@@ -2,6 +2,8 @@
 
 Nextcloud is a self-hosted productivity platform that provides file storage and sharing, calendar, contacts, document editing, and team collaboration — all under your own control. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/nextcloud-server), you can deploy a full Nextcloud instance backed by a MariaDB database in just a few minutes.
 
+**Storage:** up to 50 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)

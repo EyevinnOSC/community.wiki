@@ -2,6 +2,8 @@
 
 PicoShare is a minimalist service for sharing images and other files. Available as an [open web service](https://app.osaas.io/dashboard/service/mtlynch-picoshare) you can quickly get started. This guide describes how.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/).

@@ -1,6 +1,8 @@
 # Getting Started
 Open Builder is an open source web interface for Claude Code that lets you interact with Claude AI directly in the browser through a permission-controlled UI. It handles session management and exposes Claude's coding capabilities—reading, editing, and running code—via a clean web front end, making it useful for teams that want Claude-powered development assistance without installing the CLI. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-open-builder), Open Builder is ready to use with your own Anthropic API key. This tutorial walks you through the steps to get started.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 * An [Anthropic API key](https://console.anthropic.com/)

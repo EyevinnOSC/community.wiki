@@ -2,6 +2,8 @@
 
 Roundcube Webmail is a browser-based mail client that you can connect with any IMAP/SMTP compatible mail service including your own hosted service. Available as an [open web service](https://app.osaas.io/dashboard/service/roundcube-roundcubemail) you can quickly get started. This guide describes how.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/).

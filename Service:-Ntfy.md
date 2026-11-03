@@ -1,6 +1,8 @@
 # Getting Started
 ntfy (pronounced "notify") is an open-source HTTP-based pub/sub notification service. Any client can publish a message to a topic URL and any subscriber listening on that URL will receive it instantly — no account required. ntfy is ideal for sending server alerts, CI/CD notifications, IoT events, or any lightweight push notification from scripts and applications. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/binwiederhier-ntfy).
 
+**Storage:** up to 5 GiB per instance.
+
 ## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 

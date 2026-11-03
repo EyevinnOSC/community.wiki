@@ -2,6 +2,8 @@
 
 The open source project [Birme Lambda](https://app.osaas.io/dashboard/service/birme-lambda) provides a quick way to run code initiated by an HTTP request. Upload a zip file with Javascript / Typescript code that you want to execute.
 
+**Storage:** up to 1 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an OSC account.

@@ -2,6 +2,8 @@
 
 [changedetection.io](https://app.osaas.io/dashboard/service/dgtlmoon-changedetectionio) watches web pages and APIs for changes and alerts you when something updates. Point it at a product page, a notice, a PDF or a JSON endpoint, choose how often to check, and use selectors and filters (XPath, CSS, JSONPath, jq, regex, ignore and extract rules) to focus on the content you care about. Available as an open web service in Eyevinn Open Source Cloud with storage handled for you.
 
+**Storage:** up to 5 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)

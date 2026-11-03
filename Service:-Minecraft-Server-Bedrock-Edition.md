@@ -2,6 +2,8 @@
 
 [Minecraft Server (Bedrock Edition)](https://github.com/itzg/docker-minecraft-bedrock-server) is a Dockerized Minecraft Bedrock Edition server maintained by itzg. It runs the official Bedrock dedicated server, which supports players on Windows 10/11, Xbox, PlayStation, Nintendo Switch, iOS, and Android. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/itzg-docker-minecraft-bedrock-server).
 
+**Storage:** up to 10 GiB per instance.
+
 > Looking for Java Edition instead? See [Service: Minecraft Server](Service:-Minecraft-Server).
 
 ## Prerequisites

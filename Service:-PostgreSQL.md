@@ -2,6 +2,8 @@
 
 PostgreSQL is the world's most advanced open source relational database, trusted for reliability, feature robustness, and performance. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/birme-osc-postgresql), you can spin up a PostgreSQL instance in seconds and use it as the database backend for your applications, analytics tools, or OSC services that require a relational database.
 
+**Storage:** up to 20 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)

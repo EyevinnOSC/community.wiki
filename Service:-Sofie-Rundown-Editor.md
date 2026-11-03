@@ -1,6 +1,8 @@
 # Getting Started
 Sofie Rundown Editor is a web tool for creating and editing Sofie rundowns in a demo environment. It connects to a Sofie Core (release 53) instance that has the demo blueprints uploaded. You configure the Core connection, import demo Piece Types and a demo rundown, and sync that rundown into Sofie so you can work with it in the Sofie Core UI. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/superflytv-sofie-automation-rundown-editor).
 
+**Storage:** up to 1 GiB per instance.
+
 ## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 * A running [Sofie Core](https://docs.osaas.io/osaas.wiki/Service%3A-Sofie-Core.html) instance with the demo blueprints uploaded

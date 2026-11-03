@@ -2,6 +2,8 @@
 
 [Grafana](https://app.osaas.io/dashboard/service/grafana-grafana) is the open source analytics and monitoring platform for visualizing metrics, logs, and traces. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/grafana-grafana), you get a fully managed Grafana instance with support for plugin pre-installation, datasource auto-provisioning, and anonymous access — no infrastructure management required.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, [sign up for an OSC account](https://app.osaas.io).

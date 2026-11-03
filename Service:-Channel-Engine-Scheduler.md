@@ -2,6 +2,8 @@
 
 This tutorial walks you through how to setup a professional broadcast-style rundown interface for creating and managing linear TV channel schedules using the Channel Engine Scheduler. This web-based interface provides comprehensive tools for scheduling and managing video content for your Eyevinn Channel Engine instances.
 
+**Storage:** up to 10 GiB per instance.
+
 Providing this service is the open source project [Channel Engine Scheduler](https://github.com/Eyevinn/channel-scheduler) and it is available as a service in [Open Source Cloud](https://app.osaas.io/browse/eyevinn-channel-scheduler).
 
 ## What is Channel Engine Scheduler?

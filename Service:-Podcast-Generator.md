@@ -2,6 +2,8 @@
 
 [Podcast Generator](https://podcastgenerator.net) is an open source tool for creating and publishing a podcast website and RSS feed. Upload your audio episodes through the web interface and it generates a fully functional podcast site with an iTunes/Spotify-compatible feed. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/chambana-net-docker-podcastgen).
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - An [Eyevinn OSC account](https://app.osaas.io/)

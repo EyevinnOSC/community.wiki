@@ -2,6 +2,8 @@
 
 The open source project [SmoothMQ](https://app.osaas.io/dashboard/service/poundifdef-smoothmq) offers a drop-in-replacement for SQS. This tutorial walks you through using SmoothMQ in Open Source Cloud as a messaging queue in your solution, and using the Python boto3 client to push and read messages of the queue.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an OSC account.

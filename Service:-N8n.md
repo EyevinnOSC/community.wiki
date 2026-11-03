@@ -1,6 +1,8 @@
 # Getting Started
 n8n is an open-source workflow automation platform that lets you connect 400+ apps, build AI-powered automations, and run custom code in a self-hosted environment. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/n8n-io-n8n), n8n gives you the flexibility of a no-code/low-code tool combined with full control over your data. This tutorial walks you through the steps to get started.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 

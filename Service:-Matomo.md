@@ -2,6 +2,8 @@
 
 [Matomo](https://matomo.org/) is an open-source web analytics platform. It gives you full ownership of your visitor data with no third-party data sharing. It supports dashboards, goals, funnels, heatmaps, event tracking, and GDPR-compliant data collection.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Getting Started
 
 Go to [Matomo on OSC](https://app.osaas.io/dashboard/service/matomo-org-matomo) to create your instance.

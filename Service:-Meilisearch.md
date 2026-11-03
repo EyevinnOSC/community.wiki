@@ -2,6 +2,8 @@
 
 Meilisearch is a fast, typo-tolerant search engine designed for developers. It delivers sub-50ms search results with built-in ranking, filtering, and faceting. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/meilisearch-meilisearch), Meilisearch is a great fit for adding search to any application without managing complex infrastructure.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)

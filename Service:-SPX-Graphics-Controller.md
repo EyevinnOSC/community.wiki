@@ -1,6 +1,8 @@
 # Getting Started
 SPX Graphics Controller (SPX-GC) is an open-source live production graphics system for broadcast and streaming. It lets you create, manage, and control HTML-based on-screen graphics — lower thirds, fullscreen overlays, countdown timers, tickers, and more — from a web browser without any specialist hardware. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/tuomoku-spx-gc).
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 * (Optional) A running [MinIO](https://app.osaas.io/dashboard/service/minio-minio) instance if you want to store templates, projects, and media in cloud storage

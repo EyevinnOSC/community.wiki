@@ -2,6 +2,8 @@
 
 [Bucket Commander](https://app.osaas.io/dashboard/service/birme-bucket-commander) is a web-based S3 bucket browser for Eyevinn Open Source Cloud. It provides a dual-pane Norton Commander-style interface for navigating, uploading, and managing files across your OSC-managed storage buckets. No local tools or CLI setup required.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - An [Eyevinn OSC account](https://app.osaas.io). If you have not already signed up, the Free plan gives you 100 one-time tokens to explore the platform, no credit card required.

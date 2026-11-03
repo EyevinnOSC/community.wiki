@@ -2,6 +2,8 @@
 
 In this tutorial we will show how easy you can add user registration and authentication to your application using open web services in [Eyevinn Open Source Cloud](https://www.osaas.io).
 
+**Storage:** up to 10 GiB per instance.
+
 ### Prerequisites
 
 - An Eyevinn Open Source Cloud account. [Sign up here for free](https://app.osaas.io).

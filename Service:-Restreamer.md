@@ -2,6 +2,8 @@
 
 Restreamer (by datarhei) is a free, open-source live streaming solution that lets you ingest a video source and push it to multiple platforms simultaneously — YouTube Live, Twitch, Facebook Live, and any custom RTMP destination — all from a self-hosted web interface. Available as a managed service in [Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/datarhei-restreamer).
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - An [Eyevinn OSC account](https://app.osaas.io/) (Free plan or paid plan)

@@ -2,6 +2,8 @@
 
 [Encore Packager](https://github.com/Eyevinn/encore-packager) is an open-source service that listens for completed [SVT Encore](Service:-SVT-Encore) transcoding jobs and packages them into adaptive streaming formats (DASH and HLS) using [Shaka Packager](Service:-Shaka-Packager). Output can be written to a local path or an S3-compatible bucket. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-encore-packager).
 
+**Storage:** up to 50 GiB per instance.
+
 ## Prerequisites
 
 - An [Eyevinn OSC account](https://app.osaas.io/)

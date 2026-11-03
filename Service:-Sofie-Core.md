@@ -1,6 +1,8 @@
 # Getting Started
 [Sofie Core](https://sofie-automation.github.io/sofie-core/) is the server and web UI of the Sofie TV Studio Automation System, used for live TV news production by NRK since 2018. It provides the rundown/producer UI, the studio and show-style configuration, and the DDP endpoint that Sofie gateways (playout, MOS, live status) connect to. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/sofie-automation-sofie-core).
 
+**Storage:** up to 10 GiB per instance.
+
 This OSC service is Sofie Core only (server, web UI and the in-process job worker). The gateways (playout, MOS, etc.) are not included. They run next to your studio hardware and connect to this instance. Sofie Core on OSC uses [FerretDB](https://docs.osaas.io/osaas.wiki/Service%3A-FerretDB.html) instead of MongoDB.
 
 ## Prerequisites

@@ -2,6 +2,8 @@
 
 SFTP Server is a simple, secure file transfer server based on [atmoz/sftp](https://github.com/atmoz/sftp), which wraps OpenSSH in a minimal Docker image. It creates chroot-jailed user accounts that can upload and download files over SFTP from any standard client — FileZilla, `sftp`, WinSCP, or any programming language with an SSH library. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/atmoz-sftp), the SFTP Server is a good fit for secure file drops, automated upload pipelines, and application-to-application file transfer.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)

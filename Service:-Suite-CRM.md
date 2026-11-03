@@ -2,6 +2,8 @@
 
 [SuiteCRM](https://suitecrm.com/) is an open source Customer Relationship Management (CRM) platform built on top of SugarCRM. It provides contact management, sales pipeline tracking, email campaigns, project management, and reporting — all in one self-hosted package. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/salesagility-suitecrm).
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - An [Eyevinn OSC account](https://app.osaas.io/)

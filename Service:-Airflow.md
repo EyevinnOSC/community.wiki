@@ -2,6 +2,8 @@
 
 Apache Airflow is an open-source workflow orchestration platform for authoring, scheduling, and monitoring data pipelines as code. DAGs (Directed Acyclic Graphs) written in Python define your pipeline logic. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/apache-airflow), Airflow gives you a visual web UI for triggering and monitoring runs, a scheduler, and a metadata database to persist state.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)

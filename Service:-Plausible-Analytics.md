@@ -2,6 +2,8 @@
 
 [Plausible Analytics](https://app.osaas.io/dashboard/service/plausible-analytics) is a lightweight, cookie-free and privacy-focused alternative to Google Analytics. Available as an open web service in Eyevinn Open Source Cloud, it gives you a single-page dashboard with pageviews, referrers and goals without collecting personal data. Plausible stores its data in two databases, PostgreSQL for configuration and accounts and ClickHouse for the event data, so you create both before the Plausible instance.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)

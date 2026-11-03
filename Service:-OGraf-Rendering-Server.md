@@ -2,6 +2,8 @@
 
 OGraf Rendering Server is an open source broadcast graphics server from [SuperFly.tv](https://github.com/SuperFlyTV/ograf-renderer). It serves HTML-based graphics templates and exposes a REST API for controlling on-air graphics in live production workflows — compatible with CasparCG, OBS, and other HTML-renderer clients. Available in [Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/superflytv-ograf-server).
 
+**Storage:** up to 10 GiB per instance.
+
 Graphics templates can be stored locally or in an S3-compatible bucket (MinIO, AWS S3, etc.). The server renders templates in response to API calls, making it suitable for lower-thirds, scoreboards, and other live graphics automation.
 
 ## Prerequisites

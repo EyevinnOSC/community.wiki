@@ -2,6 +2,8 @@
 
 [GlitchTip](https://glitchtip.com) is an open source error tracking platform compatible with the Sentry SDK. It collects, groups, and alerts on application errors, performance issues, and uptime events from any language or framework that supports the Sentry error reporting protocol. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/burke-software-glitchtip).
 
+**Storage:** up to 20 GiB per instance.
+
 ## Prerequisites
 
 - An [Eyevinn OSC account](https://app.osaas.io/)

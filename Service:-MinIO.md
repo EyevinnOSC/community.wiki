@@ -2,6 +2,8 @@
 
 The open source project [MinIO](https://app.osaas.io/dashboard/service/minio-minio) offers an S3 compatible storage service. This tutorial walks you through using MinIO in Open Source Cloud as a service for managing buckets that can be accessed with AWS S3 compatible clients.
 
+**Storage:** up to 50 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an OSC account.

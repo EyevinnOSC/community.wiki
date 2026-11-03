@@ -1,6 +1,8 @@
 # Getting Started
 Etherpad Lite is an open-source real-time collaborative document editor. Multiple users can edit the same document simultaneously, with each contributor's text shown in a different color. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/ether-etherpad-lite), Etherpad Lite is ideal for teams that need lightweight, self-hosted collaborative writing without sending documents to third-party services.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 

@@ -2,6 +2,8 @@
 
 Stream and analyze broadcast video files stored in S3-compatible storage with the open source tool [Web Video Review](https://github.com/Eyevinn/web-video-review) running as a [service in Eyevinn Open Source Cloud](https://app.osaas.io/browse/eyevinn-web-video-review). This professional web application provides real-time video streaming, advanced analysis tools, and comprehensive video review capabilities without the need to host your own infrastructure.
 
+**Storage:** up to 50 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, [sign up for an OSC account](https://app.osaas.io/).

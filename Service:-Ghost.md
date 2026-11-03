@@ -1,6 +1,8 @@
 # Getting Started
 Ghost is an open-source Node.js content management system designed for professional publishing. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/tryghost-ghost), Ghost provides a modern writing editor, membership and subscription management, newsletters, and a built-in SEO toolkit. This tutorial walks you through the steps to get started.
 
+**Storage:** up to 20 GiB per instance.
+
 ## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 

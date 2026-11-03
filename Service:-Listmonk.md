@@ -1,6 +1,8 @@
 # Getting Started
 Listmonk is an open-source, self-hosted newsletter and mailing list manager with a high-performance email sending engine. It supports multiple mailing lists, segmentation, campaign analytics, double opt-in, templating, and a REST API. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/knadh-listmonk), Listmonk gives you full ownership of your subscriber data and no sending limits beyond your SMTP provider's plan.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 * An SMTP provider to send emails (e.g. AWS SES, Mailgun, Postmark, or any SMTP server)

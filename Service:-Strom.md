@@ -1,6 +1,8 @@
 # Getting Started
 Strom is an open source GStreamer-based GUI and flow engine that provides a visual, web-based editor for building and managing streaming media pipelines. You can wire together sources, filters, encoders, and outputs—including WebRTC WHIP/WHEP blocks—without writing GStreamer command lines. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-strom), Strom is ideal for prototyping live encoding and distribution workflows. This tutorial walks you through the steps to get started.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 

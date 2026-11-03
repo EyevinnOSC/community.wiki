@@ -2,6 +2,8 @@
 
 OGraf Template Editor is a web-based editor for creating broadcast graphics templates based on the [EBU OGraf open specification](https://github.com/ebu/ograf). It provides a drag-and-drop canvas for building lower-thirds, scoreboards, and other HTML-based graphics used in live television workflows. Available in [Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-ograf-editor).
 
+**Storage:** up to 5 GiB per instance.
+
 The editor pairs naturally with the [OGraf Rendering Server](Service:-OGraf-Rendering-Server) — design templates in the editor, then serve and render them via the rendering server.
 
 ## Prerequisites

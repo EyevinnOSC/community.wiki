@@ -1,6 +1,8 @@
 # Getting Started
 [OpenBao](https://openbao.org) is an open source secrets manager (a Linux Foundation project) with a Vault-compatible API. It stores and controls access to secrets such as API keys, passwords and certificates. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/openbao-openbao), it runs as a single node with Raft integrated storage on a persistent volume, so no external database is needed. The instance initializes itself on first start, so there is no manual init step.
 
+**Storage:** up to 5 GiB per instance.
+
 ## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 * `openssl` and `curl` on your machine

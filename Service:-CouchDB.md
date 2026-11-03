@@ -2,6 +2,8 @@
 
 The open source project [Apache CouchDB](https://app.osaas.io/dashboard/service/apache-couchdb) available as a service in Eyevinn Open Source Cloud provides a serverless NoSQL document database. This tutorial walks you through how you quickly can get started using NoSQL document database in Eyevinn Open Source Cloud.
 
+**Storage:** up to 20 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io).

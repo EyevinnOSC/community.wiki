@@ -1,6 +1,8 @@
 # Getting Started
 OpenProject is a widely-used open source project management platform offering Gantt charts, Kanban boards, issue tracking, time logging, and team collaboration tools. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/opf-openproject), OpenProject gives teams a self-hosted alternative to Jira or Basecamp with full data ownership. This tutorial walks you through the steps to get started.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 

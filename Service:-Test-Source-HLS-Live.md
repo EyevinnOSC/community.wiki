@@ -2,6 +2,8 @@
 
 [Test Source HLS Live](https://app.osaas.io/dashboard/service/eyevinn-docker-testsrc-hls-live) is an open web service that generates a live HLS test stream using FFmpeg. It is a quick way to get a valid, continuously-updating HLS endpoint for developing and testing video applications without needing a real encoder or camera feed.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)

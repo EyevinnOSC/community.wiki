@@ -1,6 +1,8 @@
 # Getting Started
 [changedetection.io](https://app.osaas.io/dashboard/service/dgtlmoon-changedetectionio) watches web pages for changes and notifies you when something changes, for example a price, a stock status or a text on a page. Available as an open web service in Eyevinn Open Source Cloud. This tutorial walks you through the steps to get started.
 
+**Storage:** up to 5 GiB per instance.
+
 ## Prerequisites
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
 

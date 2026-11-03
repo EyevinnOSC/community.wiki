@@ -2,6 +2,8 @@
 
 [Novu](https://novu.co) is an open source notification infrastructure platform. It provides a workflow engine, a dashboard and APIs to send notifications over in-app, email, SMS, push and chat channels, and manages subscribers, topics and user preferences. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/novuhq-novu).
 
+**Storage:** up to 5 GiB per instance.
+
 ## Prerequisites
 
 * If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)

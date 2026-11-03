@@ -2,6 +2,8 @@
 
 [Minecraft Server](https://github.com/itzg/docker-minecraft-server) is a Dockerized Minecraft Java Edition server maintained by itzg. It handles EULA acceptance, world generation, game mode configuration, and RCON remote administration out of the box. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/itzg-docker-minecraft-server).
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - An [Eyevinn OSC account](https://app.osaas.io/)

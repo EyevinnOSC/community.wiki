@@ -2,6 +2,8 @@
 
 DocuSeal is an open source document signing platform that lets you create fillable PDF forms, collect electronic signatures, and track document completion — without sending documents to a third-party service. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/docusealco-docuseal), DocuSeal is a self-hosted alternative to DocuSign and HelloSign. It stores all documents and signatures on your own infrastructure.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)

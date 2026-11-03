@@ -2,6 +2,8 @@
 
 There are several options on how to store files in the cloud today and in this blog post we will show how you with the open source project [Filestash](https://app.osaas.io/dashboard/service/mickael-kerjean-filestash) made available as a service in Eyevinn Open Source Cloud can simplify the access to the storage, and provide a consistent user interface independent from the cloud storage provider in use.
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, sign up for an OSC account.

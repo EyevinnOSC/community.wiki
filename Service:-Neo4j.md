@@ -2,6 +2,8 @@
 
 [Neo4j](https://neo4j.com) is a leading graph database that stores data as nodes and relationships rather than tables. It excels at queries that traverse highly connected data — social graphs, recommendation engines, fraud detection, knowledge graphs, and network analysis. Available as a managed service in [Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/neo4j-docker-neo4j).
 
+**Storage:** up to 10 GiB per instance.
+
 ## Prerequisites
 
 - If you have not already done so, [sign up for an OSC account](https://app.osaas.io/).
