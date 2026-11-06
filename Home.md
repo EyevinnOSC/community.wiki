@@ -113,6 +113,8 @@ Apps running on Swedish infrastructure (Elastx) display a 🇸🇪 flag next to 
 
 To move an app and its connected services from one workspace to another, see [Moving an App Between Workspaces](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Moving-an-App-Between-Workspaces.html).
 
+To serve a CDN site from your own domain name, including wildcard domains and your own certificate, see [CDN Custom Domains](https://docs.osaas.io/osaas.wiki/User-Guide%3A-CDN-Custom-Domains.html). The feature is in beta.
+
 ## Service Status
 
 You can check the current operational status of the Eyevinn Open Source Cloud platform and its services at [https://app.osaas.io/status](https://app.osaas.io/status). This page shows live uptime information for all OSC infrastructure components.
