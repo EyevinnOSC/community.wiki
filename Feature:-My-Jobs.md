@@ -34,6 +34,12 @@ My Jobs is accessible from the top-level **Jobs** tab in the My Apps section:
 
 When a scheduled job is due, deploy-manager spins up an ephemeral [`eyevinn-python-job-runner`](https://app.osaas.io/dashboard/service/eyevinn-python-job-runner) instance, passes your source URL and worker command, and tears it down after execution. Credentials for private OSC Gitea repositories are resolved at trigger time — they are never stored in the job definition.
 
+## Run limits
+
+- **Run time:** every run is stopped by Kubernetes after 60 minutes and recorded as `failed`. The limit is fixed and cannot be set per job.
+- **Finished runs:** Kubernetes deletes a finished run 7 days after it finishes. Run logs are available for the same 7 days. If a run is still marked `running` when it is first read after that, it is recorded as `failed`, even if it succeeded. Read the run history within 7 days of a run.
+- **Memory:** a run gets the default memory limit of the job namespace (512 MiB at the time of writing). The run request has no memory field.
+
 ## Using MCP Tools
 
 AI assistants connected to the OSC MCP server can manage the git credential of a job:
@@ -115,7 +121,7 @@ curl -s -X POST \
   https://deploy.svc.prod.osaas.io/myjobs/dailysync/run
 ```
 
-The response is returned immediately (HTTP 201) once the job runner is started. OSC polls the runner in the background and updates `lastRunStatus` to `success` or `failed` once the job completes — the same behavior as a scheduled run. Poll `GET /myjobs/dailysync` to check the outcome.
+The response is returned immediately (HTTP 201) once the job runner is started. OSC polls the runner in the background and updates `lastRunStatus` to `success` or `failed` once the job completes — the same behavior as a scheduled run. Poll `GET /myjobs/dailysync` to check the outcome. The background check lasts 10 minutes. For a run that takes longer, `lastRunStatus` stays `unknown` until you list the runs with `GET /myjobs/dailysync/runs`, which reads fresh status.
 
 ### List run history
 
@@ -124,7 +130,7 @@ curl -s -H "x-pat-jwt: Bearer $PAT" \
   "https://deploy.svc.prod.osaas.io/myjobs/dailysync/runs?limit=20&offset=0"
 ```
 
-Runs are returned newest first, for both scheduled and manual runs. `limit` is 1 to 100 (default 20) and `offset` starts at 0. The `X-Total-Count` response header holds the total number of runs. A run that is still in progress is refreshed with its current status when you list it. Jobs that ran before run history was introduced show a single entry for their last run.
+Runs are returned newest first, for both scheduled and manual runs. `limit` is 1 to 100 (default 20) and `offset` starts at 0. The `X-Total-Count` response header holds the total number of runs. A run that is still in progress is refreshed with its current status when you list it. Jobs that ran before run history was introduced show a single entry for their last run. Listing the runs refreshes the entries that are still running, 10 per request, so it is the call to use for runs that take longer than 10 minutes.
 
 ### Get the logs of a run
 
@@ -173,7 +179,7 @@ curl -s -X DELETE \
 | `gitCredentialRef` | string | Name of the Git Credential used to clone the repository (if set) |
 | `enabled` | boolean | Whether the job is active |
 | `lastRunAt` | number | Unix timestamp of the last run (or `null`) |
-| `lastRunStatus` | string | Status of the last run (or `null`) |
+| `lastRunStatus` | string | Status of the last run (or `null`). Values: `success`, `failed`, `unknown` (running, or not yet known), `auth_expired` |
 | `createdAt` | string | ISO 8601 creation timestamp |
 | `updatedAt` | string | ISO 8601 last-update timestamp |
 
