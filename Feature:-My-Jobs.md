@@ -121,7 +121,7 @@ curl -s -X POST \
   https://deploy.svc.prod.osaas.io/myjobs/dailysync/run
 ```
 
-The response is returned immediately (HTTP 201) once the job runner is started. OSC polls the runner in the background and updates `lastRunStatus` to `success` or `failed` once the job completes — the same behavior as a scheduled run. Poll `GET /myjobs/dailysync` to check the outcome. The background check lasts 10 minutes. For a run that takes longer, `lastRunStatus` stays `unknown` until you list the runs with `GET /myjobs/dailysync/runs`, which reads fresh status.
+The response is returned immediately (HTTP 201) once the job runner is started. OSC polls the runner in the background and updates `lastRunStatus` to `success` or `failed` once the job completes, the same behavior as a scheduled run. Poll `GET /myjobs/dailysync` to check the outcome. The background check lasts 10 minutes. For a run that takes longer, `lastRunStatus` can still be `unknown` when the check ends. A later background pass may update it, but listing the runs with `GET /myjobs/dailysync/runs` always reads fresh status.
 
 ### List run history
 
