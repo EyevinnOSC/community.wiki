@@ -4,7 +4,7 @@ The **Databases & Gitea** tab in [My Apps](https://app.osaas.io/dashboard/my-app
 
 > **MinIO is not supported.** MinIO is object storage, not a structured database, and requires a different backup strategy. It does not appear in the backup UI. MinIO backup support is on the OSC roadmap.
 
-Backups are stored in OSC-managed object storage (MinIO). Automatic backups run on a schedule; you can also trigger a backup immediately at any time.
+Backups are stored in OSC-managed object storage, which is Silo (an S3-compatible store). The credentials of the storage instance are secret-backed: they live in your workspace's secret store and the instance only references them, so they never appear as plain values in the instance configuration. Workspaces whose backups were first created on an older MinIO-based store are moved to Silo by the platform team, and existing backup objects are copied over, not deleted. Automatic backups run on a schedule; you can also trigger a backup immediately at any time.
 
 ## Prerequisites
 
