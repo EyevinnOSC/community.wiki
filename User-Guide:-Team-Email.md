@@ -32,14 +32,14 @@ The mailbox will be created with the email address `{tenantId}@users.osaas.io`, 
 Once created, you'll see the connection details for SMTP and IMAP:
 
 **SMTP (Outgoing Mail)**
-- Server: `mail.svc.prod.osaas.io`
+- Server: `mail.osaas.io`
 - Port: `587`
 - Encryption: `STARTTLS`
 
 **IMAP (Incoming Mail)**
-- Server: `mail.svc.prod.osaas.io`
-- Port: `143`
-- Encryption: `STARTTLS`
+- Server: `mail.osaas.io`
+- Port: `993`
+- Encryption: `SSL/TLS`
 
 Use your team's email address (`{tenantId}@users.osaas.io`) and the password you set to configure your email client (Thunderbird, Apple Mail, Outlook, etc.).
 
@@ -67,28 +67,38 @@ To remove your workspace mailbox:
 
 **Warning**: This action is permanent and cannot be undone. All emails and data will be lost.
 
-## Using the OSC CLI
+## Using the API
 
-You can also manage your workspace mailbox using the [OSC CLI](User-Guide:-OSC-CLI):
+The OSC CLI has no mail command. You can do the same things in **Workspace Settings > Mail** (described above) or through an AI agent (described below). If you want to script it, deploy-manager has four calls. Each one needs a personal access token, which you can create by following [User-Guide:-Access-Tokens](User-Guide:-Access-Tokens). The examples assume the token is stored in `OSC_ACCESS_TOKEN`.
 
 ### Check mailbox status
 ```bash
-npx -y @osaas/cli mail status
+curl -X GET https://deploy.svc.prod.osaas.io/mymail \
+  -H "x-pat-jwt: Bearer $OSC_ACCESS_TOKEN"
 ```
 
 ### Create a mailbox
 ```bash
-npx -y @osaas/cli mail create --password "your-secure-password"
+curl -X POST https://deploy.svc.prod.osaas.io/mymail \
+  -H "x-pat-jwt: Bearer $OSC_ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"password": "your-secure-password"}'
 ```
+
+The password must be at least 12 characters.
 
 ### Change password
 ```bash
-npx -y @osaas/cli mail change-password --password "new-secure-password"
+curl -X POST https://deploy.svc.prod.osaas.io/mymail/password \
+  -H "x-pat-jwt: Bearer $OSC_ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"password": "new-secure-password"}'
 ```
 
 ### Delete mailbox
 ```bash
-npx -y @osaas/cli mail delete
+curl -X DELETE https://deploy.svc.prod.osaas.io/mymail \
+  -H "x-pat-jwt: Bearer $OSC_ACCESS_TOKEN"
 ```
 
 ## Using with AI Agents
@@ -119,9 +129,8 @@ The AI agent will use the following MCP tools to interact with the mail provisio
 
 ### Email client connection issues
 - Verify you're using the correct server addresses and ports
-- Ensure STARTTLS is enabled in your email client
+- SMTP uses STARTTLS on port `587` and IMAP uses SSL/TLS on port `993`, so check that your email client has the matching encryption selected for each
 - Double-check your password is correct
-- Try using port `993` for IMAP with SSL/TLS instead of STARTTLS
 
 ### Password change rate limit
 - You can change your password up to 5 times per hour
