@@ -104,6 +104,8 @@ This is the right way to let an AI tool provision an OSC Access Token. What you 
 
 (Advanced: OSC can also issue narrower, shorter-lived tokens scoped to a single service, for tighter control. Most people do not need these.)
 
+If you want a token that can do only some things, such as restarting one app, use a fine-grained access token instead of a full-access token. Its permissions can be changed later without creating a new token. See [Access Tokens](./User-Guide:-Access-Tokens).
+
 ### Wiring credentials between services (multi-service setups)
 
 When one catalog service generates credentials that another service needs (for example, CouchDB generating an admin password that Intercom needs), the MCP tool `create-service-secret-from-download-token` lets you wire them securely without the credential ever appearing in chat:

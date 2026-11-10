@@ -4,6 +4,16 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-11-10
+
+### Fine-grained access tokens
+- New token type that carries only identity; what it may do is a policy stored by OSC, so scope can be changed later without regenerating the token. Existing personal access tokens are unchanged
+- Create, edit, disable and delete tokens in the Access tokens section of the API Access page, with templates, a policy check, an Activity tab and an exportable access log. See [Access Tokens](User-Guide:-Access-Tokens)
+- Requests outside a fine-grained token's policy get `403` with `insufficient_scope`
+- MCP tools for managing tokens are in osaas-ai v8.29.0. The `osc token` CLI command and the `osc_access_token` Terraform resource are not yet available
+
+---
+
 ## 2026-10-26
 
 ### osaas-app v8.36.0

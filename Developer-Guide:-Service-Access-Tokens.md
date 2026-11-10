@@ -4,6 +4,8 @@ Every service instance in Eyevinn Open Source Cloud is protected by an ingress g
 
 > **Terminology.** A **service** is a catalog entry representing a type of software (for example, `eyevinn-test-adserver`). A **service instance** is a single running deployment of that service belonging to a tenant. When you request a SAT you identify the service by its catalog **serviceId**. The token is then accepted by all running instances of that service for your tenant account.
 
+> **Looking for tokens that limit what a script can do in your workspace?** A SAT only opens one service instance and lasts 1 hour. A fine-grained access token is a different credential: it has a policy you can change later and it works across the OSC platform APIs. See [Access Tokens](./User-Guide:-Access-Tokens).
+
 ## How the Gate Works
 
 The OSC ingress gate validates a SAT on every inbound request to a service instance. You can supply the SAT in two ways:
