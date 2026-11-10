@@ -19,27 +19,28 @@ This guide follows the order you will actually work in: first you configure your
 5. [Step 2 — Add graphics (Optional)](#step-2--add-graphics-optional)
 6. [Step 3 — Add outputs (Optional)](#step-3--add-outputs-optional)
 7. [Storage connections (Optional)](#storage-connections-optional)
-8. [Step 4 — Create a production](#step-4--create-a-production)
-9. [Step 5 — Activate the production](#step-5--activate-the-production)
-10. [Using the studio](#using-the-studio)
-11. [The multiviewer and PGM monitors](#the-multiviewer-and-pgm-monitors)
-12. [The controller — cutting the show](#the-controller--cutting-the-show)
-13. [Downstream keyers (DSK)](#downstream-keyers-dsk)
-14. [Picture-in-Picture](#picture-in-picture)
-15. [Looks — per-source effects](#looks--per-source-effects)
-16. [Playing clips](#playing-clips)
-17. [Guest calling](#guest-calling)
-18. [The audio mixer](#the-audio-mixer)
-19. [Controller options](#controller-options)
-20. [The program clock](#the-program-clock)
-21. [Pop-out panels and multi-operator working](#pop-out-panels-and-multi-operator-working)
-22. [Tally for camera operators](#tally-for-camera-operators)
-23. [Keyboard shortcuts](#keyboard-shortcuts)
-24. [Ending the production](#ending-the-production)
-25. [ISO recording (per-input)](#iso-recording-per-input)
-26. [Recordings](#recordings)
-27. [Troubleshooting](#troubleshooting)
-28. [Stream Deck control](#stream-deck-control)
+8. [Intercom connection (Optional)](#intercom-connection-optional)
+9. [Step 4 — Create a production](#step-4--create-a-production)
+10. [Step 5 — Activate the production](#step-5--activate-the-production)
+11. [Using the studio](#using-the-studio)
+12. [The multiviewer and PGM monitors](#the-multiviewer-and-pgm-monitors)
+13. [The controller — cutting the show](#the-controller--cutting-the-show)
+14. [Downstream keyers (DSK)](#downstream-keyers-dsk)
+15. [Picture-in-Picture](#picture-in-picture)
+16. [Looks — per-source effects](#looks--per-source-effects)
+17. [Playing clips](#playing-clips)
+18. [Guest calling](#guest-calling)
+19. [The audio mixer](#the-audio-mixer)
+20. [Controller options](#controller-options)
+21. [The program clock](#the-program-clock)
+22. [Pop-out panels and multi-operator working](#pop-out-panels-and-multi-operator-working)
+23. [Tally for camera operators](#tally-for-camera-operators)
+24. [Keyboard shortcuts](#keyboard-shortcuts)
+25. [Ending the production](#ending-the-production)
+26. [ISO recording (per-input)](#iso-recording-per-input)
+27. [Recordings](#recordings)
+28. [Troubleshooting](#troubleshooting)
+29. [Stream Deck control](#stream-deck-control)
 
 ---
 
@@ -70,7 +71,7 @@ A narrow icon rail runs down the left edge of the window. It has two destination
 
 | Icon | Label | What it is for |
 | --- | --- | --- |
-| <img width="20" alt="Bidirectional arrows icon" src="https://github.com/user-attachments/assets/c5d53f96-3553-4f64-9c66-6b568176fd83" /> | **I/O** | Configure sources, graphics, outputs, and storage connections, see your gateways, and browse your recordings. Everything here exists independently of any one production |
+| <img width="20" alt="Bidirectional arrows icon" src="https://github.com/user-attachments/assets/c5d53f96-3553-4f64-9c66-6b568176fd83" /> | **I/O** | Configure sources, graphics, outputs, storage connections, and the Open Intercom connection used for guest talkback, see your gateways, and browse your recordings. Everything here exists independently of any one production |
 | <img width="20" alt="Clapperboard icon" src="https://github.com/user-attachments/assets/e557d74c-be21-4f12-ba58-74adb344a281" /> | **Productions** | Create, configure, activate, and enter productions |
 
 <!-- UNVALIDATED: code-read only, v0.7.0 source -->
@@ -87,7 +88,9 @@ Green means everything is reachable, orange means a partial outage, red means th
 
 <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
-The tabs under **I/O** run in this order: **Sources**, **Gateways**, **Storage**, **Graphics**, **Outputs**, **Recordings**. This guide follows the order you work in, so it describes storage and recordings after outputs.
+The tabs under **I/O** run in this order: **Sources**, **Gateways**, **Storage**, **Intercom**, **Graphics**, **Outputs**, **Recordings**. This guide follows the order you work in, so it describes storage, the intercom connection and recordings after outputs.
+
+<!-- VALIDATED 2026-11-07 by Magnus on a fresh beta (full talkback checklist); released in Open Live v0.8.0 -->
 
 ---
 
@@ -385,6 +388,65 @@ Click **Edit** to change a connection. Leave **Secret Key** empty to keep the st
 Click **Delete** and confirm to remove a connection. This cannot be undone.
 
 A connection that is in use cannot be deleted. The window then says how many things still use it: **Storage connection is referenced by N source(s), N output(s), N recording(s) and cannot be deleted**. Clip sources that point at it, Recording outputs that use it, and recordings that were uploaded through it all count. To free such a connection, delete its recordings in the [Recordings](#recordings) tab and move or remove the clip sources and Recording outputs that use it. Or keep it, and create a new connection for your clip sources and Recording outputs instead.
+
+## Intercom connection (Optional)
+
+Skip this if you do not need to talk to your guests. Come back when you want to talk to a guest privately while they wait or while the show is running (see [Talking to a guest](#talking-to-a-guest)).
+
+Guest talkback runs over an Open Intercom instance. This tab tells Open Live which one to use. You enter it once under **I/O → Intercom**, and it applies to every production on the instance, without a restart.
+
+You need an Open Intercom instance first. On Open Source Cloud, create one from the Open Intercom service and copy its manager address, which looks like `https://<tenant>.eyevinn-intercom-manager.auto.prod.osaas.io`. See the [Cloud Intercom User Guide](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Cloud-Intercom) and the [Intercom service page](https://github.com/EyevinnOSC/community/wiki/Service:-Intercom).
+
+<img width="1200" alt="I/O, Intercom tab with a stored connection: status Configured, mode osc, source stored, the Manager URL (blurred), and the Test connection, Save and Remove buttons" src="images/open-live-studio/intercom-tab.png" />
+
+### The status box
+
+The top of the tab says which connection is in effect:
+
+- **Not configured** (grey): talkback is off.
+- **Configured** (green): talkback can use the connection.
+- **Not usable** (amber): a connection is set but cannot be used. A line below it gives the reason.
+
+Two small tags show the **mode** and the **source**. The source is **stored** (set on this tab, and it wins over anything else), **env** (the server administrator set it as an environment variable on the server) or **none**. Below the tags the box repeats the manager address and when it was last updated.
+
+### Add the connection
+
+1. Open **I/O → Intercom**.
+2. Type or paste the address of your Open Intercom manager in **Manager URL**. You can include `/api/v1` at the end or leave it off.
+3. Click **Test connection**. The result appears below the buttons (see the table).
+4. Click **Save**.
+
+Open Live picks the mode from the address. An address on `osaas.io` is **osc** mode: the address is all you enter, and Open Live uses its own access token to talk to your Open Intercom. Any other address is **direct** mode, for an Open Intercom you run yourself. In direct mode, two more fields appear once Studio knows the mode: **Manager API key**, and under **Advanced** an optional **WHIP key**. Press **Test connection** first if they are not showing. The keys are write only. After you save, the tab shows **set** or **not set** and never shows the key again. To replace a key, type the new one. To keep it, leave the box empty; a saved key is kept only while the address stays on the same host. To remove a stored WHIP key, tick **Remove the stored WHIP key on save** and save.
+
+**Test connection** checks what you have typed without saving it. If you have not typed anything, it tests the connection already in effect. Below the buttons you get one of these results, with a short message from Open Live:
+
+| Result | Meaning |
+| --- | --- |
+| **OK** | The manager answered as an Open Intercom manager and accepted the credentials |
+| **Unreachable** | Nothing answered at that address, or it took too long |
+| **Authentication failed** | The manager refused the key (direct mode) or the access token (osc mode) |
+| **SAT exchange failed** | osc mode only: Open Source Cloud refused the access token Open Live uses, or could not be reached |
+| **Missing credential** | A key (direct) or the instance's access token (osc) is missing. Nothing was sent |
+| **Unexpected response** | The address answered, but not as an Open Intercom manager. Check the address |
+| **Not configured** | You tested with an empty form and no connection is set |
+
+The result also lists the mode, the address that was tested, and whether you tested **unsaved values** or the **stored connection**. A WHIP key cannot be checked without a live line, so a result may say **WHIP key could not be verified**. That is normal.
+
+<!-- VALIDATED 2026-11-07 by Magnus on a fresh beta (full talkback checklist); released in Open Live v0.8.0 -->
+
+If **Save** or **Test connection** says Studio cannot change this and mentions **TRUSTED_INTERCOM_HOSTS**, the address points at a private or local network address that the server does not allow. Only the person who runs the server can allow it.
+
+### Remove the connection
+
+Click **Remove** (it only shows for a stored connection) and confirm in **Remove Intercom Connection**. If the server administrator had also set the connection as an environment variable, that one applies again. Otherwise guest talkback is off.
+
+### What changes when you set or change it
+
+- Guests who are already in the show keep what they had. A guest gets a talkback line when they join, so a guest who joined before you saved the connection gets talkback only when they join again. The tab says guests get talkback "when they rejoin". The **Rejoin** button on the guest page only appears after a dropped connection, so the dependable way is to have the guest reload their invite link and press **Go live** again. <!-- UNVALIDATED: code-read only. open-live `POST /api/v1/guests/:id/join` creates a talkback line on every join (guests.ts step 5b) and leaving does not revoke the invite; the reload-then-Go-live step itself was not run. UNCONFIRMED: whether Rejoin after a drop also gets a new line is not what the guide relies on. -->
+- If you point Open Live at a different Open Intercom, guests who joined on the old one need to join again in the same way.
+- A guest can still join if Open Intercom is unreachable. They just have no talkback.
+
+<!-- VALIDATED 2026-11-07 by Magnus on a fresh beta (full talkback checklist); released in Open Live v0.8.0 -->
 
 ---
 
@@ -810,7 +872,7 @@ A cued clip, and its position, is remembered with the production. If you deactiv
   <img width="326" alt="Guests panel — Slot 1 with a joined guest and the PGM / PGM-N1 return toggle, Slot 2 free with a pending invite and a Copy link button, Slot 3 free" src="images/open-live-studio/guests-panel.png" />
 </div>
 
-Guest calling lets a remote contributor join your show from a web browser, with no app to install. You send them a link; they open it, allow their camera and mic, and press **Go live**. Their picture and sound land on a mixer input, and they hear the programme back so they can follow the show.
+Guest calling lets a remote contributor join your show from a web browser, with no app to install. You send them a link; they open it, allow their camera and mic, and press **Go live**. Their picture and sound land on a mixer input, and they hear the programme back so they can follow the show. If you have set up an [Intercom connection](#intercom-connection-optional), you can also talk to the guest privately, off air, and they can talk back (see [Talking to a guest](#talking-to-a-guest)).
 
 Before you start, give the production one or more **Guest Slots** (see [Step 4](#setup--guest-slots)). Then open the **Guests** panel with its icon in the top bar; it is off by default.
 
@@ -842,6 +904,16 @@ If the guest's connection drops, the page tells them and offers **Rejoin**. If t
 
 The guest page needs a recent Chrome, Safari, or Firefox.
 
+**Talkback with the producer.** When talkback is set up, a box titled **Talkback with the producer** appears once the guest is live. It is a private line to you. By design, talkback is a separate connection to the intercom and is not mixed into the programme or the return feed.
+
+- When you talk to the guest, they hear you through the speakers or headphones they already use for the return feed. They do nothing. The page suggests **Use headphones for the best sound**, because your voice would otherwise be picked up again by their microphone.
+- To talk back, the guest presses **Talk to producer**. The button lights up and the page says **Producer can hear you**. Pressing it again stops it. It starts off every time they join or rejoin, so you never hear a guest who has not chosen to talk.
+- **Talk to producer** is separate from **Mute mic**. Muting the programme mic does not stop talkback, and talkback does not unmute the programme mic.
+- On a **return only** slot the guest can listen but has no button to talk back.
+- If talkback cannot connect, the box says **Talkback to the producer is unavailable**. The page tries once more after a few seconds. Their picture, their sound and the return feed carry on as normal either way.
+
+<!-- VALIDATED 2026-11-07 by Magnus on a fresh beta (full talkback checklist); released in Open Live v0.8.0 -->
+
 For a **return only** slot, the page does not ask for a camera or mic. The guest presses **Join** to hear the studio, while their picture comes from the encoder you assigned to the slot.
 
 <!-- UNVALIDATED: code-read only, v0.7.0 source -->
@@ -861,13 +933,51 @@ As soon as a guest joins, their card shows their name and a status:
 
 <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
-Guests go straight into their slot when they join; there is no waiting room. A muted-mic icon appears when the guest has muted themselves, emphasised while they are on PVW or PGM so you do not cut to a silent guest. A **Talkback** chip shows when the production has an intercom line for the guest.
+Guests go straight into their slot when they join; there is no waiting room. A muted-mic icon appears when the guest has muted themselves, emphasised while they are on PVW or PGM so you do not cut to a silent guest. A **Talkback** chip shows on the card when the guest has a talkback line. It is the button that opens talkback to that guest (see [Talking to a guest](#talking-to-a-guest)).
 
 <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 When a guest leaves or you remove them, the card goes back to **Free**. If that guest was on a live input, the source button shows a **Guest dropped** warning. If Strom reports that a guest's input has stopped, for example no audio, the card shows a red line such as **GUEST 1: NO AUDIO** and the source button gets a red strip with the same problem.
 
 Each guest is an ordinary mixer input. Free slots appear on the PVW and PGM rows as **GUEST 1**, **GUEST 2**, …; once someone joins, the button and the multiviewer tile show their label. Select them on **PVW** and **TAKE** or **AUTO** as usual. Their audio has its own strip in the **Audio** panel, labelled **Guest 1**, **Guest 2**, …, with the usual **ON** and **AFV** controls.
+
+### Talking to a guest
+
+Talkback is a private line between you and one guest. By design, talkback is a separate connection to the intercom and is not mixed into the programme or the return feed.
+
+You need:
+
+- an [Intercom connection](#intercom-connection-optional) saved under **I/O → Intercom**,
+- an active production, and
+- a guest who joined after the connection was saved. If the guest joined earlier, ask them to reload their invite link and press **Go live** again.
+
+The **Talkback** chip, in blue, then shows on the guest's card. Until the production is active it is greyed out and its tooltip says to activate the production.
+
+<img width="620" alt="Guests panel with the Mic and Out pickers and one joined guest card showing the blue Talkback chip and the Talk, Latch, Listen and Close row" src="images/open-live-studio/guests-talkback.png" />
+
+1. Click the **Talkback** chip. The first time, your browser asks to use your microphone. Allow it. The **Talk** button reads **Connecting…** for a moment.
+2. A row appears on the card: **Talk**, **Latch**, **Listen** and **Close**.
+3. **Hold Talk** while you speak and let go when you are done. The button turns red and reads **Talking** while you hold it. With the button focused you can also hold **Space** or **Enter**. The hold also ends if you switch to another window or tab, so a stuck key never leaves your microphone open.
+4. **Latch** keeps your microphone on the guest's line without holding anything. Click again to release it. Only one guest can be latched at a time: latching another guest releases the first.
+5. **Listen** is on by default and lets you hear what the guest says on their talkback line. Click it to mute that line (the label is crossed out), click again to hear it again. This is separate from the guest's programme sound in the **Audio** panel.
+6. **Close** ends talkback to that guest and gives the microphone back. Clicking the blue chip again does the same.
+
+You hear the guest only when they have pressed **Talk to producer** on their page.
+
+While the production is active and at least one guest has a talkback line, a **Mic** picker appears at the top of the Guests panel, to choose which microphone you talk into (**System default** unless you pick one). Next to it an **Out** picker, to choose where you hear the guest, appears only in browsers that let a page choose its speakers and when the browser lists output devices. If you change **Mic** while talkback is open, the new microphone is used straight away.
+
+Talkback closes by itself when the guest leaves or you remove them, when you deactivate the production, and when you leave the production page.
+
+If one guest's talkback fails, that card shows **Talkback unavailable** in amber, with **Retry** and a **✕** to dismiss it. Hover the message to see the reason. This affects that guest only. Other guests' talkback, the programme and the mixer carry on as normal.
+
+> **In Open Intercom's participant list, each person on a talkback line appears twice**, once for the talking connection and once for the listening connection. It is one guest.
+<!-- Sources re-read 2026-11-03: open-live src/lib/intercom-manager.ts:649-666 (main 4f9dc9d) treats talk and listen as separate manager participants, WHIP (isWhip) and WHEP (isWhepReceiver); intercom-frontend src/components/ui/production-line/user-list.tsx maps every participant (line 91), filtering isWhepReceiver only for video pinning (line 85). Magnus observed it on beta 2026-11-03: "both the guest and producer have two lines each in intercom". Not called a defect; Magnus deferred any fix. Drop this blockquote if that changes before release. -->
+
+> **Talkback is a live WebRTC connection, like the guest's picture.** On a very strict corporate network it may not connect, and you will see **Talkback unavailable**. A phone on mobile data is the quickest test.
+
+<!-- VALIDATED 2026-11-07 by Magnus on a fresh beta (full talkback checklist); released in Open Live v0.8.0 -->
+<!-- UNVERIFIED: whether the shared Strom lists TURN. Talkback does use the deployment's ICE list: the guest page takes ICE servers from the join response (open-live src/routes/guest-page.ts:1322, used when it builds peer connections), Studio talkback.ts:70 fetches /api/v1/ice-servers; both come from Strom's STROM_SERVER_ICE_SERVERS (open-live src/lib/ice-servers.ts). The network sentence is deliberately a hedge. -->
+<!-- Program independence checked in the 2026-11-07 beta talkback checklist; by design a separate WHIP/WHEP connection to the Open Intercom manager -->
 
 ### What the guest hears
 
@@ -1122,7 +1232,7 @@ Go back to **Productions** and click **Deactivate** on the card. You will be ask
 
 Deactivating stops and deletes the Strom flow. That releases the GPU and CPU resources, and on OSC it stops the meter. **Deactivate when you are done.**
 
-Deactivating also disconnects any guests and cancels all guest invites. Cued clips are kept and come back cued when you reactivate.
+Deactivating also disconnects any guests, closes any talkback to them, and cancels all guest invites. Cued clips are kept and come back cued when you reactivate.
 
 If the production has a Recording output, deactivating also closes the recording and uploads what is still on the Strom server to the storage you chose: the last part, and any earlier part that could not be uploaded during the show. On a server with parts turned off, that is the whole recording. Open Live finishes these uploads before it finishes deactivating. 
 <!-- UNVALIDATED: code-read only, v0.7.0 source -->
@@ -1447,6 +1557,30 @@ This applies to a GPU Strom older than v0.7.2. Strom v0.7.0 and v0.7.1 record th
 The guest page tells them why. **This invite link is invalid or has expired** or **This invite has expired**: create a new invite. **The production has ended**: the production was deactivated; reactivate and send a new link. **Your slot is not available right now**: someone else is already in that slot; check the Guests panel. **This link is missing its access token**: the link was cut short when it was pasted; copy it again with **Copy link** and send the whole thing.
 
 If the guest sees **Could not access your camera or microphone**, they need to allow access in their browser's site settings and reload.
+
+### The Talkback chip does not show
+
+The chip shows only on a guest who has a talkback line. Check, in this order:
+
+1. Open **I/O → Intercom**. If the status says **Not configured**, add the connection. If it says **Not usable**, read the line under it.
+2. Click **Test connection** and read the result (see the table in [Intercom connection](#intercom-connection-optional)).
+3. If you saved the connection after the guest joined, ask the guest to reload their invite link and press **Go live** again.
+
+If Open Intercom could not be reached when the guest joined, the guest still joined, just without talkback. Fix the connection and ask them to reload their invite link and press **Go live** again.
+
+<!-- VALIDATED 2026-11-07 by Magnus on a fresh beta (full talkback checklist); released in Open Live v0.8.0 -->
+
+### Talkback unavailable
+
+The card for that guest shows **Talkback unavailable**. Hover the message to read the reason, then click **Retry**. If it keeps failing, click **Test connection** under **I/O → Intercom**, and check that the guest is still in the slot.
+
+<!-- VALIDATED 2026-11-07 by Magnus on a fresh beta (full talkback checklist); released in Open Live v0.8.0 -->
+
+### I cannot hear the guest, or the guest cannot hear me
+
+The guest is heard only after they press **Talk to producer**, so ask them to press it and check that the page says **Producer can hear you**. Check **Listen** on their card is not crossed out, and that **Mic** and **Out** at the top of the Guests panel are the devices you expect. If you hold **Talk** and the guest hears nothing, check the browser allowed your microphone. Ask the guest to use headphones if they hear echo.
+
+<!-- VALIDATED 2026-11-07 by Magnus on a fresh beta (full talkback checklist); released in Open Live v0.8.0 -->
 
 ### A guest's picture or sound is missing
 
