@@ -85,7 +85,7 @@ The field accepts letters, numbers, dots, hyphens, underscores, and slashes. Spa
 
 ## High Availability (HA) Mode
 
-HA mode provides zero-downtime deployments by running two instances of your application in a blue-green configuration.
+HA mode runs two instances of your application in a blue-green configuration. It makes restarts and rebuilds of your app safe to do while it serves traffic. It does not switch traffic automatically when a running instance fails (see "What HA does not cover" below).
 
 ### How HA Works
 
@@ -93,7 +93,7 @@ When HA is enabled, OSC maintains two copies of your application:
 - **Active (a-side)** — the instance currently serving traffic
 - **Standby (b-side)** — a warm standby ready to take over
 
-When you restart or rebuild with HA enabled, only the standby is updated first. Once the standby passes health checks, traffic is switched to it. This means your application stays available throughout the update process with no downtime.
+When you restart or rebuild with HA enabled, only the standby is updated first. Once the standby passes health checks, traffic is switched to it, so the version that was serving keeps serving until the new one is ready.
 
 The update flow:
 1. The standby instance is restarted (or rebuilt)
@@ -101,7 +101,23 @@ The update flow:
 3. The proxy switches traffic from the active to the standby
 4. The previously active instance becomes the new standby
 
-> **Note:** HA gives zero-downtime deployments, not automatic failover. If the active instance crashes or runs out of memory, traffic is not moved to the standby. HA is only available for Node.js and Python apps on paid plans.
+> **Note:** HA is only available for Node.js and Python apps on paid plans.
+
+### What HA covers
+
+Only a restart or a rebuild of an HA app waits for the standby to be healthy before traffic moves. No other change is described as zero-downtime here.
+
+Changes that are not a restart or a rebuild are not covered by that check. These are config service updates, analytics service updates, changing the source ref, and changing the Git token. Each is applied to both instances one after the other, without waiting for the other instance to be healthy, and each change rolls the pod of the instance it is applied to. Source ref and Git token changes also restart both instances. Expect your app to be briefly unavailable during such a change, and do not rely on HA to prevent it.
+
+### What HA does not cover
+
+- **A failed active instance.** If the active instance is evicted, killed for running out of memory, or crashes, OSC does not move traffic to the other instance. The other instance keeps running, but traffic stays on the failed one until its pod is back. An app built from a Git repository clones and builds again on every start, so this takes about two minutes.
+- **A running but unresponsive app.** If the pod is up but your app does not answer, nothing switches traffic.
+- **A platform-wide outage.** Both instances run on the same platform.
+
+### Wildcard domains and HA
+
+A wildcard custom-domain mapping (`*.example.com`) stays on the instance it was created for, which is the app's first instance. A restart or rebuild swaps the app's own domain and its other custom-domain mappings to the standby, but it does not move the wildcard mapping. Wildcard traffic can therefore be interrupted while that first instance is rebuilt.
 
 ### Enabling HA
 
@@ -495,7 +511,7 @@ When a user asks about managing their app, use this guide. **The default action 
 | Fix dependency or cache issues | Rebuild | Yes |
 | Pick up new base image / runtime | Rebuild | Yes |
 | Restart did not fix the issue | Rebuild (as last resort) | Yes |
-| Achieve zero-downtime updates | Enable HA (requires paid plan), then restart | No |
+| Keep serving the old version during a restart or rebuild | Enable HA (requires paid plan), then restart | No |
 | Use a custom domain | See [Custom Domains guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Custom-Domains.html) | N/A |
 | Password-protect my app with Basic Auth | Use `PUT /myapps/{appId}/auth` API or see [HTTP Basic Auth](#http-basic-auth) section | N/A |
 | Deploy from a specific branch, tag, or commit SHA | Pin to the ref via Settings tab | No |

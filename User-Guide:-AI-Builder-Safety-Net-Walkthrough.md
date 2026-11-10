@@ -12,7 +12,7 @@ Once deployed, OSC assigns your app a public URL and begins health monitoring au
 
 ## Step 2: Enable High Availability
 
-Turn on high-availability mode so that OSC runs multiple replicas of your app. If one replica fails or is evicted, traffic continues without interruption.
+Turn on high-availability mode so that OSC runs a second replica of your app. A restart or rebuild updates the standby, waits until it is healthy, and only then moves traffic to it. If the active replica is evicted, runs out of memory or crashes, traffic is not moved automatically and stays on the failed replica until its pod is back, which takes about two minutes for an app built from a Git repository.
 
 See the [High Availability section in Managing Custom Apps](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html) for how to enable HA from the web console or via your AI agent.
 
@@ -105,7 +105,7 @@ See [Rollback and Versions](User-Guide:-Rollback-and-Versions) for the full roll
 | Step | What it gives you |
 |---|---|
 | Deploy | App running with a public URL and health monitoring |
-| High availability | Multiple replicas; no single point of failure |
+| High availability | A second replica that takes over during restarts and rebuilds |
 | Agentic SDLC | Ongoing security and dependency management by AI |
 | Stage/prod pipeline | Every change goes to staging before production |
 | PR review | Human approval gate before any code reaches production |
