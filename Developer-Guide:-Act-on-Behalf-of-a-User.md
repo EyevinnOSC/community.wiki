@@ -78,6 +78,8 @@ Apps that have no redirect URIs registered show a warning banner in the dashboar
 
 If you prefer not to pre-register, your app can register itself at runtime by calling `POST /api/connect/register`. The registration endpoint returns a `client_id` and `client_secret` that are valid for the duration of the session. Well-known MCP clients (`claude`, `chatgpt`, `mcp`, `cli`) and UUID-format client IDs do not require registration.
 
+Each well-known client ID accepts only these redirect URIs. `claude` accepts `https://claude.ai` (any path) and the `claude:` scheme. `chatgpt` accepts `https://chatgpt.com` (any path) and the `chatgpt:` scheme. `mcp` accepts `localhost`, `127.0.0.1` and `[::1]` over http or https, and the `mcp:` scheme. `cli` accepts the same loopback addresses over http or https, and no custom scheme. Any other redirect URI returns a 400 `redirect_uri mismatch` from `/api/connect/authorize`. In particular, `mcp` does not accept web addresses, so do not enter it as the OAuth Client ID of a Claude or ChatGPT connector. Leave the OAuth Client ID empty for Claude, ChatGPT and other web connectors. They then register themselves through `/api/connect/register`, which is advertised as `registration_endpoint` in `/.well-known/oauth-authorization-server`.
+
 ## Implementing the Authorize Redirect
 
 ### Step 1: Generate PKCE and state
