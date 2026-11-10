@@ -8,7 +8,7 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ### GitHub connection
 - Connect your workspace to a GitHub account or organization through the OSC GitHub App, in the **GitHub connections** section of the Git Credentials tab in My Apps. My Apps, My Jobs and My Agent Tasks can then read private repositories (agent tasks can also push and open pull requests) with one-hour, repository-scoped tokens that OSC renews automatically. See [GitHub Connection](Feature:-GitHub-Connection)
-- A Git Credential, token or parameter-store `GH_TOKEN` always takes precedence over a connection, and existing apps, jobs and tasks are unchanged. Only account holders and organization owners can connect
+- Existing apps, jobs and tasks are unchanged, and only account holders and organization owners can connect. Precedence rules are on the [GitHub Connection](Feature:-GitHub-Connection) page
 - New MCP tool `list-github-connections`, and a `githubConnection` argument on the create and update tools for apps, jobs and agent tasks
 
 ### Fine-grained access tokens
