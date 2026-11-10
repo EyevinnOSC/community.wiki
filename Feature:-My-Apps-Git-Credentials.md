@@ -2,6 +2,8 @@
 
 Git Credentials let you deploy My Apps from private GitHub, GitLab, or Gitea repositories without ever sharing your Personal Access Token (PAT) in chat or MCP arguments. You register the PAT once under a friendly name; OSC stores it securely, and you reference it by name thereafter.
 
+> **Alternative:** If your repositories are on GitHub, a [GitHub Connection](Feature:-GitHub-Connection) gives apps, jobs and agent tasks short-lived access without a personal access token. A Git Credential or token set on an app, job or task always takes precedence over a connection.
+
 ## Why Use Git Credentials
 
 When you deploy from a private repository, OSC needs your PAT to clone the code. Without git credentials, you would paste the raw token into an MCP tool argument or the web form — where it appears in chat history, MCP audit logs, and browser memory. Git credentials avoid this:
@@ -24,7 +26,7 @@ You can register a credential in three ways. All three store the PAT under the s
 1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps) in the OSC web console.
 2. Click the **Git Credentials** tab.
 3. Click **Add credential**.
-4. Choose **Paste a PAT** and enter a name and your token, or choose **Use GitHub account** if you have a connected GitHub account.
+4. Choose **Paste a PAT** and enter a name and your token, or choose **Use GitHub account** to store the token of the GitHub account you signed in with (connect it under your profile's GitHub page first; the button is disabled until then). This stores that sign-in token as an ordinary credential. It is not the OSC GitHub App; for short-lived, repository-scoped access that needs no token, see [GitHub Connection](Feature:-GitHub-Connection).
 5. Click **Save credential**.
 
 ### Option 2: MCP Browser Flow (recommended for AI agents)

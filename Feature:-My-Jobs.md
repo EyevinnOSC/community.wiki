@@ -185,5 +185,6 @@ curl -s -X DELETE \
 
 ## Resources
 
+- [GitHub Connection](Feature:-GitHub-Connection): give a job short-lived access to a private GitHub repository without a personal access token
 - [Python Job Runner service](https://app.osaas.io/dashboard/service/eyevinn-python-job-runner)
 - [API Access (Personal Access Tokens)](https://app.osaas.io/dashboard/profile/api)

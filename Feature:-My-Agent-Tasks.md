@@ -493,6 +493,7 @@ If you switch a repository between runtimes, add the corresponding context file 
 
 ## Resources
 
+- [GitHub Connection](Feature:-GitHub-Connection): give a task short-lived, repository-scoped GitHub access instead of a personal access token
 - [My Agent Tasks dashboard](https://app.osaas.io/dashboard/agent-tasks)
 - [Codex Runner service page](Service:-Codex-Runner)
 - [Connect AI Agents with OSC](User-Guide:-Enable-OSC-with-AI-agents)
