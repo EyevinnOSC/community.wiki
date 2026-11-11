@@ -193,11 +193,11 @@ Click **Save**.
 
 ### Audio stream
 
-<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+<!-- UNVALIDATED: code-read only, v0.8.0 source -->
 
-The **Edit Source** dialog of an SRT or EFP source also has **Audio stream**, for a feed that carries more than one audio track. When the source is live and Open Live can read its streams, a list offers each one as **Stream** with its number, codec, channel count, and language. Otherwise you type the stream number yourself, counted from 0, and a note under the box says why the list is not available. The default is stream 0, and a new choice takes effect the next time the production is activated.
+The **New Source** and **Edit Source** dialogs of an MPEG-TS/SRT source also have **Audio stream**, for a feed that carries more than one audio track. In **New Source** you type the stream number, counted from 0, and a note says the list of streams is available in **Edit Source** once the source is live. In **Edit Source**, when the source is live and Open Live can read its streams, a list offers each one as **Stream** with its number, codec, channel count, and language. Otherwise you type the stream number yourself, counted from 0, and a note under the box says why the list is not available. The default is stream 0, and a new choice takes effect the next time the production is activated.
 
-Only an MPEG-TS/SRT source can use a stream other than the first. On an EFP/SRT source, or on a Strom that cannot pick a stream, Open Live falls back to the first stream and the input's button on the **PGM** and **PVW** rows shows an amber warning mark. Hover it to read why.
+Only an MPEG-TS/SRT source can use a stream other than the first. An EFP/SRT source shows an **Audio stream** label with a read-only note, **EFP sources always use the first audio stream.** If a stream above 0 was saved on an EFP source before, the dialog says it is ignored and that saving clears it, and the input's warning mark reads **Audio stream selection is only supported for MPEG-TS/SRT sources.** On a Strom that cannot pick a stream, Open Live falls back to the first stream and the input's button on the **PGM** and **PVW** rows shows an amber warning mark. Hover it to read why.
 
 ### Managing sources
 
@@ -530,9 +530,9 @@ When **AUX Buses** is above 0, each bus also gets a **Pre-fader / Post-fader** c
 
 Every setting has an **i** tooltip explaining it.
 
-<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+<!-- UNVALIDATED: code-read only, v0.8.0 source -->
 
-When you open **Options** on an existing production, name, air time, sources, graphics, guest slots, and outputs are saved as you change them. Configuration changes are saved when you click **Done**. If you close the window another way, with **✕**, **Esc**, or a click outside it, they are dropped. While the production is active, **Options** only shows what is assigned and reads **Deactivate this production to make changes.** The one exception is **Record this input**, see [ISO recording](#iso-recording-per-input).
+When you open **Options** on an existing production, name, air time, sources, graphics, guest slots, and outputs are saved as you change them. Configuration changes are saved when you click **Done**. If you close the window another way, with **✕**, **Esc**, or a click outside it, they are dropped. While the production is active, **Options** only shows what is assigned, and its footer reads **This production is live. Only “Record this input” can be changed, and it applies from the next activation. Deactivate the production to change anything else.** See [ISO recording](#iso-recording-per-input) for **Record this input**.
 
 ### Saving configuration as a preset
 
@@ -570,9 +570,9 @@ Once active, the card shows:
 
 <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
-<!-- UNVALIDATED: code-read only, v0.7.0 source -->
+<!-- UNVALIDATED: code-read only, v0.8.0 source -->
 
-An RTMP or Recording output has no pill. Open Live v0.7.0 does not provide an address for an **SRT OUT: PROGRAM** pill, so you will not see one. To send the programme out over SRT, add an SRT output.
+An RTMP or Recording output has no pill. Open Live v0.7.0 and later do not provide an address for an **SRT OUT: PROGRAM** pill, so you will not see one. To send the programme out over SRT, add an SRT output.
 
 > **The SRT addresses are resolved for you.** Strom listens on an address with an empty host (`srt://:PORT`), which a caller cannot use. Studio fills in the real Strom hostname, so what you copy is what you can connect to. The copied address never includes a passphrase. Give that to the other side separately.
 
