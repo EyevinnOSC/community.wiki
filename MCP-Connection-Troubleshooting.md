@@ -19,11 +19,11 @@ The OSC MCP server (`mcp.osaas.io`) uses Streamable HTTP transport with OAuth 2.
 | ChatGPT Desktop | Yes |
 | Amazon Q CLI | Yes |
 | Codex CLI | Yes |
-| Claude.ai web (browser) | No |
+| Claude.ai web (browser) | Yes, as a custom connector |
 
-**Claude.ai web sessions cannot connect to third-party remote MCP servers.** This is a platform limitation in the Claude.ai web product, not a bug in the OSC MCP server. Anthropic currently restricts remote MCP access in the web product to servers listed in the Claude.ai integrations registry, and `mcp.osaas.io` is not yet listed there.
+Claude.ai in the browser connects to OSC as a custom connector. Go to Customize > Connectors, click + Add, choose Add custom connector, name it `OSC` and enter `https://mcp.osaas.io/mcp`. Keep the sign-in settings Claude suggests, click Add, then click Connect and allow access to your OSC account. The Free plan allows one custom connector. On Team and Enterprise plans an organization Owner adds the connector first under Organization settings > Connectors, and members then click Connect.
 
-If you are trying to use OSC tools from a Claude.ai browser session, use Claude Desktop or Cursor instead. See the [AI agents guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html) for setup instructions. This limitation may change when Anthropic opens third-party MCP server support to the Claude.ai web product.
+For Claude Desktop and other clients, see the [AI agents guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html).
 
 ## Verify Your Connection
 
