@@ -120,7 +120,7 @@ The recommended workflow for unfamiliar APIs is:
 
 The agent automatically calls `get-service-api` before POST/PUT/PATCH requests to unfamiliar paths, so you often do not need to trigger discovery explicitly.
 
-> **Note:** `call-service-endpoint` is flagged as a potentially state-modifying tool even for GET requests, because the HTTP method is a runtime argument rather than part of the tool schema. Read-only MCP clients may require confirmation even for non-destructive calls.
+> **Note:** `call-service-endpoint` is annotated as potentially destructive (`destructiveHint: true`) even for GET requests, because the HTTP method is a runtime argument rather than part of the tool schema. The tool itself does not ask for confirmation, but some MCP clients may ask you before they make a call.
 
 ### Reconnecting and Switching Workspaces
 

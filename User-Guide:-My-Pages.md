@@ -79,7 +79,7 @@ Calling `set-my-page-auth` on a page that already has auth enabled replaces the 
 Remove password protection from my-docs
 ```
 
-The agent calls `remove-my-page-auth`. The operation is idempotent — it succeeds even if auth was not enabled. After this call the site is publicly accessible again.
+Because the site becomes publicly accessible, the agent first asks you to confirm. Once you confirm, it calls `remove-my-page-auth` again with `confirmed: true`. The operation is idempotent, so it succeeds even if auth was not enabled. After this call the site is publicly accessible again.
 
 ### Check auth status
 
@@ -208,7 +208,7 @@ Delete my static site called my-docs
 Protect my-docs with username "viewer" and password "correct-horse-battery-staple"
 ```
 
-The agent calls `set-my-page-auth`. To disable protection: "Remove password protection from my-docs" (uses `remove-my-page-auth`).
+The agent calls `set-my-page-auth`. To disable protection: "Remove password protection from my-docs" (uses `remove-my-page-auth`; the agent asks you to confirm first, because the page becomes publicly accessible).
 
 ## URL Patterns
 
