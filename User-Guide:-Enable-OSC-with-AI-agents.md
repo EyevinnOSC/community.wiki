@@ -20,23 +20,11 @@ If you already have Claude for Desktop, make sure it's on the latest version by 
 
 ### Step 2: Connect Claude with OSC
 
-Open up the Claude menu on your computer and select "Settings...".
+Open Claude Desktop and go to Customize > Connectors. Click "+ Add" and choose "Add custom connector".
 
-<img width="979" height="785" alt="Skärmavbild 2025-09-15 kl  14 27 27" src="https://github.com/user-attachments/assets/86cbe8db-b4d5-49e7-92d1-be191eeb0f40" />
+Give the connector a name, for example "OSC", and enter the URL `https://mcp.osaas.io/mcp`. Click Continue and keep the sign-in settings Claude suggests, then click Add.
 
-Select the menu alternative on the left labelled "Connectors".
-
-In the bottom of the list you find a button "Add custom connector"
-
-<img width="811" height="184" alt="Skärmavbild 2025-09-15 kl  14 28 23" src="https://github.com/user-attachments/assets/c06eba55-ab56-4958-b6f7-80acb32d4d21" />
-
-Click on it and give the connector a name, for example "OSC" and enter the URL `https://mcp.osaas.io/mcp`.
-
-<img width="532" height="457" alt="Skärmavbild 2025-09-15 kl  14 28 53" src="https://github.com/user-attachments/assets/dbf9b1b5-a010-4d5f-83a1-2cb4e687ec46" />
-
-Then press Add.
-
-Go to the connector and press the button "Connect". You are now prompted to authenticate with Open Source Cloud and allow access for Claude to access your OSC account on your behalf. Press the button "Allow" to allow this.
+Claude then asks you to sign in to Open Source Cloud and allow access for Claude to use your OSC account on your behalf. If the connector shows a "Connect" button, click it to start the sign-in. Press the button "Allow" when asked.
 
 ### Step 3: Try it out!
 
@@ -398,12 +386,13 @@ Create or edit `~/.codex/config.toml` and add:
 
 ```toml
 [mcp_servers.osc]
-type = "http"
 url = "https://mcp.osaas.io/mcp"
-headers = { Authorization = "Bearer YOUR_TOKEN" }
+bearer_token_env_var = "OSC_ACCESS_TOKEN"
 ```
 
-Replace `YOUR_TOKEN` with your personal access token from [API Access](https://app.osaas.io/dashboard/profile/api) in the OSC web console.
+Get your personal access token from [API Access](https://app.osaas.io/dashboard/profile/api) in the OSC web console and export it as `OSC_ACCESS_TOKEN` in the shell where you start Codex. Codex reads the token from that variable, so it is not stored in the file. If the variable is not set, Codex connects without authentication and the OSC tools will not work.
+
+Prefer to sign in with your browser instead? Skip the token and run `codex mcp add osc --url https://mcp.osaas.io/mcp`, then `codex mcp login osc`.
 
 ## For ChatGPT Desktop Users
 
