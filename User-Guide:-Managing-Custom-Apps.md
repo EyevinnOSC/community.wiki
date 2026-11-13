@@ -90,8 +90,8 @@ HA mode runs two instances of your application in a blue-green configuration. It
 ### How HA Works
 
 When HA is enabled, OSC maintains two copies of your application:
-- **Active (a-side)** — the instance currently serving traffic
-- **Standby (b-side)** — a warm standby ready to take over
+- **Active**: the instance currently serving traffic
+- **Standby**: a warm standby ready to take over
 
 When you restart or rebuild with HA enabled, only the standby is updated first. Once the standby passes health checks, traffic is switched to it, so the version that was serving keeps serving until the new one is ready.
 
@@ -100,6 +100,10 @@ The update flow:
 2. OSC polls the standby's `/healthz` endpoint until it responds with HTTP 200
 3. The proxy switches traffic from the active to the standby
 4. The previously active instance becomes the new standby
+
+The two instances are called slot a (your app, `myapp`) and slot b (`myappb`), but the roles are not tied to a slot. Every restart or rebuild swaps them, so the active instance is sometimes slot a and sometimes slot b. Run `get-my-app` on your app to see which slot is active right now.
+
+`get-my-app` for the standby `myappb` reports `HA Mode: slot b of myapp; HA is enabled on myapp (active slot: ...)`. If it reports `HA Mode: Disabled` for `myappb` instead, HA is off on `myapp` or `myapp` could not be read. The HA setting lives on the primary, so run `get-my-app` for `myapp` to see the real state.
 
 > **Note:** HA is only available for Node.js and Python apps on paid plans.
 
@@ -117,7 +121,7 @@ Changes that are not a restart or a rebuild are not covered by that check. These
 
 ### Wildcard domains and HA
 
-A wildcard custom-domain mapping (`*.example.com`) stays on the instance it was created for, which is the app's first instance. A restart or rebuild swaps the app's own domain and its other custom-domain mappings to the standby, but it does not move the wildcard mapping. Wildcard traffic can therefore be interrupted while that first instance is rebuilt.
+A wildcard custom-domain mapping (`*.example.com`) stays on the instance it was created for, which is the app's first instance. A restart or rebuild swaps the app's own domain and its other custom-domain mappings to the standby (see "Enabling HA" below), but it does not move the wildcard mapping. Wildcard traffic can therefore be interrupted while that first instance is rebuilt.
 
 ### Enabling HA
 
@@ -134,7 +138,16 @@ A wildcard custom-domain mapping (`*.example.com`) stays on the instance it was 
 
 > **Name reservation:** The standby of an app named `myapp` is called `myappb`. If an instance with that name already exists, enabling HA is refused with a message and no standby is created. If HA is already enabled, the message says so. The standby is hidden from your app list while HA is enabled for the primary.
 
+Enabling HA creates the standby from the configuration of your running app and sets the HA flag. It does not rebuild or restart the instance that serves traffic, and it does not change ingress or domains. Because the two instances are built from the same source at different times, they can run different versions until the first restart with `rebuild=true`. Run one right after enabling HA so both slots are on the newest code.
+
+Custom domains you have already added follow the active instance on each swap, so there is no need to add them again. The one exception is a wildcard mapping, described in "Wildcard domains and HA" above.
+
 ### Disabling HA
+
+**Before you disable:** disabling HA removes slot b, the standby `myappb`. If slot b is the active instance at that moment, traffic is switched back to slot a without a health check, and slot a can be running an older version than the one that was live on slot b. To avoid that, first run `get-my-app` for your app and read the HA Mode line.
+
+- If it shows `HA Mode: Enabled (active slot: a)`, you can disable HA right away.
+- If it shows active slot `b`, run `restart-my-app` with `rebuild=true`. That updates slot a and then makes it the active one. Run `get-my-app` again, confirm it now shows `HA Mode: Enabled (active slot: a)`, and then disable HA.
 
 **Via the Web Console:**
 
@@ -150,7 +163,7 @@ After disabling HA, the AI agent will note that the secondary instance (named `a
 
 > "Diagnose orphan app myappb"
 
-If the secondary is still running, `diagnose-my-app-orphan` identifies it as an HA secondary and provides safe remediation steps. You can then ask the AI to delete it.
+If the secondary is still running, `diagnose-my-app-orphan` tells you whether it is a live part of an HA pair or a leftover. Only a leftover should be deleted, as described under "HA secondary orphans" in the troubleshooting section below.
 
 ### Requirements
 
@@ -497,7 +510,13 @@ The tool inspects the Kubernetes runner namespace directly and returns:
 
 The tool uses the app name (not an ID) and determines the runner type automatically. If the deployment is still running in K8s but the registry record is gone, the tool surfaces enough information to recreate the app with the same configuration.
 
-**HA secondary orphans:** If the missing app name ends in `b` (e.g. `myappb`), `diagnose-my-app-orphan` recognises it as a likely HA standby left over after HA was disabled. In this case the tool returns a blast-radius analysis — including parameter store bindings and whether the primary app still exists — along with safe remediation steps to delete the orphan. This prevents accidentally deleting a secondary that is still serving traffic.
+**HA secondary orphans:** If the missing app name ends in `b` (for example `myappb`), `diagnose-my-app-orphan` looks at the primary app (`myapp`) and reports one of three outcomes.
+
+- **Live HA standby.** HA is enabled on the primary. The tool prints the active slot, says whether `myappb` is serving traffic, states that it is not an orphan, and suggests no delete. To remove it, disable HA on the primary.
+- **Orphaned HA secondary.** HA is off on the primary, but `myappb` is still registered with parameter store bindings. The tool prints what a delete would and would not affect and suggests `delete-my-app`.
+- **State could not be determined.** The tool gives no classification and suggests no delete. Run `get-my-app` for the primary and try again.
+
+Before you delete anything the tool calls an orphan, run `get-my-app` for the primary and check the HA Mode line and the active slot. If HA is enabled, the instance is part of a working pair and should not be deleted.
 
 ## Decision Matrix for AI Agents
 
