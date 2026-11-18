@@ -133,6 +133,7 @@ Guides for developers building and deploying applications on Eyevinn Open Source
 - [Environment Variables](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Environment-Variables.html) — Reference for environment variables available in OSC deployments
 - [Act on Behalf of a User (OAuth)](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Act-on-Behalf-of-a-User.html) — Build apps that authenticate OSC users and call platform APIs in their own workspace
 - [OSC CLI in CI Pipelines](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-OSC-CLI-in-CI-Pipelines.html) — Authentication, environment selection, and full GitHub Actions examples for the OSC CLI in automated pipelines
+- [TURN Relay](https://docs.osaas.io/osaas.wiki/TURN-Relay.html) — Use the shared OSC TURN server so WebRTC users behind UDP-blocking networks can connect
 
 # Tutorials
 
