@@ -1,34 +1,49 @@
-# Getting Started
+# ClickHouse
 
-[ClickHouse](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) is the fastest and most resource efficient real-time data warehouse and open-source database. This tutorial walks you through how you quickly can get started with data warehousing in Eyevinn Open Source Cloud.
+[ClickHouse](https://app.osaas.io/dashboard/service/clickhouse-clickhouse) (serviceId `clickhouse-clickhouse`) is a fast, resource-efficient, open-source columnar database and real-time data warehouse (license Apache-2.0). In Eyevinn Open Source Cloud (OSC) it is a long-running service instance.
 
-## Prerequisites
+## What it can do
+* Run real-time analytical SQL queries over large datasets (the example below queries two million rows in about a second).
+* Load data from files and S3-compatible storage with the `s3(...)` table function.
+* Be queried with the ClickHouse client (`clickhouse client`) over the TCP address and port the instance exposes.
+* Support features such as dictionaries and JOINs; see the ClickHouse documentation for the full SQL reference.
 
-- If you have not already done so, sign up for free for an [Eyevinn OSC account](https://app.osaas.io/).
+## Creating an instance
+ClickHouse has no dependencies on other OSC services. Store the password as a service secret first with `create-service-secret` (serviceId `clickhouse-clickhouse`, a secret name and the value). Then call `create-service-instance` with `serviceId: "clickhouse-clickhouse"`:
 
-## Step 1: Setup secrets
+```json
+{
+  "name": "myclickhouse",
+  "User": "myuser",
+  "Password": "{{secrets.clickhousepwd}}"
+}
+```
 
-Create a service secret to hold the password for the default user.
+Wait for the instance to be running with `wait-for-service-ready` or `get-instance-status`, then use `describe-service-instance` to get the IP address and port.
 
-<img width="467" alt="Skärmavbild 2025-02-13 kl  08 27 57" src="https://github.com/user-attachments/assets/8b2b91af-6039-43ec-80cc-208794de0e78" />
+## Options
 
-## Step 2: Create a ClickHouse server instance
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore (`^\w+$`); OSC limits names to 20 characters. |
+| Db | No | string | Name of a database to create at first start if it does not exist (upstream env `CLICKHOUSE_DB`). Example: `analytics`. |
+| User | No | string | Username of the ClickHouse user to create at first start (upstream env `CLICKHOUSE_USER`, upstream default `default`). Use together with `Password`. Example: `admin`. |
+| Password | No | string, sensitive | Password for the user named in `User` (upstream env `CLICKHOUSE_PASSWORD`). Choose a strong value. If neither user nor password is set, upstream disables network access for the default user. Pass it as `{{secrets.NAME}}`. |
 
-Click on the button "Create clickhouse-server" in the web user interface. Then enter the following values in the create dialog.
+A `{{secrets.NAME}}` reference must be the whole field value. Changing a secret later does not restart a running instance.
 
-<img width="467" alt="Skärmavbild 2025-02-13 kl  08 30 40" src="https://github.com/user-attachments/assets/898f02d8-ea25-438b-b698-3afe0312acce" />
+## Using the instance
 
-Press the button Create and wait for the instance to be in status Running.
+### Connecting with the ClickHouse client
+Install the client (for example `brew install clickhouse`) and connect with the address and port from `describe-service-instance`. The URL has the form `clickhouse://myuser:secret@203.0.113.10:10523`:
 
-## Step 3: Insert and Query data
+```
+% clickhouse client clickhouse://myuser:secret@203.0.113.10:10523
+Connected to ClickHouse server version 24.12.3.
+```
 
-As an example we will create a table and insert a large dataset (two million rows of the [New York taxi data](https://clickhouse.com/docs/en/getting-started/example-datasets/nyc-taxi)). Then you will run queries on the dataset, including an example of how to create a dictionary and use it to perform a JOIN.
-
-Click on the ClickHouse server instance card.
-
-<img width="1433" alt="Skärmavbild 2025-02-13 kl  08 32 56" src="https://github.com/user-attachments/assets/3ebf0217-0f78-471e-ae05-844c4295a77e" />
-
-Create the following `trips` table by pasting below in to the input field above. Enter the user and password that you set when creating the instance.
+### Example: load and query the New York taxi data
+Create a table and insert two million rows of the [New York taxi data](https://clickhouse.com/docs/en/getting-started/example-datasets/nyc-taxi), then run analytical queries. Run the statements in the client.
 
 ```sql
 CREATE TABLE trips
@@ -84,9 +99,7 @@ PARTITION BY toYYYYMM(pickup_date)
 ORDER BY pickup_datetime;
 ```
 
-Press button Run.
-
-Now insert the dataset by copying and pasting this.
+Insert the dataset:
 
 ```sql
 INSERT INTO trips
@@ -141,37 +154,11 @@ SELECT * FROM s3(
 ") SETTINGS input_format_try_infer_datetimes = 0
 ```
 
-<img width="1427" alt="Skärmavbild 2025-02-13 kl  08 35 30" src="https://github.com/user-attachments/assets/03127dc5-1899-49b2-b070-aee8f4fd2a52" />
-
-Verify it works with this command.
-
-```sql
-SELECT count() FROM trips
-```
-
-<img width="1437" alt="Skärmavbild 2025-02-13 kl  08 36 22" src="https://github.com/user-attachments/assets/bf1cb5c7-23dd-4d4f-9839-ee4d90d67769" />
-
-You should have about 2 million rows in your table. Now let us try with this query.
-
-```sql
-SELECT DISTINCT(pickup_ntaname) FROM trips
-```
-
-<img width="1428" alt="Skärmavbild 2025-02-13 kl  08 37 46" src="https://github.com/user-attachments/assets/2c5546c2-5179-449f-a30a-9c8fa082f8ee" />
-
-This query has to process 2M rows and return 190 values, but notice it does this in about 1 second. The `pickup_ntaname` column represents the name of the neighborhood in New York City where the taxi ride originated.
-
-## Step 4: Analyze the data
-
-Let's run some queries to analyze the 2M rows of data...
-
-We will start with some simple calculations, like computing the average tip amount:
+Verify with `SELECT count() FROM trips` (about 2 million rows) and `SELECT DISTINCT(pickup_ntaname) FROM trips` (190 values, in about a second). Example analysis queries:
 
 ```sql
 SELECT round(avg(tip_amount), 2) FROM trips
 ```
-
-This query computes the average cost based on the number of passengers:
 
 ```sql
 SELECT
@@ -181,45 +168,6 @@ FROM trips
 GROUP BY passenger_count
 ```
 
-Find more examples in the [ClickHouse tutorials](https://clickhouse.com/docs/en/tutorial).
-
-## Using the ClickHouse client
-
-You can also use the ClickHouse client to insert and query data from your server. Install the client.
-
-```
-% brew install clickhouse
-```
-
-Find the IP and Port on the ClickHouse server instance card.
-
-<img width="428" alt="Skärmavbild 2025-02-13 kl  08 42 18" src="https://github.com/user-attachments/assets/1f0f5642-4b84-48b1-963b-074fc29dbcd4" />
-
-The ClickHouse URL in this example is then `clickhouse://myuser:secret@203.0.113.10:10523` and what you specify when you run the client.
-
-```
-% clickhouse client clickhouse://myuser:secret@203.0.113.10:10523
-ClickHouse client version 25.1.3.23 (official build).
-Connecting to 203.0.113.10:10523 as user myuser.
-Connected to ClickHouse server version 24.12.3.
-
-eyevinnlab-guide-7cc86668b-wmq57 :)
-```
-
-Now we can try with the same query as above.
-
-```
-eyevinnlab-guide-7cc86668b-wmq57 :) SELECT round(avg(tip_amount), 2) FROM trips
-
-SELECT round(avg(tip_amount), 2)
-FROM trips
-
-Query id: 20428ab7-3f2d-420d-b05a-bab2a789ce57
-
-   ┌─round(avg(tip_amount), 2)─┐
-1. │                      1.68 │
-   └───────────────────────────┘
-
-1 row in set. Elapsed: 0.017 sec. Processed 2.00 million rows, 8.00 MB (117.53 million rows/s., 470.13 MB/s.)
-Peak memory usage: 71.18 KiB.
-```
+## Resources
+* [ClickHouse tutorials](https://clickhouse.com/docs/en/tutorial)
+* [ClickHouse on GitHub](https://github.com/ClickHouse/ClickHouse)
