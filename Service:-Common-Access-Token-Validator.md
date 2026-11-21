@@ -1,53 +1,55 @@
-# Getting Started
+# Common Access Token Validator
 
-Common Access Token Validator is a validation service for [CTA-5007](https://www.cta.tech/standards/cta-5007-b/) Common Access Tokens (CAT). CAT is a lightweight, interoperable bearer token standard for content access control used in streaming workflows. The validator exposes a REST endpoint your origin or CDN can call to verify tokens before granting access to protected media. Available in [Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-cat-validate).
+Common Access Token Validator (serviceId `eyevinn-cat-validate`, [service page](https://app.osaas.io/dashboard/service/eyevinn-cat-validate)) validates [CTA-5007](https://www.cta.tech/standards/cta-5007-b/) Common Access Tokens (CAT). CAT is a lightweight, interoperable bearer token standard for content access control in streaming workflows. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT.
 
-Optional integrations: Redis for token caching and revocation, ClickHouse for analytics and audit logging.
+## What it can do
+* Expose a REST endpoint that your origin or CDN calls to verify a CAT token before granting access to protected media.
+* Verify tokens against HMAC shared secrets or public keys from an asymmetric pair.
+* Optionally use Redis (for example [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html)) for token caching and revocation before expiry.
+* Optionally log analytics and audits to ClickHouse.
 
-## Prerequisites
+## Creating an instance
+1. Create a service secret holding your base64-encoded signing key(s) with `create-service-secret` (`serviceId: "eyevinn-cat-validate"`, name `keys`).
+2. Optionally create a Valkey (`valkey-io-valkey`) instance first if you want revocation support, and confirm it is running.
+3. Create the instance with `create-service-instance` using `serviceId: "eyevinn-cat-validate"`. The instance name must be alphanumeric and at most 20 characters.
 
-- If you have not already done so, [sign up for an OSC account](https://app.osaas.io).
-- Your public key(s) for verifying CAT tokens (HMAC shared secret or public key from an asymmetric pair).
-- Optional: a [Valkey](Service:-Valkey) or compatible Redis instance for revocation support.
-
-## Step 1: Store your keys as a secret
-
-Navigate to the [Common Access Token Validator service](https://app.osaas.io/dashboard/service/eyevinn-cat-validate), open the **Service Secrets** tab, and create a secret named `keys` containing your base64-encoded signing key(s):
-
+```json
+{
+  "name": "myvalidator",
+  "Keys": "{{secrets.keys}}",
+  "Issuer": "https://auth.example.com",
+  "RedisUrl": "{{secrets.redisurl}}",
+  "ClickHouseUrl": "http://<clickhouse-host>:8123"
+}
 ```
-keys=<your-base64-encoded-key>
-```
 
-## Step 2: Create the validator instance
+Only `name` and `Keys` are required. Wait for the instance with `wait-for-service-ready` or `get-instance-status`, then read its URL with `describe-service-instance`.
 
-Go to the **My cat-validates** tab and click **Create cat-validate**. Fill in:
+## Options
 
-| Field | Description | Example |
-|---|---|---|
-| **Name** | Name for this instance | `myvalidator` |
-| **Keys** | Signing key(s) for token verification | `{{secrets.keys}}` |
-| **Issuer** | Expected token issuer claim (optional) | `https://auth.example.com` |
-| **RedisUrl** | Redis/Valkey connection URL for revocation (optional) | `redis://203.0.113.10:6379` |
-| **ClickHouseUrl** | ClickHouse URL for audit logging (optional) | `http://203.0.113.10:8123` |
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only; on OSC at most 20 characters. |
+| Keys | Yes | string | Signing key(s) used to verify tokens, base64-encoded (HMAC shared secret or public key). Store as a service secret and pass as `{{secrets.keys}}`. |
+| Issuer | No | string | Expected token issuer claim, for example `https://auth.example.com`. |
+| RedisUrl | No | string, sensitive | Redis or Valkey connection URL used for token revocation, for example `redis://<host>:6379`. Store as a service secret if it contains credentials. |
+| ClickHouseUrl | No | string | ClickHouse URL used for analytics and audit logging, for example `http://<host>:8123`. |
 
-Click **Create** and wait for the instance status to turn green.
+A `{{secrets.NAME}}` reference must be the whole field value. Overwriting a secret does not restart a running instance.
 
-## Step 3: Validate tokens
-
-Send a `GET` request to the validator with the token in the `Authorization` header:
+## Using the instance
+Send a `GET` request to the `/validate` path with the token in the `Authorization` header:
 
 ```bash
 curl -H "Authorization: Bearer <your-cat-token>" \
-  https://myvalidator.eyevinn-cat-validate.auto.prod-se.osaas.io/validate
+  https://<instance-url>/validate
 ```
 
 A `200 OK` response means the token is valid. A `401` means it is invalid or expired.
 
-## Step 4: Integrate with your origin
+Point your streaming origin's token check at the validator URL. The validator is stateless by default; set `RedisUrl` if you need to revoke tokens before they expire.
 
-Point your streaming origin's token check to the validator URL. The validator is stateless by default — add the `RedisUrl` parameter if you need to support token revocation before expiry.
-
-## CLI Usage
+OSC CLI example:
 
 ```bash
 npx -y @osaas/cli create eyevinn-cat-validate myvalidator \
@@ -56,8 +58,7 @@ npx -y @osaas/cli create eyevinn-cat-validate myvalidator \
 ```
 
 ## Resources
-
-- [eyevinn/cat-validate on GitHub](https://github.com/Eyevinn/cat-validate)
-- [node-cat library on GitHub](https://github.com/Eyevinn/node-cat) — generate and validate CAT tokens in Node.js
-- [CTA-5007-B specification](https://www.cta.tech/standards/cta-5007-b/)
-- [CAT interoperability testing article](https://eyevinntechnology.medium.com/common-access-token-interoperability-testing-with-open-source-cloud-173640de165f)
+* [eyevinn/cat-validate on GitHub](https://github.com/Eyevinn/cat-validate)
+* [node-cat library on GitHub](https://github.com/Eyevinn/node-cat) to generate and validate CAT tokens in Node.js
+* [CTA-5007-B specification](https://www.cta.tech/standards/cta-5007-b/)
+* [CAT interoperability testing article](https://eyevinntechnology.medium.com/common-access-token-interoperability-testing-with-open-source-cloud-173640de165f)
