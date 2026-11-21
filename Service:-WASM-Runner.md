@@ -6,7 +6,7 @@
 * Run a WASM application compiled for the `wasm32-wasip1` target that follows WASI conventions with a `_start` entry point.
 * Load the WASM file from a URL (`WasmUrl`, for example a file in a MinIO bucket) or from a GitHub repository containing a `.wasm` file (`GithubUrl`).
 * Answer HTTP requests with the output of the application; the body of a POST is delivered on STDIN and what the application writes to STDOUT is returned.
-* Let the application interact with other OSC services (`OscAccessToken`) and read its configuration from an [Application Config Service](https://docs.osaas.io/osaas.wiki/Service%3A-Application-Config-Service.html) instance (`ConfigService`).
+* Let the application interact with other OSC services (`OscAccessToken`) and read its configuration from an [Application Config Service](https://docs.osaas.io/osaas.wiki/Service%3A-App-Config-Svc.html) instance (`ConfigService`).
 
 ## Creating an instance
 Compile your application and make the `.wasm` file downloadable, for example by uploading it to a bucket on a [MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) instance (serviceId `minio-minio`). Then call `create-service-instance` with `serviceId: "eyevinn-wasm-runner"`:
@@ -37,7 +37,7 @@ npx -y @osaas/cli create eyevinn-wasm-runner ghdemo -o WasmUrl=https://<minio-en
 | GithubUrl | No | string | GitHub repository URL containing a `.wasm` file, in the form `https://github.com/<org>/<repo>/`. The runner clones the repository and executes the first `.wasm` file it finds. A branch can be given as a fragment: `https://github.com/<org>/<repo>#<branch>`. Sets `GITHUB_URL`. |
 | GithubToken | No | string, sensitive | GitHub personal access token, only needed when the repository in `GithubUrl` is private. |
 | OscAccessToken | No | string, sensitive | OSC personal access token, needed if the code you run interacts with other OSC services. Create one on the [API Access](https://app.osaas.io/dashboard/profile/api) page (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)). |
-| ConfigService | No | string | Name of your [Application Config Service](https://docs.osaas.io/osaas.wiki/Service%3A-Application-Config-Service.html) instance, used to provide configuration to the application instead of local environment variables. Works the same way as when you [configure a Web Runner instance](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html#configuring-your-application). |
+| ConfigService | No | string | Name of your [Application Config Service](https://docs.osaas.io/osaas.wiki/Service%3A-App-Config-Svc.html) instance, used to provide configuration to the application instead of local environment variables. Works the same way as when you [configure a Web Runner instance](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html#configuring-your-application). |
 
 Sensitive options (`GithubToken`, `OscAccessToken`) should be service secrets passed as `{{secrets.NAME}}` as the whole field value. Changing a secret later does not restart a running instance.
 
