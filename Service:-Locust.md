@@ -1,19 +1,14 @@
 # Locust
 
-[Locust](https://locust.io/) is an open source load testing tool written in Python. You define user behaviour in plain Python code and Locust can simulate millions of simultaneous users to stress-test your web application or API. It includes a real-time web UI to monitor requests per second, response times, and failure rates while a test is running.
+[Locust](https://app.osaas.io/dashboard/service/locustio-locust) (serviceId `locustio-locust`) is an open source load testing tool written in Python. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance that loads your `locustfile.py` from a URL and serves the Locust web UI. License: MIT.
 
-## Getting Started
+## What it can do
+* Define user behaviour in plain Python code and simulate large numbers of simultaneous users against a web application or API.
+* Monitor requests per second, response times and failure rates in real time in the web UI.
+* Set the host under test, number of users and spawn rate from the UI.
 
-Launch a Locust instance from the [OSC dashboard](https://app.osaas.io/dashboard/service/locustio-locust).
-
-## Prerequisites
-
-- An OSC account. [Sign up here](https://app.osaas.io).
-- A `locustfile.py` hosted at a publicly accessible URL (e.g. a raw GitHub URL). This file defines the load test scenarios.
-
-## Write a Locust File
-
-Create a `locustfile.py` that describes your test scenario:
+## Creating an instance
+Locust has no dependencies on other OSC services. You need a `locustfile.py` hosted at a publicly accessible URL, for example a raw GitHub URL:
 
 ```python
 from locust import HttpUser, task, between
@@ -30,37 +25,38 @@ class WebsiteUser(HttpUser):
         self.client.get("/about")
 ```
 
-Push this file to a public GitHub repository and copy the raw URL (e.g. `https://raw.githubusercontent.com/myorg/myrepo/main/locustfile.py`).
+Create the instance with `create-service-instance`, `serviceId: "locustio-locust"`:
 
-## Create a Locust Instance
+```json
+{
+  "name": "myloadtest",
+  "LocustfileUrl": "https://raw.githubusercontent.com/myorg/myrepo/main/locustfile.py"
+}
+```
 
-### Using the OSC dashboard
-
-1. Go to [Locust on OSC](https://app.osaas.io/dashboard/service/locustio-locust).
-2. Click **Create instance**.
-3. Fill in:
-   - **Name** — alphanumeric identifier for the instance
-   - **LocustfileUrl** — raw URL to your `locustfile.py`
-4. Click **Create**.
-
-### Using the CLI
+Use `wait-for-service-ready` or `get-instance-status`, then `describe-service-instance` for the instance URL. With the OSC CLI:
 
 ```bash
-osc create locustio-locust myloadtest \
+npx -y @osaas/cli create locustio-locust myloadtest \
   -o LocustfileUrl="https://raw.githubusercontent.com/myorg/myrepo/main/locustfile.py"
 ```
 
-## Running a Test
+## Options
 
-1. Open the instance URL in your browser. The Locust web UI appears.
-2. Enter the **Host** (base URL of the system under test, e.g. `https://api.example.com`).
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| LocustfileUrl | Yes | string | URL of your `locustfile.py`. It must be publicly accessible, for example a raw GitHub URL. |
+
+## Using the instance
+1. Open the instance URL in a browser to see the Locust web UI.
+2. Enter the **Host**, the base URL of the system under test (for example `https://api.example.com`).
 3. Set the **Number of users** and **Spawn rate**.
 4. Click **Start swarming**.
-5. Monitor requests/sec, response times, and failures in real time on the **Charts** and **Statistics** tabs.
+5. Watch requests/sec, response times and failures on the **Charts** and **Statistics** tabs.
 6. Click **Stop** when the test is complete.
 
 ## Resources
-
-- [Locust official website](https://locust.io/)
-- [Locust GitHub repository](https://github.com/locustio/locust)
-- [Locust documentation](https://docs.locust.io/)
+* [Locust official website](https://locust.io/)
+* [Locust GitHub repository](https://github.com/locustio/locust)
+* [Locust documentation](https://docs.locust.io/)
