@@ -1,33 +1,25 @@
 # Matomo
 
-[Matomo](https://matomo.org/) is an open-source web analytics platform. It gives you full ownership of your visitor data with no third-party data sharing. It supports dashboards, goals, funnels, heatmaps, event tracking, and GDPR-compliant data collection.
+[Matomo](https://app.osaas.io/dashboard/service/matomo-org-matomo) (serviceId `matomo-org-matomo`) is an open-source web analytics platform that gives you full ownership of your visitor data with no third-party data sharing. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. License: GPL-3.0.
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Track website visits with a JavaScript tracking snippet, with dashboards, goals, funnels, heatmaps and event tracking.
+* Support GDPR-compliant data collection.
+* Provide a Reporting API and a Tracking API for programmatic access.
+* Store data in an external MySQL (8.0+) or MariaDB (10.6+) database for production use.
 
-## Getting Started
+## Creating an instance
+All database options are optional.
 
-Go to [Matomo on OSC](https://app.osaas.io/dashboard/service/matomo-org-matomo) to create your instance.
+**Basic (evaluation):** create Matomo without database details and it uses its own bundled storage.
 
-## Prerequisites
-
-- An OSC account (sign up at [app.osaas.io](https://app.osaas.io))
-- Optionally: an external MySQL/MariaDB database for production use
-
-## Step-by-Step Setup
-
-### Basic Setup (Built-in Database)
-
-For quick evaluation, create Matomo without specifying database connection details. Matomo will use its own bundled storage:
-
-```bash
-osc create matomo-org-matomo mymatomo
+```json
+{ "name": "mymatomo" }
 ```
 
-### Production Setup with External Database
+**Production with an external database:**
 
-For production, connect Matomo to a MariaDB or MySQL instance for persistent data storage:
-
-1. Create a MariaDB instance:
+1. Create a MariaDB instance (`serviceId: "linuxserver-docker-mariadb"`) with `create-service-instance` and wait until it is running. Example CLI call:
 
 ```bash
 osc create linuxserver-docker-mariadb mymariadb \
@@ -35,32 +27,40 @@ osc create linuxserver-docker-mariadb mymariadb \
   -o Database="matomo"
 ```
 
-2. Create the Matomo instance with database connection details:
+2. Create Matomo with the connection details (`serviceId: "matomo-org-matomo"`):
 
-```bash
-osc create matomo-org-matomo mymatomo \
-  -o DatabaseHost="mymariadb.auto.prod-se.osaas.io" \
-  -o DatabaseAdapter="PDO_MYSQL" \
-  -o DatabaseUsername="user" \
-  -o DatabasePassword="{{secrets.mariadb-password}}" \
-  -o DatabaseDbName="matomo" \
-  -o DatabaseTablesPrefix="matomo_"
+```json
+{
+  "name": "mymatomo",
+  "DatabaseHost": "<mariadb-host>",
+  "DatabaseAdapter": "PDO_MYSQL",
+  "DatabaseUsername": "<user>",
+  "DatabasePassword": "{{secrets.mariadb-password}}",
+  "DatabaseDbName": "matomo",
+  "DatabaseTablesPrefix": "matomo_"
+}
 ```
 
-### Step 3: Run the Setup Wizard
+Get the address of each instance with `describe-service-instance`, and check state with `get-instance-status`.
 
-Navigate to your Matomo URL and follow the **Installation Wizard**:
+## Options
 
-1. System check — verifies PHP requirements
-2. Database setup — enter your database credentials (or confirm auto-detection)
-3. Create your first super user account
-4. Add your first website to track
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only (`^\w+$`), at most 20 characters. |
+| DatabaseHost | No | string | Hostname (optionally `host:port`) of the MySQL/MariaDB server. Maps to `MATOMO_DATABASE_HOST`. |
+| DatabaseAdapter | No | string | PHP database adapter Matomo uses, for example `PDO_MYSQL` or `MYSQLI`. |
+| DatabaseTablesPrefix | No | string | Prefix prepended to all Matomo table names, so several installations can share a database. Example `matomo_`. |
+| DatabaseUsername | No | string | Database account username. Maps to `MATOMO_DATABASE_USERNAME`. |
+| DatabasePassword | No | string, sensitive | Database account password. Maps to `MATOMO_DATABASE_PASSWORD`. |
+| DatabaseDbName | No | string | Name of the database Matomo stores data in; it must already exist and be accessible by the user. Maps to `MATOMO_DATABASE_DBNAME`. |
 
-**Default credentials:** No pre-set defaults. You create your admin account in the setup wizard.
+Store `DatabasePassword` as a service secret and pass it as `{{secrets.NAME}}` (whole field value only). Overwriting a secret does not restart a running instance.
 
-## Add Tracking to Your Website
+## Using the instance
+Open the instance URL and follow the installation wizard: system check, database setup (enter your credentials or confirm auto-detection), create your first super user, add your first website. There are no pre-set default credentials; you create the admin account in the wizard.
 
-After setup, Matomo provides a JavaScript tracking snippet. Add it to the `<head>` of your website:
+Add the tracking snippet Matomo provides to the `<head>` of your site:
 
 ```html
 <!-- Matomo -->
@@ -69,7 +69,7 @@ After setup, Matomo provides a JavaScript tracking snippet. Add it to the `<head
   _paq.push(['trackPageView']);
   _paq.push(['enableLinkTracking']);
   (function() {
-    var u="https://mymatomo.auto.prod-se.osaas.io/";
+    var u="https://<your-instance-url>/";
     _paq.push(['setTrackerUrl', u+'matomo.php']);
     _paq.push(['setSiteId', '1']);
     var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
@@ -79,22 +79,19 @@ After setup, Matomo provides a JavaScript tracking snippet. Add it to the `<head
 <!-- End Matomo Code -->
 ```
 
-Replace `mymatomo.auto.prod-se.osaas.io` with your actual instance URL and `1` with your site ID.
+Replace the URL with your instance URL and `1` with your site ID.
 
-## Usage Example
-
-Query the Matomo Reporting API:
+Query the Reporting API (find your token under Settings, Personal, Security, Auth Token):
 
 ```bash
-# Get visits for the last 7 days
-curl "https://mymatomo.auto.prod-se.osaas.io/index.php?module=API&method=VisitsSummary.get&idSite=1&period=day&date=last7&format=JSON&token_auth=<your-token>"
+curl "https://<your-instance-url>/index.php?module=API&method=VisitsSummary.get&idSite=1&period=day&date=last7&format=JSON&token_auth=<your-token>"
 ```
 
-Find your API token in **Settings → Personal → Security → Auth Token**.
+## Limitations
+* Storage is limited to 10 GiB per instance.
 
 ## Resources
-
-- [Matomo Documentation](https://matomo.org/docs/)
-- [Matomo GitHub](https://github.com/matomo-org/matomo)
-- [Matomo Tracking API](https://developer.matomo.org/api-reference/tracking-api)
-- [Matomo Reporting API](https://developer.matomo.org/api-reference/reporting-api)
+* [Matomo Documentation](https://matomo.org/docs/)
+* [Matomo GitHub](https://github.com/matomo-org/matomo)
+* [Matomo Tracking API](https://developer.matomo.org/api-reference/tracking-api)
+* [Matomo Reporting API](https://developer.matomo.org/api-reference/reporting-api)
