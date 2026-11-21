@@ -1,29 +1,36 @@
-# Getting Started
+# Anomaly Detector
 
-[Anomaly Detector](https://app.osaas.io/dashboard/service/olawalejuwonm-anomalydetector) is an open-source video surveillance service that uses computer vision to detect anomalies in real time. It processes video feeds and surfaces unusual activity while reducing false alarms through intelligent filtering.
+[Anomaly Detector](https://app.osaas.io/dashboard/service/olawalejuwonm-anomalydetector) (serviceId `olawalejuwonm-anomalydetector`) is an open-source video surveillance service that uses computer vision to detect anomalies in real time. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: GPL-3.0.
 
-## Prerequisites
+## What it can do
+* Process video feeds and detect unusual activity with computer vision.
+* Reduce false alarms through intelligent filtering.
+* Provide a web interface where you connect video sources and review flagged events.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+Create the instance with `create-service-instance` using `serviceId: "olawalejuwonm-anomalydetector"` and a config object. The instance name must be alphanumeric and at most 20 characters. Anomaly Detector has no dependencies on other OSC services and no other options.
 
-## Step 1: Create an Anomaly Detector instance
+```json
+{ "name": "mysurveillance" }
+```
 
-Navigate to the [Anomaly Detector service page](https://app.osaas.io/dashboard/service/olawalejuwonm-anomalydetector) and click **Create anomalydetector**. Fill in:
+Wait for the instance to reach running state with `wait-for-service-ready` or `get-instance-status`, then use `describe-service-instance` to read the instance URL.
 
-- **Name**: a unique name for your instance (alphanumeric only, e.g. `mysurveillance`)
+## Options
 
-Click **Create** and wait for the status indicator to turn green.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only (`^\w+$`); on OSC at most 20 characters. |
 
-## Step 2: Open the dashboard
+## Using the instance
+Open the instance URL in a browser to reach the Anomaly Detector interface, connect your video sources and review flagged events.
 
-Click the instance URL to open the Anomaly Detector interface. From here you can connect your video sources and review flagged events.
-
-## CLI usage
+OSC CLI example:
 
 ```bash
 osc create olawalejuwonm-anomalydetector mysurveillance
 ```
 
 ## Resources
-
-- [Anomaly Detector on GitHub](https://github.com/olawalejuwonm/anomalydetector)
+* [Anomaly Detector on GitHub](https://github.com/olawalejuwonm/anomalydetector)
+* [OSC CLI](https://docs.osaas.io/osaas.wiki/User-Guide%3A-OSC-CLI.html)
