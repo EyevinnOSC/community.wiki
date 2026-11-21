@@ -1,38 +1,52 @@
-## Getting Started
+# Roundcube Webmail
 
-Roundcube Webmail is a browser-based mail client that you can connect with any IMAP/SMTP compatible mail service including your own hosted service. Available as an [open web service](https://app.osaas.io/dashboard/service/roundcube-roundcubemail) you can quickly get started. This guide describes how.
+[Roundcube Webmail](https://app.osaas.io/dashboard/service/roundcube-roundcubemail) (serviceId `roundcube-roundcubemail`) is a browser-based, multilingual IMAP client that you can connect to any IMAP/SMTP compatible mail service, including your own hosted service. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. License: GPL-3.0.
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Give users a browser-based mail client (read and compose mail) for an IMAP/SMTP mail service.
+* Work with the mail service provided by OSC or any other IMAP/SMTP service.
+* Be shared by URL with others who have accounts on the configured mail service.
+* Offer customizable skins and plugin support (Roundcube features).
 
-## Prerequisites
+## Creating an instance
+You need IMAP and SMTP access to a mail service. To use the mail service provided by OSC, create a workspace mailbox, see [Team Email](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Team-Email.html). Mailboxes are available on Personal plans and above (Personal, Professional, Business, Enterprise and Reseller). Roundcube has no dependencies on other OSC services.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/).
-- IMAP and SMTP access credentials for your mail service. If you want to use the mail service provided by OSC you can create a workspace mailbox yourself, see the [Team Email](User-Guide:-Team-Email) user guide. Mailboxes are available on Personal plans and above (Personal, Professional, Business, Enterprise and Reseller).
+Create the instance with `create-service-instance` using `serviceId: "roundcube-roundcubemail"`. The instance name must be alphanumeric and at most 20 characters. Example for the OSC mail service:
 
-## Step 1: Create a web mail instance
+```json
+{
+  "name": "guide",
+  "ImapAddress": "ssl://mail.osaas.io",
+  "ImapPort": "993",
+  "SmtpAddress": "tls://mail.osaas.io",
+  "SmtpPort": "587"
+}
+```
 
-Navigate to the [Roundcube Webmail)(https://app.osaas.io/dashboard/service/roundcube-roundcubemail) open web service in the OSC web console and click on the "Create roundcubemail" button. Enter the following values:
+Wait with `wait-for-service-ready` or `get-instance-status`, then read the URL with `describe-service-instance`.
 
-- ***Name***: `guide`
-- ***ImapAddress***: `ssl://mail.osaas.io`
-- ***ImapPort***: `993`
-- ***SmtpAddress***: `tis://mail.osaas.io`
-- ***SmtpPort***: `587`
+## Options
 
-<img width="454" height="563" alt="Skärmavbild 2025-08-10 kl  14 14 27" src="https://github.com/user-attachments/assets/c8c9a879-f0c0-4654-b6ee-8eed95d6f677" />
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only; on OSC at most 20 characters. |
+| ImapAddress | Yes | string | IMAP server address, optionally with a protocol prefix for encrypted connections, for example `ssl://mail.osaas.io`. Maps to Roundcube's IMAP default host setting. |
+| ImapPort | Yes | string | IMAP server port. Default `993`; common values are `143` (standard IMAP) and `993` (IMAPS). |
+| SmtpAddress | Yes | string | SMTP server address, optionally with a protocol prefix, for example `tls://mail.osaas.io`. Maps to Roundcube's SMTP server setting. |
+| SmtpPort | Yes | string | SMTP server port. Default `587`; common values are `25` (unencrypted), `587` (STARTTLS submission) and `465` (SSL/TLS). |
 
-In this example we are using the mail service offered by OSC. Now press Create and wait for the instance status to become green.
+None of the options are secrets: mail credentials are entered by each user when logging in.
 
-<img width="408" height="206" alt="Skärmavbild 2025-08-10 kl  14 18 03" src="https://github.com/user-attachments/assets/b543205b-eb4b-4af8-adbf-c43b5eb5ac5a" />
+## Using the instance
+Open the instance URL and log in with the credentials for your email account on the configured mail service.
 
-## Step 2: Login
+<img width="1397" height="766" alt="Roundcube login" src="https://github.com/user-attachments/assets/11bbfe4c-6603-4266-98fd-74014c6a778b" />
 
-When the status is green click on the instance card.
+You can share the instance URL with others that have accounts on the same mail service to give them a browser-based mail client.
 
-<img width="1392" height="813" alt="Skärmavbild 2025-08-10 kl  14 19 14" src="https://github.com/user-attachments/assets/a5d25374-3681-4f01-935d-7b2f57e02b12" />
+## Limitations
+* Storage is limited to 10 GiB per instance.
 
-Login with the credentials for your email account.
- 
-<img width="1397" height="766" alt="Skärmavbild 2025-08-10 kl  14 20 25" src="https://github.com/user-attachments/assets/11bbfe4c-6603-4266-98fd-74014c6a778b" />
-
-Now you have a webmail instance connected with the mail service you configured and you can share the instance URL with others that have accounts on this mail service if you want to provide browser-based mail client for them.
+## Resources
+* [Roundcube on GitHub](https://github.com/roundcube/roundcubemail)
+* [Team Email user guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Team-Email.html)
