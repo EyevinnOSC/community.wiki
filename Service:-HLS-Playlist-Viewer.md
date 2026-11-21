@@ -1,48 +1,43 @@
-# Getting Started
+# HLS Playlist Viewer
 
-HLS Playlist Viewer is an open source browser-based tool for inspecting HLS streams. Available as a [managed service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/nfrederiksen-hls-viewer), it lets you paste any HLS manifest URL and browse the full playlist hierarchy — master playlist, media playlists, and segment details — without installing local tooling.
+[HLS Playlist Viewer](https://app.osaas.io/dashboard/service/nfrederiksen-hls-viewer) (serviceId `nfrederiksen-hls-viewer`) is an open source browser-based tool for inspecting HLS streams. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. Source: [Nfrederiksen/hls-viewer](https://github.com/Nfrederiksen/hls-viewer).
 
-## Prerequisites
+## What it can do
+* Load any HLS manifest URL (`.m3u8`) and browse the playlist hierarchy: master playlist, media playlists and segment details.
+* Show variant streams with bandwidth, resolution and codecs.
+* Show segment durations, discontinuity markers and byte ranges.
+* Show EXT-X tags including program date/time, media sequence and target duration.
+* Debug adaptive bitrate issues and verify output from a packager such as [Shaka Packager](https://docs.osaas.io/osaas.wiki/Service%3A-Shaka-Packager.html) or [SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html), including checking segment counts and durations.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+HLS Playlist Viewer has no dependencies on other OSC services. Create it with `create-service-instance`, `serviceId: "nfrederiksen-hls-viewer"`, and a config object with only a name (alphanumeric, at most 20 characters):
 
-## Step 1: Create an instance
+```json
+{ "name": "myhlsviewer" }
+```
 
-Navigate to the [HLS Playlist Viewer service](https://app.osaas.io/dashboard/service/nfrederiksen-hls-viewer) in the OSC web console. Click **Create hls-viewer** and enter a name for your instance.
+Use `wait-for-service-ready` or `get-instance-status` to confirm it is running, then `describe-service-instance` to read the instance URL.
 
-Click **Create**. Once the status turns green, click the instance card and then **Open** to launch the viewer in your browser.
-
-## Step 2: Inspect an HLS stream
-
-In the viewer interface, paste an HLS manifest URL (`.m3u8`) into the input field and press **Load**. The tool fetches and parses the manifest, displaying:
-
-- The master playlist and its variant streams (bandwidth, resolution, codecs)
-- Each media playlist and its segments
-- Segment durations, discontinuity markers, and byte ranges
-- EXT-X tags including program date/time, media sequence, and target duration
-
-This is useful for debugging adaptive bitrate issues, verifying output from a packager like [Shaka Packager](https://docs.osaas.io/osaas.wiki/Service%3A-Shaka-Packager.html) or [SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html), and checking that segment counts and durations match expectations.
-
-## Default credentials
-
-This service has no authentication — the viewer is publicly accessible at the instance URL.
-
-## CLI usage
+With the OSC CLI:
 
 ```bash
 npx -y @osaas/cli create nfrederiksen-hls-viewer myhls-viewer
-```
-
-After creation, retrieve the instance URL:
-
-```bash
 npx -y @osaas/cli describe nfrederiksen-hls-viewer myhls-viewer
 ```
 
-Open the URL shown in a browser to access the viewer.
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+
+There are no other options.
+
+## Using the instance
+Open the instance URL in a browser, paste an HLS manifest URL into the input field and press **Load**. The tool fetches and parses the manifest and displays the playlist details listed above.
+
+The service has no authentication of its own; the viewer is accessible at the instance URL.
 
 ## Resources
-
-- [GitHub: nfrederiksen/hls-viewer](https://github.com/nfrederiksen/hls-viewer)
-- [OSC service page](https://app.osaas.io/dashboard/service/nfrederiksen-hls-viewer)
-- [Service: HLS Stream Monitor](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-Stream-Monitor.html) — automated alerting for HLS stream health
+* [GitHub: Nfrederiksen/hls-viewer](https://github.com/Nfrederiksen/hls-viewer)
+* [Service: HLS Stream Monitor](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-Stream-Monitor.html), automated alerting for HLS stream health
