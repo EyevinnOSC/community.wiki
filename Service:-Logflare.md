@@ -1,68 +1,50 @@
-# Getting Started
+# Logflare
 
-Logflare is a log ingestion and querying engine that allows the storage and querying of log events in a columnar database. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/logflare-logflare) to get you up and running in minutes. This tutorial guides you through the steps to get started.
+[Logflare](https://app.osaas.io/dashboard/service/logflare-logflare) (serviceId `logflare-logflare`) is a log ingestion and querying engine that stores and queries log events in a columnar database. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance that uses a PostgreSQL database as its backend. License: Apache-2.0.
 
-## Prerequisites
+## What it can do
+* Ingest log events from applications into named sources.
+* Query and browse log events in the Logflare web UI.
+* Receive logs from Node.js applications with the `pino` and `pino-logflare` libraries (example below).
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+1. Create a PostgreSQL instance (`serviceId: "birme-osc-postgresql"`) with `create-service-instance`. It must be initialized with the SQL `ALTER SYSTEM SET wal_level = 'logical';`, set through the `PostgresInitDbSql` option when the instance is created, because it cannot be configured once the database is running. Wait until it is running and read its IP and port with `describe-service-instance`. The URI is `postgres://postgres:<password>@<IP>:<PORT>/postgres`.
+2. Store the URI with `create-service-secret` (serviceId `logflare-logflare`), for example name `dburl`.
+3. Create the instance with `create-service-instance`, `serviceId: "logflare-logflare"`:
 
-## Step 1: Create a PostgreSQL database
-
-To store the log events we will first create a PostgreSQL database. To create a PostgreSQL database navigate to the [PostgreSQL service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql). Click on the button "Create psql-db" and enter a name of the instance and a password.
-
-![Skärmavbild 2025-03-08 kl  00 29 41](https://github.com/user-attachments/assets/50255f80-104a-452c-8c3e-ef04481f0c0e)
-
-Important when creating the database is to initiate it with the SQL `ALTER SYSTEM SET wal_level = 'logical';` as this cannot be configured once the database instance is up and running.
-
-Based on the IP and port the URI to your PostgreSQL database is `postgres://postgres:logflare@<IP>:<PORT>/postgres`.
-
-![Skärmavbild 2025-03-08 kl  00 32 10](https://github.com/user-attachments/assets/173b9e5c-1309-4704-9f6c-a602526d129a)
-
-In our example it is `postgres://postgres:logflare@203.0.113.10:10528/postgres`.
-
-## Step 2: Store connection URL as a secret
-
-It is a good practice to store the database credentials as a secret and refer to it when creating an instance. Before we setup a Logflare instance we will create a secret where we will store the URI with credentials to the database. Navigate to the [Logflare service in Eyevinn Open Source Cloud web console](https://app.osaas.io/dashboard/service/logflare-logflare). Go to the tab "Service Secrets" and click on "New Secret".
-
-![Skärmavbild 2025-03-08 kl  00 34 49](https://github.com/user-attachments/assets/f8fad859-8567-4f42-b248-33333b25c71f)
-
-In our example it was `postgres://postgres:logflare@203.0.113.10:10528/postgres` and we will store it in the a secret named `dburl`.
-
-## Step 3: Create Logflare instance
-
-Now we can create the Logflare instance by going to the tab "My logflares" and click on "Create logflare".
-
-![Skärmavbild 2025-03-08 kl  00 36 58](https://github.com/user-attachments/assets/79f5b069-c2b4-4fbd-8d82-2121155e5af9)
-
-We refer to the created secret in step 2 for the database connection string.
-
-Click on the instance card when the status is green and "running".
-
-![Skärmavbild 2025-03-08 kl  00 39 00](https://github.com/user-attachments/assets/2381c58a-d24a-4ea6-81da-efb9b6c080d4)
-
-## Step 4: Create a source
-
-Now we can create a source where we can log events. Click on the button "New source" and give it a name, for example `myapp`.
-
-Note down the Source ID and the generated API key. Both are shown once, on screen, when the source is created. Treat the API key as a secret: it is not recoverable from the UI afterwards, and anyone holding it can write log events into your source.
-
-## Step 5: Write a sample application that sends log
-
-As an example we will develop a NodeJS application to send the logs. First initiate a project.
-
-```bash
-% mkdir myapp
-% cd myapp
-% npm init
+```json
+{ "name": "mylogs", "PostgresBackendUrl": "{{secrets.dburl}}", "SecretKeyBase": "{{secrets.logflaresecretbase}}" }
 ```
 
-Then install the pino and pino-logflare library.
+`SecretKeyBase` is required; the platform can generate a value for it. Wait for it to be running (`wait-for-service-ready` or `get-instance-status`) and get the URL with `describe-service-instance`.
+
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only (`^\w+$`), at most 20 characters. |
+| PostgresBackendUrl | Yes | string, sensitive | PostgreSQL connection URI of the backend database, for example `postgres://postgres:<password>@<IP>:<PORT>/postgres`. The database user needs sufficient permissions to manage the schema. Corresponds to upstream `POSTGRES_BACKEND_URL`. |
+| SecretKeyBase | Yes | string, sensitive | Secret key base of the Logflare application. The platform can generate it. |
+| DbSchema | No | string | Database schema that scopes Logflare operations. The `public` schema is used when unset. Corresponds to upstream `DB_SCHEMA`. |
+| DbEncryptionKey | No | string, sensitive | Base64 encryption key used to encrypt sensitive data in the database. Corresponds to upstream `LOGFLARE_DB_ENCRYPTION_KEY`; upstream uses a default hardcoded key when none is set, so set your own. |
+| ApiKey | No | string, sensitive | Deprecated upstream alias (`LOGFLARE_API_KEY`) for the public access token. |
+| PublicAccessToken | No | string | If set, creates a public access token for the provisioned user, for ingestion or querying (`LOGFLARE_PUBLIC_ACCESS_TOKEN`, single-tenant mode). |
+| PrivateAccessToken | No | string, sensitive | If set, creates a private access token for the provisioned user, for management API use (`LOGFLARE_PRIVATE_ACCESS_TOKEN`, single-tenant mode). |
+
+Store sensitive options as service secrets and pass them as `{{secrets.NAME}}` (whole field value only). Overwriting a secret does not restart a running instance.
+
+## Using the instance
+Open the instance URL and create a source with "New source" (for example `myapp`). Note the Source ID and the generated API key; both are shown once when the source is created. The API key is not recoverable afterwards, and anyone holding it can write log events into your source, so treat it as a secret.
+
+Example Node.js application that sends logs:
 
 ```bash
-% npm install --save pino pino-logflare
+mkdir myapp && cd myapp
+npm init
+npm install --save pino pino-logflare
 ```
 
-Create a file called `myapp.js` and insert the following code using your own values: `apiKey` is the API key from the previous step, `sourceToken` is the Source ID, and `apiBaseUrl` is the URL shown on your instance card.
+`myapp.js`, where `apiKey` is the source API key, `sourceToken` the Source ID and `apiBaseUrl` your instance URL:
 
 ```javascript
 import pino from "pino"
@@ -74,28 +56,20 @@ const stream = createWriteStream({
   sourceToken: "<your-source-id>",
 });
 
-// create pino loggger
-const logger = pino(
-  {},
-  stream
-)
+const logger = pino({}, stream)
 
-// log some events
 logger.info("Informational message")
 logger.error(new Error("things got bad"), "error message")
 
 const child = logger.child({ property: "value" })
 child.info("hello child!")
-
 ```
 
-Now let us run this code.
+Run it with `node myapp.js` and the events appear in the source in the Logflare UI.
 
-```bash
-% node myapp.js
-```
+## Limitations
+* The PostgreSQL `wal_level` must be set to `logical` at database creation time; it cannot be changed on a running instance.
 
-And if we then go back to the Logflare console we would see this.
-
-![Skärmavbild 2025-03-08 kl  00 46 56](https://github.com/user-attachments/assets/52b31fda-ba4b-4739-88d7-e12848bfe527)
-
+## Resources
+* [Logflare on GitHub](https://github.com/Logflare/logflare)
+* [Logflare self-hosting documentation](https://github.com/Logflare/logflare/blob/main/docs/docs.logflare.com/docs/self-hosting/index.md)
