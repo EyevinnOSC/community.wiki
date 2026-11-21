@@ -1,29 +1,36 @@
-# Getting Started
+# Option Insights
 
-[Option Insights](https://app.osaas.io/dashboard/service/psumiya-option-insights) is an open-source trading analytics tool that transforms options trading data into visual dashboards. It runs entirely in your browser — no data leaves the instance, making it suitable for privacy-conscious traders.
+[Option Insights](https://app.osaas.io/dashboard/service/psumiya-option-insights) (serviceId `psumiya-option-insights`) is an open-source trading analytics tool that turns options trading data into visual dashboards. It is a long-running service instance. License: Apache-2.0.
 
-## Prerequisites
+## What it can do
+* Visualize options trading performance, track trends and analyse strategies in a browser dashboard.
+* Run entirely in your browser: no data leaves your device, which suits privacy-conscious traders.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+Create the instance with `create-service-instance` using `serviceId: "psumiya-option-insights"`. The instance name must be alphanumeric and at most 20 characters. It has no dependencies on other OSC services.
 
-## Step 1: Create an Option Insights instance
+```json
+{ "name": "mytrading" }
+```
 
-Navigate to the [Option Insights service page](https://app.osaas.io/dashboard/service/psumiya-option-insights) and click **Create option-insights**. Fill in:
+Wait for the instance with `wait-for-service-ready` and get its URL with `describe-service-instance`.
 
-- **Name**: a unique name for your instance (alphanumeric only, e.g. `mytrading`)
-
-Click **Create** and wait for the status indicator to turn green.
-
-## Step 2: Open the dashboard
-
-Click the instance URL to open the Option Insights interface. Import your trading data to start visualizing performance, tracking trends, and analysing strategies.
-
-## CLI usage
+With the OSC CLI:
 
 ```bash
 osc create psumiya-option-insights mytrading
 ```
 
-## Resources
+## Options
 
-- [Option Insights on GitHub](https://github.com/psumiya/option-insights)
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+
+The service has no other options.
+
+## Using the instance
+Open the instance URL in a browser and import your trading data to start visualizing performance, tracking trends and analysing strategies.
+
+## Resources
+* [Option Insights on GitHub](https://github.com/psumiya/option-insights)
