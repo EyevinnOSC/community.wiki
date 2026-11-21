@@ -1,24 +1,31 @@
-# Getting Started
+# Birme Lambda
 
-The open source project [Birme Lambda](https://app.osaas.io/dashboard/service/birme-lambda) provides a quick way to run code initiated by an HTTP request. Upload a zip file with Javascript / Typescript code that you want to execute.
+[Birme Lambda](https://app.osaas.io/dashboard/service/birme-lambda) (serviceId `birme-lambda`) runs JavaScript or TypeScript code as an HTTP-based lambda function. You upload a zip file with your code and the instance executes it on each HTTP request. It is a long-running service instance with up to 1 GiB of storage per instance. License: MIT.
 
-**Storage:** up to 1 GiB per instance.
+## What it can do
+* Run a `handler` function from uploaded JavaScript/TypeScript code when an HTTP request arrives.
+* Accept new code at any time by uploading a zip file to the instance.
+* Serve as a lightweight HTTP-triggered function endpoint without building a container image.
 
-## Prerequisites
+## Creating an instance
+Create the instance with `create-service-instance` using `serviceId: "birme-lambda"` and a config object. The instance name must be alphanumeric and at most 20 characters. Birme Lambda has no dependencies on other OSC services.
 
-- If you have not already done so, sign up for an OSC account.
+```json
+{ "name": "guide" }
+```
 
-## Step 1: Create a Lambda instance
+Wait for the instance to become ready with `wait-for-service-ready`, then use `describe-service-instance` to get its URL. The instance is served at `https://<tenant>-<name>.birme-lambda.auto.prod-se.osaas.io`, where `<tenant>` is the id of your tenant.
 
-Click on the button "Create lambda" in the web user interface.
+## Options
 
-![Skärmavbild 2024-09-20 kl  18 14 39](https://github.com/user-attachments/assets/7481fae7-ed50-4a6f-ac13-aabce5bce32c)
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. It becomes part of the instance URL. |
 
-Enter the name of the lambda, for example `guide`. When created the Lambda is available at `https://<tenant>-guide.birme-lambda.auto.prod-se.osaas.io` where `<tenant>` is the id of your tenant.
+The service has no other options.
 
-## Step 2: Create a sample application
-
-Create a sample application with the following code in a file called `index.js`:
+## Using the instance
+Create a file `index.js` that exports a `handler` function:
 
 ```javascript
 exports.handler = async (event) => {
@@ -32,28 +39,23 @@ exports.handler = async (event) => {
 }
 ```
 
-Package the file in a zip file
+Package it and upload it to the `/upload` endpoint. The upload requires a service access token (SAT) as a bearer token. See [Service Access Tokens](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Service-Access-Tokens.html) for how to acquire one.
 
 ```
-% zip example.zip index.js 
+% zip example.zip index.js
+% curl -v -F upload=@example.zip -H 'Authorization: Bearer <SAT>' https://<tenant>-<name>.birme-lambda.auto.prod-se.osaas.io/upload
 ```
 
-## Step 3: Upload sample application
-
-Upload the zip file to the server (using curl for example)
+Run the code by sending an HTTP request with a JSON body to the `/event` endpoint. The `body` returned by the handler is the response:
 
 ```
-% curl -v -F upload=@example.zip -H 'Authorization: Bearer <SAT>' https://<tenant>-guide.birme-lambda.auto.prod-se.osaas.io/upload
-```
-
-Replace `<SAT>` with the service access token. See [Service Access Tokens](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Service-Access-Tokens.html) for instructions on how to acquire one.
-
-## Step 4: Run sample application
-
-To run the sample application you send an HTTP request to the `/event` endpoint, e.g.
-
-```
-% curl -v -X POST -H 'Content-Type: application/json' -d '{ "hej": "hopp" }' https://eyevinn-test.birme-lambda.auto.prod-se.osaas.io/event
+% curl -v -X POST -H 'Content-Type: application/json' -d '{ "hej": "hopp" }' https://<tenant>-<name>.birme-lambda.auto.prod-se.osaas.io/event
 {"message":"hello world"}
 ```
 
+## Limitations
+* Storage is limited to 1 GiB per instance.
+
+## Resources
+* [Birme Lambda on GitHub](https://github.com/birme/lambda)
+* [Service Access Tokens](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Service-Access-Tokens.html)
