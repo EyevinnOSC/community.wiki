@@ -1,44 +1,53 @@
-# Getting Started
+# Open Live Studio
 
-[Open Live Studio](https://app.osaas.io/dashboard/service/eyevinn-open-live-studio) is the browser-based production controller for the Open Live platform. It provides a collaborative interface for managing live productions, controlling sources, switching video, mixing audio, and coordinating broadcast workflows entirely from the browser.
+[Open Live Studio](https://app.osaas.io/dashboard/service/eyevinn-open-live-studio) (serviceId `eyevinn-open-live-studio`) is the browser-based production controller of the Open Live platform. It is the frontend of the Open Live stack and connects to an [Open Live](https://docs.osaas.io/osaas.wiki/Service%3A-Open-Live.html) backend instance, which must be deployed as a separate service. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT. For a walkthrough that deploys all components in the right order, see the [Open Live Setup Guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Open-Live-Setup.html).
 
-Open Live Studio is the frontend component of the Open Live stack. It connects to an [Open Live](https://github.com/EyevinnOSC/community/wiki/Service:-Open-Live) backend instance and must be deployed as a separate service. If you are setting up Open Live from scratch, follow the [Open Live Setup Guide](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Setup) which walks through deploying all components in the right order.
+## What it can do
+* View and activate live productions.
+* Switch video sources and control transitions (PGM/PVW bus, T-bar, FTB, DSK).
+* Mix and monitor audio with per-channel faders, aux sends, groups and metering.
+* Configure Picture-in-Picture (PiP) slots and zones.
+* Set a program start time and monitor on-air elapsed time.
+* Let several producers work on the same backend at once.
 
-## Prerequisites
+## Creating an instance
+Create and start the Open Live backend first (serviceId `eyevinn-open-live`; it needs CouchDB and Strom, see its page) and confirm it is running. Read its URL with `describe-service-instance`; it looks like `https://<name>.eyevinn-open-live.auto.prod-se.osaas.io`.
 
-- A running [Open Live](https://app.osaas.io/dashboard/service/eyevinn-open-live) backend instance. The backend must be fully started before you create the studio instance.
+Then call `create-service-instance` with `serviceId: "eyevinn-open-live-studio"`; the instance name must be alphanumeric and at most 20 characters.
 
-## Step 1: Get your Open Live backend URL
-
-Navigate to the [Open Live service](https://app.osaas.io/dashboard/service/eyevinn-open-live) and click on your running instance. Copy the instance URL — it will look like:
-
+```json
+{ "name": "mystudio", "OpenLiveUrl": "https://myprod.eyevinn-open-live.auto.prod-se.osaas.io" }
 ```
-https://<name>.eyevinn-open-live.auto.prod-se.osaas.io
-```
 
-## Step 2: Create an Open Live Studio instance
+Verify with `wait-for-service-ready` or `get-instance-status`; `describe-service-instance` returns the studio URL to open in the browser.
 
-Navigate to the [Open Live Studio service](https://app.osaas.io/dashboard/service/eyevinn-open-live-studio) and click **Create open-live-studio**.
+## Options
 
-| Field | Value |
-| --- | --- |
-| **Name** | A name for this studio instance |
-| **OpenLiveUrl** | The Open Live backend URL from Step 1 |
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| OpenLiveUrl | Yes | string | URL of the Open Live backend API that the studio connects to for managing sources and productions. In OSC it is associated with an Open Live instance (`eyevinn-open-live`). The backend must be running; all state is persisted through its REST API. The URL is read at start, so a change takes effect after a restart. |
+| OscAccessToken | No | string, sensitive | OSC personal access token. The catalog does not describe its use further. Store it as a service secret and pass it as `{{secrets.NAME}}`. |
 
-When the instance status turns green, click on its card to open the production controller in your browser.
+A `{{secrets.NAME}}` reference only works as the entire field value; overwriting a secret does not restart a running instance.
 
-## Using Open Live Studio
+## Open Live options
+The backend service `eyevinn-open-live` has its own options. They are summarized here; see the [Open Live](https://docs.osaas.io/osaas.wiki/Service%3A-Open-Live.html) page for full creation steps.
 
-From the studio interface you can:
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. |
+| DatabaseUrl | Yes | string, sensitive | Complete CouchDB connection URL with credentials and database name (`COUCHDB_URL`), used to store productions, sources and templates. Associated with a CouchDB instance (`apache-couchdb`). |
+| StromUrl | Yes | string | Base URL of the Strom pipeline engine that handles video and audio flows when productions are activated. |
+| StromAuthMode | No | string | How the Strom token is used. `osc` (default) exchanges an OSC personal access token for a short-lived Service Access Token; `direct` sends the token as a Bearer key (self-hosted Strom). |
+| StromAccessToken | No | string, sensitive | OSC personal access token for an OSC-hosted Strom instance behind OSC authentication. Leave unset for a Strom without authentication. |
+| OscAccessToken | No | string, sensitive | OSC personal access token. The catalog does not document how it differs from `StromAccessToken`. |
+| CorsOrigin | No | string | Allowed CORS origin(s): a single origin, a comma-separated list, or `*`. When unset, cross-origin requests are disabled. Set it to the URL of the studio. |
 
-- View and activate live productions
-- Switch video sources and control transitions (PGM/PVW bus, T-bar, FTB, DSK)
-- Mix and monitor audio with per-channel faders, aux sends, groups, and metering
-- Configure Picture-in-Picture (PiP) slots and zones
-- Set a program start time and monitor on-air elapsed time
-- Collaborate with other producers connected to the same backend
+## Using the instance
+Open the studio URL in a browser to reach the production controller. The studio itself is stateless; all state lives in the Open Live backend.
 
-### Production limits
+Production limits:
 
 | Resource | Maximum |
 |----------|---------|
@@ -48,15 +57,12 @@ From the studio interface you can:
 | Group buses | 8 |
 | PiP slots | 4 |
 
-All state is persisted via the Open Live backend API — the studio itself is stateless and multiple producers can connect simultaneously.
-
-## Troubleshooting
-
-If you run into issues, the [OSC AI assistant](https://app.osaas.io) can help diagnose your instance — describe your problem and it will inspect your configuration and logs.
+## Limitations
+* The studio needs a running Open Live backend; without it nothing can be managed.
+* The backend's `CorsOrigin` must be set to the studio URL, otherwise the browser cannot call the API.
 
 ## Resources
-
-- [Open Live Setup Guide](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Setup) — full setup walkthrough including local development
-- [Open Live Companion Module](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Companion-Module) — control productions from a Stream Deck via Bitfocus Companion
-- [Open Live on OSC](https://github.com/EyevinnOSC/community/wiki/Service:-Open-Live) — full stack setup including CouchDB and Strom
-- [GitHub: eyevinn/open-live-studio](https://github.com/eyevinn/open-live-studio)
+* [Open Live Setup Guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Open-Live-Setup.html)
+* [Open Live Companion Module](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Open-Live-Companion-Module.html) (control productions from a Stream Deck via Bitfocus Companion)
+* [Open Live](https://docs.osaas.io/osaas.wiki/Service%3A-Open-Live.html)
+* [Open Live Studio on GitHub](https://github.com/Eyevinn/open-live-studio)
