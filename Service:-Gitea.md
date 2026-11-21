@@ -1,69 +1,62 @@
-# Getting Started
+# Gitea
 
-Gitea is a lightweight, self-hosted Git service that gives your team a full GitHub-like experience, including repositories, issues, pull requests, and CI/CD, without depending on a third-party platform. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/go-gitea-gitea), Gitea is ideal for teams that want full control over their source code hosting.
+[Gitea](https://app.osaas.io/dashboard/service/go-gitea-gitea) (serviceId `go-gitea-gitea`) is a lightweight, self-hosted Git service with repositories, issues, pull requests and CI/CD, without depending on a third-party platform. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. License: MIT.
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Host Git repositories over HTTPS with the standard git CLI.
+* Manage issues and pull requests for a team.
+* Give a team full control over its source code hosting.
 
-## Prerequisites
+## Creating an instance
+Gitea needs a PostgreSQL database for repositories metadata, users, issues and configuration. Create it first and confirm it is running.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+1. Create a PostgreSQL instance (serviceId `birme-osc-postgresql`, see [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)) with `create-service-instance`, giving it a name and a `PostgresPassword`. Wait with `wait-for-service-ready`.
+2. Read the IP address and port with `describe-service-instance`. The connection URL is `postgres://postgres:<password>@<IP>:<PORT>/postgres`.
+3. Store the full URL as a service secret with `create-service-secret` (`serviceId: "go-gitea-gitea"`, for example name `dburl`).
+4. Create the Gitea instance with `create-service-instance` using `serviceId: "go-gitea-gitea"`. The instance name must be alphanumeric and at most 20 characters.
 
-## Step 1: Create a PostgreSQL database
-
-Gitea requires a database to store repositories, users, issues, and configuration. Create a PostgreSQL instance first by navigating to the [PostgreSQL service in the OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql). Click **Create psql-db**, enter a name and a password, then click **Create**.
-
-Once the instance is running, note the IP address and port shown on the instance card. The connection URL will be:
-
-```
-postgres://postgres:<password>@<IP>:<PORT>/postgres
-```
-
-## Step 2: Store the connection URL as a secret
-
-Store the database connection URL as a service secret so it is not exposed in plain text. Navigate to the [Gitea service page](https://app.osaas.io/dashboard/service/go-gitea-gitea), go to the **Service Secrets** tab, and click **New Secret**. Enter a name such as `dburl` and paste the full PostgreSQL connection URL as the value.
-
-## Step 3: Create a Gitea instance
-
-Go to the **My giteas** tab on the [Gitea service page](https://app.osaas.io/dashboard/service/go-gitea-gitea) and click **Create gitea**. Fill in:
-
-- **Name**: a unique name for your instance (alphanumeric only, e.g. `mygitea`)
-- **DatabaseUrl**: `{{secrets.dburl}}` (references the secret created in Step 2)
-
-Click **Create** and wait for the status indicator to turn green.
-
-## Step 4: Complete the installation wizard
-
-Click the instance URL to open Gitea in your browser. On the first visit, Gitea displays an installation wizard where you set the administrator username, password, and email. Fill in your preferred credentials and click **Install Gitea**.
-
-You will be redirected to the login page. Sign in with the administrator credentials you just created.
-
-## Usage example
-
-Clone a repository from your Gitea instance using the standard git CLI:
-
-```bash
-git clone https://<your-gitea-url>/<username>/<repo>.git
+```json
+{ "name": "mygitea", "DatabaseUrl": "{{secrets.dburl}}" }
 ```
 
-Configure your git identity and push:
+5. Wait for the instance with `wait-for-service-ready` or `get-instance-status` and read its URL with `describe-service-instance`.
 
-```bash
-git remote add origin https://<your-gitea-url>/<username>/<repo>.git
-git push -u origin main
-```
-
-## CLI usage
+OSC CLI example:
 
 ```bash
 osc create go-gitea-gitea mygitea \
   -o DatabaseUrl="postgres://postgres:password@172.0.0.1:10505/postgres"
 ```
 
-## Backups
+## Options
 
-Gitea instances on paid OSC plans can be backed up and restored through the [My Apps](https://app.osaas.io/dashboard/my-apps) interface. Go to **My Apps** and open the **Databases & Gitea** tab to see your Gitea instances alongside your database instances. From there you can enable automatic backups, trigger manual backups, view backup history, and restore from a previous snapshot. See [Database Backups](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Database-Backups.html) for a step-by-step guide.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only; on OSC at most 20 characters. |
+| DatabaseUrl | Yes | string, sensitive | Database connection URL. Gitea supports several database backends; on OSC use the PostgreSQL URL format `postgres://<user>:<password>@<host>:<port>/<db>`. Store as a service secret and pass as `{{secrets.NAME}}`. |
+
+A `{{secrets.NAME}}` reference must be the whole field value, so the entire URL must be the secret. Overwriting a secret does not restart a running instance.
+
+## Using the instance
+Open the instance URL in a browser. On the first visit Gitea shows an installation wizard where you set the administrator username, password and email. After installing you are redirected to the login page; sign in with those credentials.
+
+Clone and push with the standard git CLI:
+
+```bash
+git clone https://<your-gitea-url>/<username>/<repo>.git
+```
+
+```bash
+git remote add origin https://<your-gitea-url>/<username>/<repo>.git
+git push -u origin main
+```
+
+## Backups
+Gitea instances on paid OSC plans can be backed up and restored together with your database instances: automatic backups, manual backups, backup history and restore from a snapshot. See [Database Backups](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Database-Backups.html).
+
+## Limitations
+* Storage is limited to 10 GiB per instance.
 
 ## Resources
-
-- [Gitea documentation](https://docs.gitea.com/)
-- [Gitea on GitHub](https://github.com/go-gitea/gitea)
+* [Gitea documentation](https://docs.gitea.com/)
+* [Gitea on GitHub](https://github.com/go-gitea/gitea)
