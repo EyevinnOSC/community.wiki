@@ -1,52 +1,41 @@
-# Getting Started
+# PDS Admin
 
-[PDS Admin](https://app.osaas.io/dashboard/service/eyevinn-pds-admin) is a web-based administration interface for managing a [Bluesky Personal Data Server (PDS)](https://docs.osaas.io/osaas.wiki/Service%3A-Bluesky-Personal-Data-Server.html). It provides a graphical UI for tasks that would otherwise require raw HTTP API calls — such as creating invite codes, managing accounts, and reviewing server health.
+[PDS Admin](https://app.osaas.io/dashboard/service/eyevinn-pds-admin) (serviceId `eyevinn-pds-admin`, license MIT) is a web-based administration interface for a [Bluesky Personal Data Server (PDS)](https://docs.osaas.io/osaas.wiki/Service%3A-Bluesky-Personal-Data-Server.html). It offers a graphical UI for tasks that would otherwise need raw HTTP API calls. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance.
 
-You must have a running PDS instance before deploying PDS Admin. See [Service: Bluesky Personal Data Server](https://docs.osaas.io/osaas.wiki/Service%3A-Bluesky-Personal-Data-Server.html) for instructions on setting one up.
+## What it can do
+* Create invite codes so new users can join your PDS.
+* List the accounts registered on your PDS.
+* Review the health of the underlying PDS process.
 
-## Prerequisites
+## Creating an instance
+A running Bluesky PDS instance is required first; see [Service: Bluesky Personal Data Server](https://docs.osaas.io/osaas.wiki/Service%3A-Bluesky-Personal-Data-Server.html) (serviceId `bluesky-social-pds`). Get its URL with `describe-service-instance`; it looks like `https://myname.bluesky-social-pds.auto.prod-se.osaas.io`.
 
-- An [Eyevinn Open Source Cloud](https://www.osaas.io/) account
-- A running Bluesky PDS instance (its URL is required during setup)
+Then call `create-service-instance` with `serviceId: "eyevinn-pds-admin"`:
 
-## Step-by-step guide
+```json
+{
+  "name": "myadmin",
+  "PdsUrl": "https://myname.bluesky-social-pds.auto.prod-se.osaas.io"
+}
+```
 
-### Step 1: Get the URL of your PDS instance
+Wait with `wait-for-service-ready` or `get-instance-status`, then open the instance URL in a browser; the admin UI connects to your PDS.
 
-Navigate to [My Active Services](https://app.osaas.io/dashboard) and click on your PDS instance card. Copy the instance URL — it looks like `https://myname.bluesky-social-pds.auto.prod-se.osaas.io`.
-
-### Step 2: Create a PDS Admin instance
-
-Navigate to [PDS Admin](https://app.osaas.io/dashboard/service/eyevinn-pds-admin) and click **Create pds-admin**.
-
-| Field | Description |
-|---|---|
-| **Name** | A short alphanumeric name for this admin instance |
-| **PdsUrl** | The full URL of the PDS instance you want to manage |
-
-Click **Create** and wait for the instance to turn green.
-
-### Step 3: Open the admin UI
-
-Click **Open** on the instance card. The PDS Admin interface connects to your PDS and lets you manage it through the browser.
-
-## Usage example
-
-Once the admin UI is open you can:
-
-- **Create invite codes** — generate codes for new users to join your PDS
-- **List accounts** — see all accounts registered on your PDS
-- **Review server status** — check the health of the underlying PDS process
-
-## CLI usage
+Equivalent OSC CLI usage:
 
 ```bash
 npx -y @osaas/cli create eyevinn-pds-admin myadmin \
   -o PdsUrl="https://myname.bluesky-social-pds.auto.prod-se.osaas.io"
 ```
 
-## Resources
+## Options
 
-- [Bluesky PDS documentation](https://github.com/bluesky-social/pds)
-- [AT Protocol overview](https://atproto.com/guides/overview)
-- [Service: Bluesky Personal Data Server](https://docs.osaas.io/osaas.wiki/Service%3A-Bluesky-Personal-Data-Server.html)
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore (`^\w+$`); OSC limits names to 20 characters. |
+| PdsUrl | Yes | string | Full URL of the Bluesky PDS instance to manage, for example `https://myname.bluesky-social-pds.auto.prod-se.osaas.io`. |
+
+## Resources
+* [Bluesky PDS documentation](https://github.com/bluesky-social/pds)
+* [AT Protocol overview](https://atproto.com/guides/overview)
+* [Service: Bluesky Personal Data Server](https://docs.osaas.io/osaas.wiki/Service%3A-Bluesky-Personal-Data-Server.html)
