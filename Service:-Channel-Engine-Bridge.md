@@ -1,49 +1,45 @@
-# Getting Started
+# Channel Engine Bridge
 
-While in most cases it is not a problem to have a CDN pull directly from a FAST Channel Engine in Open Source Cloud there are use cases where you need to push the channel to another live origin. This is what the open source project [Channel Engine Bridge](https://app.osaas.io/dashboard/service/eyevinn-channel-engine-bridge) aims to solve. This tutorial walks you through how you setup a Channel Engine Bridge in Open Source Cloud to push to either an AWS Media Package origin or an AWS S3 Bucket as origin.
+[Channel Engine Bridge](https://app.osaas.io/dashboard/service/eyevinn-channel-engine-bridge) (serviceId `eyevinn-channel-engine-bridge`) pulls an HLS channel from a FAST Channel Engine and pushes it to another live origin. It is a long-running service instance. License: MIT.
 
-![channel_engine_bridge](https://github.com/Eyevinn/osaas/assets/7220788/f59dfbb7-b395-4e74-90c3-22a5b923b869)
+## What it can do
+* Push a FAST Channel Engine channel to an AWS Elemental MediaPackage ingest endpoint.
+* Push a channel to an AWS MediaStore container or an AWS S3 bucket that acts as origin.
+* Useful when a CDN cannot simply pull from the FAST Channel Engine and the channel must be pushed to a separate live origin.
 
-## Prerequisites
+## Creating an instance
+Create the instance with `create-service-instance` using `serviceId: "eyevinn-channel-engine-bridge"`. The instance name must be alphanumeric and at most 20 characters. The bridge has no dependencies on other OSC services, but you need a source HLS stream (for example a channel from a FAST Channel Engine instance) and an AWS destination.
 
- - If you have not already done so, sign up for an OSC account.
- - AWS account
- - A FAST Engine channel
+Store AWS credentials as service secrets first with `create-service-secret` (`serviceId: "eyevinn-channel-engine-bridge"`), and reference them as `{{secrets.NAME}}`.
 
-## Bridge to an AWS S3 Origin
+Bridge to an S3 bucket:
 
-In this example we will bridge a FAST Engine channel to an AWS S3 bucket as origin.
+```json
+{
+  "name": "guide",
+  "Source": "https://demo.ce.prod.osaas.io/channels/website/master.m3u8",
+  "DestType": "s3",
+  "DestUrl": "s3://<your-output-bucket>/hls/index.m3u8",
+  "AwsAccessKeyId": "{{secrets.awsaccesskeyid}}",
+  "AwsSecretAccessKey": "{{secrets.awssecretaccesskey}}",
+  "AwsRegion": "<region-where-your-bucket-is-placed>"
+}
+```
 
-### Step 1: Setup secrets
+Bridge to an AWS Media Package ingest endpoint (the whole ingest URL including credentials is stored in one secret):
 
-Create the service secrets for the AWS S3 access.
+```json
+{
+  "name": "guide",
+  "Source": "https://demo.ce.prod.osaas.io/channels/website/master.m3u8",
+  "DestType": "mediapackage",
+  "DestUrl": "{{secrets.mediapackageingest}}"
+}
+```
 
- - `awsaccesskeyid=<aws-access-key-id>`
- - `awssecretaccesskey=<aws-secret-access-key>`
+Check that it runs with `get-instance-status` or `wait-for-service-ready`, and look at `get-logs-for-instance` if it does not push.
 
-Replace `<aws-access-key-id>` and `<aws-secret-access-key>` with your credentials.
-
-### Step 2: Create bridge
-
-Click on the button "Create channel-engine-bridge" in the web user interface.
-
-![Skärmavbild 2024-07-09 kl  21 52 03](https://github.com/Eyevinn/osaas/assets/7220788/13ee26b5-8433-4001-ab80-9b5f2a417a65)
-
-Enter the following in the create dialog.
-
- - Name: `guide`
- - Source: `https://demo.ce.prod.osaas.io/channels/website/master.m3u8`
- - DestType: `s3`
- - DestUrl: `s3://<your-output-bucket>/hls/index.m3u8`
- - AwsAccessKeyId: `{{secrets.awsaccesskeyid}}`
- - AwsSecretAccessKey: `{{secrets.awssecretaccesskey}}`
- - AwsRegion: `<region-where-your-bucket-is-placed>`
-
-![Skärmavbild 2024-07-09 kl  21 55 29](https://github.com/Eyevinn/osaas/assets/7220788/35e9e857-9d53-4189-9a03-ce2fda3086f6)
-
-Then press Create button.
-
-If you rather want to use the OSC command line tool you would run the following command in your terminal to create the bridge.
+The same instances can be created with the OSC CLI:
 
 ```bash
 osc create eyevinn-channel-engine-bridge guide \
@@ -55,63 +51,31 @@ osc create eyevinn-channel-engine-bridge guide \
   -o AwsRegion=eu-north-1
 ```
 
-### Step 3: Play channel from S3 bucket
+## Options
 
-The URL to the HLS from the S3 bucket is then `https://<your-cloudfront-distribution-for-the-bucket>/hls/index.m3u8` and can be played in any HLS capable video player.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| Source | Yes | string | URL of the source HLS stream (master playlist) to bridge, for example `https://demo.ce.prod.osaas.io/channels/website/master.m3u8`. |
+| DestType | Yes | enum: `mediapackage`, `mediastore`, `s3` | Type of destination to push to. |
+| DestUrl | Yes | string | Destination URL. For `s3` use `s3://<bucket>/<path>/index.m3u8`. For `mediapackage` use the HLS ingest endpoint URL with credentials in the format `https://<username>:<password>@<host>/in/v2/<id>/<id>/channel`; store the whole value in a secret. For `mediastore` use the MediaStore data endpoint URL. |
+| AwsAccessKeyId | No | string, sensitive | AWS access key id used when pushing to an S3 bucket. Store it as a secret and pass `{{secrets.NAME}}`. |
+| AwsSecretAccessKey | No | string, sensitive | AWS secret access key used when pushing to an S3 bucket. Store it as a secret and pass `{{secrets.NAME}}`. |
+| AwsRegion | No | string | AWS region where the destination bucket is placed, for example `eu-north-1`. |
 
-![Skärmavbild 2024-07-09 kl  22 00 23](https://github.com/Eyevinn/osaas/assets/7220788/7bf724dc-bf85-4ac4-94b5-b08eef213571)
+A `{{secrets.NAME}}` reference must be the whole field value. Changing a secret later does not restart a running instance.
 
-## Bridge to an AWS Media Package
+## Using the instance
 
-### Step 1: Setup Media Package
+### Setting up an AWS Media Package destination
+1. Create a Media Package channel in the AWS console and note the URL, username and password of one of the HLS ingest endpoints.
+2. Create a secret `mediapackageingest` with the value `https://<username>:<password>@<URL>`, where `<URL>` has the format `xxxxx.mediapackage.xxxxxx.amazonaws.com/in/v2/<id>/<id>/channel`.
+3. Create the bridge with `DestType` `mediapackage` and `DestUrl` `{{secrets.mediapackageingest}}`.
+4. In the AWS console, create an origin endpoint for the Media Package channel, for example of type Apple HLS, and use its playback URL in an HLS player. An additional endpoint can be created for MPEG-DASH.
 
-Create a Media Package channel in the AWS console.
+### S3 destination
+The HLS output is available at the URL your CDN (for example a CloudFront distribution) serves for the bucket, such as `https://<your-cloudfront-distribution-for-the-bucket>/hls/index.m3u8`, and can be played in any HLS capable video player.
 
-![Skärmavbild 2024-07-09 kl  22 08 02](https://github.com/Eyevinn/osaas/assets/7220788/72088f22-fcf4-4429-8c42-79a668b3933c)
-
-Note down the `URL`, `username` and `password` for one of the HLS ingest endpoints.
-
-### Step 2: Setup secrets
-
-Create a secret for the HLS ingest endpoint to push to.
-
- - `mediapackageingest=https://<username>:<password>@<URL>`
-
-where `<URL>` is in the format `xxxxx.mediapackage.xxxxxx.amazonaws.com/in/v2/146950c8d69d45c7a20f2995803d622e/146950c8d69d45c7a20f2995803d622e/channel`
-
-### Step 3: Create bridge
-
-Click on the button "Create channel-engine-bridge" in the web user interface.
-
-Enter the following in the create dialog and then press the Create button
-
- - Name: `guide`
- - Source: `https://demo.ce.prod.osaas.io/channels/website/master.m3u8`
- - DestType: `mediapackage`
- - DestUrl: `{{secrets.mediapackageingest}}`
-
-or with the OSC command line tool.
-
-```bash
-osc create eyevinn-channel-engine-bridge guide \
-  -o Source=https://demo.ce.prod.osaas.io/channels/website/master.m3u8 \
-  -o DestType=mediapackage \
-  -o DestUrl="{{secrets.mediapackageingest}}"
-```
-
-### Step 4: Create origin endpoint in Media Package
-
-In the AWS console we can now create an origin endpoint for this Media Package channel. We have created one endpoint of type Apple HLS.
-
-![Skärmavbild 2024-07-09 kl  22 19 59](https://github.com/Eyevinn/osaas/assets/7220788/c0aaea7c-78bb-4918-b053-bd9530f1ec91)
-
-We can then obtain the origin playback endpoint and use it with an HLS capable video player.
-
-![Skärmavbild 2024-07-09 kl  22 20 38](https://github.com/Eyevinn/osaas/assets/7220788/58da7a1d-6910-418a-a1ef-ab0e432cc973)
-
-Also, we can create an additional origin endpoint for the MPEG-DASH format and use an MPEG-DASH player with this endpoint.
-
-![Skärmavbild 2024-07-09 kl  22 22 49](https://github.com/Eyevinn/osaas/assets/7220788/5feb3f21-b4c0-4309-839a-c2ecf6b145a5)
-
-
-
+## Resources
+* [Channel Engine Bridge on GitHub](https://github.com/Eyevinn/channel-engine-bridge)
+* [OSC CLI](https://docs.osaas.io/osaas.wiki/User-Guide%3A-OSC-CLI.html)
