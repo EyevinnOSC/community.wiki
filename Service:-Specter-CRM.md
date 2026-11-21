@@ -1,62 +1,68 @@
-# Getting Started
+# Specter CRM
 
-[Specter CRM](https://app.osaas.io/dashboard/service/svensson00-spectercrm) is a multi-tenant CRM application for managing organizations, contacts, and deals. It provides deduplication, reporting, and API integrations, and uses PostgreSQL via Prisma ORM for data storage. Available as a service in Eyevinn Open Source Cloud, you can run your own private CRM instance in minutes.
+[Specter CRM](https://app.osaas.io/dashboard/service/svensson00-spectercrm) (serviceId `svensson00-spectercrm`, license Apache-2.0) is a multi-tenant CRM application for managing organizations, contacts and deals, with deduplication, reporting and API integrations. It uses PostgreSQL through the Prisma ORM for storage. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance.
 
-## Prerequisites
+## What it can do
+* Manage organizations, contacts and deals in a multi-tenant CRM.
+* Deduplicate records and produce reports.
+* Integrate through an API; the app uses JWT authentication with access and refresh tokens (token rotation on refresh) and a React frontend with an Express backend.
+* Run as your own private CRM instance.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/).
+## Creating an instance
+Create a PostgreSQL 16+ database first (`birme-osc-postgresql`, see the [PostgreSQL page](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)) and confirm it is running. Build the connection URL from `describe-service-instance`: `postgres://postgres:<password>@<IP>:<PORT>/postgres`.
 
-## Step 1: Create a PostgreSQL database
+Store the secrets with `create-service-secret` (serviceId `svensson00-spectercrm`):
+* `dburl`: the PostgreSQL connection URL, for example `postgres://postgres:mypassword@203.0.113.10:10505/postgres`
+* `jwtsecret`: a random string for signing access tokens, for example from `openssl rand -base64 32`
+* `refreshsecret`: a different random string for signing refresh tokens (different values for the two secrets are recommended for production)
 
-Specter CRM requires a PostgreSQL 16+ database. Navigate to the [PostgreSQL service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql). Click **Create psql-db**, enter a name and a password.
+Then call `create-service-instance` with `serviceId: "svensson00-spectercrm"`:
 
-Once the instance is running, construct the connection URL:
-
+```json
+{
+  "name": "mycrm",
+  "DatabaseUrl": "{{secrets.dburl}}",
+  "JwtSecret": "{{secrets.jwtsecret}}",
+  "RefreshTokenSecret": "{{secrets.refreshsecret}}"
+}
 ```
-postgres://postgres:<password>@<IP>:<PORT>/postgres
-```
 
-## Step 2: Store the database URL and JWT secrets
+Wait with `wait-for-service-ready` or `get-instance-status`, then open the instance URL and register your first user through the sign-up flow.
 
-Navigate to the [Specter CRM service page](https://app.osaas.io/dashboard/service/svensson00-spectercrm) and switch to the **Service Secrets** tab.
-
-Create the following secrets:
-
-- `dburl` — the PostgreSQL connection URL from Step 1 (e.g. `postgres://postgres:mypassword@203.0.113.10:10505/postgres`)
-- `jwtsecret` — a random string used to sign access tokens (e.g. generate with `openssl rand -base64 32`)
-- `refreshsecret` — a separate random string used to sign refresh tokens
-
-Using different values for the two JWT secrets is recommended for production.
-
-## Step 3: Create the Specter CRM instance
-
-Switch to the **My spectercrms** tab and click **Create spectercrm**. Fill in:
-
-- **Name**: a name for your instance (alphanumeric only)
-- **DatabaseUrl**: `{{secrets.dburl}}`
-- **JwtSecret**: `{{secrets.jwtsecret}}`
-- **RefreshTokenSecret**: `{{secrets.refreshsecret}}`
-
-Click **Create** and wait for the status to show **Running**.
-
-## Step 4: Access your CRM
-
-Click the instance card and open the URL to reach the Specter CRM web interface. Register your first user account through the sign-up flow.
-
-## Using the CLI
+Equivalent OSC CLI usage:
 
 ```bash
-# Create a PostgreSQL database
 osc create birme-osc-postgresql mycrm-db -o PostgresPassword="mypassword"
-
-# Create the Specter CRM instance
 osc create svensson00-spectercrm mycrm \
   -o DatabaseUrl="postgres://postgres:mypassword@<IP>:<PORT>/postgres" \
   -o JwtSecret="$(openssl rand -base64 32)" \
   -o RefreshTokenSecret="$(openssl rand -base64 32)"
 ```
 
-## Resources
+## Options
 
-- [Specter CRM on the OSC dashboard](https://app.osaas.io/dashboard/service/svensson00-spectercrm)
-- [Service: PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html) — database dependency
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore (`^\w+$`); OSC limits names to 20 characters. |
+| DatabaseUrl | Yes | string, sensitive | PostgreSQL connection string used by Prisma. The application requires PostgreSQL 16+. Associated with `birme-osc-postgresql`. |
+| JwtSecret | No | string, sensitive | Secret used to sign and verify JWT access tokens. Use a cryptographically random value in production. OSC can generate it. |
+| RefreshTokenSecret | No | string, sensitive | Secret used to sign and verify JWT refresh tokens. Use a random value different from `JwtSecret` in production. OSC can generate it. |
+| CorsOrigin | No | string | Allowed origins for CORS requests to the API, i.e. which frontend URLs may call the backend. Upstream's `CORS_ORIGIN`; multiple origins are supported. Not mentioned in the original page example. |
+
+Pass the sensitive options as `{{secrets.NAME}}`, which must be the entire field value.
+
+### PostgreSQL options (`birme-osc-postgresql`)
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Instance name. |
+| PostgresPassword | Yes | string, sensitive | Password for the PostgreSQL superuser, for example `{{secrets.postgrespwd}}`. |
+| PostgresUser | No | string | Superuser name. Defaults to `postgres`. |
+| PostgresDb | No | string | Default database created at start. Defaults to the same name as the user. |
+| PostgresInitDbArgs | No | string | Extra arguments passed to `initdb` (for example encoding or locale). |
+| PostgresInitDbSql | No | string | SQL run during database initialization. |
+
+## Resources
+* [Specter CRM on GitHub](https://github.com/svensson00/SpecterCRM)
+* [Specter CRM on the OSC dashboard](https://app.osaas.io/dashboard/service/svensson00-spectercrm)
+* [Service: PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)
