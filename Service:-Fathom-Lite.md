@@ -1,55 +1,45 @@
-# Getting Started
+# Fathom Lite
 
-The open source project [Fathom Lite](https://app.osaas.io/dashboard/service/usefathom-fathom) offers simple website analytics. This tutorial walks you through using Fathom Lite in Open Source Cloud as a service for collecting page views and present it on a dashboard.
+[Fathom Lite](https://app.osaas.io/dashboard/service/usefathom-fathom) (serviceId `usefathom-fathom`) is an open-source (MIT) website analytics tool that collects page views and presents them on a dashboard, without cookies. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance.
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Collect page views from one or more websites by adding a tracking code to the pages.
+* Present the collected data on a dashboard.
+* Manage several sites from one instance, each with its own tracking code.
 
-![Skärmavbild 2024-07-08 kl  22 38 08](https://github.com/Eyevinn/osaas/assets/7220788/13d3fffa-60c8-4532-8acd-6afba415b909)
+## Creating an instance
+Find the id with `list-available-services`, read the options with `get-service-schema`, then call `create-service-instance` with `serviceId: "usefathom-fathom"`. The instance name must be alphanumeric and at most 20 characters. Fathom Lite has no dependencies on other OSC services.
 
-## Prerequisites
+```json
+{
+  "name": "mystats",
+  "AdminEmail": "admin@example.com",
+  "AdminPassword": "{{secrets.fathompwd}}"
+}
+```
 
-- If you have not already done so, sign up for an OSC account.
+Create the secret first with `create-service-secret` (serviceId `usefathom-fathom`, name `fathompwd`, value your password). Confirm the instance is running with `wait-for-service-ready` or `get-instance-status`; `describe-service-instance` returns its URL.
 
-## Step 1: Setup secrets
+## Options
 
-Create two service secrets in the Fathom Lite service in the OSC web user interface.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| AdminEmail | Yes | string | Email address of the admin user. You sign in to the Fathom dashboard with it. |
+| AdminPassword | Yes | string, sensitive | Password of the admin user. Store it as a service secret and pass it as `{{secrets.NAME}}`, which only works as the entire field value. |
 
-- `user=your-email@domain.org`
-- `password=guidepassword123`
+Overwriting a secret does not restart a running instance.
 
-The user and password to just serve as an example.
+## Using the instance
+1. Open the instance URL and sign in with `AdminEmail` and `AdminPassword`.
+2. Enter the name of your site and create it.
+3. Copy the tracking code shown and add it to your website's pages.
 
-![Skärmavbild 2024-07-08 kl  22 44 27](https://github.com/Eyevinn/osaas/assets/7220788/a5ce729e-e708-4d58-8a96-83d8a4deb027)
+Page views then appear on the dashboard.
 
-## Step 2: Create collector
+## Limitations
+* Storage is limited to 10 GiB per instance.
 
-Click on the button "Create collector" in the web user interface.
-
-![Skärmavbild 2024-07-08 kl  22 45 31](https://github.com/Eyevinn/osaas/assets/7220788/6e9f7bda-df70-4e44-8e1d-aa47bdae808a)
-
-Then enter the following values in the create instance dialog.
-
-![Skärmavbild 2024-07-08 kl  22 46 53](https://github.com/Eyevinn/osaas/assets/7220788/49d64f98-0291-49cd-912a-c41c4d23841b)
-
-Press the button Create and wait for the instance to be in status Running.
-
-![Skärmavbild 2024-07-08 kl  22 48 04](https://github.com/Eyevinn/osaas/assets/7220788/dc15bd28-14c5-43e5-b1d0-0d13b0feede4)
-
-## Step 3: Create a site
-
-When the status is Running, click on the instance card that you created or click on the three dots and the menu item "Open application". Sign in with the email and password that you specified in step 1.
-
-![Skärmavbild 2024-07-08 kl  22 49 22](https://github.com/Eyevinn/osaas/assets/7220788/5274906b-1ba8-4f55-82df-0d82d37030dd)
-
-Enter the name of your site and press Create site.
-
-![Skärmavbild 2024-07-08 kl  22 50 28](https://github.com/Eyevinn/osaas/assets/7220788/b7fc9c02-7823-4f6e-970a-ae339328b315)
-
-## Step 4: Add tracking code to your website.
-
-Copy the tracking code and add it to your website's pages.
-
-![Skärmavbild 2024-07-08 kl  22 51 29](https://github.com/Eyevinn/osaas/assets/7220788/e8671cdf-4697-4655-a5e5-ebbe72a35912)
-
-That's it and you are ready to get started collecting data for you website.
-
+## Resources
+* [Fathom Lite on GitHub](https://github.com/usefathom/fathom)
+* [Fathom Lite on OSC](https://app.osaas.io/dashboard/service/usefathom-fathom)
