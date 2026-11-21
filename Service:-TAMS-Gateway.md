@@ -1,75 +1,84 @@
-# Getting Started
+# TAMS Gateway
 
-TAMS Gateway is an open source REST API gateway that implements the [Time-addressable Media Store (TAMS)](https://github.com/bbc/tams) specification. TAMS defines a standard way to store and retrieve segmented media flows using time-based addressing: each media segment is indexed by its start time, which makes it easy to seek, splice, and replay content without scanning entire files. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-tams-gateway), TAMS Gateway combines a CouchDB metadata index with S3-compatible object storage to give your applications a standards-compliant media store. It also ships with a built-in HLS playback endpoint and a read-only inspector UI. This tutorial walks you through getting started.
+[TAMS Gateway](https://app.osaas.io/dashboard/service/eyevinn-tams-gateway) (serviceId `eyevinn-tams-gateway`, license MIT) is an open source REST API gateway that implements the [Time-addressable Media Store (TAMS)](https://github.com/bbc/tams) specification: segmented media flows are stored and retrieved with time-based addressing, each segment indexed by its start time. It combines a CouchDB metadata index with S3-compatible object storage. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance.
 
-> **Want the whole stack in one click?** There is now a [TAMS Gateway Solution](https://docs.osaas.io/osaas.wiki/Solution%3A-TAMS-storage.html) that provisions the gateway together with its CouchDB and MinIO backing services as a single deployment. Use this Service guide when you want to run the gateway against your own (or an existing) CouchDB and S3 storage.
+> A [TAMS Gateway Solution](https://docs.osaas.io/osaas.wiki/Solution%3A-TAMS-storage.html) provisions the gateway together with its CouchDB and MinIO backing services as a single deployment. Use this page when you run the gateway against your own or an existing CouchDB and S3 storage.
 
-## Prerequisites
+## What it can do
+* Store and index segmented media flows through the standard TAMS REST API (flows, sources, segments, storage, deletion requests, per-property and per-tag editing, webhooks, service descriptors).
+* Synthesise an HLS media playlist on the fly from MPEG-TS flows (`/flows/{id}/output.m3u8`).
+* Serve a built-in read-only inspector UI at `/ui` and Swagger UI at `/docs`.
+* Store segment objects in AWS S3 or S3-compatible storage such as MinIO.
 
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-* A paid OSC plan (required for database services)
+## Creating an instance
+Create dependencies first and confirm they are running. A paid OSC plan is required for database services.
+* CouchDB (`apache-couchdb`) stores the segment index. The gateway automatically creates the required databases and segment index on startup. Create it with a name and an `AdminPassword`; use `describe-service-instance` for the URL.
+* S3-compatible storage, for example MinIO (`minio-minio`) with `RootUser` and `RootPassword`. **Create the bucket yourself first**: the gateway never creates buckets, it only allocates object keys within an existing bucket (for example a bucket called `tams`).
 
-## Step 1: Create a CouchDB database
+Store sensitive values with `create-service-secret` (serviceId `eyevinn-tams-gateway`), for example `dburl` (the whole CouchDB URL such as `http://admin:<password>@<IP>:<PORT>`), `dbpassword` (CouchDB admin password) and `awssecret` (S3 secret key, the MinIO RootPassword). Then call `create-service-instance` with `serviceId: "eyevinn-tams-gateway"`:
 
-TAMS Gateway uses CouchDB to store the media flow index. Navigate to the [CouchDB service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/apache-couchdb). Click **Create couchdb** and enter a name and an admin password for the instance.
+```json
+{
+  "name": "mygw",
+  "DbUrl": "{{secrets.dburl}}",
+  "DbUsername": "admin",
+  "DbPassword": "{{secrets.dbpassword}}",
+  "AwsAccessKeyId": "<minio-root-user>",
+  "AwsSecretAccessKey": "{{secrets.awssecret}}",
+  "S3Bucket": "tams",
+  "S3EndpointUrl": "https://<minio-url>"
+}
+```
 
-Once running, click the instance card and note the instance URL. The gateway automatically creates the required CouchDB databases and the segment index on startup, so you do not need to create any databases by hand.
+`{{secrets.NAME}}` works only as the entire field value, so it cannot be embedded inside a URL; put the complete `DbUrl` in one secret. Leave `S3EndpointUrl` unset for native AWS S3 and the SDK resolves the endpoint from `AwsRegion`.
 
-## Step 2: Set up S3-compatible storage and create a bucket
+There is no gateway token option. On OSC the gateway runs behind the OSC access gate, which authenticates every request with a Service Access Token (SAT); see "Authentication" below.
 
-TAMS Gateway stores media segments in S3-compatible object storage. You can use AWS S3 or an OSC-managed MinIO instance.
+## Options
 
-**To use MinIO on OSC:**
-1. Navigate to the [MinIO service](https://app.osaas.io/dashboard/service/minio-minio) and click **Create objstorage**. Give it a name, a RootUser, and a RootPassword.
-2. From the instance details, note the endpoint URL, the RootUser (access key ID), and the RootPassword (secret access key).
-3. **Create a bucket.** The gateway never creates buckets, so the bucket must already exist before the gateway starts. Open the MinIO instance URL in your browser, log in with the RootUser and RootPassword, and create a bucket (for example `tams`). Note the bucket name.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore (`^\w+$`); OSC limits names to 20 characters. |
+| DbUrl | Yes | string, sensitive | Connection URL of the CouchDB database holding the TAMS segment index and metadata, for example `http://admin:<password>@<IP>:<PORT>`. On OSC this is the link to your CouchDB instance. |
+| DbUsername | Yes | string | Username for the CouchDB database. With OSC CouchDB this is typically `admin`. |
+| DbPassword | Yes | string, sensitive | Password for the CouchDB database. With OSC CouchDB this is the `AdminPassword` set at creation. |
+| AwsAccessKeyId | Yes | string, sensitive | Access key ID for the S3-compatible storage where segments are stored. With OSC MinIO this is the `RootUser`. |
+| AwsSecretAccessKey | Yes | string, sensitive | Secret access key for the S3-compatible storage. With OSC MinIO this is the `RootPassword`. |
+| S3Bucket | Yes | string | Name of the existing bucket for media segments (for example `tams`). The gateway does not create it. |
+| S3EndpointUrl | No | string | Endpoint URL for non-AWS S3-compatible storage such as MinIO. Leave unset for native AWS S3. |
+| AwsRegion | No | string | AWS region of the S3 bucket. The earlier page states a default of `eu-north-1`. |
+| CorsOrigin | No | string | Comma-separated allowlist of origins for CORS; needed for browser playback. |
+| LogLevel | No | string | Logging verbosity. Accepted values not verified. |
 
-## Step 3: Store credentials as secrets (recommended)
+Sensitive options (`DbUrl`, `DbPassword`, `AwsAccessKeyId`, `AwsSecretAccessKey`) should be supplied as `{{secrets.NAME}}`.
 
-Navigate to the [TAMS Gateway service](https://app.osaas.io/dashboard/service/eyevinn-tams-gateway). Go to the **Service Secrets** tab and store your sensitive values so you can reference them as `{{secrets.<name>}}` instead of pasting them in plain text:
+### CouchDB options (`apache-couchdb`)
 
-* `dbpassword`: your CouchDB admin password
-* `awssecret`: your S3 secret access key (the MinIO RootPassword)
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Instance name. |
+| AdminPassword | Yes | string, sensitive | Password for the administrator. OSC can generate it. |
 
-## Step 4: Create the TAMS Gateway instance
+### MinIO options (`minio-minio`)
 
-Go to **My tams-gateways** and click **Create tams-gateway**. Fill in:
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Instance name. |
+| RootUser | No | string | Admin user name; the S3 access key (`AWS_ACCESS_KEY_ID`) for clients. OSC can generate it. |
+| RootPassword | No | string, sensitive | Admin password; the S3 secret key (`AWS_SECRET_ACCESS_KEY`). Must match `^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{10,}$`. OSC can generate it. |
 
-* **name**: a name for your instance (alphanumeric and underscores only)
-* **DbUrl**: the CouchDB connection URL (for example `http://admin:{{secrets.dbpassword}}@<IP>:<PORT>`)
-* **DbUsername**: `admin`
-* **DbPassword**: `{{secrets.dbpassword}}`
-* **AwsAccessKeyId**: your S3 access key ID (the MinIO RootUser)
-* **AwsSecretAccessKey**: `{{secrets.awssecret}}`
-* **S3Bucket** (**required**): the bucket you created in Step 2 (for example `tams`)
-* **S3EndpointUrl** *(optional)*: endpoint URL for non-AWS S3 storage (for example your MinIO URL). Leave it unset for native AWS S3 and the SDK resolves the endpoint from `AwsRegion`.
-
-Optional fields: `AwsRegion` (default `eu-north-1`), `CorsOrigin` (comma-separated allowlist, needed for browser playback), `LogLevel`.
-
-> **Note on authentication.** There is no token field to set here. On OSC the gateway runs behind the OSC ingress access gate, which authenticates every request with a Service Access Token (SAT) before it reaches the gateway. See Step 5.
-
-Click the instance card when the status is green and running. The TAMS API is served at the instance URL.
-
-## Step 5: Create a Service Access Token (SAT)
-
-A catalog service instance sits behind the OSC access gate. Every path except the root liveness check (`/`) requires a valid SAT, so you authenticate with the gate rather than with a gateway-specific token.
-
-Create a **Personal Access Token (PAT)** on the [API Access](https://app.osaas.io/dashboard/profile/api) page of the OSC console (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)). Then, with [npm](https://www.npmjs.com/) installed, mint a SAT for the gateway service:
+## Authentication
+A catalog service instance sits behind the OSC access gate. Every path except the root liveness check (`/`) requires a valid SAT. Create a Personal Access Token (PAT) (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)), then mint a SAT for the gateway service:
 
 ```bash
 export OSC_ACCESS_TOKEN=<YOUR_PAT>
 npx -y @osaas/cli service-access-token eyevinn-tams-gateway
 ```
 
-Send the SAT on every request, either as a bearer token:
+Send the SAT on every request as `Authorization: Bearer <SAT>`, or on the `x-jwt` header (`x-jwt: Bearer <SAT>`), or as a `{serviceId}.sat` cookie. A request without a valid SAT returns `401` from the gate. The SAT is short-lived (about 1 hour); automated clients should re-mint it, or refresh on a `401`.
 
-```
-Authorization: Bearer <SAT>
-```
-
-or on the `x-jwt` header (`x-jwt: Bearer <SAT>`) or as a `{serviceId}.sat` cookie. A request without a valid SAT returns `401` from the gate. The SAT is short-lived (about 1 hour); automated clients should refresh it (re-mint, or refresh lazily on a `401`).
-
-## Step 6: Use the TAMS API
+## Using the instance
+### Use the TAMS API
 
 The gateway exposes the standard TAMS REST API. A typical write-then-read cycle:
 
@@ -101,7 +110,7 @@ curl "$GW/flows/<flow-id>/segments?timerange=[0:0_2:0)" -H "$AUTH"
 
 Interactive API documentation (Swagger UI) is served at `<instance-url>/docs`. On a gated catalog instance the gate also protects `/docs`, so open it with a client that sends the SAT header.
 
-## Playback and inspection
+### Playback and inspection
 
 The gateway adds two capabilities on top of the raw TAMS API:
 
@@ -110,7 +119,7 @@ The gateway adds two capabilities on top of the raw TAMS API:
 
 The full endpoint list (flows, sources, segments, storage, deletion requests, per-property and per-tag editing, webhooks, and service descriptors) is documented in the [gateway readme](https://github.com/Eyevinn/tams-gateway/blob/main/readme.md) and at `/docs`.
 
-## CLI usage
+## Equivalent OSC CLI usage
 
 ```bash
 osc create eyevinn-tams-gateway mygw \
@@ -124,7 +133,6 @@ osc create eyevinn-tams-gateway mygw \
 ```
 
 ## Resources
-
 * [TAMS Gateway on GitHub](https://github.com/Eyevinn/tams-gateway)
 * [TAMS Gateway Solution (one-click full stack)](https://docs.osaas.io/osaas.wiki/Solution%3A-TAMS-storage.html)
 * [BBC TAMS Specification](https://github.com/bbc/tams)
