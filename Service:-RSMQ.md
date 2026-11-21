@@ -1,40 +1,42 @@
-# Getting Started
+# RSMQ (REST Really Simple Message Queue)
 
-Really Simple Message Queue (RSMQ) is a lightweight message queue with a REST API, backed by Redis. It lets you create named queues, send messages, receive the next message, and delete processed messages — all over HTTP, with no extra client library needed. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/smrchy-rest-rsmq).
+[Really Simple Message Queue](https://app.osaas.io/dashboard/service/smrchy-rest-rsmq) (serviceId `smrchy-rest-rsmq`) is a lightweight message queue with a REST API, backed by Redis. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT.
 
-## Prerequisites
+## What it can do
+* Create named queues, send messages, receive the next message and delete processed messages, all over HTTP.
+* Be used from any platform (PHP, .NET and others) without a client library.
+* Use Valkey as the queue store.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-- A running [Valkey](https://app.osaas.io/dashboard/service/valkey-io-valkey) instance to store the queue data
+## Creating an instance
+Create a Valkey instance first (`valkey-io-valkey`, see [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html)) and confirm it is running. Read its host and port with `describe-service-instance`; the Redis URL is `redis://{host}:{port}`. Store it as a service secret with `create-service-secret` (serviceId `smrchy-rest-rsmq`, for example name `redisurl`).
 
-## Step 1: Create a Valkey instance
+Then call `create-service-instance` with `serviceId: "smrchy-rest-rsmq"`; the instance name must be alphanumeric and at most 20 characters.
 
-Navigate to the [Valkey service in Eyevinn OSC](https://app.osaas.io/dashboard/service/valkey-io-valkey), click **Create valkey**, enter a name (e.g. `msgstore`), and wait for it to start.
-
-Click the instance card when it is running and note the host and port shown in the connection details. Your Redis URL will be:
-
+```json
+{ "name": "myqueue", "RedisUrl": "{{secrets.redisurl}}" }
 ```
-redis://{host}:{port}
-```
 
-## Step 2: Store the Valkey URL as a secret
+Verify with `wait-for-service-ready` or `get-instance-status`; `describe-service-instance` returns the base URL.
 
-Navigate to the [RSMQ service](https://app.osaas.io/dashboard/service/smrchy-rest-rsmq), go to the **Service Secrets** tab, and click **New Secret**. Name it `redisurl` and paste the Valkey connection URL as the value.
+## Options
 
-## Step 3: Create an RSMQ instance
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| RedisUrl | Yes | string, sensitive | Redis connection URL where rsmq stores queues, for example `redis://host:6379`. Only host and port are used; no password or database is applied, so use a Valkey instance without a password. Maps to `REDIS_URL`; the application default is `redis://127.0.0.1:6379`. |
 
-Click **Create rest-rsmq**, fill in:
+Store `RedisUrl` as a service secret and pass it as `{{secrets.NAME}}`, which only works as the entire field value. Overwriting a secret does not restart a running instance.
 
-| Field | Value |
-|-------|-------|
-| **Name** | e.g. `myqueue` |
-| **RedisUrl** | `{{secrets.redisurl}}` |
+## Valkey options
+Service `valkey-io-valkey`:
 
-Click **Create**. When the status turns green, click the instance card to copy the base URL.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. |
+| Password | No | string, sensitive | Password clients must supply to authenticate. |
 
-## Step 4: Manage queues and messages
-
-**Create a queue:**
+## Using the instance
+Create a queue:
 
 ```bash
 curl -X POST https://{instance-url}/queues/tasks \
@@ -42,7 +44,7 @@ curl -X POST https://{instance-url}/queues/tasks \
   -d '{"maxsize": -1, "vt": 30}'
 ```
 
-**Send a message:**
+Send a message:
 
 ```bash
 curl -X POST https://{instance-url}/queues/tasks/messages \
@@ -50,19 +52,19 @@ curl -X POST https://{instance-url}/queues/tasks/messages \
   -d '{"message": "{\"job\":\"resize\",\"file\":\"photo.jpg\"}"}'
 ```
 
-**Receive the next message** (marks it invisible for `vt` seconds):
+Receive the next message (invisible for `vt` seconds):
 
 ```bash
 curl https://{instance-url}/queues/tasks/messages/pop
 ```
 
-**Delete a processed message:**
+Delete a processed message:
 
 ```bash
 curl -X DELETE https://{instance-url}/queues/tasks/messages/{id}
 ```
 
-## Usage Example
+JavaScript:
 
 ```javascript
 const BASE = 'https://myqueue.smrchy-rest-rsmq.auto.prod-se.osaas.io';
@@ -81,7 +83,7 @@ async function dequeue() {
 }
 ```
 
-## CLI Usage
+CLI:
 
 ```bash
 # Create the Valkey instance first
@@ -91,8 +93,11 @@ osc create valkey-io-valkey msgstore
 osc create smrchy-rest-rsmq myqueue -o RedisUrl="redis://{valkey-host}:{valkey-port}"
 ```
 
-## Resources
+## Limitations
+* Only host and port of `RedisUrl` are used; Redis passwords and database numbers are not applied.
 
-- [rest-rsmq documentation](https://github.com/smrchy/rest-rsmq#readme)
-- [GitHub — smrchy/rest-rsmq](https://github.com/smrchy/rest-rsmq)
-- [RSMQ (underlying library)](https://github.com/smrchy/rsmq)
+## Resources
+* [rest-rsmq documentation](https://github.com/smrchy/rest-rsmq#readme)
+* [smrchy/rest-rsmq on GitHub](https://github.com/smrchy/rest-rsmq)
+* [RSMQ (underlying library)](https://github.com/smrchy/rsmq)
+* [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html)
