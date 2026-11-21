@@ -1,91 +1,82 @@
-# Getting Started
+# Symphony Media Bridge
 
-Symphony Media Bridge is an open source WebRTC Selective Forwarding Unit (SFU) that routes real-time media between participants without transcoding. By forwarding streams selectively rather than mixing them, it reduces server CPU usage while giving each participant control over which streams they receive. It is suited for multi-participant video conferencing, live production workflows, and WebRTC distribution applications. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-docker-wrtc-sfu).
+Symphony Media Bridge (serviceId `eyevinn-docker-wrtc-sfu`, [catalog page](https://app.osaas.io/dashboard/service/eyevinn-docker-wrtc-sfu)) is an open source WebRTC Selective Forwarding Unit (SFU) that routes real-time media between participants without transcoding. It is a long-running service instance.
 
-## Prerequisites
+## What it can do
+* Forward streams selectively between WebRTC participants instead of mixing them, which reduces server CPU usage and lets each participant control which streams it receives.
+* Support multi-participant video conferencing, live production workflows and WebRTC distribution applications.
+* Be managed through an HTTP API protected by an API key.
+* Work with the companion WHIP and WHEP gateways for ingest and egress.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+Call `create-service-instance` with `serviceId: "eyevinn-docker-wrtc-sfu"`. There are no OSC service dependencies. Store the API key as a secret first (`create-service-secret`, `serviceId: "eyevinn-docker-wrtc-sfu"`, name `apikey`).
 
-## Step 1: Create a Symphony Media Bridge instance
-
-Navigate to the [Symphony Media Bridge service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/eyevinn-docker-wrtc-sfu). Click **Create docker-wrtc-sfu** and fill in:
-
-| Field | Description |
-|---|---|
-| **Name** | Short alphanumeric name for your instance |
-| **ApiKey** | API key for authenticating HTTP API requests. The default value is `eyevinn` — change this for any production deployment. |
-| **VideoCodec** | Optional. Video codec used by the bridge: `VP8` (default) or `H264`. |
-| **H264ProfileLevelId** | Optional. H264 profile-level-id. Default `42001f`. Use `42e01f` (Constrained Baseline), which WebRTC mandates and Safari expects. |
-| **H264PacketizationMode** | Optional. H264 packetization mode. Default `1`. |
-| **RctlInitialEstimate** | Optional. Initial bandwidth estimate in kbps. Default `1200`. Consumers that do not send REMB (for example GStreamer webrtcbin) stay at this estimate. |
-| **RctlFloor** | Optional. Rate control floor in kbps. Default `300`. |
-| **RctlCeiling** | Optional. Rate control ceiling in kbps. Default `9000`. |
-
-Click the instance card once the status turns green and **running**.
-
-> Store your ApiKey as an OSC Service Secret and reference it with `{{secrets.apikey}}` rather than entering it in plaintext. See [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html).
-
-> **Video codec and rate control:** Leave the optional fields empty to keep the defaults (VP8). Set **VideoCodec** to `H264` when you need to bridge to H264-based tooling such as SRT/MPEG-TS gateways. These settings are read when the instance starts and cannot be changed on a running instance. To change them, delete and recreate the instance.
-
-## Step 2: Verify the instance is running
-
-The SFU exposes a health endpoint:
-
-```bash
-curl https://<your-instance-url>/api/health
+```json
+{ "name": "mysfu", "ApiKey": "{{secrets.apikey}}" }
 ```
 
-A `200 OK` response confirms the bridge is ready.
+To use H264 instead of VP8:
 
-## Step 3: Interact with the HTTP API
+```json
+{
+  "name": "mysfu",
+  "ApiKey": "{{secrets.apikey}}",
+  "VideoCodec": "H264",
+  "H264ProfileLevelId": "42e01f"
+}
+```
 
-All management endpoints require the `api-key` header:
+Verify with `wait-for-service-ready` or `get-instance-status`, then `describe-service-instance` for the URL. The health endpoint returns `200 OK` when the bridge is ready:
+
+```bash
+curl https://<instance-url>/api/health
+```
+
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| ApiKey | No | string, sensitive | Key that must be sent in the `api-key` header of HTTP API requests. The previous documentation gives the default as `eyevinn`; set your own for any production deployment. Pass a secret as `{{secrets.NAME}}`. |
+| VideoCodec | No | string | Video codec used by the bridge: `VP8` (default) or `H264`. Use `H264` to bridge to H264-based tooling such as SRT/MPEG-TS gateways. |
+| H264ProfileLevelId | No | string | H264 profile-level-id. Default `42001f`. Use `42e01f` (Constrained Baseline), which WebRTC mandates and Safari expects. |
+| H264PacketizationMode | No | string | H264 packetization mode. Default `1`. |
+| RctlInitialEstimate | No | string | Initial bandwidth estimate in kbps. Default `1200`. Consumers that do not send REMB (for example GStreamer webrtcbin) stay at this estimate. |
+| RctlFloor | No | string | Rate control floor in kbps. Default `300`. |
+| RctlCeiling | No | string | Rate control ceiling in kbps. Default `9000`. |
+
+`{{secrets.NAME}}` must be the entire field value. Overwriting a secret does not restart a running instance. The codec and rate control options are read when the instance starts and cannot be changed on a running instance; to change them, delete and recreate the instance (do not rely on `update-service-instance` for them).
+
+## Using the instance
+All management endpoints need the `api-key` header.
 
 ```bash
 # List active conferences
-curl https://<your-instance-url>/api/conferences \
-  -H "api-key: <your-api-key>"
-```
+curl https://<instance-url>/api/conferences -H "api-key: <your-api-key>"
 
-```bash
 # Create a conference
-curl -X POST https://<your-instance-url>/api/conferences \
+curl -X POST https://<instance-url>/api/conferences \
   -H "Content-Type: application/json" \
   -H "api-key: <your-api-key>" \
   -d '{"last-n": 3}'
 ```
 
-The response includes a `id` field identifying the new conference. Use this ID to add endpoints and manage participants.
+The response includes an `id` for the new conference. Typical flow for participants, who connect via WebRTC:
+1. Create a conference.
+2. Create an endpoint per participant: `POST /api/conferences/{conferenceId}/endpoints`.
+3. Exchange the SDP offer and answer through the endpoint API.
+4. The SFU forwards media between the endpoints.
 
-## Step 4: Connect participants
+See the [Symphony Media Bridge documentation](https://github.com/Eyevinn/docker-wrtc-sfu) for the full signaling protocol.
 
-Participants connect via WebRTC using the SFU's signaling API. The typical flow:
-
-1. Create a conference (Step 3)
-2. Create an endpoint for each participant: `POST /api/conferences/{conferenceId}/endpoints`
-3. Exchange SDP offer/answer through the endpoint API
-4. The SFU forwards media streams between endpoints
-
-See the [Symphony Media Bridge documentation](https://github.com/Eyevinn/docker-wrtc-sfu) for the full signaling protocol and SDP exchange details.
-
-## CLI usage
+Example with the OSC CLI:
 
 ```bash
-osc create eyevinn-docker-wrtc-sfu mysfu -o ApiKey="mysecretkey"
-```
-
-To use H264 instead of VP8:
-
-```bash
-osc create eyevinn-docker-wrtc-sfu mysfu \
-  -o ApiKey="mysecretkey" \
-  -o VideoCodec="H264" \
-  -o H264ProfileLevelId="42e01f"
+osc create eyevinn-docker-wrtc-sfu mysfu -o ApiKey="{{secrets.apikey}}"
 ```
 
 ## Resources
-
-- [Symphony Media Bridge on GitHub](https://github.com/Eyevinn/docker-wrtc-sfu)
-- [Symphony Media Bridge WHIP Gateway](https://docs.osaas.io/osaas.wiki/Service%3A-Symphony-Media-Bridge-WHIP-Gateway.html) — WHIP ingest companion service
-- [Symphony Media Bridge WHEP Gateway](https://docs.osaas.io/osaas.wiki/Service%3A-Symphony-Media-Bridge-WHEP-Gateway.html) — WHEP egress companion service
-- [Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-docker-wrtc-sfu)
+* [Symphony Media Bridge on GitHub](https://github.com/Eyevinn/docker-wrtc-sfu)
+* [Symphony Media Bridge WHIP Gateway](https://docs.osaas.io/osaas.wiki/Service%3A-Symphony-Media-Bridge-WHIP-Gateway.html) for WHIP ingest
+* [Symphony Media Bridge WHEP Gateway](https://docs.osaas.io/osaas.wiki/Service%3A-Symphony-Media-Bridge-WHEP-Gateway.html) for WHEP egress
+* [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html)
