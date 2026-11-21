@@ -1,41 +1,37 @@
-# Getting Started
+# Meilisearch
 
-Meilisearch is a fast, typo-tolerant search engine designed for developers. It delivers sub-50ms search results with built-in ranking, filtering, and faceting. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/meilisearch-meilisearch), Meilisearch is a great fit for adding search to any application without managing complex infrastructure.
+[Meilisearch](https://app.osaas.io/dashboard/service/meilisearch-meilisearch) (serviceId `meilisearch-meilisearch`) is a fast, typo-tolerant search engine for developers, with built-in ranking, filtering and faceting. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance.
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Add search to an application through a REST API and SDKs, with sub-50ms results.
+* Typo tolerance, filtering, faceting, ranking and hybrid search.
+* Fine-grained access control: use the master key to create scoped API keys for applications.
+* Serve a Mini Dashboard in the browser at the instance URL.
 
-## Prerequisites
-
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-
-## Step 1: Generate a master key
-
-Meilisearch requires a master key (minimum 16 characters) that acts as the root authentication credential. Generate a strong random key, for example:
+## Creating an instance
+Meilisearch has no dependencies on other OSC services. It requires a master key of at least 16 characters, the root authentication credential. Generate one, for example:
 
 ```bash
 openssl rand -hex 32
 ```
 
-Store this key somewhere safe, you will need it to authenticate all API requests.
+Store it with `create-service-secret` (serviceId `meilisearch-meilisearch`, name `masterkey`), then create the instance with `create-service-instance` using `serviceId: "meilisearch-meilisearch"`. The name must be alphanumeric and at most 20 characters.
 
-## Step 2: Store the master key as a secret
+```json
+{ "name": "mysearch", "MasterKey": "{{secrets.masterkey}}" }
+```
 
-Navigate to the [Meilisearch service page](https://app.osaas.io/dashboard/service/meilisearch-meilisearch), go to the **Service Secrets** tab, and click **New Secret**. Enter a name such as `masterkey` and paste your generated key as the value.
+Wait with `wait-for-service-ready`, then use `describe-service-instance` for the URL. OSC CLI form: `osc create meilisearch-meilisearch mysearch -o MasterKey="your-master-key-at-least-16-chars"`.
 
-## Step 3: Create a Meilisearch instance
+## Options
 
-Go to the **My meilisearchs** tab and click **Create meilisearch**. Fill in:
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only, at most 20 characters. |
+| MasterKey | Yes | string, sensitive | Master API key, the root credential with full access to all operations; also used to create other API keys with scoped permissions. At least 16 characters. Pass as `{{secrets.NAME}}`, which only works as the entire field value. |
 
-- **Name**: a unique name for your instance (alphanumeric only, e.g. `mysearch`)
-- **MasterKey**: `{{secrets.masterkey}}` (references the secret created in Step 2)
-
-Click **Create** and wait for the status indicator to turn green.
-
-## Step 4: Verify and index data
-
-Once the instance is running, click the instance URL to open the Meilisearch Mini Dashboard in your browser. Authenticate with your master key.
-
-Index a document collection using the REST API:
+## Using the instance
+Open the instance URL in a browser for the Meilisearch Mini Dashboard and authenticate with the master key. Index documents:
 
 ```bash
 curl -X POST 'https://<your-meilisearch-url>/indexes/movies/documents' \
@@ -48,14 +44,14 @@ curl -X POST 'https://<your-meilisearch-url>/indexes/movies/documents' \
   ]'
 ```
 
-Run a search:
+Search:
 
 ```bash
 curl 'https://<your-meilisearch-url>/indexes/movies/search?q=wonder' \
   -H 'Authorization: Bearer <your-master-key>'
 ```
 
-## Usage example from JavaScript
+JavaScript:
 
 ```javascript
 import { MeiliSearch } from 'meilisearch';
@@ -65,14 +61,11 @@ const client = new MeiliSearch({
   apiKey: '<your-master-key>'
 });
 
-const index = client.index('movies');
-const results = await index.search('wonder');
+const results = await client.index('movies').search('wonder');
 console.log(results.hits);
 ```
 
-## Creating scoped API keys
-
-Use the master key to create scoped API keys for your applications with limited permissions:
+Create a scoped API key for an application:
 
 ```bash
 curl -X POST 'https://<your-meilisearch-url>/keys' \
@@ -85,15 +78,10 @@ curl -X POST 'https://<your-meilisearch-url>/keys' \
   }'
 ```
 
-## CLI usage
-
-```bash
-osc create meilisearch-meilisearch mysearch \
-  -o MasterKey="your-master-key-at-least-16-chars"
-```
+## Limitations
+* Storage is limited to 10 GiB per instance.
 
 ## Resources
-
-- [Meilisearch documentation](https://www.meilisearch.com/docs)
-- [Meilisearch on GitHub](https://github.com/meilisearch/meilisearch)
-- [JavaScript SDK](https://github.com/meilisearch/meilisearch-js)
+* [Meilisearch documentation](https://www.meilisearch.com/docs)
+* [Meilisearch on GitHub](https://github.com/meilisearch/meilisearch)
+* [JavaScript SDK](https://github.com/meilisearch/meilisearch-js)
