@@ -1,41 +1,44 @@
-# Getting Started
+# Contact Form Service
 
-Contact Form Service is a Docker-ready backend that receives contact form submissions from your website and forwards them to Slack. Drop it in front of any static site or web app to get instant lead notifications without building a custom backend. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/birme-contact-form-svc).
+[Contact Form Service](https://app.osaas.io/dashboard/service/birme-contact-form-svc) (serviceId `birme-contact-form-svc`) is a Docker-ready backend that receives contact form submissions from a website and forwards them to Slack. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT. Source: [birme/contact-form-svc](https://github.com/birme/contact-form-svc).
 
-## Prerequisites
+## What it can do
+* Accept contact form submissions (JSON or HTML form POST) at `/contact` and forward them to a Slack channel.
+* Sit in front of any static site or web app to give lead notifications without writing a custom backend.
+* Run with a `dummy` transport that only logs to the console, for testing.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-- A Slack workspace with a bot token (required when using the `slack` transport)
+## Creating an instance
+For the `slack` transport you need a Slack bot:
+1. Create an app at [api.slack.com/apps](https://api.slack.com/apps).
+2. Under OAuth & Permissions add the `chat:write` scope and install the app to your workspace.
+3. Copy the Bot User OAuth Token (starts with `xoxb-`) and invite the bot to the target channel.
 
-## Step 1: Create a Slack bot (optional, for Slack transport)
+Store the token as a service secret with `create-service-secret` (`serviceId: "birme-contact-form-svc"`, name `slacktoken`). Then call `create-service-instance` with `serviceId: "birme-contact-form-svc"`:
 
-If you want form submissions delivered to Slack:
+```json
+{
+  "name": "mycontact",
+  "Transport": "slack",
+  "SlackBotToken": "{{secrets.slacktoken}}",
+  "SlackChannelId": "C0XXXXXXX"
+}
+```
 
-1. Go to [api.slack.com/apps](https://api.slack.com/apps) and create a new app.
-2. Under **OAuth & Permissions**, add the `chat:write` scope and install the app to your workspace.
-3. Copy the **Bot User OAuth Token** (starts with `xoxb-`).
-4. Invite the bot to the channel where you want notifications.
+Wait with `wait-for-service-ready` (or `get-instance-status`) and read the instance URL with `describe-service-instance`. The service has no OSC service dependencies.
 
-## Step 2: Store credentials as service secrets
+## Options
 
-Navigate to the [Contact Form Service page](https://app.osaas.io/dashboard/service/birme-contact-form-svc), go to the **Service Secrets** tab, and create:
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/word characters only (`^\w+$`), at most 20 characters. |
+| Transport | Yes | enum: `dummy`, `slack` | Where submissions are delivered. `slack` forwards them to Slack; `dummy` only logs to the console (for testing). |
+| SlackBotToken | No | string, sensitive | Slack Bot User OAuth Token (`xoxb-...`). Needed for the `slack` transport. Pass as `{{secrets.NAME}}`. |
+| SlackChannelId | No | string | ID of the Slack channel to post to, for example `C0XXXXXXX`. Needed for the `slack` transport. |
 
-- `slacktoken` — your Slack bot token (`xoxb-...`)
+A `{{secrets.NAME}}` reference must be the whole field value.
 
-## Step 3: Create a Contact Form Service instance
-
-Go to the **My contact-form-svcs** tab and click **Create contact-form-svc**. Fill in:
-
-- **Name**: a unique name (e.g. `mycontact`)
-- **Transport**: `slack` to forward to Slack, or `dummy` for testing (logs to console only)
-- **SlackBotToken**: `{{secrets.slacktoken}}`
-- **SlackChannelId**: the Slack channel ID where notifications should be posted (e.g. `C0XXXXXXX`)
-
-Click **Create** and wait for the status indicator to turn green.
-
-## Step 4: Send a test submission
-
-With the instance running, submit a contact form via the API:
+## Using the instance
+Send a test submission:
 
 ```bash
 curl -X POST https://<instance-url>/contact \
@@ -43,11 +46,9 @@ curl -X POST https://<instance-url>/contact \
   -d '{"name": "Alice", "email": "alice@example.com", "message": "Hello!"}'
 ```
 
-A 200 response confirms the message was accepted. With the `slack` transport, the submission appears in your configured Slack channel within seconds.
+A 200 response means the message was accepted; with the `slack` transport it appears in the configured channel.
 
-## Integrating with a static website
-
-Point your HTML form's `action` at the service URL:
+Point an HTML form at the service:
 
 ```html
 <form method="POST" action="https://<instance-url>/contact">
@@ -58,7 +59,7 @@ Point your HTML form's `action` at the service URL:
 </form>
 ```
 
-Or submit via JavaScript:
+Or submit from JavaScript:
 
 ```typescript
 await fetch('https://<instance-url>/contact', {
@@ -68,7 +69,7 @@ await fetch('https://<instance-url>/contact', {
 });
 ```
 
-## CLI usage
+OSC CLI:
 
 ```bash
 # With Slack transport
@@ -81,6 +82,9 @@ osc create birme-contact-form-svc mycontact \
 osc create birme-contact-form-svc mycontact -o Transport="dummy"
 ```
 
-## Resources
+## Limitations
+* OSC puts an authentication gate in front of instance URLs except `/` unless the service defines public paths, so check from a browser or website that `/contact` is reachable by your form's visitors.
 
-- [Contact Form Service on OSC](https://app.osaas.io/dashboard/service/birme-contact-form-svc)
+## Resources
+* [Contact Form Service on OSC](https://app.osaas.io/dashboard/service/birme-contact-form-svc)
+* [Contact Form Service on GitHub](https://github.com/birme/contact-form-svc)
