@@ -29,7 +29,7 @@ Wait with `wait-for-service-ready`, then use `describe-service-instance` for the
 | Option | Required | Type | Meaning |
 |---|---|---|---|
 | name | Yes | string | Name of the instance. Letters, digits and underscore only, at most 20 characters. |
-| awsRegion | Yes | string | AWS region where the output S3 bucket resides (`AWS_REGION`; it can also be given in the request payload). The previous page version used `us-east-1` for MinIO on OSC. |
+| awsRegion | Yes | string | AWS region where the output S3 bucket resides (`AWS_REGION`; it can also be given in the request payload). Tutorials use `us-east-1` for MinIO on OSC. |
 | awsAccessKeyId | Yes | string, sensitive | AWS access key id for S3 bucket access (`AWS_ACCESS_KEY_ID`). For MinIO, its access key. |
 | awsSecretAccessKey | Yes | string, sensitive | AWS secret access key for S3 bucket access (`AWS_SECRET_ACCESS_KEY`). For MinIO, its secret key. |
 
