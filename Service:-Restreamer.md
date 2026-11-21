@@ -1,38 +1,31 @@
-# Getting Started with Restreamer
+# Restreamer
 
-Restreamer (by datarhei) is a free, open-source live streaming solution that lets you ingest a video source and push it to multiple platforms simultaneously — YouTube Live, Twitch, Facebook Live, and any custom RTMP destination — all from a self-hosted web interface. Available as a managed service in [Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/datarhei-restreamer).
+Restreamer (serviceId `datarhei-restreamer`, [catalog page](https://app.osaas.io/dashboard/service/datarhei-restreamer)) by datarhei is a free, open source, self-hosted live streaming solution that ingests a video source and pushes it to multiple platforms at once. It is a long-running service instance with up to 10 GiB of storage per instance. License: Apache-2.0.
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Ingest a stream over RTMP, RTMPS or SRT, or pull from an HLS, RTMP or file URL.
+* Push the stream simultaneously to YouTube Live, Twitch, Facebook Live and any custom RTMP destination.
+* Be configured through a built-in web interface.
 
-## Prerequisites
+## Creating an instance
+Call `create-service-instance` with `serviceId: "datarhei-restreamer"`. The only option is the instance name; use letters, numbers and underscores, at most 20 characters. There are no dependencies.
 
-- An [Eyevinn OSC account](https://app.osaas.io/) (Free plan or paid plan)
+```json
+{ "name": "mystream" }
+```
 
-## Step 1: Create a Restreamer instance
+Verify with `wait-for-service-ready` or `get-instance-status`, then `describe-service-instance` for the URL and ingest endpoints. Open the URL: on first launch Restreamer asks you to create an admin username and password, which become the permanent login.
 
-Navigate to the [Restreamer service](https://app.osaas.io/dashboard/service/datarhei-restreamer) in the OSC web console. Click **Create restreamer** and enter a name for your instance (letters, numbers, and underscores only).
+## Options
 
-Once the status indicator turns green and shows **running**, click the instance card to open the Restreamer web interface.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, numbers and underscores, at most 20 characters. |
 
-## Step 2: Initial setup and login
+## Using the instance
+**Source.** In the web UI choose Add Source: RTMP (push from OBS, ffmpeg or another encoder to the RTMP ingest URL shown in the UI), URL (pull from an HLS, RTMP or file URL), or a webcam/capture device when running locally with hardware access.
 
-On first launch Restreamer will prompt you to create an admin account. Choose a username and a strong password — these become your permanent login credentials.
-
-After logging in you will see the Restreamer dashboard where you can configure your video sources and streaming destinations.
-
-## Step 3: Configure a video source
-
-In the Restreamer UI, click **+ Add Source** and choose how your video arrives:
-
-- **RTMP** — push a stream from OBS, ffmpeg, or any RTMP encoder to the instance's RTMP ingest URL (shown in the UI)
-- **URL** — pull from an existing HLS, RTMP, or file URL
-- **Webcam / capture device** — if running locally with hardware access
-
-## Step 4: Add streaming destinations
-
-After configuring a source, click **+ Add Destination** and select the platform or enter a custom RTMP URL. For each platform you will need the platform's **Stream Key** (available in each platform's broadcast settings).
-
-Common destinations:
+**Destinations.** Choose Add Destination, pick a platform or enter a custom RTMP URL, and enter the platform's stream key:
 
 | Platform | RTMP URL |
 |---|---|
@@ -41,84 +34,45 @@ Common destinations:
 | Facebook Live | `rtmps://live-api-s.facebook.com:443/rtmp` |
 | Custom | Any `rtmp://` endpoint |
 
-Restreamer will push your source stream to all configured destinations simultaneously.
-
-## Usage example
-
-Ingest with ffmpeg and push to your Restreamer instance over RTMP:
+**RTMP ingest.** Port 1935 (TCP); the RTMP server is disabled by default and must be enabled in Restreamer's System Settings. Push to `rtmp://<instance-host>:1935/<app>/<stream-name>`, where `<app>` is the application name you configure (for example `live`). An optional `?token=<your-token>` can be appended. RTMPS is on port 1936 (TCP).
 
 ```bash
-INSTANCE_HOST=mystream.datarhei-restreamer.auto.prod-se.osaas.io
-
 ffmpeg -re -i input.mp4 \
   -c:v libx264 -preset veryfast -b:v 3000k \
   -c:a aac -b:a 128k \
-  -f flv rtmp://${INSTANCE_HOST}:1935/live/mystream
+  -f flv rtmp://<instance-host>:1935/live/mystream
 ```
 
-Replace `live` with your configured RTMP application name and `mystream` with your chosen stream name. Both are set in the Restreamer system settings.
+**SRT ingest.** Port 6000 (UDP), configured in System Settings; the server accepts listener-mode streams and an optional passphrase. OSC exposes UDP 6000 automatically. Push URL: `srt://<instance-host>:6000`; for a token append `?streamid=<value>` as configured in Restreamer's SRT settings ([datarhei SRT documentation](https://docs.datarhei.com/restreamer/knowledge-base/manual/system-settings/srt)).
 
-## Supported ingest protocols
-
-### RTMP
-
-Port 1935 (TCP). The RTMP server is disabled by default and must be enabled in Restreamer's **System Settings**. Once enabled, push to:
-
-```
-rtmp://<instance-host>:1935/<app>/<stream-name>
-```
-
-where `<app>` is the RTMP application name you configure (for example `live`) and `<stream-name>` is an arbitrary label for the stream. An optional token parameter can be appended: `?token=<your-token>`.
-
-RTMPS (encrypted) is also available on port 1936 (TCP).
-
-### SRT
-
-Port 6000 (UDP). SRT support is configured in Restreamer's **System Settings**. The SRT server accepts streams in listener mode. An optional passphrase can be set to encrypt the stream.
-
-OSC automatically exposes UDP port 6000 for SRT ingest. The push URL format is:
-
-```
-srt://<instance-host>:6000
-```
-
-For the optional token parameter, append `?streamid=<value>` according to the Restreamer SRT settings. See the [datarhei SRT documentation](https://docs.datarhei.com/restreamer/knowledge-base/manual/system-settings/srt) for the full streamid syntax.
-
-## SRT-to-RTMP bridge
-
-Use ffmpeg to receive an SRT stream from an external source (for example an [SRT Stream Generator](Service:-SRT-Stream-Generator.md) instance) and push it into Restreamer via RTMP:
+**SRT-to-RTMP bridge** from an [SRT Stream Generator](https://docs.osaas.io/osaas.wiki/Service%3A-SRT-Stream-Generator.html) or other SRT source, without re-encoding:
 
 ```bash
-SRT_SOURCE_HOST=my-generator.bjowestman-srt-stream-generator.auto.prod-se.osaas.io
-RESTREAMER_HOST=mystream.datarhei-restreamer.auto.prod-se.osaas.io
-
 ffmpeg \
-  -i "srt://${SRT_SOURCE_HOST}:9000?mode=caller" \
+  -i "srt://<srt-source-host>:9000?mode=caller" \
   -c:v copy -c:a copy \
-  -f flv "rtmp://${RESTREAMER_HOST}:1935/live/mystream"
+  -f flv "rtmp://<restreamer-host>:1935/live/mystream"
 ```
-
-This passes through audio and video without re-encoding. Adjust the SRT port and mode to match your source's configuration.
-
-## Port reference
 
 | Port | Protocol | Purpose |
 |------|----------|---------|
-| 8080 | TCP | Restreamer web UI (HTTP) |
-| 8181 | TCP | Restreamer web UI (HTTPS) |
-| 1935 | TCP | RTMP ingest (must be enabled in settings) |
-| 1936 | TCP | RTMPS ingest (must be enabled in settings) |
+| 8080 | TCP | Web UI (HTTP) |
+| 8181 | TCP | Web UI (HTTPS) |
+| 1935 | TCP | RTMP ingest (enable in settings) |
+| 1936 | TCP | RTMPS ingest (enable in settings) |
 | 6000 | UDP | SRT ingest |
 
-## CLI usage
+Example with the OSC CLI:
 
 ```bash
 osc create datarhei-restreamer mystream -o name="mystream"
 ```
 
-## Resources
+## Limitations
+* Storage is limited to 10 GiB per instance.
+* RTMP/RTMPS and SRT servers must be enabled in System Settings before ingest works (RTMP is disabled by default).
 
-- [Restreamer documentation](https://docs.datarhei.com/restreamer)
-- [datarhei/restreamer on GitHub](https://github.com/datarhei/restreamer)
-- [Restreamer service in OSC](https://app.osaas.io/dashboard/service/datarhei-restreamer)
-- [SRT Stream Generator](Service:-SRT-Stream-Generator.md) — generate test SRT streams to push into Restreamer
+## Resources
+* [Restreamer documentation](https://docs.datarhei.com/restreamer)
+* [datarhei/restreamer on GitHub](https://github.com/datarhei/restreamer)
+* [SRT Stream Generator](https://docs.osaas.io/osaas.wiki/Service%3A-SRT-Stream-Generator.html)
