@@ -1,43 +1,39 @@
-# Getting Started
+# PDF Rendering Service
 
-PDF Rendering Service converts any publicly accessible URL into a downloadable PDF. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/restorecommerce-pdf-rendering-srv), it is useful for generating invoices, reports, or archiving web content without installing headless browser infrastructure yourself.
+[PDF Rendering Service](https://app.osaas.io/dashboard/service/restorecommerce-pdf-rendering-srv) (serviceId `restorecommerce-pdf-rendering-srv`) converts a publicly accessible URL into a downloadable PDF. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT.
 
-## Prerequisites
+## What it can do
+* Render any publicly accessible URL to a PDF, returned as a binary stream.
+* Generate invoices, reports or archives of web content without running headless browser infrastructure yourself.
 
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+Create the instance with `create-service-instance` using `serviceId: "restorecommerce-pdf-rendering-srv"`. The name must be alphanumeric and at most 20 characters. The service has no dependencies and no other options.
 
-## Step 1: Create the PDF Rendering Service instance
+```json
+{ "name": "mypdfsvc" }
+```
 
-Navigate to the [PDF Rendering Service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/restorecommerce-pdf-rendering-srv). Click on "Create pdf-rendering-srv" and fill in:
+Wait with `wait-for-service-ready`, then use `describe-service-instance` to read the service URL. OSC CLI form: `npx @osaas/cli create restorecommerce-pdf-rendering-srv my-pdf-svc`.
 
-* **Name**: a name for your instance (alphanumeric only)
+## Options
 
-Click on the instance card when the status is green and "running". Copy the service URL.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only, at most 20 characters. |
 
-## Step 2: Render a URL to PDF
+The service has no other options.
 
-Send a POST request with the target URL in the request body. The service returns the rendered PDF as a binary stream.
+## Using the instance
+Send a POST request with the target URL in the request body; the response is the rendered PDF as a binary stream.
 
 ```bash
-# Render a page to PDF and save to a file
 curl -X POST https://<your-instance-url>/pdf \
   -H "Content-Type: application/json" \
   -d '{"url": "https://example.com"}' \
   --output report.pdf
 ```
 
-## Using the CLI
-
-```bash
-npx @osaas/cli create restorecommerce-pdf-rendering-srv my-pdf-svc
-```
-
-## Configuration Options
-
-| Option | Required | Description |
-|--------|----------|-------------|
-| `name` | Yes | Name of the pdf-rendering-srv instance. Alphanumeric only. |
+OSC puts an authentication gate in front of instance URLs other than `/`, so calls from outside may need a service access token.
 
 ## Resources
-
-* [GitHub Repository](https://github.com/restorecommerce/pdf-rendering-srv)
+* [pdf-rendering-srv on GitHub](https://github.com/restorecommerce/pdf-rendering-srv)
