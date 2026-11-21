@@ -1,50 +1,36 @@
-# Getting Started
+# Temporal
 
-Temporal is an open source durable execution platform for building and running reliable, fault-tolerant applications. It handles retries, timeouts, state persistence, and failure recovery automatically, so you can write distributed workflows as ordinary code. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/temporalio-temporal), Temporal is ideal for long-running business processes, data pipelines, order management systems, and any workflow where partial failure must be handled correctly. This tutorial walks you through the steps to get started.
+[Temporal](https://app.osaas.io/dashboard/service/temporalio-temporal) (serviceId `temporalio-temporal`) is an open source durable execution platform for building reliable, fault-tolerant applications. It handles retries, timeouts, state persistence and failure recovery, so distributed workflows can be written as ordinary code. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT. Source: [temporalio/temporal](https://github.com/temporalio/temporal).
 
-## Prerequisites
+## What it can do
+* Run long-running business processes, data pipelines, order management and other workflows where partial failure must be handled correctly.
+* Provide the Temporal Web UI at the instance URL (no login by default) to browse namespaces and workflow executions, inspect history and event timelines, search workflows by status, type or time range, and terminate or reset stuck workflows.
+* Accept connections from Temporal SDK clients (for example TypeScript and Python) on port 7233 of the instance hostname.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+Create the database first and confirm it is running: a [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html) instance (serviceId `birme-osc-postgresql`). Use `describe-service-instance` on it to get its address and port; the connection URL is `postgres://postgres:<password>@<IP>:<PORT>/postgres`. Temporal uses it to persist workflow execution state, history and metadata.
 
-## Step 1: Create a PostgreSQL database
+Store the URL as a service secret: `create-service-secret` with `serviceId: "temporalio-temporal"`, name `dburl`. Then call `create-service-instance` with `serviceId: "temporalio-temporal"`:
 
-Temporal requires a PostgreSQL database to persist workflow execution state, history, and metadata. Navigate to the [PostgreSQL service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql). Click **Create psql-db** and enter a name and password for the instance.
-
-Based on the IP and port shown after creation, the connection URL for your database is:
-
+```json
+{ "name": "mytemporal", "DatabaseUrl": "{{secrets.dburl}}" }
 ```
-postgres://postgres:<password>@<IP>:<PORT>/postgres
-```
 
-## Step 2: Store the connection URL as a secret
+Verify with `wait-for-service-ready` or `get-instance-status`; `describe-service-instance` returns the instance URL, which is the Temporal Web UI.
 
-Navigate to the [Temporal service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/temporalio-temporal). Go to the **Service Secrets** tab and click **New Secret**.
+## Options
 
-Create a secret named `dburl` and paste the PostgreSQL connection URL from Step 1 as the value.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/underscore only (`^\w+$`), at most 20 characters. |
+| DatabaseUrl | Yes | string, sensitive | Database connection URL for Temporal's persistence layer, for example `postgres://user:password@host:port/dbname`. The catalog associates it with an OSC PostgreSQL instance (`birme-osc-postgresql`, TCP, credentials and path included). Store as a secret and pass `{{secrets.NAME}}`. |
 
-## Step 3: Create the Temporal instance
+`{{secrets.NAME}}` only works as the entire field value. Overwriting a secret does not restart a running instance.
 
-Go to the **My temporals** tab and click **Create temporal**. Fill in:
+## Using the instance
+Install the Temporal SDK for your language and point it at the instance hostname (the hostname part of the instance URL) on port 7233.
 
-- **Name**: a short alphanumeric name for your instance
-- **DatabaseUrl**: `{{secrets.dburl}}`
-
-Click the instance card once the status turns green and **running**. The instance URL is the address of the Temporal Web UI where you can monitor workflow executions.
-
-## Step 4: Open the Temporal Web UI
-
-Open the instance URL in your browser. The Temporal Web UI requires no login credentials by default. From the UI you can:
-
-- Browse namespaces and workflow executions
-- Inspect workflow history and event timelines
-- Search for workflows by status, type, or time range
-- Terminate or reset stuck workflows
-
-## Step 5: Connect your application
-
-Install the Temporal SDK for your language and point it at your OSC instance.
-
-**Node.js (TypeScript/JavaScript)**:
+Node.js (TypeScript/JavaScript):
 
 ```typescript
 import { Client, Connection } from '@temporalio/client';
@@ -66,7 +52,7 @@ const result = await handle.result();
 console.log('Result:', result);
 ```
 
-**Python**:
+Python:
 
 ```python
 from temporalio.client import Client
@@ -82,24 +68,16 @@ async def main():
     print(f"Result: {result}")
 ```
 
-Replace `<your-instance-hostname>` with the hostname part of your Temporal instance URL.
-
-## Using the CLI
-
-You can create a Temporal instance using the OSC CLI:
+OSC CLI equivalent:
 
 ```bash
-# First create a PostgreSQL database
-osc create birme-osc-postgresql mytemporaldb -o PostgresPassword="mypassword"
-
-# Create the Temporal instance
+osc create birme-osc-postgresql mytemporaldb -o PostgresPassword="<password>"
 osc create temporalio-temporal mytemporal \
-  -o DatabaseUrl="postgres://postgres:mypassword@<IP>:<PORT>/postgres"
+  -o DatabaseUrl="postgres://postgres:<password>@<IP>:<PORT>/postgres"
 ```
 
 ## Resources
-
-- [Temporal Documentation](https://docs.temporal.io/)
-- [Temporal TypeScript SDK](https://docs.temporal.io/dev-guide/typescript)
-- [Temporal Python SDK](https://docs.temporal.io/dev-guide/python)
-- [Temporal on GitHub](https://github.com/temporalio/temporal)
+* [Temporal Documentation](https://docs.temporal.io/)
+* [Temporal TypeScript SDK](https://docs.temporal.io/dev-guide/typescript)
+* [Temporal Python SDK](https://docs.temporal.io/dev-guide/python)
+* [Temporal on GitHub](https://github.com/temporalio/temporal)
