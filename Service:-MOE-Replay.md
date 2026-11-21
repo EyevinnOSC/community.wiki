@@ -1,48 +1,44 @@
-# Getting Started
+# MOE Replay
 
-MOE Replay generates live HLS manifests on the fly from existing video sources. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/realeyes-media-moe-replay), it lets you create live-looking HLS streams from VOD or on-demand content — useful for simulated live events, replay workflows, and testing live player behaviour without a live encoder.
+MOE REPlay (serviceId `realeyes-media-moe-replay`, [catalog page](https://app.osaas.io/dashboard/service/realeyes-media-moe-replay)) parses HLS manifests and creates live manifests on the fly. It is a long-running service instance.
 
-## Prerequisites
+## What it can do
+* Turn an existing HLS manifest into a live manifest on the fly.
+* Simulate live events or replays from on-demand content, and test live player behaviour without a live encoder.
 
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+Call `create-service-instance` with `serviceId: "realeyes-media-moe-replay"`. The only option is the instance name (alphanumeric, at most 20 characters). There are no dependencies.
 
-## Step 1: Create a MOE Replay instance
+```json
+{ "name": "mymoereplay" }
+```
 
-Navigate to the [MOE Replay service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/realeyes-media-moe-replay). Click on "Create moe-replay" and fill in:
+Verify with `wait-for-service-ready` or `get-instance-status`, then use `describe-service-instance` for the service URL.
 
-* **Name**: a name for your instance (alphanumeric only)
+## Options
 
-Click on the instance card when the status is green and "running". Copy the service URL.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
 
-## Step 2: Generate a live HLS manifest
+## Using the instance
+The upstream README documents this endpoint for use in an HLS player:
 
-Point MOE Replay at a source HLS playlist and it will generate a live manifest that advances in real time.
+```
+https://<instance-url>/manifest?manifest=<manifestURL>&token=<tokenString>&startTime=0&type=m3u8
+```
+
+* `manifest`: URL where the source HLS manifest is hosted.
+* `token`: optional token used to authenticate with the host of the manifest; omit the parameter if none is needed.
+* `startTime` and `type`: optional.
+
+The previous version of this page showed a `/replay?url=<encoded-source-url>` endpoint; the upstream README documents `/manifest` instead, so prefer that.
+
+Example with the OSC CLI:
 
 ```bash
-# Request a live manifest for a source playlist
-curl "https://<your-instance-url>/replay?url=https%3A%2F%2Fexample.com%2Fsource%2Fmaster.m3u8"
+npx @osaas/cli create realeyes-media-moe-replay mymoereplay
 ```
-
-Use the returned manifest URL in any HLS-compatible player (e.g. hls.js, Video.js, Safari):
-
-```html
-<video controls>
-  <source src="https://<your-instance-url>/replay?url=<encoded-source-url>" type="application/x-mpegURL">
-</video>
-```
-
-## Using the CLI
-
-```bash
-npx @osaas/cli create realeyes-media-moe-replay my-moe-replay
-```
-
-## Configuration Options
-
-| Option | Required | Description |
-|--------|----------|-------------|
-| `name` | Yes | Name of the moe-replay instance. Alphanumeric only. |
 
 ## Resources
-
-* [GitHub Repository](https://github.com/realeyes-media/moe-replay)
+* [MOE Replay on GitHub](https://github.com/realeyes-media/moe-replay)
