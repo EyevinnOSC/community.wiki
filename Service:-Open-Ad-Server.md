@@ -1,53 +1,37 @@
-# Getting Started
+# Open Ad Server
 
-[Open Ad Server](https://app.osaas.io/dashboard/service/seanzhang414-openadserver) is an open source ad serving platform available as a managed service in Eyevinn Open Source Cloud. It provides campaign management, ad targeting, impression tracking, and delivery APIs for web and video advertising workflows.
+[Open Ad Server](https://app.osaas.io/dashboard/service/seanzhang414-openadserver) (serviceId `seanzhang414-openadserver`) is an open source ad serving platform. It provides campaign management, ad targeting, impression tracking and delivery APIs for web and video advertising workflows, with ML-powered CTR predictions. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance.
 
-## Prerequisites
+## What it can do
+* Manage advertising campaigns and ad targeting.
+* Track impressions and deliver ads through delivery APIs for web and video advertising.
+* Predict click-through rate with machine learning.
+* Provide an ad server dashboard at the instance URL.
 
-- An OSC account. [Sign up here](https://app.osaas.io/).
-- A [PostgreSQL](Service:-PostgreSQL) instance for the primary database.
-- A [Valkey](Service:-Valkey) instance for session and cache storage.
+## Creating an instance
+Open Ad Server depends on PostgreSQL (primary database) and Valkey (session and cache storage). Create both first and confirm they are running with `wait-for-service-ready` or `get-instance-status`.
 
-## Step 1: Create a PostgreSQL instance
+1. Create a PostgreSQL instance (`birme-osc-postgresql`, see [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)) with a name and a `PostgresPassword`. Use `describe-service-instance` to read the internal TCP address, user and password. Build the URL `postgres://username:password@host:5432/postgres`.
+2. Store that URL as a service secret with `create-service-secret` (`serviceId: "seanzhang414-openadserver"`, for example name `openads-dburl`).
+3. Create a Valkey instance (`valkey-io-valkey`, see [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html)) and note its internal TCP URL, for example `redis://host:6379`.
+4. Create the instance with `create-service-instance` using `serviceId: "seanzhang414-openadserver"`. The instance name must be alphanumeric and at most 20 characters.
 
-Navigate to [PostgreSQL](https://app.osaas.io/dashboard/service/birme-osc-postgresql) and create an instance. Note the internal TCP URL, username, and password from the instance card.
-
-Build a full connection URL:
-
+```json
+{
+  "name": "myopenadserver",
+  "DatabaseUrl": "{{secrets.openads-dburl}}",
+  "RedisUrl": "redis://<valkey-host>:6379"
+}
 ```
-postgres://username:password@host:5432/postgres
-```
 
-Store this as a service secret named `openads-dburl`:
+The service runs database migrations on first start. Once running, open the instance URL (from `describe-service-instance`) to reach the ad server dashboard.
 
-```bash
-osc create-secret openads-dburl "postgres://username:password@host:5432/postgres"
-```
-
-## Step 2: Create a Valkey instance
-
-Navigate to [Valkey](https://app.osaas.io/dashboard/service/valkey-io-valkey) and create an instance. Note the internal TCP URL.
-
-## Step 3: Create an Open Ad Server instance
-
-Navigate to [Open Ad Server](https://app.osaas.io/dashboard/service/seanzhang414-openadserver) → **Create openadserver** and fill in:
-
-| Field | Required | Description |
-|---|---|---|
-| **name** | Yes | Instance name (alphanumeric). |
-| **DatabaseUrl** | Yes | Full PostgreSQL connection URL. Reference a service secret: `{{secrets.openads-dburl}}`. |
-| **RedisUrl** | Yes | Internal URL of your Valkey instance (e.g. `redis://host:6379`). |
-
-Click **Create**. The service will run database migrations on first start. Once the status turns green, open the instance URL to access the ad server dashboard.
-
-## CLI usage
+OSC CLI example:
 
 ```bash
 # Create dependencies first
 osc create birme-osc-postgresql myadsdb \
-  -o DbName="ads" \
-  -o DbUser="adsuser" \
-  -o DbPassword="{{secrets.ads-dbpass}}"
+  -o PostgresPassword="{{secrets.ads-dbpass}}"
 
 osc create valkey-io-valkey myadsvalkey
 
@@ -57,9 +41,37 @@ osc create seanzhang414-openadserver myopenadserver \
   -o RedisUrl="<valkey-internal-url>"
 ```
 
-## Resources
+## Options
 
-- [OSC service page](https://app.osaas.io/dashboard/service/seanzhang414-openadserver)
-- [Service: PostgreSQL](Service:-PostgreSQL) — managed PostgreSQL instances on OSC
-- [Service: Valkey](Service:-Valkey) — managed Valkey (Redis-compatible) instances on OSC
-- [Service: Test Adserver](Service:-Test-Adserver) — lightweight CSAI/SSAI test ad server for development
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only; on OSC at most 20 characters. |
+| DatabaseUrl | Yes | string, sensitive | Full PostgreSQL connection URL, `postgres://<user>:<password>@<host>:<port>/<db>`. Store as a service secret and pass as `{{secrets.NAME}}`. |
+| RedisUrl | Yes | string, sensitive | URL of your Valkey (Redis-compatible) instance, for example `redis://<host>:6379`. If you set a Valkey password, include it in the URL and store the whole URL as a secret. |
+
+A `{{secrets.NAME}}` reference must be the whole field value. Overwriting a secret does not restart a running instance.
+
+### PostgreSQL options (`birme-osc-postgresql`)
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Instance name, at most 20 characters. |
+| PostgresPassword | Yes | string, sensitive | Password for the PostgreSQL superuser. Example: `{{secrets.postgrespwd}}`. |
+| PostgresUser | No | string | Superuser name; `postgres` if not provided. |
+| PostgresDb | No | string | Name of the default database created at first start; the user name if not specified. |
+| PostgresInitDbArgs | No | string | Extra arguments passed to `initdb` when the cluster is initialized. |
+| PostgresInitDbSql | No | string | SQL executed during database initialization. |
+
+### Valkey options (`valkey-io-valkey`)
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Instance name, at most 20 characters. |
+| Password | No | string, sensitive | Password clients must supply. If empty, OSC generates one. See the [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html) page. |
+
+## Resources
+* [OSC service page](https://app.osaas.io/dashboard/service/seanzhang414-openadserver)
+* [Open Ad Server on GitHub](https://github.com/seanZhang414/openadserver)
+* [Service: PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)
+* [Service: Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html)
+* [Service: Test Adserver](https://docs.osaas.io/osaas.wiki/Service%3A-Test-Adserver.html), a lightweight CSAI/SSAI test ad server for development
