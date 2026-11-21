@@ -1,79 +1,76 @@
-# Getting Started
+# Player Analytics Eventsink
 
-The Eyevinn Player Analytics Specification (EPAS) is an open source and open standard for video player analytics. The Player Analytics Eventsink receives events from the video player according to EPAS. This eventsink is available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-eventsink) and this guide will walk you through how to get started.
+[Player Analytics Eventsink](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-eventsink) (serviceId `eyevinn-player-analytics-eventsink`) receives events from video players according to the Eyevinn Player Analytics Specification (EPAS), an open standard for video player analytics, validates them and pushes them to an SQS queue for workers to pick up. It is a long-running service instance. License: MIT.
 
-## Prerequisites
+## What it can do
+* Receive EPAS events (init, heartbeat and so on) over HTTP from video players.
+* Validate the events and place them on an Amazon SQS queue, or on an SQS-compatible queue such as SmoothMQ.
+* Restrict which browser origins may post events (CORS).
 
-- An Eyevinn Open Source Cloud account. [Sign up here for free](https://app.osaas.io/).
+## Creating an instance
+The eventsink needs an SQS queue. Either use AWS SQS, or create a [SmoothMQ](https://docs.osaas.io/osaas.wiki/Service%3A-SmoothMQ.html) instance (serviceId `poundifdef-smoothmq`) in OSC, which provides an SQS-compatible queue. Create the queue service first and confirm it is running.
 
-## Step 1: Create an SQS queue
-
-The eventsink pushes events it receives on to an SQS queue ready for the workers to pick up. We will use the open web service [SmoothMQ](https://app.osaas.io/dashboard/service/poundifdef-smoothmq) in Eyevinn Open Source Cloud that provides an SQS compatible queue. Navigate to the SmoothMQ service in the web console. Press the button "Create message queue".
-
-We give the instance the name `guide` and access key `guide` and secret `secret`. We recommend to use stronger credentials stored as service secrets that are referenced instead.
-
-<img width="504" alt="Skärmavbild 2025-02-24 kl  17 40 20" src="https://github.com/user-attachments/assets/3c9f9090-8eae-4269-973d-f78d90b18659" />
-
-When the SmoothMQ instance is up and running we can create a queue that we want to use. We will be using the AWS command line tool for that. The `--endpoint-url` is the URL to the SmoothMQ instance. Replace this with the URL to your instance.
+1. Create SmoothMQ with `create-service-instance` (`serviceId: "poundifdef-smoothmq"`) with `AccessKey` and `SecretKey`, preferably from secrets. Read its URL with `describe-service-instance`. Other OSC services in the same workspace can use its internal endpoint.
+2. Create the queue in SmoothMQ with any SQS client, for example the AWS CLI. The `--endpoint-url` is the SmoothMQ instance URL:
 
 ```bash
-% AWS_ACCESS_KEY_ID=guide AWS_SECRET_ACCESS_KEY=secret AWS_REGION=osc \
-  aws sqs create-queue --queue-name=events --endpoint-url=https://eyevinnlab-guide.poundifdef-smoothmq.auto.prod-se.osaas.io
+% AWS_ACCESS_KEY_ID=<access-key> AWS_SECRET_ACCESS_KEY=<secret-key> AWS_REGION=osc \
+  aws sqs create-queue --queue-name=events --endpoint-url=https://<tenant>-guide.poundifdef-smoothmq.auto.prod-se.osaas.io
 {
     "QueueUrl": "https://sqs.us-east-1.amazonaws.com/1/events"
 }
 ```
 
-In return you get the QueueUrl and in this case it is `https://sqs.us-east-1.amazonaws.com/1/events`. Take a note on this as you will use it later.
+Note the returned `QueueUrl`; it is the value for `SqsQueueUrl`.
 
-## Step 2: Create an EPAS eventsink
+3. Store the access key and secret key as secrets with `create-service-secret` (`serviceId: "eyevinn-player-analytics-eventsink"`).
+4. Create the eventsink with `create-service-instance` using `serviceId: "eyevinn-player-analytics-eventsink"`. The instance name must be alphanumeric and at most 20 characters.
 
-Now navigate to the [Player Analytics Eventsink in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-player-analytics-eventsink) web console. Press the button "Create eventsink".
+```json
+{
+  "name": "guide",
+  "SqsQueueUrl": "https://sqs.us-east-1.amazonaws.com/1/events",
+  "AwsAccessKeyId": "{{secrets.accesskey}}",
+  "AwsSecretAccessKey": "{{secrets.secretkey}}",
+  "SqsEndpoint": "https://<tenant>-guide.poundifdef-smoothmq.auto.prod-se.osaas.io"
+}
+```
 
-<img width="511" alt="Skärmavbild 2025-02-24 kl  17 46 21" src="https://github.com/user-attachments/assets/78748613-4412-45df-addc-62d4e62d4574" />
+Wait with `wait-for-service-ready` and get the eventsink URL with `describe-service-instance`.
 
-- Name: `guide`
-- SqsQueueUrl: `https://sqs.us-east-1.amazonaws.com/1/events`
-- AwsAccessKeyId: `guide`
-- AwsSecretAccessKey: `secret`
-- SqsEndpoint: `https://eyevinnlab-guide.poundifdef-smoothmq.auto.prod-se.osaas.io` - replace this with the URL to your SmoothMQ instance.
+## Options
 
-## Step 3: Send a test event
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| SqsQueueUrl | Yes | string | URL of the SQS queue where validated analytics events are sent (`SQS_QUEUE_URL`). |
+| AwsAccessKeyId | Yes | string, sensitive | AWS access key id used to authenticate to SQS. With SmoothMQ, use the `AccessKey` of the SmoothMQ instance. Store it as a secret and pass `{{secrets.NAME}}`. |
+| AwsSecretAccessKey | Yes | string, sensitive | AWS secret access key paired with the access key id. With SmoothMQ, use the `SecretKey` of the SmoothMQ instance. Store it as a secret and pass `{{secrets.NAME}}`. |
+| SqsEndpoint | No | string | Custom SQS endpoint URL, used for SQS-compatible services such as a SmoothMQ instance instead of AWS. |
+| AllowedOrigins | No | string | Comma-separated list of origins allowed to post events (CORS). If empty, all origins are allowed. |
 
-We can now test sending an init event for a session to the eventsink using curl.
+A `{{secrets.NAME}}` reference must be the whole field value. Changing a secret later does not restart a running instance.
+
+## Using the instance
+
+### Send a test event
+Post an init event to the eventsink URL:
 
 ```bash
-% curl -X POST --json '{ "event": "init", "sessionId": "3", "timestamp": 1740411580982, "playhead": -1, "duration": -1 }' https://eyevinnlab-guide.eyevinn-player-analytics-eventsink.auto.prod-se.osaas.io
+% curl -X POST --json '{ "event": "init", "sessionId": "3", "timestamp": 1740411580982, "playhead": -1, "duration": -1 }' https://<tenant>-guide.eyevinn-player-analytics-eventsink.auto.prod-se.osaas.io
 {"sessionId":"3","heartbeatInterval":5000}
 ```
 
-where `https://eyevinnlab-guide.eyevinn-player-analytics-eventsink.auto.prod-se.osaas.io` is the URL to your eventsink.
-
-We can now use the AWS command line tool to check that the message was placed in the queue.
-
+### Check that the event reached the queue
 ```bash
-% AWS_ACCESS_KEY_ID=guide AWS_SECRET_ACCESS_KEY=secret AWS_REGION=osc \
-  aws sqs receive-message 
+% AWS_ACCESS_KEY_ID=<access-key> AWS_SECRET_ACCESS_KEY=<secret-key> AWS_REGION=osc \
+  aws sqs receive-message \
   --queue-url=https://sqs.us-east-1.amazonaws.com/1/events \
-  --endpoint-url https://eyevinnlab-guide.poundifdef-smoothmq.auto.prod-se.osaas.io
-{
-    "Messages": [
-        {
-            "MessageId": "1894067124679217152",
-            "ReceiptHandle": "1894067124679217152",
-            "MD5OfBody": "56e41ee2399ef83003d1d230e8d11212",
-            "Body": "{\"event\":\"init\",\"sessionId\":\"3\",\"timestamp\":1740411580982,\"playhead\":-1,\"duration\":-1}",
-            "MessageAttributes": {
-                "Event": {
-                    "StringValue": "init",
-                    "DataType": "String"
-                },
-                "Time": {
-                    "StringValue": "1740411580982",
-                    "DataType": "String"
-                }
-            }
-        }
-    ]
-}
+  --endpoint-url https://<tenant>-guide.poundifdef-smoothmq.auto.prod-se.osaas.io
 ```
+
+The message body contains the event, for example `{"event":"init","sessionId":"3","timestamp":1740411580982,"playhead":-1,"duration":-1}`, with the message attributes `Event` and `Time`.
+
+## Resources
+* [Player Analytics Eventsink on GitHub](https://github.com/Eyevinn/player-analytics-eventsink)
+* [SmoothMQ](https://docs.osaas.io/osaas.wiki/Service%3A-SmoothMQ.html)
