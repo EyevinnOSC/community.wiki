@@ -1,29 +1,37 @@
-# Getting Started
-Dynamic OG generates unique Open Graph images for every piece of content you share. Instead of showing the same static image whenever someone shares your URL on social media or messaging apps, Dynamic OG creates a tailored preview image on the fly — useful for blog posts, product pages, event listings, or any content-driven site. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/oss-apps-dynamic-og).
+# Dynamic OG
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+[Dynamic OG](https://app.osaas.io/dashboard/service/oss-apps-dynamic-og) (serviceId `oss-apps-dynamic-og`) generates Open Graph images on the fly, so each shared URL gets a tailored preview image instead of one static image. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. Source: [oss-apps/dynamic-og](https://github.com/oss-apps/dynamic-og).
 
-## Step 1: Create a Dynamic OG instance
-Navigate to the [Dynamic OG service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/oss-apps-dynamic-og). Click **Create dynamic-og** and fill in:
+## What it can do
+* Generate a unique `og:image` per page for blog posts, product pages, event listings or other content-driven sites.
+* Customize each image through query parameters (title, description, theme).
+* Offer templates you can explore and preview interactively in the instance's web UI.
+* Optionally integrate Beam Analytics (usage tracking) and DocsAI (chatbot).
 
-| Field | Description |
-|---|---|
-| **Name** | Name for your instance (alphanumeric and underscores only) |
-| **nextBeamAnalyticsId** | (optional) Beam Analytics ID to track usage of your OG service |
-| **nextDocsAiId** | (optional) DocsAI chatbot ID to embed AI assistance in the UI |
+## Creating an instance
+Call `create-service-instance` with `serviceId: "oss-apps-dynamic-og"`. No dependencies on other OSC services.
 
-Click the instance card when the status is green and "running" to open the service.
+```json
+{ "name": "myog" }
+```
 
-## Step 2: Generate OG images
-Dynamic OG exposes an HTTP endpoint you can use as the `og:image` URL in your HTML. Call it with query parameters to customise each image:
+Verify with `wait-for-service-ready` or `get-instance-status`, then `describe-service-instance` for the instance URL.
+
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/underscore only (`^\w+$`), at most 20 characters. |
+| nextBeamAnalyticsId | No | string | Your [Beam Analytics](https://beamanalytics.io/) ID. When set, usage and performance of the Dynamic OG application are tracked. Corresponds to the `NEXT_BEAM_ANALYTICS_ID` environment variable. |
+| nextDocsAiId | No | string | Your DocsAI (docsai.app) ID. When set, a DocsAI chatbot is embedded in the UI. Corresponds to the `NEXT_DOCS_AI_ID` environment variable. |
+
+## Using the instance
+Use the instance as the `og:image` URL in your HTML, with query parameters per image:
 
 ```html
 <meta property="og:image"
   content="https://your-instance-url/api/og?title=My+Post+Title&description=A+short+description" />
 ```
-
-Common query parameters:
 
 | Parameter | Description |
 |---|---|
@@ -31,10 +39,7 @@ Common query parameters:
 | `description` | Supporting text below the title |
 | `theme` | Visual theme (varies by template) |
 
-Open your instance URL in a browser to explore the available templates and preview images interactively.
-
-## Step 3: Add to your site
-Add Open Graph meta tags to the `<head>` of each page, replacing the static image URL with your Dynamic OG endpoint:
+Full example for the `<head>` of a page:
 
 ```html
 <head>
@@ -47,7 +52,7 @@ Add Open Graph meta tags to the `<head>` of each page, replacing the static imag
 </head>
 ```
 
-For Next.js applications, use the `generateMetadata` function:
+For Next.js applications, use `generateMetadata`:
 
 ```typescript
 export async function generateMetadata({ params }) {
@@ -63,11 +68,12 @@ export async function generateMetadata({ params }) {
 }
 ```
 
-## CLI usage
+OSC CLI equivalent of creating the instance:
+
 ```bash
 osc create oss-apps-dynamic-og my-og-service
 ```
 
 ## Resources
-- [GitHub repository](https://github.com/oss-apps/dynamic-og)
-- [Open Graph protocol documentation](https://ogp.me/)
+* [Dynamic OG on GitHub](https://github.com/oss-apps/dynamic-og)
+* [Open Graph protocol documentation](https://ogp.me/)
