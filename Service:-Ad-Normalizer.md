@@ -1,109 +1,78 @@
-# Getting Started
+# Ad Normalizer
 
-The open web service [Ad Normalizer](https://app.osaas.io/dashboard/service/eyevinn-ad-normalizer) acts as middleware between an ad server and a client that needs processed assets for stitching or playback. The ad normalizer accepts VAST requests and returns a list containing the relevant creatives that are immediately available to stream. Creatives that have not been processed are sent to [SVT Encore](https://app.osaas.io/dashboard/service/encore) for transcoding.
+[Ad Normalizer](https://app.osaas.io/dashboard/service/eyevinn-ad-normalizer) (serviceId `eyevinn-ad-normalizer`) is middleware between an ad server and a client that needs processed ad assets for stitching or playback. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. Source: [Eyevinn/ad-normalizer](https://github.com/Eyevinn/ad-normalizer).
 
-The normalizer also works as an orchestrator for ad asset processing; it handles encore callbacks, and queues them for packaging when the transcoding is done. An [encore packager](https://github.com/Eyevinn/encore-packager) with callbacks configured will then pick up the job and notify the normalizer when the ad is packaged and ready for streaming.
+## What it can do
+* Accept VAST requests, proxy them to your ad server, and return the creatives that are already available to stream (as an asset list in JSON or as VAST XML).
+* Send creatives that have not been processed to [SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html) for transcoding.
+* Orchestrate ad asset processing: handle Encore callbacks and queue finished transcodes for packaging by an [Encore Packager](https://docs.osaas.io/osaas.wiki/Service%3A-Encore-Packager.html), which calls back when the ad is packaged and ready for streaming.
+* Use Redis/Valkey to track transcoded creatives and the URLs of packaged assets.
 
-![ad_normalizer_setup](https://github.com/user-attachments/assets/0d9bf8fe-6d37-4962-8335-be2d6f0c8c48)
+## Creating an instance
+Create these first and confirm they are running (use `list-available-services` to confirm ids):
+* A Redis-compatible store, for example [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html) (`valkey-io-valkey`).
+* An S3-compatible bucket, for example [MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) (`minio-minio`), with a bucket for the packaged assets that allows public read.
+* An [SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html) instance (`encore`) for transcoding.
+* An ad server to proxy. If you have none, use the [Test Adserver](https://docs.osaas.io/osaas.wiki/Service%3A-Test-Adserver.html) (`eyevinn-test-adserver`); its VAST endpoint has the form `https://<tenant>-<name>.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/vast`.
+* An Encore Packager instance (`eyevinn-encore-packager`) that reads the packaging queue and whose callback URL is the Ad Normalizer instance URL.
 
-## Prerequisites
+Then call `create-service-instance` with `serviceId: "eyevinn-ad-normalizer"`:
 
-- OSC account.
-- A running ad server.
-- A media processing pipeline, including transcoding, packaging, and storage.
-
-## Step 0: Create a test ad server instance
-
-If you do not have an ad server, you can use the [test ad server](https://app.osaas.io/dashboard/service/eyevinn-test-adserver) available in OSC. Click on the "create test-adserver" button and name your instance (f.ex. demo).
-
-Once it is running, the ad server service is available at https://eyevinnlab-demo.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/vast. We call it $AD_SERVER_VAST.
-
-![image](https://github.com/user-attachments/assets/28230792-c501-439d-8e77-fcf141707eda)
-
-## Step 1: Setup transcoder and storage
-
-Setup an [SVT Encore video file transcoder](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html) and a storage bucket.
-
-- Create a personal access token from the [API Access](https://app.osaas.io/dashboard/profile/api) page (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)) and copy it to the clipboard. We call it `$OSC_TOKEN`.
-
-- Create a [minio storage](https://app.osaas.io/dashboard/service/minio-minio) instance over OSC. Name it as "guide" and set RootUser/RootPassword as "root"/"abc123456" for example. We call the credentials $USER and $PASSWORD. Once it is running, the minio service is available at https://eyevinnlab-guide.minio-minio.auto.prod-se.osaas.io. We call it $IO_SERVICE.
-
-- Create a [SVT Encore](https://app.osaas.io/dashboard/service/encore) instance and name it as "blog" for example. Once it is running, the instance is accessible from https://eyevinnlab-blog.encore.prod.osaas.io. We call it $ENCORE.
-
-## Step 2: Create an [ad-normalizer](https://app.osaas.io/dashboard/service/eyevinn-ad-normalizer) instance
-
-Click on the "Create normalizer" button.
-
-<img width="575" alt="Skärmavbild 2025-01-22 kl  13 41 27" src="https://github.com/user-attachments/assets/1a6494cd-8391-4f5b-ab47-251ac1b33dfc" />
-
-1. Name your instance (f.ex. "demo").
-2. Set EncoreUrl as $ENCORE, e.g. `https://eyevinnlab-demo.encore.prod.osaas.io`
-3. Set AdServerUrl as $AD_SERVER_VAST, e.g. `https://eyevinnlab-demo.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/vast`
-4. Set PackagingQueueName as the name of the redis queue used for packaging jobs, e.g. `package`
-5. Set OutputBucketUrl as the S3 URL, f.ex. `s3://demoassets`.
-8. Set EncoreProfile to `x264-1080p-medium` or other supported profiles. Any profile that your encore instance knows will work here.
-9. Set RedisUrl to $REDIS but with `redis://` protocol, e.g. `redis://203.0.113.10:10507`
-10. Set AssetServerUrl to $IO_SERVICE and the bucket name as path, e.g. `https://eyevinnlab-guide.minio-minio.auto.prod-se.osaas.io/demoassets`
-11. Set OscAccessToken to $OSC_TOKEN.
-
-Once it is up and running, the service can be accessed from https://eyevinnlab-demo.eyevinn-ad-normalizer.auto.prod-se.osaas.io. We call it $AD_NORMALIZER.
-
-![Skärmavbild 2025-03-28 kl  13 23 13](https://github.com/user-attachments/assets/4f96f61e-0204-49d3-ab39-f4d7b5389a07)
-
-## Step 3: Setup packaging pipeline
-
-Create an [Encore Packager](https://app.osaas.io/dashboard/service/eyevinn-encore-packager) instance
-
-1. Name your instance (f.ex. "vod").
-2. Set RedisUrl to $REDIS but with `redis://` protocol, e.g. `redis://203.0.113.10:10507`
-3. Set RedisQueue to the name of the redis queue used for packaging jobs, e.g. `package`
-4. Set OutputFolder as the S3 URL, f.ex. `s3://demoassets/`. Trailing slash here is important.
-5. Set PersonalAccessToken to $OSC_TOKEN.
-6. Set AwsAccessKeyId/AwsSecretAccessKey to $USER and $PASSWORD.
-7. Set S3EndpointUrl to $IO_SERVICE, e.g. `https://eyevinnlab-guide.minio-minio.auto.prod-se.osaas.io`
-8. Set callback URL to $AD_NORMALIZER
-
-## Step 4: Create S3 bucket
-
-Follow the steps from [tutorial](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) to create our bucket.
-
-```bash
-# Install cli tool
-% brew install minio/stable/mc
-
-# Create an alias 'guide' for the storage service by passing it your tenant (e.g., eyevinnlab) and credentials
-% mc alias set guide https://<tenant>-guide.minio-minio.auto.prod-se.osaas.io root abc123456
-Added `guide` successfully.
-
-# Add a bucket
-mc mb guide/demoassets
-
-# Enable public (anonymous) read-only access 
-mc anonymous set download guide/demoassets
+```json
+{
+  "name": "demo",
+  "EncoreUrl": "https://<tenant>-<encore-name>.encore.prod.osaas.io",
+  "AdServerUrl": "https://<tenant>-<adserver-name>.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/vast",
+  "OutputBucketUrl": "s3://<bucket>",
+  "RedisUrl": "redis://<host>:<port>",
+  "AssetServerUrl": "https://<minio-host>/<bucket>",
+  "EncoreProfile": "x264-1080p-medium",
+  "OscAccessToken": "{{secrets.OSCTOKEN}}"
+}
 ```
 
-## Step 5: Verify that your deployment works.
+Check it with `wait-for-service-ready` or `describe-service-instance`. The instance URL has the form `https://<tenant>-<name>.eyevinn-ad-normalizer.auto.prod-se.osaas.io`.
 
-Once your deployment is up and running, you can verify that it works as intended by requesting to $AD_NORMALIZER with the endpoint `/api/v1/vast`.
+## Options
 
-For example
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/word characters only (`^\w+$`), at most 20 characters. |
+| EncoreUrl | Yes | string | URL of the SVT Encore instance that transcodes ad creatives. Mandatory dependency. |
+| RedisUrl | No | string, sensitive | URL of the Redis/Valkey instance, using the `redis://` protocol and ideally including the port (for example `redis://203.0.113.10:10507`). Stores transcoded creatives and packaged asset URLs. Can be configured for cluster mode with the REDIS_CLUSTER flag. |
+| AdServerUrl | Yes | string | Endpoint of the ad server that the normalizer proxies; it intercepts VAST/VMAP responses and substitutes transcoded asset URLs. For the Test Adserver the path is `/api/v1/ads`. |
+| OutputBucketUrl | Yes | string | S3-compatible output location for packaged assets, for example `s3://demoassets`. The packager should use the output subfolder template `$EXTERNALID$/$JOBID$`. |
+| KeyRegex | No | string | Regular expression whose matches are removed from the cache key. Default `[^a-zA-Z0-9]` (strips non-alphanumeric characters). |
+| KeyField | No | string | Field used as key in Redis/Valkey. Default `universalAdId`; alternatives include `resolution` and `url`. Determines how assets are uniquely identified in the cache. |
+| EncoreProfile | No | string | Encore profile used for transcoding. Default `program`. Any profile known to your Encore instance works, for example `x264-1080p-medium`. |
+| AssetServerUrl | No | string | Public base URL where packaged assets are served (often a CDN, or the MinIO URL plus bucket name). If not set, the HTTP(S) version of OutputBucketUrl is used. |
+| JitPackaging | No | boolean | Default false. When true, the normalizer does not create packaging jobs automatically (on-demand packaging). When false, completed transcodes are put on the packaging queue. |
+| PackagingQueueName | No | string | Name of the Redis queue used for packaging jobs. Default `package`. Must match the queue the Encore Packager reads. |
+| OscAccessToken | No | string, sensitive | OSC personal access token. Only needed when the Encore instance runs in OSC; not needed for self-hosted Encore. |
+
+Store sensitive values (`RedisUrl`, `OscAccessToken`) as service secrets with `create-service-secret` (`serviceId: "eyevinn-ad-normalizer"`) and pass them as `{{secrets.NAME}}`; a reference must be the whole field value.
+
+## Using the instance
+Request the normalizer at `/api/v1/vast`:
 
 ```
-% curl -v -H 'accept: application/json' "https://eyevinnlab-demo.eyevinn-ad-normalizer.auto.prod-se.osaas.io/api/v1/vast?dur=30"
+% curl -v -H 'accept: application/json' "https://<tenant>-<name>.eyevinn-ad-normalizer.auto.prod-se.osaas.io/api/v1/vast?dur=30"
 ```
 
-If the instance is brand new, and your redis instance is unpopulated, you should get the following response:
+With a new instance and empty Redis the response is:
 
 ```json
 { "ASSETS": [] }
 ```
 
-Provided that the processing was successful, the `ASSETS` array will be populated with asset-description objects compatible with the HLS interstitial standard.
-You can also verify that transcoding jobs were created by checking the logs:
-<img width="823" alt="Skärmavbild 2025-01-22 kl  14 20 12" src="https://github.com/user-attachments/assets/166e09cd-8f4f-407b-b4da-75af16ff6294" />
+When processing succeeds, the `ASSETS` array contains asset descriptions compatible with the HLS interstitial standard. Transcoding jobs being created can be confirmed with `get-logs-for-instance`. To get VAST XML instead of the JSON asset list, send `accept: application/xml`.
 
-To get a VAST XML instead of an asset-list json you provide this content-type in the `accept` HTTP header.
+Encore Packager setup for this pipeline: RedisUrl as for the normalizer, RedisQueue equal to PackagingQueueName, OutputFolder as an S3 URL with a trailing slash (for example `s3://demoassets/`), S3 credentials and S3EndpointUrl for your storage, and the Ad Normalizer instance URL as callback URL.
 
-```
-% curl -v -H 'accept: application/xml' "https://eyevinnlab-demo.eyevinn-ad-normalizer.auto.prod-se.osaas.io/api/v1/vast?dur=30"
-```
+## Limitations
+* Requires a working media pipeline (Encore, packager, S3 storage, Redis) in addition to an ad server.
+
+## Resources
+* [Ad Normalizer on GitHub](https://github.com/Eyevinn/ad-normalizer)
+* [Encore Packager](https://github.com/Eyevinn/encore-packager)
+* [OSC CLI](https://docs.osaas.io/osaas.wiki/User-Guide%3A-OSC-CLI.html)
