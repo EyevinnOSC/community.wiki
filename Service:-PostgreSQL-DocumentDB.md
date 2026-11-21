@@ -1,25 +1,38 @@
-# Getting Started
-PostgreSQL DocumentDB is a MongoDB-compatible document database built by [FerretDB](https://www.ferretdb.com/) on top of PostgreSQL. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/ferretdb-documentdb), it lets applications that speak the MongoDB wire protocol store their data in PostgreSQL without running MongoDB.
+# PostgreSQL DocumentDB
 
-**Storage:** up to 10 GiB per instance.
+[PostgreSQL DocumentDB](https://app.osaas.io/dashboard/service/ferretdb-documentdb) (serviceId `ferretdb-documentdb`) is a MongoDB-compatible document database built by [FerretDB](https://www.ferretdb.com/) on top of PostgreSQL. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. License: MIT. Source: [FerretDB/documentdb](https://github.com/FerretDB/documentdb).
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## What it can do
+* Let applications that speak the MongoDB wire protocol store their data in PostgreSQL without running MongoDB.
+* Provide document collections with BSON documents, queries, updates, deletes, indexes (including TTL) and aggregation pipelines through the DocumentDB API.
+* Fit into workflows that already use PostgreSQL while adding document-oriented capabilities.
 
-## Step 1: Store the password as a secret
-Go to the tab "Service Secrets" on the [service page](https://app.osaas.io/dashboard/service/ferretdb-documentdb) and create a secret, for example `documentdbpwd`, holding the PostgreSQL password.
+## Creating an instance
+There are no dependencies. Store the PostgreSQL password as a service secret with `create-service-secret` (`serviceId: "ferretdb-documentdb"`, for example name `documentdbpwd`), then call `create-service-instance` with `serviceId: "ferretdb-documentdb"`:
 
-## Step 2: Create the instance
-Go to the tab "My documentdbs" and click "Create documentdb". Options:
+```json
+{
+  "name": "mydocdb",
+  "PostgresPassword": "{{secrets.documentdbpwd}}"
+}
+```
 
-| Option | Description |
-|---|---|
-| `name` | Instance name |
-| `PostgresPassword` | Password for the underlying PostgreSQL, for example `{{secrets.documentdbpwd}}` |
-| `InitdbSql` | Optional SQL that runs when the database is first initialized |
+Verify with `wait-for-service-ready` or `describe-service-instance`, which also shows the address and port to connect to. With the OSC CLI:
 
-## Step 3: Connect from your application
-Use the IP and port shown on the instance card to build a MongoDB connection string. Check the [FerretDB documentation](https://docs.ferretdb.io/) for the authentication settings that apply to the image.
+```bash
+osc create ferretdb-documentdb mydocdb -o PostgresPassword="{{secrets.documentdbpwd}}"
+```
+
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/word characters only (`^\w+$`), at most 20 characters. |
+| PostgresPassword | Yes | string, sensitive | Password for the underlying PostgreSQL. Pass as `{{secrets.NAME}}`; a reference must be the whole field value. |
+| InitdbSql | No | string | SQL that runs when the database is first initialized. |
+
+## Using the instance
+Use the address and port from `describe-service-instance` to build a MongoDB connection string. See the [FerretDB documentation](https://docs.ferretdb.io/) for the authentication settings that apply to the image.
 
 ```javascript
 const { MongoClient } = require('mongodb');
@@ -29,11 +42,10 @@ const items = client.db('mydb').collection('items');
 await items.insertOne({ hello: 'world' });
 ```
 
-## CLI usage
-```bash
-osc create ferretdb-documentdb mydocdb -o PostgresPassword="{{secrets.documentdbpwd}}"
-```
+## Limitations
+* Storage is limited to 10 GiB per instance.
 
 ## Resources
 * [FerretDB documentation](https://docs.ferretdb.io/)
 * [FerretDB on GitHub](https://github.com/FerretDB/FerretDB)
+* [DocumentDB on GitHub](https://github.com/FerretDB/documentdb)
