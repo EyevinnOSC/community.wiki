@@ -1,123 +1,69 @@
-# Getting Started
+# S3 Sync
 
-With the open web service [S3 Sync](https://app.osaas.io/dashboard/service/eyevinn-s3-sync) you can sync files on one S3 bucket to another S3 bucket without having to download all files from one bucket and then upload them to the other bucket. The service includes advanced features like large file handling with multipart uploads, support for temporary AWS credentials, and cross-region synchronization. This tutorial help you get started how you can use this service to synchronize two buckets.
+[S3 Sync](https://app.osaas.io/dashboard/service/eyevinn-s3-sync) (serviceId `eyevinn-s3-sync`) syncs files from one S3 bucket to another without downloading all files and uploading them again by hand. In Eyevinn Open Source Cloud (OSC) it is a **job** service: it runs once to completion rather than as a long-running instance. License: MIT. Source: [Eyevinn/s3-sync](https://github.com/Eyevinn/s3-sync).
 
-## Prerequisites
+## What it can do
+* Sync a directory (prefix) from a source bucket to a destination bucket, or copy a single object with `--single-file`.
+* Handle large files: files larger than 500MB are processed with multipart uploads in 100MB chunks, with progress logging; smaller files use a traditional copy.
+* Use temporary AWS credentials (session tokens, for example from AWS STS).
+* Sync across AWS regions and to or from S3-compatible storage such as MinIO through custom endpoints.
 
-- If you have not already done so, sign up for an OSC account.
-- A source S3 bucket
-- A destination S3 bucket
+## Creating an instance
+You need a source bucket and a destination bucket, with credentials for each. Store the credentials as service secrets with `create-service-secret` (serviceId `eyevinn-s3-sync`), for example `sourceaccesskey`, `sourcesecretkey`, `destaccesskey`, `destsecretkey`. For AWS buckets the access key is the `AWS_ACCESS_KEY_ID` and the secret key the `AWS_SECRET_ACCESS_KEY`.
 
-## Step 1: Setup source credentials
+Create the job with `create-service-instance` and `serviceId: "eyevinn-s3-sync"`; the name must be alphanumeric and at most 20 characters.
 
-Navigate to the [S3 Sync service in the Eyevinn Open Source Cloud web console](https://app.osaas.io/dashboard/service/eyevinn-s3-sync) and select the tab titled "Service Secrets". Click on button "New Secret".
+```json
+{
+  "name": "guide1",
+  "cmdLineArgs": "s3://source-bucket/files/ s3://dest-bucket/files/",
+  "SourceAccessKey": "{{secrets.sourceaccesskey}}",
+  "SourceSecretKey": "{{secrets.sourcesecretkey}}",
+  "DestAccessKey": "{{secrets.destaccesskey}}",
+  "DestSecretKey": "{{secrets.destsecretkey}}"
+}
+```
 
-<img width="458" alt="Skärmavbild 2025-01-11 kl  00 00 44" src="https://github.com/user-attachments/assets/f152a4ae-cadb-49f5-9f88-b53082f80aab" />
+Add `SourceRegion`, `SourceEndpoint`, `DestRegion` or `DestEndpoint` when the buckets need them. Follow the job with `get-instance-status` and read its output with `get-logs-for-instance`. Remove a finished job with `delete-service-instance` before reusing its name.
 
-Enter the name of the secret and call it `sourceaccesskey` and enter the key id for the source S3 bucket. Now create a secret called `sourcesecretkey`that will contain the secret credential for the source S3 bucket. If the source S3 bucket is on AWS the `sourceaccesskey` is the `AWS_ACCESS_KEY_ID` and the `sourcesecretkey` the `AWS_SECRET_ACCESS_KEY`.
+## Options
 
-## Step 2: Setup destination credentials
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the job. Alphanumeric, at most 20 characters. |
+| cmdLineArgs | Yes | string | Source S3 URL followed by destination S3 URL, for example `s3://source-bucket/files/ s3://dest-bucket/files/`. Add `--single-file` to copy one object instead of syncing a directory, for example `s3://source/large-file.mp4 s3://dest/large-file.mp4 --single-file`. |
+| SourceAccessKey | Yes | string, sensitive | Access key ID for the source bucket (`SOURCE_ACCESS_KEY`). |
+| SourceSecretKey | Yes | string, sensitive | Secret access key for the source bucket (`SOURCE_SECRET_KEY`). |
+| SourceRegion | No | string | Region of the source bucket, for example `eu-north-1` (`SOURCE_REGION`). Useful for cross-region sync. |
+| SourceEndpoint | No | string | Endpoint URL of the source S3 service for S3-compatible storage such as MinIO, for example `https://minio.example.com` (`SOURCE_ENDPOINT`). |
+| SourceSessionToken | No | string, sensitive | Session token, only needed when the source credentials are temporary (`SOURCE_SESSION_TOKEN`). |
+| DestAccessKey | Yes | string, sensitive | Access key ID for the destination bucket (`DEST_ACCESS_KEY`). |
+| DestSecretKey | Yes | string, sensitive | Secret access key for the destination bucket (`DEST_SECRET_KEY`). |
+| DestRegion | No | string | Region of the destination bucket (`DEST_REGION`). |
+| DestEndpoint | No | string | Endpoint URL of the destination S3 service for S3-compatible storage (`DEST_ENDPOINT`). |
+| DestSessionToken | No | string, sensitive | Session token, only needed when the destination credentials are temporary (`DEST_SESSION_TOKEN`). |
 
-Repeat the procedures in step 1 but for the destination S3 bucket. You should now have 4 secrets.
+Sensitive options should be stored as service secrets and passed as `{{secrets.NAME}}`, which only works as the entire field value.
 
-<img width="945" alt="Skärmavbild 2025-01-11 kl  00 07 03" src="https://github.com/user-attachments/assets/6f59f998-5ae5-4134-a62d-5409dfe8d5a3" />
+## Using the instance
+When the job has completed, verify the files in the destination bucket; the job logs show the transfer.
 
-## Step 3: Create a S3 sync job
-
-To create and start the job to execute the transfer of the files from the source S3 bucket to the destination S3 bucket choose the tab "My S3 Sync jobs" and click on the button "Create Job".
-
-- Give the job a unique name, for example `guide1`.
-- Enter the source and destination S3 bucket URLs, e.g. `s3://lab-testcontent-output/osc/VINN-11/ s3://test/`
-- Enter the source credentials by referring to the secrets we created in step 1.
-- Enter the region of the source S3 bucket if required. This field is optional.
-- Enter the endpoint of the source S3 bucket if required. This field is optional.
-- Enter the destination credentials by referring to the secrets we created in step 2.
-- Enter the region of the destination S3 bucket if required. This field is optional.
-- Enter the endpoint of the destination S3 bucket if required. This field is optional.
-
-<img width="480" alt="Skärmavbild 2025-01-11 kl  00 13 05" src="https://github.com/user-attachments/assets/a1de3cad-84f4-4e2f-b9cf-7b0f025c1a87" />
-
-Now press the button "Create" to create and start the job.
-
-<img width="1128" alt="Skärmavbild 2025-01-11 kl  00 14 00" src="https://github.com/user-attachments/assets/125bdbae-ec27-49cf-bac3-09c38d6027a5" />
-
-## Advanced Features
-
-The S3 Sync service includes several advanced capabilities:
-
-### Large File Handling
-- Files larger than 500MB are automatically processed using multipart uploads
-- Files are split into 100MB chunks for efficient transfer
-- Progress logging is provided for large file transfers
-- Automatic fallback to traditional copy for smaller files
-
-### Session Token Support
-- Compatible with temporary AWS credentials
-- Supports AWS session tokens for enhanced security
-- Ideal for use with AWS STS (Security Token Service)
-
-### Cross-Region and Custom Endpoints
-- Sync between different AWS regions
-- Support for S3-compatible storage services
-- Custom endpoint configuration for non-AWS S3 implementations
-
-### Flexible Configuration Options
-- Configurable staging directory (default: `/tmp/data`)
-- Single file copy mode for individual file transfers
-- Custom AWS CLI path specification
-- Environment variable support for credential management
-
-## Step 4: Verify job completed
-
-You can verify that the files have been successfully completed by clicking on the blue document icon. That will open up the logs for the job. It should look something like this.
-
-<img width="911" alt="Skärmavbild 2025-01-11 kl  00 15 41" src="https://github.com/user-attachments/assets/b28c525c-d196-4da5-919c-61cee936c079" />
-
-# CLI Usage
-
-For advanced users, the S3 Sync service is also available as a command-line tool. The CLI provides access to all the advanced features mentioned above.
-
-## Installation
-
-The CLI tool is available as an npm package:
+### Command-line tool
+S3 Sync is also available as an npm package:
 
 ```bash
 npm install -g @eyevinn/s3-sync
-```
-
-## Basic Usage
-
-```bash
 s3-sync <source-s3-url> <destination-s3-url> [options]
 ```
 
-## Command-Line Options
+Options:
+* Source: `--source-region`, `--source-endpoint`, `--source-access-key`, `--source-secret-key`, `--source-session-token`
+* Destination: `--dest-region`, `--dest-endpoint`, `--dest-access-key`, `--dest-secret-key`, `--dest-session-token`
+* Additional: `--staging-dir` (staging directory, default `/tmp/data`), `--single-file` (use copy instead of sync for one object), `--aws-cli-path` (full path to the AWS CLI, default `aws`)
 
-### Source S3 Configuration
-- `--source-region`: Source S3 region
-- `--source-endpoint`: Source S3 endpoint  
-- `--source-access-key`: Source S3 access key
-- `--source-secret-key`: Source S3 secret key
-- `--source-session-token`: Source S3 session token
+All CLI options can also be set with environment variables, for example `SOURCE_ACCESS_KEY`.
 
-### Destination S3 Configuration
-- `--dest-region`: Destination S3 region
-- `--dest-endpoint`: Destination S3 endpoint
-- `--dest-access-key`: Destination S3 access key
-- `--dest-secret-key`: Destination S3 secret key
-- `--dest-session-token`: Destination S3 session token
-
-### Additional Options
-- `--staging-dir`: Staging directory (default: `/tmp/data`)
-- `--single-file`: Use copy instead of sync for single file operations
-- `--aws-cli-path`: Full path to AWS CLI executable (default: `aws`)
-
-## Environment Variables
-
-All CLI options can be configured using environment variables for easier deployment and CI/CD integration.
-
-# Additional Documentation
-
-- [Guide to setup a MinIO server instance](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
-- [Guide to setup a Web user interface for your storage](https://docs.osaas.io/osaas.wiki/Service%3A-Filestash.html)
-- [S3 Sync GitHub Repository](https://github.com/Eyevinn/s3-sync)
+## Resources
+* [Set up a MinIO server instance](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
+* [Web user interface for your storage (Filestash)](https://docs.osaas.io/osaas.wiki/Service%3A-Filestash.html)
+* [S3 Sync on GitHub](https://github.com/Eyevinn/s3-sync)
