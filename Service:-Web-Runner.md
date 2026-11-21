@@ -84,7 +84,7 @@ OSC injects these variables into the app after parameter store values are loaded
 If you set `AUTH_URL` or `APP_URL` in your parameter store, those values take precedence. The auto-injected `AUTH_URL` is compatible with NextAuth v5 (Auth.js). For NextAuth v4, set `NEXTAUTH_URL` in your parameter store instead.
 
 ### Configuring your application
-Use the [Application Config Service](https://app.osaas.io/dashboard/service/eyevinn-app-config-svc) to manage configuration values. When the Web Runner starts, it looks up the Application Config Service instance named in `ConfigService` and loads its values as environment variables. For example, the values `AWS_ACCESS_KEY_ID=admin` and `CHANNELURL=https://eyevinnlab.ce.prod.osaas.io/channels/mychannel/master.m3u8` become available as `process.env.CHANNELURL` in your code.
+Use the [Application Config Service](https://docs.osaas.io/osaas.wiki/Service%3A-App-Config-Svc.html) to manage configuration values. When the Web Runner starts, it looks up the Application Config Service instance named in `ConfigService` and loads its values as environment variables. For example, the values `AWS_ACCESS_KEY_ID=admin` and `CHANNELURL=https://eyevinnlab.ce.prod.osaas.io/channels/mychannel/master.m3u8` become available as `process.env.CHANNELURL` in your code.
 
 To fetch a configuration value at run time, call the config service API. This example gets the value `channelurl` from the Application Config instance `tvappconfig`:
 
