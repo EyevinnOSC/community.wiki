@@ -1,55 +1,49 @@
-# Getting Started
+# Owncast
 
-Owncast is a self-hosted, open-source live video streaming and chat server. You can stream to it from OBS, Restream, or any RTMP-compatible encoder, and viewers watch via a built-in web player. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/owncast-owncast), Owncast gives you a fully branded live streaming experience without depending on Twitch, YouTube, or any other platform.
+[Owncast](https://app.osaas.io/dashboard/service/owncast-owncast) (serviceId `owncast-owncast`, license MIT) is a self-hosted, open-source live video streaming and chat server. You stream to it from OBS, Restream or any RTMP-compatible encoder, and viewers watch through a built-in web player. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance.
 
-## Prerequisites
+## What it can do
+* Receive a live stream over RTMP from OBS or another RTMP-compatible encoder.
+* Serve a branded landing page with a built-in web player and chat.
+* Give you control over content, interface and audience without depending on a third-party platform.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+Owncast has no dependencies and its only option is the instance name. Call `create-service-instance` with `serviceId: "owncast-owncast"`:
 
-## Step 1: Create an Owncast instance
+```json
+{ "name": "mylivestream" }
+```
 
-Navigate to the [Owncast service in the OSC web console](https://app.osaas.io/dashboard/service/owncast-owncast). Click **Create owncast** and enter a name for your instance.
+Then `wait-for-service-ready` (or `get-instance-status`) and `describe-service-instance` to get the instance URL.
 
-| Field | Description |
-|---|---|
-| **name** | Unique name for this Owncast instance |
+Equivalent OSC CLI usage: `osc create owncast-owncast mylivestream`
 
-Click **Create**. Wait for the status to turn green.
+## Options
 
-## Step 2: Log in to the admin panel
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Unique name of the instance. Letters, digits and underscore (`^\w+$`); OSC limits names to 20 characters. |
 
-Click the instance card to open Owncast. The admin panel is at `/admin`. Log in with the default credentials:
+## Using the instance
 
-- **Username:** `admin`
-- **Password:** `abc123`
+### Admin panel
+The admin panel is at `/admin` on the instance URL. Owncast's default credentials are username `admin` and password `abc123`. Change the admin password immediately in the admin panel (Server Setup, Basic Info).
 
-**Change the admin password immediately** under **Server Setup → Basic Info**.
+### Stream key
+In the admin panel go to Server Setup, Basic Info and set a Stream Key. This is the key you enter in your streaming software.
 
-## Step 3: Configure your stream key
-
-In the admin panel, go to **Server Setup → Basic Info** and set a **Stream Key** — this is what you will enter in OBS or your streaming software.
-
-## Step 4: Go live with OBS
-
-In OBS Studio, open **Settings → Stream** and configure:
+### Go live with OBS
+In OBS Studio open Settings, Stream and configure:
 
 | Field | Value |
 |---|---|
-| **Service** | Custom |
-| **Server** | `rtmp://<instance>.owncast-owncast.auto.prod-se.osaas.io/live` |
-| **Stream Key** | The key you set in Step 3 |
+| Service | Custom |
+| Server | `rtmp://<instance>.owncast-owncast.auto.prod-se.osaas.io/live` |
+| Stream Key | The key you set in the admin panel |
 
-Click **Start Streaming**. Your stream will appear on the Owncast landing page within a few seconds.
-
-## CLI usage
-
-```bash
-osc create owncast-owncast mylivestream
-```
+Start streaming; the stream appears on the Owncast landing page within a few seconds.
 
 ## Resources
-
-- [Owncast documentation](https://owncast.online/docs/)
-- [GitHub repository](https://github.com/owncast/owncast)
-- [OBS Studio](https://obsproject.com/)
-- [Owncast service on OSC](https://app.osaas.io/dashboard/service/owncast-owncast)
+* [Owncast documentation](https://owncast.online/docs/)
+* [GitHub repository](https://github.com/owncast/owncast)
+* [OBS Studio](https://obsproject.com/)
