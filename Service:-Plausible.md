@@ -1,89 +1,58 @@
-# Getting Started
-Plausible Analytics is a lightweight, privacy-friendly alternative to Google Analytics. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/plausible-analytics), Plausible collects only the data you need, stores no cookies, and is fully GDPR-compliant. This tutorial walks you through the steps to get started.
+# Plausible
 
-**Storage:** up to 10 GiB per instance.
+[Plausible Analytics](https://app.osaas.io/dashboard/service/plausible-analytics) (serviceId `plausible-analytics`) is a lightweight, cookie-free, privacy-focused alternative to Google Analytics. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. License: AGPL-3.0.
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## What it can do
+* Single-page dashboard with pageviews, referrers and goals, without collecting personal data and without cookies.
+* Track any website by adding a small script tag to its pages.
+* Store site configuration, goals and user accounts in PostgreSQL and all pageview and event data in ClickHouse.
 
-## Step 1: Create a PostgreSQL database
-Plausible uses PostgreSQL for storing site configuration, goals, and user accounts. Navigate to the [PostgreSQL service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql). Click on "Create psql-db" and enter a name for the instance and a password.
+## Creating an instance
+Plausible needs two databases. Create both first and confirm they are running:
+* [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html) (`birme-osc-postgresql`) for site configuration, goals and user accounts.
+* [ClickHouse](https://docs.osaas.io/osaas.wiki/Service%3A-ClickHouse.html) (`clickhouse-clickhouse`) for pageview and event data. Create it with a database and user, for example `Db` and `User` set to `plausible` and a `Password`.
 
-Based on the IP and port, the connection URL is `postgresql://postgres:<password>@<IP>:<PORT>/postgres`.
+Read each database's IP and port with `describe-service-instance`, build the connection URLs, and store them with `create-service-secret` (serviceId `plausible-analytics`), for example `pgurl` and `churl`. Then create the instance with `create-service-instance` using `serviceId: "plausible-analytics"`. The name must be alphanumeric and at most 20 characters.
 
-## Step 2: Create a ClickHouse database
-Plausible stores all pageview and event data in ClickHouse for high-performance analytics queries. Navigate to the [ClickHouse service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/clickhouse-clickhouse). Click on "Create clickhouse" and fill in:
-
-* **Name**: a name for your ClickHouse instance (alphanumeric only)
-* **Db**: a database name, e.g. `plausible`
-* **User**: a database user, e.g. `plausible`
-* **Password**: a password for that user
-
-Once the instance is running, note the IP and port. The connection URL will be `http://plausible:<password>@<IP>:<PORT>/plausible`.
-
-## Step 3: Store connection URLs as secrets
-Navigate to the [Plausible Analytics service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/plausible-analytics). Go to the tab "Service Secrets" and click on "New Secret".
-
-Create the following secrets:
-
-* `pgurl` with the PostgreSQL connection URL from Step 1
-* `churl` with the ClickHouse connection URL from Step 2
-
-## Step 4: Create the Plausible instance
-Go to the tab "My server" and click on "Create server". Fill in:
-
-* **Name**: a name for your instance (alphanumeric only)
-* **PostgreSQLUrl**: `{{secrets.pgurl}}`
-* **ClickHouseDbUrl**: `{{secrets.churl}}`
-
-Click on the instance card when the status is green and "running".
-
-## Step 5: Set up your site
-Open the instance URL in your browser. You will be prompted to create an admin account on first visit. Enter your email address and a password.
-
-Once logged in:
-
-1. Click "Add a website" and enter your domain name
-2. Copy the tracking script snippet shown after adding the site
-3. Paste the snippet into the `<head>` section of your website's HTML
-
-Your traffic will start appearing in the Plausible dashboard within a minute of the first page visit.
-
-**Example tracking snippet:**
-```html
-<script defer data-domain="yourdomain.com" src="https://<your-plausible-instance>/js/script.js"></script>
+```json
+{
+  "name": "myplausible",
+  "PostgreSQLUrl": "{{secrets.pgurl}}",
+  "ClickHouseDbUrl": "{{secrets.churl}}"
+}
 ```
 
-Replace `yourdomain.com` with your actual domain and `<your-plausible-instance>` with your Plausible instance URL.
+Wait with `wait-for-service-ready`, then use `describe-service-instance` for the instance URL.
 
-## Using the CLI
+## Options
 
-You can also create a Plausible instance using the OSC CLI:
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only, at most 20 characters. |
+| PostgreSQLUrl | Yes | string, sensitive | PostgreSQL connection URL for site configuration, goals and user accounts. Examples used in OSC tutorials: `postgres://postgres:<password>@<IP>:<PORT>/postgres` or `postgresql://postgres:<password>@<IP>:<PORT>/postgres`. |
+| ClickHouseDbUrl | Yes | string, sensitive | ClickHouse connection URL for pageview and event data. Examples used in OSC tutorials: `clickhouse://<user>:<password>@<IP>:<PORT>` or `http://<user>:<password>@<IP>:<PORT>/<database>`. |
+
+Both options are sensitive: store them as service secrets and reference them as `{{secrets.NAME}}`, which only works as the entire field value.
+
+## Using the instance
+Plausible has no default admin account. The first time you open the instance URL, register an account with name, email and password. Then add a website: enter the domain without `http://` or `https://`, and paste the tracking script into the `<head>` of your pages. Traffic appears in the dashboard shortly after the first page visit.
+
+```html
+<script defer data-domain="example.com" src="https://<your-instance-url>/js/script.js"></script>
+```
+
+OSC CLI form:
 
 ```bash
-# Create a PostgreSQL database
-npx @osaas/cli create birme-osc-postgresql mypgdb -o PostgresPassword="pgpassword"
-
-# Create a ClickHouse database
-npx @osaas/cli create clickhouse-clickhouse mychdb \
-  -o Db="plausible" \
-  -o User="plausible" \
-  -o Password="chpassword"
-
-# Create the Plausible instance
-npx @osaas/cli create plausible-analytics myanalytics \
-  -o PostgreSQLUrl="postgresql://postgres:pgpassword@<PG_IP>:<PG_PORT>/postgres" \
-  -o ClickHouseDbUrl="http://plausible:chpassword@<CH_IP>:<CH_PORT>/plausible"
+osc create plausible-analytics myplausible \
+  -o PostgreSQLUrl="{{secrets.pgurl}}" \
+  -o ClickHouseDbUrl="{{secrets.churl}}"
 ```
 
-## Configuration Options
-
-| Option | Required | Description |
-|--------|----------|-------------|
-| `PostgreSQLUrl` | Yes | PostgreSQL connection string for storing site configuration, goals, and user accounts. |
-| `ClickHouseDbUrl` | Yes | ClickHouse connection string for storing all pageview and event data. |
+## Limitations
+* Storage is limited to 10 GiB per instance.
 
 ## Resources
-* [Plausible Documentation](https://plausible.io/docs)
-* [Plausible Self-Hosting Guide](https://plausible.io/docs/self-hosting)
+* [Plausible documentation](https://plausible.io/docs)
+* [Plausible self-hosting guide](https://plausible.io/docs/self-hosting)
 * [Plausible on GitHub](https://github.com/plausible/analytics)
