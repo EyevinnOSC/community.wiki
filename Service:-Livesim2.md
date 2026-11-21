@@ -1,34 +1,45 @@
-# Getting Started
-Livesim 2 is an open-source MPEG-DASH live stream simulator from the DASH Industry Forum. It generates infinite, continuously updating MPEG-DASH manifests from pre-encoded content, making it ideal for testing DASH players, adaptive bitrate logic, and live stream integrations without needing a real encoder or live feed. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/dash-industry-forum-livesim2).
+# Livesim 2
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+[Livesim 2](https://app.osaas.io/dashboard/service/dash-industry-forum-livesim2) (serviceId `dash-industry-forum-livesim2`, BSD license) is an open-source MPEG-DASH live stream simulator from the DASH Industry Forum. It generates infinite, continuously updating DASH manifests from pre-encoded content, so you can test DASH players, adaptive bitrate logic and live stream integrations without a real encoder or live feed. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance.
 
-## Create a Livesim 2 instance
-Navigate to the [Livesim 2 service](https://app.osaas.io/dashboard/service/dash-industry-forum-livesim2). Go to the "My livesim2" tab and click "Create livesim2". Fill in:
+## What it can do
+* Produce infinite live DASH streams from looping built-in test content, presented with a sliding window.
+* Change stream behavior through URL path parameters (SegmentTimeline, availabilityTimeOffset, multi-period and more).
+* Support flexible content handling and on-the-fly subtitles in multiple languages (per the project description).
+* Serve as a test and demo source for players and live workflows.
 
-* **Name**: a name for your instance (alphanumeric only)
+## Creating an instance
+Livesim 2 has no dependencies and its only option is the instance name. Call `create-service-instance` with `serviceId: "dash-industry-forum-livesim2"`:
 
-Click on the instance card when the status is green and "running".
+```json
+{ "name": "mylivesim" }
+```
 
-## Using the stream simulator
-Once running, Livesim 2 serves MPEG-DASH manifests at your instance URL. The server includes built-in test content that loops continuously, presenting it as a live stream with a sliding window.
+Then `wait-for-service-ready` (or `get-instance-status`) and `describe-service-instance` to get the instance URL.
 
-Access the default test stream:
+Equivalent OSC CLI usage: `osc create dash-industry-forum-livesim2 mylivesim`
+
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore (`^\w+$`); OSC limits names to 20 characters. |
+
+## Using the instance
+The default test stream is available at:
+
 ```
 https://<your-instance-url>/livesim2/testpic_2s/Manifest.mpd
 ```
 
-The simulator supports URL path parameters to control stream behavior, for example:
+URL path parameters control stream behavior, for example:
+* `/livesim2/segtimeline_1/testpic_2s/Manifest.mpd` to use SegmentTimeline
+* `/livesim2/ato_inf/testpic_2s/Manifest.mpd` to set availabilityTimeOffset to infinity
+* `/livesim2/periods_60/testpic_2s/Manifest.mpd` for a multi-period stream with 60-second periods
 
-* `/livesim2/segtimeline_1/testpic_2s/Manifest.mpd` — use SegmentTimeline
-* `/livesim2/ato_inf/testpic_2s/Manifest.mpd` — set availabilityTimeOffset to infinity
-* `/livesim2/periods_60/testpic_2s/Manifest.mpd` — multi-period stream with 60-second periods
+The full list of URL parameters is in the [Livesim 2 README](https://github.com/Dash-Industry-Forum/livesim2).
 
-Full documentation of URL parameters is available in the [Livesim 2 README](https://github.com/Dash-Industry-Forum/livesim2).
-
-## Usage Example
-Play the simulated live stream using a DASH player:
+Play the stream with a DASH player:
 
 ```javascript
 // Using dash.js
@@ -41,14 +52,9 @@ player.initialize(
 ```
 
 Or test with `ffprobe`:
+
 ```bash
 ffprobe https://<your-instance-url>/livesim2/testpic_2s/Manifest.mpd
-```
-
-## CLI
-
-```bash
-osc create dash-industry-forum-livesim2 mylivesim
 ```
 
 ## Resources
