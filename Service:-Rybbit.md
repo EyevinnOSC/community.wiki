@@ -1,75 +1,64 @@
-# Getting Started
+# Rybbit
 
-[Rybbit](https://app.osaas.io/dashboard/service/rybbit-io-rybbit) is an open-source, privacy-first alternative to Google Analytics. It provides a beautiful dashboard with real-time analytics, session replay, custom events, funnels, and geographic tracking. This guide walks you through setting up Rybbit on Eyevinn Open Source Cloud.
+[Rybbit](https://app.osaas.io/dashboard/service/rybbit-io-rybbit) (serviceId `rybbit-io-rybbit`) is an open source (AGPL-3.0), privacy-friendly alternative to Google Analytics with real-time dashboards, session replay, custom events, funnels and geographic tracking. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance that needs a PostgreSQL and a ClickHouse database. Source: [rybbit-io/rybbit](https://github.com/rybbit-io/rybbit).
 
-## Prerequisites
+## What it can do
+* Collect and show web analytics: pageviews, events, sessions, funnels and real-time dashboards.
+* Record session replays.
+* Show geographic analytics (country, region, city) and map visualizations when a Mapbox token is configured.
+* Run privately: sign-up can be disabled so only invited users can access it.
 
-- An [Eyevinn OSC account](https://app.osaas.io/) (free tier works for getting started)
-- A ClickHouse instance for analytics data storage
-- A PostgreSQL instance for application metadata
-- Optionally a Valkey (Redis) instance for caching and job queues
+## Creating an instance
+Create the dependencies first and confirm they are running:
+1. [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html) (serviceId `birme-osc-postgresql`) for application metadata (user accounts, site configuration, organization settings). Note the user, password and database name you set.
+2. [ClickHouse](https://docs.osaas.io/osaas.wiki/Service%3A-ClickHouse.html) (serviceId `clickhouse-clickhouse`) for analytics data. Do not set a ClickHouse user, so it uses the `default` user: Rybbit uses the `default` username and has no option to change it. Set a password, because Rybbit requires `ClickhousePassword`. Use `describe-service-instance` to get the ClickHouse instance URL, which looks like `https://<name>.clickhouse-clickhouse.auto.prod-se.osaas.io`.
+3. Optionally [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html) (serviceId `valkey-io-valkey`) for caching and queues.
 
-## Step 1: Create the required database instances
+Create service secrets with `create-service-secret` on serviceId `rybbit-io-rybbit` for the passwords and for `BetterAuthSecret`, a long random string you can generate with `openssl rand -hex 32`. Then call `create-service-instance` with `serviceId: "rybbit-io-rybbit"`:
 
-Rybbit needs two databases: PostgreSQL for application data and ClickHouse for analytics data.
-
-### Create a PostgreSQL instance
-
-Create a PostgreSQL instance and note down the user, password, and database name you set.
-
-### Create a ClickHouse instance
-
-Create a ClickHouse instance. **Do not set a user** — leave the user field empty so ClickHouse uses the `default` user. Rybbit hardcodes the `default` username internally and has no configuration field to change it. You **must set a password** — Rybbit requires the `ClickhousePassword` field.
-
-**Important:** After your ClickHouse instance is running, note its **instance URL** from the instance card. It will look like:
-
-```
-https://<name>.clickhouse-clickhouse.auto.prod-se.osaas.io
-```
-
-You will need this full URL for the Rybbit configuration (not just the IP address).
-
-## Step 2: Create a Rybbit service secret
-
-Create a service secret for the `BetterAuthSecret` value. This should be a long random string used for encrypting authentication tokens. You can generate one with:
-
-```
-openssl rand -hex 32
+```json
+{
+  "name": "myrybbit",
+  "PostgresHost": "<postgres-host>",
+  "PostgresPort": "<postgres-port>",
+  "PostgresUser": "<postgres-user>",
+  "PostgresPassword": "{{secrets.pgpassword}}",
+  "PostgresDb": "<postgres-db>",
+  "ClickhouseHost": "https://<name>.clickhouse-clickhouse.auto.prod-se.osaas.io",
+  "ClickhousePassword": "{{secrets.chpassword}}",
+  "BetterAuthSecret": "{{secrets.rybbitauth}}"
+}
 ```
 
-## Step 3: Create the Rybbit instance
+Wait for the instance to be running (`wait-for-service-ready`) and use `describe-service-instance` for the URL. Open it, create your first admin account and start adding websites to track.
 
-When creating the Rybbit instance, fill in the configuration fields:
+Common mistakes:
+* `ClickhouseHost` must be a full URL with protocol. A bare IP such as `203.0.113.10` makes the app crash with "ClickHouse URL is malformed".
+* Creating the ClickHouse instance with a custom user means Rybbit cannot authenticate; leave the user empty.
+* `ClickhousePassword` must match the password set on the `default` user of the ClickHouse instance.
 
-| Field | Value | Notes |
-|---|---|---|
-| **PostgresHost** | IP or hostname of your PostgreSQL instance | From the PostgreSQL instance card |
-| **PostgresPort** | Port of your PostgreSQL instance | From the PostgreSQL instance card |
-| **PostgresUser** | PostgreSQL username | The user you set when creating the instance |
-| **PostgresPassword** | PostgreSQL password | The password you set when creating the instance |
-| **PostgresDb** | PostgreSQL database name | The database you set when creating the instance |
-| **ClickhouseHost** | Full URL of your ClickHouse instance | **Must be a full URL**, e.g. `https://myinstance.clickhouse-clickhouse.auto.prod-se.osaas.io`. Do NOT use a bare IP address. |
-| **ClickhousePassword** | ClickHouse password | **Required.** Must match the password set on the `default` user of the ClickHouse instance. |
-| **ClickhouseDb** | ClickHouse database name | Optional. Defaults to `default` if not set. |
-| **BetterAuthSecret** | Random secret string | Use the secret you created in Step 2 |
-| **RedisHost** | Hostname of Valkey/Redis instance | Optional, for caching and job queues |
-| **RedisPort** | Port of Valkey/Redis instance | Optional |
-| **RedisPassword** | Valkey/Redis password | Optional |
+## Options
 
-### Common mistakes
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| PostgresHost | Yes | string | Hostname or IP address of the PostgreSQL server, used for user accounts, site configuration and organization settings. |
+| PostgresPort | No | string | Port of the PostgreSQL server. Defaults to 5432. |
+| PostgresUser | Yes | string | PostgreSQL user. It needs permission to create, read, update and delete data in the database. |
+| PostgresPassword | Yes | string, sensitive | Password of the PostgreSQL user. |
+| PostgresDb | Yes | string | Name of the PostgreSQL database Rybbit uses for its application data. |
+| ClickhouseHost | Yes | string | Full URL of the ClickHouse server (see above), used for high-volume analytics data (pageviews, events, sessions). Not a bare IP address. |
+| ClickhouseDb | No | string | ClickHouse database for analytics data. Defaults to `default` if not set. |
+| ClickhousePassword | Yes | string, sensitive | Password of the ClickHouse `default` user. |
+| BetterAuthSecret | Yes | string, sensitive | Secret used by Rybbit's authentication system to encrypt and sign tokens and sessions. A long random string, unique to your installation. |
+| RedisHost | No | string | Hostname of a Redis-compatible server, used for caching, session storage and queues. Optional, recommended for production. |
+| RedisPort | No | string | Port of the Redis server. Defaults to 6379. |
+| RedisPassword | No | string, sensitive | Password of the Redis server, if authentication is enabled. |
+| DisableSignup | No | boolean | When true, new users cannot create accounts through sign-up. Useful for private installations. |
+| MapboxToken | No | string | Mapbox API token enabling the advanced map visualizations (interactive globe, location maps down to city level). |
+| ResendApiKey | No | string, sensitive | Resend API key for transactional emails such as password resets and invitations. Without it, email-dependent features may not work. |
 
-- **ClickhouseHost must be a URL, not an IP**: The ClickHouse client library requires a full URL with protocol (e.g., `https://myinstance.clickhouse-clickhouse.auto.prod-se.osaas.io`). A bare IP like `203.0.113.10` will cause the app to crash with "ClickHouse URL is malformed".
-- **Do not set a ClickHouse user**: Rybbit connects as the `default` user and has no config field to change this. If you create the ClickHouse instance with a custom user, Rybbit cannot authenticate. Leave the user field empty when creating the ClickHouse instance.
-- **ClickHouse password is required**: Even though the ClickHouse instance creation does not enforce a password, you must set one because Rybbit requires `ClickhousePassword`. Set the password on the ClickHouse instance (on the `default` user) and use the same password in the Rybbit config.
+Sensitive options (`PostgresPassword`, `ClickhousePassword`, `BetterAuthSecret`, `RedisPassword`, `ResendApiKey`) should be service secrets passed as `{{secrets.NAME}}` as the whole field value. Changing a secret later does not restart a running instance.
 
-## Step 4: Access Rybbit
-
-Once the instance is running, open the instance URL shown on the instance card. You can create your first admin account and start adding websites to track.
-
-## Optional configuration
-
-| Field | Description |
-|---|---|
-| **MapboxToken** | Mapbox API token for advanced geographic map visualizations |
-| **ResendApiKey** | Resend API key for transactional emails (password resets, invitations) |
-| **DisableSignup** | Set to `true` to prevent new user registrations |
+## Resources
+* [Rybbit on GitHub](https://github.com/rybbit-io/rybbit)
