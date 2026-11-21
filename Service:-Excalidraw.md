@@ -1,43 +1,40 @@
-# Getting Started
+# Excalidraw
 
-Excalidraw is an open source virtual whiteboard for sketching hand-drawn-like diagrams, wireframes, and notes collaboratively. It features an infinite canvas, a clean minimal interface, and real-time collaboration. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/excalidraw-excalidraw), you can deploy your own private Excalidraw instance in seconds with no configuration required.
+[Excalidraw](https://app.osaas.io/dashboard/service/excalidraw-excalidraw) (serviceId `excalidraw-excalidraw`) is an open source virtual whiteboard for sketching hand-drawn-like diagrams, wireframes and notes collaboratively. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT. Source: [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw).
 
-## Prerequisites
+## What it can do
+* Draw on an infinite canvas with shapes, arrows, lines, text and freehand strokes.
+* Collaborate in real time through a shared session link.
+* Export drawings as PNG, SVG or `.excalidraw` files.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+Call `create-service-instance` with `serviceId: "excalidraw-excalidraw"`. The instance name must be alphanumeric and at most 20 characters. No configuration and no other OSC service is required.
 
-## Step 1: Create an Excalidraw instance
+```json
+{ "name": "myboard" }
+```
 
-Navigate to the [Excalidraw service in the OSC web console](https://app.osaas.io/dashboard/service/excalidraw-excalidraw). Go to the **My excalidraws** tab and click **Create excalidraw**. Enter:
+Wait with `wait-for-service-ready` (or `get-instance-status`) and read the URL with `describe-service-instance`.
 
-- **Name**: a unique name for your instance (alphanumeric only, e.g. `myboard`)
+## Options
 
-Click **Create** and wait for the status indicator to turn green.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/underscore only, at most 20 characters. |
 
-## Step 2: Open your whiteboard
+The service has no other options and no secrets.
 
-Click the instance URL to open Excalidraw in your browser. The whiteboard is immediately ready — no login required. Start drawing using the toolbar on the left:
+## Using the instance
+Open the instance URL; the whiteboard is ready without login. The toolbar offers rectangle, ellipse, diamond, arrow and line shapes, text, freehand draw and an eraser.
 
-- **Rectangle, ellipse, diamond, arrow, line** — basic shapes and connectors
-- **Text** — add labels and annotations
-- **Draw** — freehand strokes
-- **Eraser** — remove elements
-
-## Collaboration
-
-To collaborate in real-time, click the **Live collaboration** button (the person icon in the top right) and share the session link with your team. All participants see changes instantly.
-
-## Exporting your drawing
-
-Click the hamburger menu (top left) and select **Export image** to save your drawing as a PNG, SVG, or Excalidraw file. The Excalidraw format (`.excalidraw`) preserves all element data and can be re-imported later via **Load** in the same menu.
+* **Collaboration:** click the **Live collaboration** button (person icon, top right) and share the session link. All participants see changes instantly.
+* **Export:** open the hamburger menu (top left) and choose **Export image** to save as PNG, SVG or Excalidraw file. The `.excalidraw` format keeps all element data and can be re-imported with **Load** in the same menu.
 
 ## CLI usage
-
 ```bash
 osc create excalidraw-excalidraw myboard
 ```
 
 ## Resources
-
-- [Excalidraw documentation](https://docs.excalidraw.com/)
-- [Excalidraw on GitHub](https://github.com/excalidraw/excalidraw)
+* [Excalidraw documentation](https://docs.excalidraw.com/)
+* [Excalidraw on GitHub](https://github.com/excalidraw/excalidraw)
