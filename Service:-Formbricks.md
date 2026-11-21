@@ -1,41 +1,48 @@
-# Getting Started
+# Formbricks
 
-Revolutionize user engagement with Formbricks, the open-source Qualtrics alternative! Create conversion-optimized, privacy-first surveys effortlessly. Empower your team with transformational insights today!. Available as an [open web service](https://app.osaas.io/dashboard/service/formbricks-formbricks) you can quickly get started. This guide describes how.
+[Formbricks](https://app.osaas.io/dashboard/service/formbricks-formbricks) (serviceId `formbricks-formbricks`) is an open source Qualtrics alternative for creating privacy-first, conversion-optimized surveys. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 20 GiB of storage per instance. Source: [formbricks/formbricks](https://github.com/formbricks/formbricks).
 
-**Storage:** up to 20 GiB per instance.
+## What it can do
+* Create and run surveys and collect user feedback.
+* Store survey data in a PostgreSQL database that you provide.
+* Support file uploads in surveys when an S3 bucket is configured.
 
-## Prerequisites
+## Creating an instance
+Create a PostgreSQL database first and confirm it is running. The [Postgres Vector](https://docs.osaas.io/osaas.wiki/Service%3A-Postgres-Vector.html) service (`pgvector-pgvector`) works:
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/).
+1. Store the database password as a service secret (`create-service-secret`, `serviceId: "pgvector-pgvector"`, name `dbpassword`).
+2. `create-service-instance` with `serviceId: "pgvector-pgvector"` and `{ "name": "formbricks", "PostgresPassword": "{{secrets.dbpassword}}", "PostgresUser": "formbricks", "PostgresDb": "formbricks" }`.
+3. When it is running, read the address and port with `describe-service-instance` and build the URL `postgresql://formbricks:<db-password>@<instance-ip>:<instance-port>/formbricks`.
 
-## Step 1: Setup a Postgres Vector Database
+Store that whole URL as a service secret for Formbricks (`create-service-secret`, `serviceId: "formbricks-formbricks"`, name `psql`); a `{{secrets.NAME}}` reference only works as the entire field value. Then create the instance with `serviceId: "formbricks-formbricks"`:
 
-Navigate to the [Postgres Vector service in the Open Source Cloud web console](https://app.osaas.io/dashboard/service/pgvector-pgvector) and decide for a database password that you store in a secret. For instructions on how to work with secrets in Open Source Cloud read this [guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html). Store the password in a secret called dbpassword.
+```json
+{
+  "name": "guide",
+  "DatabaseUrl": "{{secrets.psql}}"
+}
+```
 
-Now click on the "Create database" button and enter the following values:
+Verify with `wait-for-service-ready` or `describe-service-instance`, then open the instance URL in a browser.
 
-- **Name:** `formbricks`
-- **PostgresPassword:** `{{secrets.dbpassword}}`
-- **PostgresUser:** `formbricks`
-- **PostgresDb:** `formbricks`
+## Options
 
-<img width="458" alt="Skärmavbild 2025-07-04 kl  17 08 09" src="https://github.com/user-attachments/assets/7daa16bb-9fdf-467b-83cc-fec2afea6ac3" />
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/word characters only (`^\w+$`), at most 20 characters. |
+| DatabaseUrl | Yes | string, sensitive | PostgreSQL connection URL, for example `postgresql://user:password@host:5432/formbricks`. Sets `DATABASE_URL`. The OSC entrypoint exits if it is not set. |
+| AwsAccessKeyId | No | string, sensitive | Access key ID for the S3 account used for file uploads. |
+| AwsSecretAccessKey | No | string, sensitive | Secret access key that belongs to AwsAccessKeyId. |
+| AwsRegion | No | string | AWS region of the upload bucket. |
+| S3BucketName | No | string | Name of the S3 bucket for uploaded files (upstream `S3_BUCKET_NAME`), for example `my-formbricks-uploads`. Formbricks enables file upload features only when this is set. |
+| S3EndpointUrl | No | string | Endpoint URL of an S3-compatible provider such as MinIO, DigitalOcean Spaces or Wasabi (upstream `S3_ENDPOINT_URL`), for example `https://nyc3.digitaloceanspaces.com`. Leave empty for AWS S3. |
 
-Now the Postgres database is created and once it is up and running take a note of the URL to the database. The URL is constructed as `postgresql://formbricks:<db-password>@<instance-ip>:<instance-port>/formbricks`.
+Pass sensitive options (`DatabaseUrl`, `AwsAccessKeyId`, `AwsSecretAccessKey`) as `{{secrets.NAME}}` secrets.
 
-Replace the `<db-password>`, `<instance-ip>` and `<instance-port>` with the values of your instance.
+## Limitations
+* Storage is limited to 20 GiB per instance.
+* File uploads need S3 settings (`S3BucketName` and credentials); without a bucket the upload features are disabled.
 
-## Step 2: Create Formbricks instance
-
-Now it is time to create your Formbricks instance. Navigate to its [service page in OSC](https://app.osaas.io/dashboard/service/formbricks-formbricks). Store the URL to the Postgres database in a secret called `psql`.
-
-Click on the button "Create automatisch" and enter the following parameters.
-
-- **Name:** `guide`
-- **PostgresUrl:** `{{secrets.psql}}`
-
-<img width="458" alt="Skärmavbild 2025-07-04 kl  17 11 25" src="https://github.com/user-attachments/assets/72ab821f-8489-4930-bbbc-b8880057e648" />
-
-Once the instance is up and running you can click on the instance card.
-
-<img width="1414" alt="Skärmavbild 2025-07-04 kl  17 12 14" src="https://github.com/user-attachments/assets/d363fc8e-1ee5-460a-b5f1-d949b60c66db" />
+## Resources
+* [Formbricks on GitHub](https://github.com/formbricks/formbricks)
+* [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html)
