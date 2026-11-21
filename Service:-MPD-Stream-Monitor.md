@@ -1,31 +1,36 @@
-# Getting Started
+# MPD Stream Monitor
 
-[MPD Stream Monitor](https://app.osaas.io/dashboard/service/eyevinn-dash-monitor) continuously monitors one or more MPEG-DASH live streams for manifest errors and inconsistencies. It exposes a REST API for adding and removing streams, and a Prometheus-compatible metrics endpoint for integration with Grafana dashboards.
+[MPD Stream Monitor](https://app.osaas.io/dashboard/service/eyevinn-dash-monitor) (serviceId `eyevinn-dash-monitor`) continuously monitors MPEG-DASH live streams for manifest errors and inconsistencies. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT. For HLS streams see [Service: HLS Stream Monitor](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-Stream-Monitor.html).
 
-Checks performed on each stream include: MPD fetch success, XML validity, period continuity, publish time progression, staleness detection, segment timeline gaps, codec and bitrate validity, and time shift buffer depth.
+## What it can do
+* Monitor one or more DASH live streams, added and removed through a REST API.
+* Check on each stream: MPD fetch success, XML validity, period continuity, publish time progression, staleness detection, segment timeline gaps, codec and bitrate validity, and time shift buffer depth.
+* Expose a Prometheus-compatible (OpenMetrics) metrics endpoint for integration with Grafana dashboards.
+* Provide Swagger API documentation for its REST API.
 
-If you need to monitor HLS streams instead, see [Service: HLS Stream Monitor](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-Stream-Monitor.html).
+## Creating an instance
+MPD Stream Monitor has no dependencies on other OSC services. Create it with `create-service-instance`, `serviceId: "eyevinn-dash-monitor"`:
 
-## Prerequisites
+```json
+{ "name": "mymonitor" }
+```
 
-- An OSC account ([sign up here](https://app.osaas.io/))
-
-## Step 1: Create an instance
-
-Navigate to [MPD Stream Monitor](https://app.osaas.io/dashboard/service/eyevinn-dash-monitor) in the OSC console, click **Create dash-monitor**, and enter a name.
-
-Or use the CLI:
+Use `wait-for-service-ready` or `get-instance-status` to confirm it is running, then `describe-service-instance` for the instance URL. With the OSC CLI:
 
 ```bash
 export OSC_ACCESS_TOKEN=<your-personal-access-token>
 npx -y @osaas/cli create eyevinn-dash-monitor mymonitor
 ```
 
-Wait for the instance to reach **Running** state. From the instance menu, click **Open API Docs** to access the Swagger UI.
+## Options
 
-## Step 2: Add a stream to monitor
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| nodeEnv | No | string | Runtime environment mode of the service (Node.js `NODE_ENV`), which can affect logging and error handling. The default is `development`. |
 
-Use the REST API to register a DASH stream. The `stale_limit` (milliseconds) controls how long a manifest can go without updating before the monitor reports a staleness error.
+## Using the instance
+Register a DASH stream through the REST API. `stale_limit` (milliseconds) controls how long a manifest can go without updating before the monitor reports a staleness error. Several streams can be registered in one request by listing them in the `streams` array.
 
 ```bash
 curl -X POST https://mymonitor.eyevinn-dash-monitor.auto.prod-se.osaas.io/monitor \
@@ -37,21 +42,13 @@ curl -X POST https://mymonitor.eyevinn-dash-monitor.auto.prod-se.osaas.io/monito
   }'
 ```
 
-You can register multiple streams in a single request by listing them in the `streams` array.
-
-## Step 3: Check metrics
-
-Poll the metrics endpoint to see current stream health in OpenMetrics format:
+Read current stream health in OpenMetrics format, with per-stream error counts and status indicators:
 
 ```bash
 curl https://mymonitor.eyevinn-dash-monitor.auto.prod-se.osaas.io/metrics
 ```
 
-The response includes per-stream error counts and status indicators suitable for scraping with Prometheus.
-
-## Integrate with Prometheus and Grafana
-
-The metrics endpoint is compatible with Prometheus. Add a scrape config pointing at your instance:
+To scrape with Prometheus, add a scrape config pointing at the instance:
 
 ```yaml
 scrape_configs:
@@ -60,10 +57,9 @@ scrape_configs:
       - targets: ['mymonitor.eyevinn-dash-monitor.auto.prod-se.osaas.io']
 ```
 
-See the [HLS Stream Monitor guide](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-Stream-Monitor.html) for a complete Prometheus and Grafana setup walkthrough — the process is identical for DASH streams.
+The [HLS Stream Monitor](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-Stream-Monitor.html) page has a complete Prometheus and Grafana walkthrough; the process is identical for DASH streams.
 
 ## Resources
-
-- [DASH Stream Monitor on GitHub](https://github.com/Eyevinn/dash-monitor)
-- [Service: HLS Stream Monitor](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-Stream-Monitor.html)
-- [Service: Grafana](https://docs.osaas.io/osaas.wiki/Service%3A-Grafana.html)
+* [DASH Stream Monitor on GitHub](https://github.com/Eyevinn/dash-monitor)
+* [Service: HLS Stream Monitor](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-Stream-Monitor.html)
+* [Service: Grafana](https://docs.osaas.io/osaas.wiki/Service%3A-Grafana.html)
