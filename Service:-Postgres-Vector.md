@@ -1,80 +1,73 @@
-# Getting Started
+# Postgres Vector
 
-Postgres Vector (pgvector) is a PostgreSQL extension that adds vector similarity search to your database. It lets you store and query high-dimensional embeddings — for example those produced by OpenAI, Cohere, or Sentence Transformers — directly alongside your relational data. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/pgvector-pgvector), pgvector is the standard choice for AI-powered search, semantic recommendations, and retrieval-augmented generation (RAG) applications. This tutorial walks you through the steps to get started.
+Postgres Vector ([pgvector](https://github.com/pgvector/pgvector), serviceId `pgvector-pgvector`, https://app.osaas.io/dashboard/service/pgvector-pgvector) is a PostgreSQL database with the pgvector extension, which adds vector similarity search. It lets you store and query high-dimensional embeddings, for example from OpenAI, Cohere or Sentence Transformers, alongside your relational data. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 20 GiB of storage per instance.
 
-**Storage:** up to 20 GiB per instance.
+## What it can do
+* Store embeddings in `vector` columns next to relational data.
+* Run nearest-neighbour queries with L2, inner product, cosine and L1 distance.
+* Back AI-powered search, semantic recommendations and retrieval-augmented generation (RAG) applications.
+* Speed up queries on large datasets with HNSW or IVFFlat indexes.
 
-## Prerequisites
+## Creating an instance
+Postgres Vector has no dependencies on other OSC services. Store the password with `create-service-secret` (serviceId `pgvector-pgvector`) and create the instance with `create-service-instance`, `serviceId: "pgvector-pgvector"`:
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-
-## Step 1: Create a Postgres Vector instance
-
-Navigate to the [Postgres Vector service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/pgvector-pgvector). Click **Create pgvector** and fill in:
-
-| Field | Description |
-|---|---|
-| **Name** | Short alphanumeric name for your instance |
-| **PostgresPassword** | Password for the `postgres` superuser (required) |
-| **PostgresUser** | Superuser username (default: `postgres`) |
-| **PostgresDb** | Default database name (default: same as user) |
-
-Click the instance card once the status turns green and **running**. Note the IP and port shown — you will need them to build the connection string.
-
-## Step 2: Connect to the database
-
-Based on the IP and port, the connection URL for your database is:
-
-```
-postgres://<user>:<password>@<IP>:<PORT>/<db>
+```json
+{ "name": "myvectordb", "PostgresPassword": "{{secrets.pgvectorpwd}}", "PostgresDb": "vectors" }
 ```
 
-For example, using the defaults:
+Wait for it to be running (`wait-for-service-ready` or `get-instance-status`). Use `describe-service-instance` to get the IP and port. The connection URL is `postgres://<user>:<password>@<IP>:<PORT>/<db>`, for example `postgres://postgres:<password>@<IP>:<PORT>/postgres` with the defaults. Test it with `psql "<url>"`.
 
-```
-postgres://postgres:mypassword@<IP>:<PORT>/postgres
-```
-
-**Test the connection with psql:**
+With the OSC CLI:
 
 ```bash
-psql "postgres://postgres:mypassword@<IP>:<PORT>/postgres"
+osc create pgvector-pgvector myvectordb \
+  -o PostgresPassword="<password>" \
+  -o PostgresDb="vectors"
 ```
 
-## Step 3: Enable the pgvector extension
+## Options
 
-Once connected, enable the extension in each database where you want to use vector search:
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| PostgresPassword | Yes | string, sensitive | Password of the PostgreSQL superuser. |
+| PostgresUser | No | string | Superuser name. Defaults to `postgres`. |
+| PostgresDb | No | string | Name of the default database created at startup. Defaults to the user name. |
+| PostgresInitDbArgs | No | string | Extra arguments for `initdb` at cluster initialization (for example encoding or locale). |
+| PostgresInitDbSql | No | string | SQL executed during initialization, for example `CREATE EXTENSION vector;` to enable pgvector automatically. |
+
+Store `PostgresPassword` as a service secret and pass it as `{{secrets.NAME}}` (whole field value only). Overwriting a secret does not restart a running instance.
+
+## Using the instance
+Enable the extension in each database where you want vector search (not needed if you enabled it with `PostgresInitDbSql`):
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS vector;
 ```
 
-## Step 4: Create a vector column and insert embeddings
+Create a vector column and insert embeddings:
 
 ```sql
--- Create a table with a vector column (384 dimensions for e.g. all-MiniLM-L6-v2)
+-- 384 dimensions, for example for all-MiniLM-L6-v2
 CREATE TABLE documents (
   id BIGSERIAL PRIMARY KEY,
   content TEXT,
   embedding vector(384)
 );
 
--- Insert a document with its embedding (example with 3 dimensions)
+-- Example with 3 dimensions (use a table with matching dimensions)
 INSERT INTO documents (content, embedding)
 VALUES ('Hello world', '[0.1, 0.2, 0.3]');
 ```
 
-## Step 5: Query by similarity
+Query by similarity (cosine distance):
 
 ```sql
--- Find the 5 most similar documents to a query vector (cosine distance)
 SELECT id, content, 1 - (embedding <=> '[0.1, 0.15, 0.25]') AS similarity
 FROM documents
 ORDER BY embedding <=> '[0.1, 0.15, 0.25]'
 LIMIT 5;
 ```
-
-Supported distance operators:
 
 | Operator | Distance metric |
 |---|---|
@@ -83,32 +76,28 @@ Supported distance operators:
 | `<=>` | Cosine distance |
 | `<+>` | L1 (Manhattan) distance |
 
-## Step 6: Index for fast approximate nearest neighbor search
-
-For large datasets, create an HNSW or IVFFlat index to speed up queries:
+Index for fast approximate nearest neighbour search on large datasets:
 
 ```sql
--- HNSW index (recommended, no training required)
+-- HNSW index (no training required)
 CREATE INDEX ON documents USING hnsw (embedding vector_cosine_ops);
 
--- IVFFlat index (requires at least some rows to train)
+-- IVFFlat index (needs rows to train on)
 CREATE INDEX ON documents USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100);
 ```
 
-## Application Usage Example
+From an application:
 
 ```python
 import openai
 import psycopg2
 
-conn = psycopg2.connect("postgres://postgres:mypassword@<IP>:<PORT>/postgres")
+conn = psycopg2.connect("postgres://postgres:<password>@<IP>:<PORT>/postgres")
 cur = conn.cursor()
 
-# Generate an embedding with OpenAI
 response = openai.embeddings.create(input="What is OSC?", model="text-embedding-3-small")
 embedding = response.data[0].embedding
 
-# Query for similar documents
 cur.execute(
     "SELECT content FROM documents ORDER BY embedding <=> %s::vector LIMIT 5",
     (str(embedding),)
@@ -116,16 +105,10 @@ cur.execute(
 results = cur.fetchall()
 ```
 
-## Using the CLI
-
-```bash
-osc create pgvector-pgvector myvectordb \
-  -o PostgresPassword="mypassword" \
-  -o PostgresDb="vectors"
-```
+## Limitations
+* Storage is limited to 20 GiB per instance.
+* The vector dimension of a column must match the embeddings you insert.
 
 ## Resources
-
-- [pgvector on GitHub](https://github.com/pgvector/pgvector)
-- [pgvector documentation](https://github.com/pgvector/pgvector#readme)
-- [OpenAI embeddings guide](https://platform.openai.com/docs/guides/embeddings)
+* [pgvector on GitHub](https://github.com/pgvector/pgvector)
+* [OpenAI embeddings guide](https://platform.openai.com/docs/guides/embeddings)
