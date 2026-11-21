@@ -1,64 +1,52 @@
-# Getting Started
-[Harbor](https://app.osaas.io/dashboard/service/goharbor-harbor) is an open source container registry that stores, signs and serves container images and OCI artifacts, with projects and role-based access control. Available as an open web service in Eyevinn Open Source Cloud, it runs as a single instance with the web portal, the registry and the job service built in. This tutorial walks you through the steps to get started.
+# Harbor
 
-**Storage:** 50 GiB persistent volume per instance. Images are stored there by default. You can optionally use an S3-compatible bucket instead (see Configuration).
+[Harbor](https://app.osaas.io/dashboard/service/goharbor-harbor) (serviceId `goharbor-harbor`) is an open source container registry that stores and distributes container images and OCI artifacts, with projects and role-based access control, a web portal and a REST API with Swagger, on top of the Docker Distribution registry. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with the portal, registry and job service built in. License: Apache-2.0. Storage is a 50 GiB persistent volume per instance, or optionally an S3-compatible bucket.
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-* Docker (or another OCI client) on your machine to push and pull images
+## What it can do
+* Push, pull and store container images and OCI artifacts with standard Docker clients.
+* Organize images in projects with role-based access control.
+* Manage the registry through the web portal or the REST API.
+* Store image data on the persistent volume (default) or in an S3-compatible bucket.
 
-Harbor needs two dependencies that must exist before you create the Harbor instance: a PostgreSQL database and a Valkey (Redis compatible) instance.
+## Creating an instance
+Harbor needs two dependencies that must exist and be running before you create the Harbor instance:
 
-## Step 1: Create a PostgreSQL database
-Navigate to the [PostgreSQL service](https://app.osaas.io/dashboard/service/birme-osc-postgresql) (see [Service: PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)) and create an instance with a database name, for example `harbor`. **The database must already exist**, Harbor does not create it.
+1. **PostgreSQL** (`birme-osc-postgresql`, see [Service: PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)): create an instance with a database name, for example `harbor`. The database must already exist; Harbor does not create it. Use `describe-service-instance` to read the internal cluster hostname and build the URL `postgres://<user>:<password>@<internal-hostname>:5432/harbor?sslmode=disable`. Only the `sslmode` query parameter is used. Percent-encode special characters in the password.
+2. **Valkey** (`valkey-io-valkey`, see [Service: Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html)): create an instance with a password and build the URL `redis://:<password>@<internal-hostname>:6379`.
+3. Store the values as service secrets with `create-service-secret` (serviceId `goharbor-harbor`): for example `harbordburl` (the full PostgreSQL URL), `harborredisurl` (the full Redis URL) and `harboradminpw` (the admin password). A `{{secrets.NAME}}` reference only works as the entire field value, so each URL must be stored whole.
+4. Create the instance with `create-service-instance`, `serviceId: "goharbor-harbor"`:
 
-Open the instance details and note the internal cluster hostname. Use that hostname and port `5432` to build the database URL:
-
-```
-postgres://<user>:<password>@<internal-hostname>:5432/harbor?sslmode=disable
-```
-
-Only the `sslmode` query parameter is used. If the password contains special characters, percent-encode them in the URL.
-
-## Step 2: Create a Valkey instance
-Create a [Valkey](https://app.osaas.io/dashboard/service/valkey-io-valkey) instance (see [Service: Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html)) with a password. Use the internal hostname, port `6379` and the password to build the Redis URL:
-
-```
-redis://:<password>@<internal-hostname>:6379
+```json
+{
+  "name": "myharbor",
+  "DatabaseUrl": "{{secrets.harbordburl}}",
+  "RedisUrl": "{{secrets.harborredisurl}}",
+  "AdminPassword": "{{secrets.harboradminpw}}"
+}
 ```
 
-Harbor uses database indexes 0, 1 and 2 itself, so a database index in the URL is ignored. Do not share one Valkey instance between two Harbor instances.
+Leave the other options empty to store images on the persistent volume. The instance shows as running after about 10 seconds, but Harbor runs database migrations on first start and only answers after about 30 to 40 seconds. Use `wait-for-service-ready` or `get-instance-status`, then `describe-service-instance` for the instance URL. Keep a copy of the admin password; it cannot be read back from the service.
 
-## Step 3: Store sensitive values as secrets
-Navigate to the [Harbor service](https://app.osaas.io/dashboard/service/goharbor-harbor) and go to the "Service Secrets" tab. Click "New Secret" and create:
+## Options
 
-* `harbordburl`: the full PostgreSQL URL from Step 1
-* `harborredisurl`: the full Redis URL from Step 2
-* `harboradminpw`: the password for the Harbor `admin` user
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| DatabaseUrl | Yes | string, sensitive | PostgreSQL URL `postgres://user:password@host:5432/dbname?sslmode=disable`. The database must already exist; if the name is omitted it defaults to `registry`. Only the `sslmode` query parameter is used. Feeds `DATABASE_URL`, which the image splits into Harbor's database settings. |
+| RedisUrl | Yes | string, sensitive | Redis or Valkey URL `redis://[user]:password@host:6379`, or `rediss://` for TLS. Harbor uses database indexes 0, 1 and 2, so any index in the URL is ignored. Do not share one Redis instance between two Harbor instances. Feeds `REDIS_URL`. |
+| AdminPassword | Yes | string, sensitive | Password for the built-in `admin` user. Only applied when Harbor initialises a new database; changing it later has no effect. If left empty a random password is generated and cannot be read from the service. Feeds `HARBOR_ADMIN_PASSWORD`. |
+| StorageBackend | No | string | Where image data is stored: `filesystem` (default, on the persistent `/data` volume) or `s3` for an S3-compatible bucket. `s3` also requires S3Bucket, S3AccessKey and S3SecretKey. Feeds `STORAGE_BACKEND`. |
+| S3Endpoint | No | string | Endpoint of the S3-compatible storage service, passed to the registry's `regionendpoint` setting. Only used when StorageBackend is `s3`; leave empty for AWS S3. Feeds `S3_ENDPOINT`. |
+| S3Bucket | No | string | Name of an existing bucket for image data. Required when StorageBackend is `s3`. Feeds `S3_BUCKET`. |
+| S3AccessKey | No | string, sensitive | Access key for the S3 bucket. Required when StorageBackend is `s3`. Feeds `S3_ACCESS_KEY`. |
+| S3SecretKey | No | string, sensitive | Secret key for the S3 bucket. Required when StorageBackend is `s3`. Feeds `S3_SECRET_KEY`. |
 
-A `{{secrets.NAME}}` reference only works when it is the entire field value, so each URL must be stored whole as one secret. Keep a copy of the admin password somewhere safe, it cannot be read back from the service later.
+Store the sensitive options as secrets and pass them as `{{secrets.NAME}}`, as the entire field value.
 
-## Step 4: Create the Harbor instance
-Go to the "My harbor" tab and click "Create harbor". Fill in:
+## Using the instance
+Open the instance URL and sign in as user `admin` with the admin password. Create a project (for example `library`) in the web UI before pushing images.
 
-* **Name**: a name for your instance (alphanumeric only)
-* **DatabaseUrl**: `{{secrets.harbordburl}}`
-* **RedisUrl**: `{{secrets.harborredisurl}}`
-* **AdminPassword**: `{{secrets.harboradminpw}}`
-
-Leave the other options empty to store images on the persistent volume.
-
-The instance shows as running after about 10 seconds, but Harbor runs database migrations on first start and only answers after about 30 to 40 seconds. Wait before you log in.
-
-## Step 5: Log in
-Open the instance URL in your browser and sign in as user `admin` with the password you stored in `harboradminpw`.
-
-Create a project (for example `library`) in the web UI before pushing images.
-
-Harbor does its own authentication, so all paths on the instance URL are reachable and standard Docker clients work.
-
-## Usage Example
-Push and pull an image with Docker. Replace the placeholders with your instance host name (without `https://`) and project name:
+Harbor does its own authentication, so all paths on the instance URL are reachable and standard Docker clients work. No HTTPS configuration is needed; OSC terminates TLS in front of the instance. Push and pull an image, replacing the placeholders with your instance host name (without `https://`) and project name:
 
 ```bash
 docker login <instance-host> -u admin
@@ -68,29 +56,11 @@ docker push <instance-host>/<project>/alpine:t1
 docker pull <instance-host>/<project>/alpine:t1
 ```
 
-The image then shows up in the project in the web UI. No HTTPS configuration is needed, OSC terminates TLS in front of the instance.
-
-## Configuration
-
-| Option | Required | Description |
-|---|---|---|
-| name | Yes | Instance name, alphanumeric only |
-| DatabaseUrl | Yes | PostgreSQL URL `postgres://user:password@host:5432/dbname?sslmode=disable`. The database must already exist. Store as a secret. |
-| RedisUrl | Yes | Valkey URL `redis://:password@host:6379`. Any database index in the URL is ignored. Store as a secret. |
-| AdminPassword | Yes | Password for the `admin` user. Only applied when Harbor initialises a new database, changing it later has no effect. Store as a secret. |
-| StorageBackend | No | `filesystem` (default, persistent volume) or `s3` |
-| S3Endpoint | With s3 | URL of the S3-compatible endpoint |
-| S3Bucket | With s3 | Name of the bucket |
-| S3AccessKey | With s3 | Access key. Store as a secret. |
-| S3SecretKey | With s3 | Secret key. Store as a secret. |
-
 ## Limitations
 * Single instance, no high availability.
-* Trivy vulnerability scanning, SBOM scanning and the metrics exporter are not included in this build.
-* The initial admin password cannot be read back from the service. Keep a copy of it.
+* Trivy vulnerability scanning, SBOM scanning and the metrics exporter are not included in this service.
+* The initial admin password cannot be read back from the service.
 * Webhooks to private or internal addresses are rejected by default.
-* Not tested on OSC: replication, proxy cache, OIDC and LDAP authentication, retention policies, garbage collection and webhooks.
-* The S3 storage backend has not been tested on OSC, and not against MinIO.
 
 ## Resources
 * [Harbor documentation](https://goharbor.io/docs/)
