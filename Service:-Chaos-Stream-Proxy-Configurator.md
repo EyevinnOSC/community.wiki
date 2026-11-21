@@ -1,35 +1,42 @@
-# Getting Started
+# Chaos Stream Proxy Configurator
 
-The Chaos Stream Proxy Configurator is a web-based UI companion to the [Chaos Stream Proxy](https://docs.osaas.io/osaas.wiki/Service%3A-Chaos-Stream-Proxy.html), letting you configure and manage stream corruption rules through a browser interface instead of constructing query parameters by hand. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/anderswassen-chaosproxy-config).
+[Chaos Stream Proxy Configurator](https://app.osaas.io/dashboard/service/anderswassen-chaosproxy-config) (serviceId `anderswassen-chaosproxy-config`) is a web-based UI companion to the [Chaos Stream Proxy](https://docs.osaas.io/osaas.wiki/Service%3A-Chaos-Stream-Proxy.html). It lets you configure and manage stream corruption rules in a browser instead of constructing query parameters by hand. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: Apache-2.0. Source: [anderswassen/chaosproxy-config](https://github.com/anderswassen/chaosproxy-config).
 
-## Prerequisites
+## What it can do
+* Build corruption rules (delays, status codes, throttles, timeouts) for HLS streams in a UI.
+* Apply the rules to a target stream URL through a Chaos Stream Proxy instance.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/).
-- You need a running Chaos Stream Proxy instance. Follow the [Chaos Stream Proxy guide](https://docs.osaas.io/osaas.wiki/Service%3A-Chaos-Stream-Proxy.html) to create one first.
+## Creating an instance
+You need a running Chaos Stream Proxy instance; see the [Chaos Stream Proxy guide](https://docs.osaas.io/osaas.wiki/Service%3A-Chaos-Stream-Proxy.html) and confirm it is running first. Then call `create-service-instance` with `serviceId: "anderswassen-chaosproxy-config"`. The instance name must be alphanumeric and at most 20 characters.
 
-## Step 1: Create a Chaos Stream Proxy Configurator instance
+```json
+{ "name": "myconfig" }
+```
 
-Navigate to the [Chaos Stream Proxy Configurator service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/anderswassen-chaosproxy-config) and click **Create chaosproxy-config**.
+Wait with `wait-for-service-ready` (or `get-instance-status`) and read the configurator URL with `describe-service-instance`.
 
-Enter a name for the instance (alphanumeric, no spaces) and click **Create**. Once the status turns green and shows **running**, click the instance card to open the configurator URL.
+## Options
 
-## Step 2: Connect to your Chaos Stream Proxy
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/underscore only, at most 20 characters. |
 
-In the configurator UI, enter the base URL of your Chaos Stream Proxy instance. The proxy URL follows the format:
+The service has no other options and no secrets.
+
+## Using the instance
+Open the configurator URL and enter the base URL of your Chaos Stream Proxy instance. The proxy URL follows the format:
 
 ```
 https://<tenant>-<name>.eyevinn-chaos-stream-proxy.auto.prod-se.osaas.io
 ```
 
-Use the interface to build corruption rules (delays, status codes, throttles, timeouts) and apply them to your target stream URL.
+Use the interface to build corruption rules and apply them to your target stream URL.
 
 ## CLI usage
-
 ```bash
 osc create anderswassen-chaosproxy-config myconfig
 ```
 
 ## Resources
-
-- [Chaos Stream Proxy on GitHub](https://github.com/Eyevinn/chaos-stream-proxy)
-- [Chaos Stream Proxy guide on OSC](https://docs.osaas.io/osaas.wiki/Service%3A-Chaos-Stream-Proxy.html)
+* [Chaos Stream Proxy on GitHub](https://github.com/Eyevinn/chaos-stream-proxy)
+* [Chaos Stream Proxy guide on OSC](https://docs.osaas.io/osaas.wiki/Service%3A-Chaos-Stream-Proxy.html)
