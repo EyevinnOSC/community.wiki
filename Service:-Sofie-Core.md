@@ -1,58 +1,49 @@
-# Getting Started
-[Sofie Core](https://sofie-automation.github.io/sofie-core/) is the server and web UI of the Sofie TV Studio Automation System, used for live TV news production by NRK since 2018. It provides the rundown/producer UI, the studio and show-style configuration, and the DDP endpoint that Sofie gateways (playout, MOS, live status) connect to. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/sofie-automation-sofie-core).
+# Sofie Core
 
-**Storage:** up to 10 GiB per instance.
+[Sofie Core](https://app.osaas.io/dashboard/service/sofie-automation-sofie-core) (serviceId `sofie-automation-sofie-core`) is the server and web UI of the [Sofie TV Studio Automation System](https://sofie-automation.github.io/sofie-core/), used for live TV news production by NRK since 2018. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance (a persistent volume at `/data`). License: MIT. Source: [Sofie-Automation/sofie-core](https://github.com/Sofie-Automation/sofie-core).
 
-This OSC service is Sofie Core only (server, web UI and the in-process job worker). The gateways (playout, MOS, etc.) are not included. They run next to your studio hardware and connect to this instance. Sofie Core on OSC uses [FerretDB](https://docs.osaas.io/osaas.wiki/Service%3A-FerretDB.html) instead of MongoDB.
+This OSC service is Sofie Core only: server, web UI and the in-process job worker. The gateways (playout, MOS and others) are not included; they run next to your studio hardware and connect to this instance. Sofie Core on OSC uses [FerretDB](https://docs.osaas.io/osaas.wiki/Service%3A-FerretDB.html) instead of MongoDB.
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-* A running FerretDB instance in OSC and its connection string
+## What it can do
+* Provide the rundown/producer UI and the studio and show-style configuration.
+* Provide the DDP endpoint that Sofie gateways (playout, MOS, live status) connect to.
+* Store snapshots on the persistent volume in `/data/sofie-store`.
 
-## Step 1: Create a FerretDB instance
-Create a FerretDB instance by following the [FerretDB getting started guide](https://docs.osaas.io/osaas.wiki/Service%3A-FerretDB.html) and wait until it is running. Copy its connection string, which has the form `mongodb://<user>:<password>@<host>:27017`.
+## Creating an instance
+Create a [FerretDB](https://docs.osaas.io/osaas.wiki/Service%3A-FerretDB.html) instance (`serviceId` see that page) first and wait until it is running. Read its connection string with `describe-service-instance`; it has the form `mongodb://<user>:<password>@<host>:27017`. Store it as a service secret with `create-service-secret` (`serviceId: "sofie-automation-sofie-core"`, name `sofiedburl`). Then call `create-service-instance` with `serviceId: "sofie-automation-sofie-core"`. The instance name must be alphanumeric and at most 20 characters.
 
-## Step 2: Store the database URL as a secret
-Navigate to the [Sofie Core service](https://app.osaas.io/dashboard/service/sofie-automation-sofie-core) and go to the "Service Secrets" tab. Create a secret:
+```json
+{ "name": "mystudio", "DatabaseUrl": "{{secrets.sofiedburl}}" }
+```
 
-* `sofiedburl`: the FerretDB connection string from Step 1
+Wait with `wait-for-service-ready` (or `get-instance-status`) and read the URL with `describe-service-instance`. The first start creates the database structure automatically.
 
-## Step 3: Create the Sofie Core instance
-On the Sofie Core service page, create a new instance and fill in:
+## Options
 
-| Field | Description |
-|---|---|
-| Name | Unique instance name |
-| DatabaseUrl | `{{secrets.sofiedburl}}` |
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/underscore only, at most 20 characters. |
+| DatabaseUrl | Yes | string, sensitive | FerretDB connection string, for example `mongodb://<user>:<password>@<host>:27017`. A database name (`sofie`) is appended if the URL has none. Pass as `{{secrets.NAME}}`. |
+| DatabaseName | No | string | Database to use when the URL has none. Default `sofie`. |
+| DbPollIntervalMs | No | string (number) | How often the database is polled for changes, in milliseconds. Default `2000`, minimum `100`. |
+| LogLevel | No | string | Log verbosity, for example `info`. |
+| EnableHeaderAuth | No | boolean | Enables header-based authentication when running behind an auth proxy. Default `false`. |
+| PermissionsHeader | No | string | Used with `EnableHeaderAuth`: the header that carries the permissions. |
+| Timezone | No | string | Time zone setting for the instance. |
 
-The other fields in the [Configuration](#configuration) table are optional. The instance gets a persistent volume at `/data`.
+`DatabaseUrl` should be a `{{secrets.NAME}}` reference; a reference must be the entire field value. Overwriting a secret does not restart a running instance.
 
-## Step 4: Open the UI
-Open the instance URL shown on the instance card. The Sofie web UI loads and the first start creates the database structure automatically. Follow the [Sofie documentation](https://sofie-automation.github.io/sofie-core/docs/user-guide/intro) to install blueprints and configure a studio.
+## Using the instance
+Open the instance URL; the Sofie web UI loads. Follow the [Sofie documentation](https://sofie-automation.github.io/sofie-core/docs/user-guide/intro) to install blueprints and configure a studio.
 
-## Step 5: Connect gateways
-Point a Sofie gateway (for example playout-gateway) at the instance URL on port 443 using the Sofie gateway `--host` and `--port` options, with `--port 443` and TLS as described in the gateway documentation.
-
-## Configuration
-| Setting | Description | Example |
-|---|---|---|
-| Name | Unique instance name | mystudio |
-| DatabaseUrl (required) | FerretDB connection string. A database name (`sofie`) is appended if the URL has none | `{{secrets.sofiedburl}}` |
-| DatabaseName | Database to use when the URL has none | sofie |
-| DbPollIntervalMs | How often changes are polled, in ms (default 2000, minimum 100) | 2000 |
-| LogLevel | Log verbosity | info |
-| EnableHeaderAuth / PermissionsHeader | Header-based authentication when running behind an auth proxy | false |
-
-Snapshots are stored on the persistent volume in `/data/sofie-store`.
+To connect a Sofie gateway (for example the playout gateway), point it at the instance URL using the gateway `--host` and `--port` options with `--port 443` and TLS as described in the gateway documentation.
 
 ## Limitations
-* FerretDB has no change streams, so this service polls the database instead. Changes are picked up after at most one poll interval (2 seconds by default) instead of instantly, and each watched collection is re-read every interval. Raise `DbPollIntervalMs` for large databases.
-* Only a single Sofie Core instance should run against a database.
+* FerretDB has no change streams, so this service polls the database instead. Changes are picked up after at most one poll interval (2 seconds by default) rather than instantly, and each watched collection is re-read every interval. Raise `DbPollIntervalMs` for large databases.
+* Run only a single Sofie Core instance against a database.
 * Sofie Core is only useful with blueprints and gateways attached.
-* The service has so far only been tested locally against FerretDB 2.7.0.
 
 ## Resources
 * [Sofie documentation](https://sofie-automation.github.io/sofie-core/)
 * [Sofie Core on GitHub](https://github.com/Sofie-Automation/sofie-core)
-* [OSC build of Sofie Core (including the polling patch)](https://github.com/eyevinn-osaas/sofie-core)
 * [Service: FerretDB](https://docs.osaas.io/osaas.wiki/Service%3A-FerretDB.html)
