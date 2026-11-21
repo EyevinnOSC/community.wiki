@@ -1,45 +1,47 @@
-# Getting Started
+# PostgREST
 
-[PostgREST](https://app.osaas.io/dashboard/service/postgrest-postgrest) is a standalone web server that turns your PostgreSQL database directly into a RESTful API. The structural constraints and permissions in the database determine the API endpoints and operations. Available as an open web service to help you get started in minutes. This tutorial gives you a walk-through on how to get started.
+[PostgREST](https://app.osaas.io/dashboard/service/postgrest-postgrest) (serviceId `postgrest-postgrest`) is a standalone web server that turns a PostgreSQL database directly into a RESTful API. The structure and permissions of the database determine the API endpoints and operations. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT. Source: [PostgREST/postgrest](https://github.com/PostgREST/postgrest).
 
-## Prerequisites
+## What it can do
+* Expose tables and views of the schemas you choose as REST endpoints without writing backend code.
+* Enforce access with PostgreSQL roles: requests without a valid JWT run as the anonymous role, so GRANTs on that role define what unauthenticated clients may do.
+* Serve as the data API for applications on top of an OSC PostgreSQL instance.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+Create the database first and confirm it is running: a [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html) instance (serviceId `birme-osc-postgresql`). Use `describe-service-instance` on it to get its address and port, so the URI is `postgres://postgres:<password>@<IP>:<PORT>/postgres`. Connect with `psql` and prepare the database (see "Prepare the database" below).
 
-## Step 1: Create a PostgreSQL database
+Store the connection URI of the dedicated role as a service secret: `create-service-secret` with `serviceId: "postgrest-postgrest"`, name `dburl`, value `postgres://authenticator:<password>@<IP>:<PORT>/postgres`. Then call `create-service-instance` with `serviceId: "postgrest-postgrest"`:
 
-To create a PostgreSQL database navigate to the [PostgreSQL service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql). Click on the button "Create psql-db" and enter a name of the instance and a password.
-
-![Skärmavbild 2025-03-07 kl  16 51 43](https://github.com/user-attachments/assets/1f5b1502-9bbe-4923-bfac-5b4ed97bd48b)
-
-Based on the IP and port the URI to your PostgreSQL database is `postgres://postgres:guide@<IP>:<PORT>/postgres`.
-
-![Skärmavbild 2025-03-07 kl  16 53 39](https://github.com/user-attachments/assets/abd2bd18-2fd5-4202-85ad-285ad0c68471)
-
-In our example it is `postgres://postgres:guide@203.0.113.10:10538/postgres`.
-
-Use the `psql` command line tool to access the database. The tool can be installed with for example Homebrew.
-
-```bash
-% brew install libpq
+```json
+{
+  "name": "guide",
+  "DbUri": "{{secrets.dburl}}",
+  "DbAnonRole": "web_anon",
+  "DbSchemas": "api"
+}
 ```
 
-```bash
-% psql -h 203.0.113.10 -p 10538 -U postgres
-Password for user postgres:
-```
+Verify with `wait-for-service-ready` or `get-instance-status`; `describe-service-instance` gives the URL (of the form `https://<tenant>-<name>.postgrest-postgrest.auto.prod-se.osaas.io`).
 
-Enter the password `guide` that you set when you created the database.
+## Options
 
-The first thing we’ll do is create a [named schema](https://www.postgresql.org/docs/current/ddl-schemas.html) for the database objects which will be exposed in the API. We can choose any name we like, so how about “api.” Execute this and the other SQL statements inside the psql prompt you started.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/underscore only (`^\w+$`), at most 20 characters. |
+| DbUri | Yes | string, sensitive | PostgreSQL connection string PostgREST uses to reach the database (upstream `PGRST_DB_URI`), for example `postgresql://user:password@host:5432/dbname`. Not reloadable at runtime. Store as a secret and pass `{{secrets.NAME}}`. |
+| DbAnonRole | No | string | Database role PostgREST switches to for requests without a valid JWT (upstream `PGRST_DB_ANON_ROLE`). It is the permission boundary for unauthenticated clients, so give it minimal privileges. If unset, anonymous access is blocked. |
+| DbSchemas | No | string | Comma-separated list of database schemas exposed through the REST API (upstream `PGRST_DB_SCHEMAS`, upstream default `public`), for example `public,api`. |
 
-```
+`{{secrets.NAME}}` only works as the entire field value. Overwriting a secret does not restart a running instance.
+
+## Prepare the database
+Run these in `psql` against the PostgreSQL instance (`psql -h <IP> -p <PORT> -U postgres`).
+
+Create a [named schema](https://www.postgresql.org/docs/current/ddl-schemas.html) for the objects to expose, and an example table:
+
+```sql
 create schema api;
-```
 
-Then we create a table `todos` as an example.
-
-```
 create table api.todos (
   id int primary key generated by default as identity,
   done boolean not null default false,
@@ -51,59 +53,40 @@ insert into api.todos (task) values
   ('finish tutorial 0'), ('pat self on back');
 ```
 
-Next make a role to use for anonymous web requests. When a request comes in, PostgREST will switch into this role in the database to run queries.
+Create the role used for anonymous requests; PostgREST switches into it to run queries:
 
-```
+```sql
 create role web_anon nologin;
 
 grant usage on schema api to web_anon;
 grant select on api.todos to web_anon;
 ```
 
-The `web_anon` role has permission to access things in the `api` schema, and to read rows in the `todos` table.
+Create a dedicated login role for PostgREST instead of using the highly privileged `postgres` role, and let it switch to `web_anon`:
 
-It’s a good practice to create a dedicated role for connecting to the database, instead of using the highly privileged `postgres` role. So we’ll do that, name the role `authenticator` and also grant it the ability to switch to the web_anon role :
-
-```
-create role authenticator noinherit login password 'mysecretpassword';
+```sql
+create role authenticator noinherit login password '<password>';
 grant web_anon to authenticator;
 ```
 
-## Step 2: Create secret for database credentials
-
-It is a good practice to store the database credentials as a secret and refer to it when creating an instance. Before we setup a PostgREST instance we will create a secret where we will store the URI with credentials to the database. Navigate to the [PostgREST service in Eyevinn Open Source Cloud web console](https://app.osaas.io/dashboard/service/postgrest-postgrest). Go to the tab "Service Secrets" and click on "New Secret".
-
-![Skärmavbild 2025-03-07 kl  17 11 16](https://github.com/user-attachments/assets/a8cfdd4d-8982-4639-b1b0-756e8d125ee1)
-
-In our example the URI is `postgres://authenticator:mysecretpassword@203.0.113.10:10538/postgres` and this is what we will store in the a secret named `dburl`.
-
-## Step 3: Create PostgREST instance
-
-Now we can create the PostgREST instance by going to the tab "My Postgrests" and click on "Create postgrest".
-
-![Skärmavbild 2025-03-07 kl  17 30 54](https://github.com/user-attachments/assets/43392f68-f021-4672-951a-64e91990f6c6)
-
-We give it the name `guide` and reference the secret we created in step 2 as the URI to the database. Provide the `web_anon` role and schema `api` that we created.
-
-When the instance is up and running it is ready to serve web requests at the address shown on the instance card, in our case it is `https://eyevinnlab-guide.postgrest-postgrest.auto.prod-se.osaas.io`, 
-
-![Skärmavbild 2025-03-07 kl  17 14 42](https://github.com/user-attachments/assets/122595aa-6bc9-4da3-8f5f-9b2be24fca2d)
-
-There are many nice graphical API exploration tools you can use, but for this tutorial we’ll use curl because it’s likely to be installed on your system already. Open a new terminal (leaving the one open that PostgREST is running inside). Try doing an HTTP request for the todos.
+## Using the instance
+Request the todos:
 
 ```bash
-% curl https://eyevinnlab-guide.postgrest-postgrest.auto.prod-se.osaas.io/todos
-[{"id":1,"done":false,"task":"finish tutorial 0","due":null}, 
+% curl https://<instance-url>/todos
+[{"id":1,"done":false,"task":"finish tutorial 0","due":null},
  {"id":2,"done":false,"task":"pat self on back","due":null}]
 ```
 
-With the current role permissions, anonymous requests have read-only access to the todos table. If we try to add a new todo we are not able.
+With these permissions anonymous requests are read-only. Writing is rejected:
 
 ```bash
 % curl -X POST -H 'Content-Type: application/json' \
   -d '{"task": "do bad thing"}' \
-  https://eyevinnlab-guide.postgrest-postgrest.auto.prod-se.osaas.io/todos
+  https://<instance-url>/todos
 {"code":"42501","details":null,"hint":null,"message":"permission denied for table todos"}
 ```
 
-There we have it, a basic API on top of the database deployed and ready to serve your applications with data.
+## Resources
+* [PostgREST on GitHub](https://github.com/PostgREST/postgrest)
+* [PostgreSQL on OSC](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)
