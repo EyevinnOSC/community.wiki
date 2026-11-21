@@ -1,54 +1,61 @@
-# Getting Started
+# FreeScout
 
-FreeScout is the ultimate help-desk solution that is open source. Enjoy robust features akin to Zendesk & Help Scout without conceding privacy or control. Available as an [open web service](https://app.osaas.io/dashboard/service/freescout-help-desk-freescout) you can quickly get started. This guide describes how.
+[FreeScout](https://app.osaas.io/dashboard/service/freescout-help-desk-freescout) (serviceId `freescout-help-desk-freescout`) is an open source, self-hosted help desk with features akin to Zendesk and Help Scout. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. License: AGPL-3.0.
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Run a shared help desk where you create and configure mailboxes and users.
+* Manage tickets and settings through an admin interface, mobile-friendly and customizable.
+* Keep data and control in your own OSC workspace.
 
-## Prerequisites
+## Creating an instance
+FreeScout needs a MySQL-compatible database. Create it first and confirm it is running: [MariaDB](https://docs.osaas.io/osaas.wiki/Service%3A-MariaDB.html) (`linuxserver-docker-mariadb`).
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/).
+1. Create a secret for the database password with `create-service-secret` (serviceId `linuxserver-docker-mariadb`), for example `dbpassword`.
+2. Create a MariaDB instance with `create-service-instance`:
 
-## Step 1: Setup a Database
+```json
+{
+  "name": "freescoutdb",
+  "RootPassword": "{{secrets.dbpassword}}",
+  "Database": "freescout",
+  "User": "freescout",
+  "Password": "{{secrets.dbpassword}}"
+}
+```
 
-Navigate to the [MariaDB service in the Open Source Cloud web console](https://app.osaas.io/dashboard/service/linuxserver-docker-mariadb) and decide for a database password that you store in a secret. For instructions on how to work with secrets in Open Source Cloud read this [guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html). Store the password in a secret called `dbpassword`.
+3. Read the database address and port with `describe-service-instance` and build the URL `mysql://freescout:<db-password>@<instance-ip>:<instance-port>/freescout`.
+4. Store that URL as a secret `dburl` and the admin password as `adminpassword` with `create-service-secret` (serviceId `freescout-help-desk-freescout`).
+5. Create the FreeScout instance with `create-service-instance` using `serviceId: "freescout-help-desk-freescout"`:
 
-Now click on the "Create dbserver" button and enter the following values:
+```json
+{
+  "name": "guide",
+  "DbUrl": "{{secrets.dburl}}",
+  "AdminEmail": "admin@example.com",
+  "AdminPassword": "{{secrets.adminpassword}}"
+}
+```
 
-- **Name**: `freescoutdb`
-- **Root Password**: `{{secrets.dbpassword}}`
-- **Database**: `freescout`
-- **User**: `freescout`
-- **Password**: `{{secrets.dbpassword}}`
+Wait with `wait-for-service-ready`, then open the instance URL from `describe-service-instance` and log in with the admin email and password.
 
-<img width="466" height="566" alt="Skärmavbild 2025-08-04 kl  14 31 51" src="https://github.com/user-attachments/assets/ac5b4ff4-8866-462f-abc8-f73a7b0a8e24" />
+## Options
 
-Now the MariaDB database is created and once it is up and running take a note of the URL to the database. The URL is constructed as `mysql://freescout:<db-password>@<instance-ip>:<instance-port>/freescout`
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only, at most 20 characters. |
+| DbUrl | Yes | string, sensitive | Database URL in the format `mysql://<user>:<password>@<host>:<port>/<database>`. FreeScout supports MySQL, MariaDB and PostgreSQL databases. |
+| AdminEmail | Yes | string | Email address of the administrator account created during installation. The admin has full access to mailboxes, users and settings. |
+| AdminPassword | Yes | string, sensitive | Password of the administrator account, used to log in to the FreeScout admin interface. |
 
-Replace the `<db-password>`, `<instance-ip>` and `<instance-port>` with the values of your instance. See example in picture below.
+DbUrl and AdminPassword are sensitive: store them as service secrets and reference them as `{{secrets.NAME}}`, which only works as the entire field value.
 
-<img width="410" height="261" alt="Skärmavbild 2025-08-04 kl  14 34 33" src="https://github.com/user-attachments/assets/de17001a-5990-4dc1-8463-1a90322d254c" />
+## Using the instance
+After logging in with the admin email and password you can create and configure the mailboxes your help desk uses.
 
-## Step 2: Create a FreeScout instance
+## Limitations
+* Storage is limited to 10 GiB per instance.
 
-Now it is time to create your FreeScout instance. Navigate to its [service page in OSC](https://app.osaas.io/dashboard/service/freescout-help-desk-freescout). Store the URL to the MariaDB database in a secret called `dburl`. Pick an admin password and store it in a secret called `adminpassword`.
-
-Click on the button "Create freescout" and enter the following parameters.
-
-- **Name**: `guide`
-- **DbUrl**: `{{secrets.dburl}}`
-- **AdminEmail:** `admin@osaas.io` (replace with the admin email of your choice)
-- **AdminPassword:** `{{secrets.adminpassword}}`
-
-<img width="460" height="497" alt="Skärmavbild 2025-08-04 kl  14 38 05" src="https://github.com/user-attachments/assets/f6016ee2-2b93-4773-b226-50affb11870b" />
-
-Once the instance is up and running you can click on the instance card.
-
-You use the admin email address and the admin password you selected to login to FreeSource.
-
-From here you can create and configure the mailboxes for your help desk to use.
-
-<img width="1386" height="781" alt="Skärmavbild 2025-08-04 kl  14 41 16" src="https://github.com/user-attachments/assets/d1983754-6e02-4b08-aa93-24736c8a94fe" />
-
-<img width="1398" height="794" alt="Skärmavbild 2025-08-04 kl  14 25 42" src="https://github.com/user-attachments/assets/991ec231-47d8-4586-bcec-47023a975561" />
-
-
+## Resources
+* [FreeScout on GitHub](https://github.com/freescout-help-desk/freescout)
+* [MariaDB](https://docs.osaas.io/osaas.wiki/Service%3A-MariaDB.html)
+* [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html)
