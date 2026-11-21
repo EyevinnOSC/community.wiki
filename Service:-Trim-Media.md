@@ -1,64 +1,91 @@
-# Getting Started
+# Trim Media
 
-[Trim Media](https://app.osaas.io/dashboard/service/eyevinn-function-trim) is a media processing function that cuts video files to a specific time range. It reads a source video from an S3-compatible bucket, applies the trim operation using FFmpeg, and writes the output back to S3. It is built as an on-demand API service — you send a request with the source URL and trim parameters and the service returns the result or a link to the output file.
+[Trim Media](https://app.osaas.io/dashboard/service/eyevinn-function-trim) (serviceId `eyevinn-function-trim`) is a serverless media function that trims a single media file or an ABR bundle of media files and uploads the output to an S3 bucket. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance exposing a REST API. License: MIT. This page also covers [Scene Detect](#scene-detect-options).
 
-Trim Media is part of the Eyevinn media functions family alongside [Scene Detect](https://app.osaas.io/dashboard/service/eyevinn-function-scenes) and other video processing utilities.
+## What it can do
+* Trim a single media file, or a bundle of ABR renditions, to one or more time ranges given as an edit decision list (EDL).
+* Read the source from S3-compatible storage (for example [MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)) and upload the result to an S3 bucket.
+* Run trim as jobs: create, check status and cancel through the API.
+* Uses FFmpeg to convert the input into a file that can be uploaded.
 
-## Prerequisites
+## Creating an instance
+Prerequisite: an S3-compatible bucket with the source video. If you need object storage on OSC, create a [MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) instance first and confirm it is running.
 
-- An OSC account ([sign up here](https://app.osaas.io/))
-- An S3-compatible bucket containing your source video. See [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) if you need object storage on OSC.
+Store the S3 credentials with `create-service-secret` (serviceId `eyevinn-function-trim`), for example `accesskeyid` and `secretaccesskey`, then create the instance with `create-service-instance` using `serviceId: "eyevinn-function-trim"`. The name must be alphanumeric and at most 20 characters.
 
-## Step 1: Store S3 credentials as secrets
+```json
+{
+  "name": "mytrim",
+  "awsRegion": "us-east-1",
+  "awsAccessKeyId": "{{secrets.accesskeyid}}",
+  "awsSecretAccessKey": "{{secrets.secretaccesskey}}"
+}
+```
 
-Navigate to the [Trim Media service page](https://app.osaas.io/dashboard/service/eyevinn-function-trim), go to the **Service Secrets** tab, and click **New Secret** for each value:
+Wait with `wait-for-service-ready`, then use `describe-service-instance` for the instance URL. OSC CLI form: `osc create eyevinn-function-trim mytrim -o awsRegion="us-east-1" -o awsAccessKeyId="{{secrets.accesskeyid}}" -o awsSecretAccessKey="{{secrets.secretaccesskey}}"`.
 
-| Secret name | Value |
-|---|---|
-| `accesskeyid` | Your S3/MinIO access key ID |
-| `secretaccesskey` | Your S3/MinIO secret access key |
+## Options
 
-See the [Working with Secrets guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for full instructions.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only, at most 20 characters. |
+| awsRegion | Yes | string | AWS region where the output S3 bucket resides (`AWS_REGION`; it can also be given in the request payload). The previous page version used `us-east-1` for MinIO on OSC. |
+| awsAccessKeyId | Yes | string, sensitive | AWS access key id for S3 bucket access (`AWS_ACCESS_KEY_ID`). For MinIO, its access key. |
+| awsSecretAccessKey | Yes | string, sensitive | AWS secret access key for S3 bucket access (`AWS_SECRET_ACCESS_KEY`). For MinIO, its secret key. |
 
-## Step 2: Create an instance
+The key id and secret are sensitive: store them as service secrets and reference them as `{{secrets.NAME}}`, which only works as the entire field value.
 
-Go to the **My mediafunctions** tab and click **Create mediafunction**. Fill in:
+## Using the instance
+Endpoints:
 
-- **Name**: a unique name for your instance (alphanumeric only, e.g. `mytrim`)
-- **awsRegion**: the AWS region of your S3 bucket (e.g. `us-east-1`). For MinIO on OSC, use `us-east-1`.
-- **awsAccessKeyId**: `{{secrets.accesskeyid}}`
-- **awsSecretAccessKey**: `{{secrets.secretaccesskey}}`
+| Endpoint | Method | Description |
+|---|---|---|
+| `/` | GET | Heartbeat of the service |
+| `/trim` | POST | Create a new trim job; settings in the body |
+| `/trim/<jobId>` | GET | Status of a trim job |
+| `/trim/<jobId>` | DELETE | Cancel a trim job |
 
-Click **Create** and wait for the instance to start.
+OSC puts an authentication gate in front of instance URLs other than `/`, so calls from outside may need a service access token.
 
-## Step 3: Trim a video
-
-Once the instance is running, send a POST request to the service endpoint with the source video URL and the desired start and end times:
+Trim a single file (start and end in seconds):
 
 ```bash
 curl -X POST "https://<instance-url>/trim" \
   -H "Content-Type: application/json" \
   -d '{
-    "source": "s3://mybucket/input.mp4",
-    "start": "00:00:10",
-    "end": "00:00:30",
-    "dest": "s3://mybucket/output.mp4"
+    "source": ["s3://mybucket/input.mp4"],
+    "sourceType": "single",
+    "outputDirectory": "s3://mybucket/output",
+    "edl": {
+      "name": "trimmed",
+      "segments": [{ "start": 10, "end": 20 }]
+    }
   }'
 ```
 
-The service reads the source file from S3, trims it to the specified time range, and writes the result to the destination path.
+Trim an ABR bundle by listing all renditions in `source` and setting `"sourceType": "abr"`:
 
-## CLI usage
-
-```bash
-osc create eyevinn-function-trim mytrim \
-  -o awsRegion="us-east-1" \
-  -o awsAccessKeyId="{{secrets.accesskeyid}}" \
-  -o awsSecretAccessKey="{{secrets.secretaccesskey}}"
+```json
+{
+  "source": [
+    "s3://mybucket/demo/240.mp4",
+    "s3://mybucket/demo/360.mp4",
+    "s3://mybucket/demo/720.mp4"
+  ],
+  "sourceType": "abr",
+  "outputDirectory": "s3://mybucket/output",
+  "edl": { "name": "reel-demo1", "segments": [{ "start": 10, "end": 20 }] }
+}
 ```
 
-## Resources
+## Scene Detect options
+[Scene Detect Media Function](https://app.osaas.io/dashboard/service/eyevinn-function-scenes) (serviceId `eyevinn-function-scenes`) detects scene changes and extracts keyframes in a video file or stream. It has a single option and is created with `create-service-instance`. See [Scene Detect Media Function](https://docs.osaas.io/osaas.wiki/Service%3A-Scene-Detect-Media-Function.html).
 
-- [media-function-trim on GitHub](https://github.com/Eyevinn/media-function-trim) — source code and API reference
-- [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) — S3-compatible object storage on OSC
-- [Service: FFmpeg](https://docs.osaas.io/osaas.wiki/Service%3A-FFmpeg.html) — general-purpose FFmpeg processing on OSC
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. At most 20 characters, alphanumeric. |
+
+## Resources
+* [function-trim on GitHub](https://github.com/Eyevinn/function-trim)
+* [MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
+* [FFmpeg](https://docs.osaas.io/osaas.wiki/Service%3A-FFmpeg.html)
