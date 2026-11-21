@@ -52,6 +52,7 @@ The agent follows the standard OpenCode files in the cloned repository: `AGENTS.
 * The agent runs with permission prompts disabled and can read and change everything in the cloned repository and run commands in the container. Point it only at repositories and prompts you trust.
 * The job clones a shallow, single-branch copy and does not push changes back unless your prompt and token allow it.
 * The runner accepts `MAX_TURNS`, `ALLOWEDTOOLS` and `DISALLOWEDTOOLS` for compatibility with Claude Runner but ignores them, so they are not offered as options.
+* A full run with a live Berget key, private repositories, the OSC MCP integration and the config service have not been tested on OSC yet.
 
 ## Resources
 * [Berget AI](https://berget.ai)
