@@ -1,22 +1,32 @@
-# Getting Started
-Browserhand is a reliable, deterministic web-automation API for AI agents. It runs managed headless browser sessions and exposes them through a small, high-signal HTTP and WebSocket API. Agents perceive a page as a selector-free accessibility snapshot with stable element refs, act on it by ref, read content, capture screenshots, and reuse session state. There is no LLM inside the service — the calling agent does the reasoning; Browserhand reliably executes and reports back.
+# Browserhand
 
-Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/birme-browserhand).
+[Browserhand](https://app.osaas.io/dashboard/service/birme-browserhand) (serviceId `birme-browserhand`) is a deterministic web-automation API for AI agents. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: Apache-2.0. Source: [birme/browserhand](https://github.com/birme/browserhand).
 
-## Prerequisites
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## What it can do
+* Run managed headless Chromium sessions exposed through a small HTTP and WebSocket API.
+* Give agents a selector-free accessibility snapshot of a page with stable element refs; agents act by ref (click, type, select, hover, press keys, scroll, wait, upload files).
+* Read page content, capture screenshots, collect browser logs and downloads, and export cookies/localStorage for session reuse.
+* Expose a remote Chrome DevTools Protocol endpoint for power users.
+* There is no LLM inside the service. The calling agent does the reasoning and Browserhand executes and reports back.
 
-## Step 1: Create a Browserhand instance
-Navigate to the [Browserhand service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/birme-browserhand). Click "Create browserhand" and enter a name for your instance.
+## Creating an instance
+Create the instance with `create-service-instance` using `serviceId: "birme-browserhand"`. The instance name must be alphanumeric and at most 20 characters. Browserhand has no dependencies on other OSC services and needs no persistent disk.
 
-Optional configuration:
+```json
+{ "name": "myautomation", "MaxConcurrentSessions": "5", "SessionTimeoutMs": "300000" }
+```
 
-| Option | Default | Description |
-|---|---|---|
-| `MaxConcurrentSessions` | `5` | Hard cap on simultaneous sessions. Requests beyond the cap receive a `session_limit_reached` (429) error. |
-| `SessionTimeoutMs` | `300000` | Idle timeout in milliseconds (5 minutes) before a session is auto-closed. |
+Wait with `wait-for-service-ready` (or `get-instance-status`), then use `describe-service-instance` to read the instance URL, which is your Browserhand endpoint.
 
-Once the instance card shows status "running", click it to see the instance URL — this is your Browserhand endpoint.
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/underscore only, at most 20 characters. |
+| MaxConcurrentSessions | No | string (number) | Hard cap on simultaneous sessions. Default `5`. Requests beyond the cap get a `session_limit_reached` (429) error. |
+| SessionTimeoutMs | No | string (number) | Idle timeout in milliseconds before a session is auto-closed. Default `300000` (5 minutes). |
+
+Neither option is a secret. `BROWSERHAND_API_KEY` is not a catalog option; see Authentication.
 
 ## Authentication
 If `BROWSERHAND_API_KEY` is set on the instance, every request to `/v1/*` must include:
@@ -25,11 +35,11 @@ If `BROWSERHAND_API_KEY` is set on the instance, every request to `/v1/*` must i
 Authorization: Bearer <your-api-key>
 ```
 
-Health check endpoints (`/healthz`, `/readyz`) remain open regardless.
+Health check endpoints (`/healthz`, `/readyz`) remain open regardless. Inside an OSC agent task, call `describe-service-instance` for the instance URL, retrieve the `BROWSERHAND_API_KEY` value from the parameter store with `get-parameter`, and send it as the bearer token on every `/v1/*` request.
 
-## Step 2: Session lifecycle
-Browserhand uses a session-based model. The typical agent loop:
+## Using the instance
 
+### Session lifecycle
 ```
 POST /v1/sessions                          -> { sessionId, connectUrl, status }
 POST /v1/sessions/:id/navigate { url }
@@ -44,7 +54,7 @@ DELETE /v1/sessions/:id
 
 A `ref` is a stable element identifier returned by the snapshot. All action endpoints address elements by `ref`, never by CSS selector or XPath.
 
-## Step 3: API reference
+### API reference
 
 | Method and path | Purpose |
 |---|---|
@@ -68,49 +78,14 @@ A `ref` is a stable element identifier returned by the snapshot. All action endp
 | `GET /v1/sessions/:id/downloads` | List captured downloads. |
 | `GET /v1/sessions/:id/downloads/:downloadId` | Fetch a specific download. |
 | `GET /v1/sessions/:id/context` | Export cookies and localStorage for session reuse (pass back as `context` on create). |
-| `GET /v1/connect/:id` (WebSocket) | Remote Chrome DevTools Protocol endpoint for power users. |
+| `GET /v1/connect/:id` (WebSocket) | Remote Chrome DevTools Protocol endpoint. |
 | `GET /healthz` | Liveness check. |
 | `GET /readyz` | Readiness check. |
 
-The interactive API docs (Swagger UI) are available at `<instance-url>/documentation`.
+Interactive API docs (Swagger UI) are at `<instance-url>/documentation`.
 
-## Error handling
-All errors share one shape with a stable, machine-readable `code`:
-
-```json
-{
-  "error": {
-    "code": "stale_ref",
-    "message": "Element ref \"e5\" is no longer on the page. Call GET /v1/sessions/:id/snapshot to get fresh refs, then retry.",
-    "details": { "ref": "e5" }
-  }
-}
-```
-
-Common error codes:
-
-| Code | HTTP status | Meaning and action |
-|---|---|---|
-| `session_not_found` | 404 | Session ID does not exist or has been closed. Open a new session. |
-| `session_limit_reached` | 429 | `MAX_CONCURRENT_SESSIONS` cap hit. Wait for a session to close or raise the limit. |
-| `stale_ref` | 409 | The element ref is no longer on the page. Call `GET /snapshot` again to get fresh refs, then retry the action with the updated ref. |
-| `element_not_actionable` | 409 | The element exists but cannot be interacted with (e.g. hidden). Re-snapshot and reassess. |
-| `navigation_failed` | 502 | The browser could not reach the URL. |
-| `timeout` | 504 | The action timed out. |
-| `invalid_request` | 400 | Malformed request body. |
-| `unauthorized` | 401 | Missing or invalid `Authorization: Bearer` token. |
-
-**Stale ref pattern**: Whenever you receive a `stale_ref` error, call `GET /v1/sessions/:id/snapshot` to retrieve current refs, then retry the action with the fresh ref. Do not cache refs across navigations.
-
-## How OSC agent tasks authenticate
-Inside an agent task (for example, inside the Agentic SDLC or My Agent Tasks), authenticate to your Browserhand instance as follows:
-
-1. Call `describe-service-instance` with the Browserhand service ID and your instance name to get the instance URL.
-2. Retrieve the `BROWSERHAND_API_KEY` value from the parameter store using `get-parameter`.
-3. Include `Authorization: Bearer <api-key>` on every `/v1/*` request.
-
+### Example with curl
 ```bash
-# Example from an agent task shell step
 INSTANCE_URL="<url from describe-service-instance>"
 API_KEY="<value from parameter store>"
 
@@ -132,20 +107,44 @@ curl -s -X DELETE "$INSTANCE_URL/v1/sessions/$SESSION_ID" \
   -H "Authorization: Bearer $API_KEY"
 ```
 
-## Remote browser (CDP)
-For advanced use cases, connect using the Chrome DevTools Protocol via the `connectUrl` returned on session creation:
-
+### Remote browser (CDP)
 ```js
 import { chromium } from 'playwright';
 const browser = await chromium.connectOverCDP('wss://<instance-url>/v1/connect/<sessionId>');
 const page = browser.contexts()[0].pages()[0];
 ```
 
-## Notes
-- **Autoplay**: Browserhand uses headless Chromium. Standard browser autoplay policies apply — autoplay of video or audio may be blocked unless the page has prior user gesture state.
-- **Resource sizing**: Chromium is memory-heavy. Budget approximately 300-500 MB per concurrent session and size `MaxConcurrentSessions` accordingly.
-- **Stateless**: No persistent disk is required. Downloads and other artifacts are ephemeral and live only for the duration of the session.
-- **Graceful shutdown**: The service drains all sessions on `SIGTERM`.
+### Error handling
+All errors share one shape with a stable machine-readable `code`:
+
+```json
+{
+  "error": {
+    "code": "stale_ref",
+    "message": "Element ref \"e5\" is no longer on the page. Call GET /v1/sessions/:id/snapshot to get fresh refs, then retry.",
+    "details": { "ref": "e5" }
+  }
+}
+```
+
+| Code | HTTP status | Meaning and action |
+|---|---|---|
+| `session_not_found` | 404 | Session ID does not exist or has been closed. Open a new session. |
+| `session_limit_reached` | 429 | The concurrent session cap was hit. Wait for a session to close or raise `MaxConcurrentSessions`. |
+| `stale_ref` | 409 | The element ref is no longer on the page. Call `GET /snapshot` again, then retry with the updated ref. |
+| `element_not_actionable` | 409 | The element exists but cannot be interacted with (for example hidden). Re-snapshot and reassess. |
+| `navigation_failed` | 502 | The browser could not reach the URL. |
+| `timeout` | 504 | The action timed out. |
+| `invalid_request` | 400 | Malformed request body. |
+| `unauthorized` | 401 | Missing or invalid `Authorization: Bearer` token. |
+
+On `stale_ref`, fetch a fresh snapshot and retry; do not cache refs across navigations.
+
+## Limitations
+* Autoplay: headless Chromium follows standard autoplay policies, so video or audio autoplay may be blocked without prior user gesture state.
+* Chromium is memory-heavy: budget roughly 300-500 MB per concurrent session and size `MaxConcurrentSessions` accordingly.
+* Stateless: no persistent disk; downloads and other artifacts are ephemeral and live only for the session.
+* The service drains all sessions on `SIGTERM`.
 
 ## CLI usage
 ```bash
@@ -155,5 +154,5 @@ osc create birme-browserhand myautomation \
 ```
 
 ## Resources
-- [Browserhand on OSC](https://app.osaas.io/dashboard/service/birme-browserhand)
-- [Upstream birme/browserhand repository](https://github.com/birme/browserhand)
+* [Browserhand on OSC](https://app.osaas.io/dashboard/service/birme-browserhand)
+* [Upstream birme/browserhand repository](https://github.com/birme/browserhand)
