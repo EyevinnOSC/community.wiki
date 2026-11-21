@@ -1,51 +1,64 @@
-# Getting Started
+# GlitchTip
 
-[GlitchTip](https://glitchtip.com) is an open source error tracking platform compatible with the Sentry SDK. It collects, groups, and alerts on application errors, performance issues, and uptime events from any language or framework that supports the Sentry error reporting protocol. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/burke-software-glitchtip).
+[GlitchTip](https://app.osaas.io/dashboard/service/burke-software-glitchtip) (serviceId `burke-software-glitchtip`) is an open source error tracking platform compatible with the Sentry SDK. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 20 GiB of storage per instance. License: MIT.
 
-**Storage:** up to 20 GiB per instance.
+## What it can do
+* Collect, group and alert on application errors, performance issues and uptime events from any language or framework that supports the Sentry error reporting protocol.
+* Act as a self-hosted replacement for a Sentry DSN endpoint.
 
-## Prerequisites
+## Creating an instance
+GlitchTip stores all error and event data in PostgreSQL. Create a [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html) instance first (serviceId `birme-osc-postgresql`) and confirm it is running. A paid plan (Personal or above) is needed for the database instance.
 
-- An [Eyevinn OSC account](https://app.osaas.io/)
-- A paid plan (Personal or above) — GlitchTip requires a PostgreSQL database instance
+1. Create PostgreSQL with `create-service-instance` (`serviceId: "birme-osc-postgresql"`) and a `PostgresPassword` (see the PostgreSQL options below).
+2. Read its address and port with `describe-service-instance`. The connection URL has the form `postgres://postgres:<password>@<IP>:<PORT>/postgres`.
+3. Store the URL with `create-service-secret` (`serviceId: "burke-software-glitchtip"`, name `dburl`). Optionally store the Django secret key as a secret too.
+4. Create GlitchTip with `create-service-instance` using `serviceId: "burke-software-glitchtip"`. The instance name must be alphanumeric (no spaces or hyphens) and at most 20 characters.
 
-## Step 1: Create a PostgreSQL database
-
-GlitchTip stores all error and event data in PostgreSQL. Navigate to the [PostgreSQL service in the OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql) and create an instance with a name and password.
-
-Once running, the connection URL has the form:
-
+```json
+{
+  "name": "myglitchtip",
+  "secretKey": "<long-random-string>",
+  "databaseUrl": "{{secrets.dburl}}"
+}
 ```
-postgres://postgres:<password>@<IP>:<PORT>/postgres
+
+A suitable secret key can be generated with `openssl rand -hex 32`. Wait for the instance with `wait-for-service-ready` and get the URL with `describe-service-instance`.
+
+With the OSC CLI:
+
+```bash
+osc create burke-software-glitchtip myglitchtip \
+  -o secretKey="$(openssl rand -hex 32)" \
+  -o databaseUrl="postgres://postgres:<password>@<IP>:<PORT>/postgres"
 ```
 
-## Step 2: Store the database URL as a secret
+## Options
 
-Navigate to the [GlitchTip service page](https://app.osaas.io/dashboard/service/burke-software-glitchtip), open the **Service Secrets** tab, and click **New Secret**. Store your database connection URL under a name such as `dburl`.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| secretKey | Yes | string, sensitive | Django secret key (`SECRET_KEY`), used to sign sessions and tokens. Use a long random string and keep it stable across restarts. |
+| databaseUrl | Yes | string, sensitive | PostgreSQL connection URL for GlitchTip's database (`DATABASE_URL`), for example `postgres://user:password@host:5432/dbname`. Store it as a secret and pass `{{secrets.NAME}}`. |
 
-## Step 3: Create a GlitchTip instance
+`secretKey` and `databaseUrl` are secrets. A `{{secrets.NAME}}` reference must be the whole field value. Changing a secret later does not restart a running instance.
 
-Go to the **My glitchtips** tab and click **Create glitchtip**. Fill in:
+## PostgreSQL options
+The database service the instance depends on (`birme-osc-postgresql`, MIT, long-running instance):
 
-| Field | Description |
-|---|---|
-| **name** | Alphanumeric identifier for this instance (no spaces or hyphens) |
-| **secretKey** | A long random string used to sign sessions and tokens (generate with `openssl rand -hex 32`) |
-| **databaseUrl** | Reference your secret: `{{secrets.dburl}}` |
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| PostgresPassword | Yes | string, sensitive | Password for the PostgreSQL superuser. Store it as a secret, for example `{{secrets.postgrespwd}}`. |
+| PostgresUser | No | string | Superuser name. Defaults to `postgres`. |
+| PostgresDb | No | string | Name of the default database created at start. Defaults to the value of the user name. |
+| PostgresInitDbArgs | No | string | Extra arguments passed to `initdb` when the database cluster is initialized, for example encoding or locale. |
+| PostgresInitDbSql | No | string | SQL executed during database initialization, for example to create additional users or tables. |
 
-Click **Create** and wait for the instance status to turn green.
-
-## Step 4: Create your admin account
-
-Click the running instance URL to open the GlitchTip web UI. GlitchTip does not ship with a default admin account — you register the first user via the sign-up form at `/register`. The first registered user automatically receives superuser privileges.
-
-> Change the registration setting to **invite only** after creating your admin account to prevent unauthorised sign-ups: go to **Settings → Organisation → Team** and adjust the registration policy.
-
-## Step 5: Add a project and install the SDK
-
-1. In the GlitchTip dashboard, click **Projects → New Project** and select your platform (Python, JavaScript, etc.).
-2. Copy the **DSN** shown on the project page.
-3. Install the Sentry SDK in your application and point it at the GlitchTip DSN:
+## Using the instance
+1. Open the instance URL to reach the GlitchTip web UI. There is no default admin account; register the first user via the sign-up form at `/register`. The first registered user receives superuser privileges.
+2. After creating your admin account, change the registration setting to invite only to prevent unauthorised sign-ups (Settings, Organisation, Team).
+3. Create a project (Projects, New Project), select the platform and copy the DSN from the project page.
+4. Point the Sentry SDK of your application at the DSN:
 
 ```python
 import sentry_sdk
@@ -57,18 +70,14 @@ import * as Sentry from "@sentry/browser";
 Sentry.init({ dsn: "https://<key>@<your-instance>.burke-software-glitchtip.auto.prod-se.osaas.io/1" });
 ```
 
-Any uncaught exception or manually captured event will appear in the GlitchTip issues list within seconds.
+Uncaught exceptions and manually captured events then appear in the GlitchTip issues list.
 
-## CLI usage
-
-```bash
-osc create burke-software-glitchtip myglitchtip \
-  -o secretKey="$(openssl rand -hex 32)" \
-  -o databaseUrl="postgres://postgres:<password>@<IP>:<PORT>/postgres"
-```
+## Limitations
+* Storage is limited to 20 GiB per instance.
+* A PostgreSQL database is required.
 
 ## Resources
-
-- [GlitchTip documentation](https://glitchtip.com/documentation)
-- [GlitchTip GitHub repository](https://github.com/glitchtip/glitchtip)
-- [Sentry SDK compatibility](https://glitchtip.com/documentation/sdks)
+* [GlitchTip documentation](https://glitchtip.com/documentation)
+* [GlitchTip GitHub repository](https://github.com/glitchtip/glitchtip)
+* [Sentry SDK compatibility](https://glitchtip.com/documentation/sdks)
+* [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)
