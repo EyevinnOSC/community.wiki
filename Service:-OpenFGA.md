@@ -1,48 +1,51 @@
-# Getting Started
-[OpenFGA](https://openfga.dev) is an open source fine-grained authorization engine based on Google's Zanzibar model (relationship-based access control). You define an authorization model, write relationship tuples, and then ask `check` questions such as "can user:anne view document:roadmap?". Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/openfga-openfga), it stores all its data in a PostgreSQL database, so the OpenFGA instance itself is stateless.
+# OpenFGA
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-* `openssl` and `curl` on your machine
-* An application running inside OSC (in your tenant) that calls the API, see Limitations
+[OpenFGA](https://app.osaas.io/dashboard/service/openfga-openfga) (serviceId `openfga-openfga`) is an open source fine-grained authorization engine based on Google's Zanzibar model (relationship-based access control). You define an authorization model, write relationship tuples and ask `check` questions such as "can user:anne view document:roadmap?". It exposes HTTP and gRPC APIs. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance that stores all data in PostgreSQL, so the instance itself is stateless. License: Apache-2.0.
 
-## Step 1: Create a PostgreSQL database
-Create an instance of the [PostgreSQL service](https://app.osaas.io/dashboard/service/birme-osc-postgresql) (see [Service: PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)). Set a password and set `PostgresDb` to `openfga`. Leave the user at its default (`postgres`).
+## What it can do
+* Model and enforce fine-grained access control for your applications.
+* Store authorization models and relationship tuples, and answer `check` requests.
+* Keep stores and tuples across restarts or recreation of the instance, since all data is in PostgreSQL.
 
-Open the instance details and note the internal cluster address, which has the form `<tenant>-<name>.birme-osc-postgresql.svc.cluster.local`. Your database URL is:
+## Creating an instance
+1. Create a PostgreSQL instance (`serviceId: "birme-osc-postgresql"`, see [Service: PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)) with `create-service-instance`: set `PostgresPassword` and set `PostgresDb` to `openfga`; leave the user at its default `postgres`. Wait until it is running.
+2. Use `describe-service-instance` to read the internal cluster address, which has the form `<tenant>-<name>.birme-osc-postgresql.svc.cluster.local`. The database URL is `postgres://postgres:<password>@<tenant>-<name>.birme-osc-postgresql.svc.cluster.local:5432/openfga`. No `sslmode` parameter is needed. OpenFGA creates and migrates the schema automatically on every start.
+3. Generate an API key, for example `openssl rand -hex 24`, and keep it somewhere safe. Every client must send it with each API call.
+4. Store both values with `create-service-secret` (serviceId `openfga-openfga`): `fgadburl` (the database URL) and `fgakey` (the API key).
+5. Create the instance with `create-service-instance`, `serviceId: "openfga-openfga"`:
 
-`postgres://postgres:<password>@<tenant>-<name>.birme-osc-postgresql.svc.cluster.local:5432/openfga`
-
-No `sslmode` parameter is needed. OpenFGA creates and migrates the database schema automatically on every start.
-
-## Step 2: Generate an API key
-Every client must send a preshared key with each API call. Generate one and keep it in your password manager:
-
-```bash
-openssl rand -hex 24
+```json
+{ "name": "myfga", "DatabaseUrl": "{{secrets.fgadburl}}", "PresharedKey": "{{secrets.fgakey}}" }
 ```
 
-## Step 3: Store the values as secrets
-Navigate to the [OpenFGA service](https://app.osaas.io/dashboard/service/openfga-openfga) and go to the "Service Secrets" tab. Click "New Secret" and create:
+Wait for it to be running (`wait-for-service-ready` or `get-instance-status`). `describe-service-instance` shows the internal address of the instance. Opening the instance URL in a browser shows an OpenFGA JSON `404 undefined_endpoint` page; this is expected (see Limitations).
 
-* `fgadburl`: the PostgreSQL URL from Step 1
-* `fgakey`: the API key from Step 2
+## Options
 
-## Step 4: Create the OpenFGA instance
-Create an instance of the OpenFGA service and fill in:
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only (`^\w+$`), at most 20 characters. |
+| DatabaseUrl | Yes | string, sensitive | PostgreSQL connection URL of the datastore, `postgres://user:password@host:5432/dbname`. Schema is created and migrated on every start. Feeds `OPENFGA_DATASTORE_URI`. |
+| PresharedKey | Yes | string, sensitive | API key every client must send as `Authorization: Bearer <key>`. Without a valid key API calls are rejected with 401; only `/healthz` needs no key. Feeds `OPENFGA_AUTHN_PRESHARED_KEYS`. |
 
-| Field | Required | Description |
-|---|---|---|
-| Name | Yes | Instance name, alphanumeric only |
-| DatabaseUrl | Yes | `{{secrets.fgadburl}}` |
-| PresharedKey | Yes | `{{secrets.fgakey}}` |
+Store both options as service secrets and pass them as `{{secrets.NAME}}` (whole field value only). Overwriting a secret does not restart a running instance. Only the HTTP API on port 8080 is exposed.
 
-Wait until the instance status is green and "running". Opening the instance URL in a browser shows an OpenFGA JSON `404 undefined_endpoint` page. This is expected, see Limitations. The instance details show the internal address of the instance, which you use below.
+## PostgreSQL options
+`birme-osc-postgresql` (https://app.osaas.io/dashboard/service/birme-osc-postgresql) is a long-running PostgreSQL instance. License: MIT.
 
-## Usage Example
-These calls are made from an application inside your OSC tenant, using the internal address of the instance and the preshared key. Every call sends the headers `Authorization: Bearer <preshared-key>` and `Content-Type: application/json`.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance (`^\w+$`, at most 20 characters). |
+| PostgresPassword | Yes | string, sensitive | Password of the PostgreSQL superuser. Use a secret, for example `{{secrets.postgrespwd}}`. |
+| PostgresUser | No | string | Superuser name. Defaults to `postgres`. |
+| PostgresDb | No | string | Name of the default database created at startup. Defaults to the user name. |
+| PostgresInitDbArgs | No | string | Extra arguments for `initdb` at cluster initialization (for example encoding or locale). |
+| PostgresInitDbSql | No | string | SQL executed during initialization. |
 
-Create a store (the name needs 3-64 letters, digits, spaces and `. - / ^ _ & @`). The response contains the store id:
+## Using the instance
+Calls are made from an application inside your OSC tenant, using the internal address of the instance and the preshared key. Every call sends the headers `Authorization: Bearer <preshared-key>` and `Content-Type: application/json`.
+
+Create a store (name of 3-64 letters, digits, spaces and `. - / ^ _ & @`). The response contains the store id:
 
 ```bash
 curl -s -X POST http://<tenant>-<instance>.openfga-openfga.svc.cluster.local:8080/stores \
@@ -76,21 +79,11 @@ curl -s -X POST http://<tenant>-<instance>.openfga-openfga.svc.cluster.local:808
 
 The answer is `allowed: true` for `user:anne` and `allowed: false` for a user without a tuple, such as `user:bob`. Without a valid key the API answers 401.
 
-## Configuration
-| Setting | Required | Description |
-|---|---|---|
-| DatabaseUrl | Yes (sensitive) | PostgreSQL URL, `postgres://postgres:<password>@<internal-dns>:5432/openfga`. |
-| PresharedKey | Yes (sensitive) | The API key every client must send as `Authorization: Bearer <key>`. Generate with `openssl rand -hex 24`. |
-
-All data lives in PostgreSQL, so restarting or recreating the OpenFGA instance keeps your stores and tuples. Only the HTTP API on port 8080 is exposed.
-
 ## Limitations
-* **The API is reachable only from inside OSC.** The OSC sign-in protects every path except `/`, and `/` is the only public path. Opening the instance URL therefore shows an OpenFGA `404 undefined_endpoint` page, which is expected. Apps in your tenant call the API over the internal address `http://<tenant>-<instance>.openfga-openfga.svc.cluster.local:8080`, shown in the instance details. Calls from outside OSC are redirected to the OSC sign-in, even with a valid key.
+* **The API is reachable only from inside OSC.** The OSC sign-in protects every path except `/`, and `/` is the only public path. Apps in your tenant call the API over the internal address `http://<tenant>-<instance>.openfga-openfga.svc.cluster.local:8080`, shown by `describe-service-instance`. Calls from outside OSC are redirected to the OSC sign-in, even with a valid key.
 * The gRPC port, the metrics port and the playground are not exposed.
 * No backup is configured. Back up the PostgreSQL instance if the data matters.
-* Not tested: calling the API from a My App, OIDC authentication, MySQL or SQLite, TLS to PostgreSQL, the gRPC API, very large models, upgrades to later OpenFGA versions, and using several preshared keys.
 
 ## Resources
 * [OpenFGA documentation](https://openfga.dev/docs)
 * [OpenFGA on GitHub](https://github.com/openfga/openfga)
-* [OSC fork with Dockerfile.osc and osc-entrypoint.sh](https://github.com/eyevinn-osaas/openfga)
