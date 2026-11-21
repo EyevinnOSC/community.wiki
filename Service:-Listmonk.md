@@ -1,69 +1,68 @@
-# Getting Started
-Listmonk is an open-source, self-hosted newsletter and mailing list manager with a high-performance email sending engine. It supports multiple mailing lists, segmentation, campaign analytics, double opt-in, templating, and a REST API. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/knadh-listmonk), Listmonk gives you full ownership of your subscriber data and no sending limits beyond your SMTP provider's plan.
+# Listmonk
 
-**Storage:** up to 10 GiB per instance.
+[Listmonk](https://app.osaas.io/dashboard/service/knadh-listmonk) (serviceId `knadh-listmonk`) is an open-source, self-hosted newsletter and mailing list manager with a high-performance email sending engine. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. License: AGPL-3.0. It depends on PostgreSQL (`birme-osc-postgresql`).
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-* An SMTP provider to send emails (e.g. AWS SES, Mailgun, Postmark, or any SMTP server)
+## What it can do
+* Manage multiple mailing lists and subscribers, with segmentation, double opt-in and CSV import.
+* Create campaigns from templates and send them through your own SMTP provider (for example AWS SES, Mailgun, Postmark or any SMTP server); you keep full ownership of subscriber data.
+* Track campaign analytics.
+* Be automated through a REST API.
 
-## Step 1: Create a PostgreSQL database
+## Creating an instance
+1. Create a PostgreSQL instance (`serviceId: "birme-osc-postgresql"`, options below) with `create-service-instance` and wait until it is running. Use `describe-service-instance` for its IP and port. The URL has the form `postgres://postgres:<password>@<IP>:<PORT>/postgres`.
+2. Store that URL with `create-service-secret` (serviceId `knadh-listmonk`), for example name `dburl`.
+3. Create the instance with `create-service-instance`, `serviceId: "knadh-listmonk"`:
 
-Listmonk requires a PostgreSQL database to store subscribers, campaigns, and analytics. Navigate to the [PostgreSQL service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql). Click on "Create psql-db" and fill in:
-
-* **Name**: a name for your database instance (alphanumeric only)
-* **Password**: a strong password for the `postgres` user
-
-Once the instance is running, note the IP and port. The connection URL will be:
-
-```
-postgres://postgres:<password>@<IP>:<PORT>/postgres
+```json
+{ "name": "mynewsletter", "DatabaseUrl": "{{secrets.dburl}}" }
 ```
 
-## Step 2: Store the database URL as a secret
+Listmonk runs `--install` on first start to create its database schema. Wait for it to be running (`wait-for-service-ready` or `get-instance-status`) and get the URL with `describe-service-instance`.
 
-Navigate to the [Listmonk service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/knadh-listmonk). Go to the tab "Service Secrets" and click "New Secret".
-
-Create a secret named `dburl` containing the PostgreSQL connection URL from Step 1.
-
-## Step 3: Create the Listmonk instance
-
-Go to the tab "My listmonk" and click "Create listmonk". Fill in:
-
-* **Name**: a name for your instance (alphanumeric only)
-* **DatabaseUrl**: `{{secrets.dburl}}`
-
-Listmonk automatically runs `--install` on first start to create its database schema.
-
-Click the instance card when the status is green and "running" to open the Listmonk dashboard.
-
-## Step 4: Log in and configure SMTP
-
-The default credentials are:
-
-* **Username**: `admin`
-* **Password**: `listmonk`
-
-After logging in, navigate to **Settings → SMTP** to configure your email sending provider. Enter your SMTP host, port, username, and password. Click "Save and Test" to verify the connection before sending any campaigns.
-
-Change your admin password immediately after first login under **Settings → Users**.
-
-## Step 5: Import subscribers and create your first campaign
-
-1. Go to **Lists** and create a mailing list (e.g. "Newsletter")
-2. Go to **Subscribers → Import** to upload a CSV file with subscriber emails
-3. Go to **Campaigns → New Campaign**, choose a template, write your content, and select the list
-4. Click **Start** to begin sending
-
-## Usage example
-
-Connect to the Listmonk API from your application to add subscribers programmatically:
+With the OSC CLI:
 
 ```bash
-# Add a subscriber via the Listmonk REST API
+npx @osaas/cli create birme-osc-postgresql mylistmonkdb \
+  -o PostgresPassword="<password>"
+
+npx @osaas/cli create knadh-listmonk mynewsletter \
+  -o DatabaseUrl="postgres://postgres:<password>@<IP>:<PORT>/postgres"
+```
+
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only (`^\w+$`), at most 20 characters. |
+| DatabaseUrl | Yes | string, sensitive | PostgreSQL connection URL for Listmonk's data store (subscriber lists, campaigns, templates, application data). The schema is created automatically on first start. Associated with `birme-osc-postgresql`. |
+
+Store `DatabaseUrl` as a service secret and pass it as `{{secrets.NAME}}` (whole field value only). Overwriting a secret does not restart a running instance.
+
+## PostgreSQL options
+`birme-osc-postgresql` (https://app.osaas.io/dashboard/service/birme-osc-postgresql) is a long-running PostgreSQL instance. License: MIT.
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance (`^\w+$`, at most 20 characters). |
+| PostgresPassword | Yes | string, sensitive | Password of the PostgreSQL superuser. Use a secret, for example `{{secrets.postgrespwd}}`. |
+| PostgresUser | No | string | Superuser name. Defaults to `postgres`. |
+| PostgresDb | No | string | Name of the default database created at startup. Defaults to the user name. |
+| PostgresInitDbArgs | No | string | Extra arguments for `initdb` at cluster initialization (for example encoding or locale). |
+| PostgresInitDbSql | No | string | SQL executed during initialization. |
+
+## Using the instance
+The default credentials are username `admin` and password `listmonk`. Change the password immediately after first login (Settings, Users). Then:
+
+1. Configure SMTP under Settings, SMTP (host, port, username, password) and use "Save and Test" before sending any campaign.
+2. Create a mailing list under Lists and import subscribers from CSV under Subscribers, Import.
+3. Create a campaign under Campaigns, choose a template, write the content, select the list and start it.
+
+Add a subscriber through the REST API:
+
+```bash
 curl -X POST "https://<instance-url>/api/subscribers" \
   -H "Content-Type: application/json" \
-  -u "admin:listmonk" \
+  -u "admin:<password>" \
   -d '{
     "email": "user@example.com",
     "name": "Jane Doe",
@@ -72,23 +71,9 @@ curl -X POST "https://<instance-url>/api/subscribers" \
   }'
 ```
 
-## Using the CLI
-
-```bash
-# Create a PostgreSQL database first
-npx @osaas/cli create birme-osc-postgresql mylistmonkdb \
-  -o Password="mypassword"
-
-# Create the Listmonk instance
-npx @osaas/cli create knadh-listmonk mynewsletter \
-  -o DatabaseUrl="postgres://postgres:mypassword@<IP>:<PORT>/postgres"
-```
-
-## Configuration Options
-
-| Option | Required | Description |
-|--------|----------|-------------|
-| `DatabaseUrl` | Yes | PostgreSQL connection string. Listmonk creates its schema automatically on first start. |
+## Limitations
+* The default `admin` / `listmonk` credentials are public knowledge; change them straight away.
+* Sending volume is limited only by your SMTP provider's plan.
 
 ## Resources
 * [Listmonk Documentation](https://listmonk.app/docs/)
