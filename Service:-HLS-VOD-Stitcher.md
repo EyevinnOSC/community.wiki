@@ -1,24 +1,32 @@
-# Getting started
+# HLS VOD Stitcher
 
-The open source project [HLS VOD stitcher](https://app.osaas.io/dashboard/service/eyevinn-lambda-stitch) provides a proxy that can stitch in another HLS VOD in a HLS VOD on-the-fly. This tutorial walks you through how to setup and use this proxy in Open Source Cloud.
+[HLS VOD Stitcher](https://app.osaas.io/dashboard/service/eyevinn-lambda-stitch) (serviceId `eyevinn-lambda-stitch`, license MIT) is a proxy that stitches another HLS VOD (for example ads) into an HLS VOD on the fly, either by manipulating the manifest or by using HLS interstitials. It is built on the `@eyevinn/hls-splice` library. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance.
 
-## Prerequisites
+## What it can do
+* Splice ad VODs into a source HLS VOD at given positions (pre-roll with `pos: 0`, or mid-roll).
+* Return HLS interstitial tags (DATERANGE with an asset list pointing back to the stitcher) instead of splicing server-side.
+* Use an asset list URL of your own (for example from an ad server) for each break.
 
-- If you have not already done so, sign up for an OSC account.
+## Creating an instance
+The stitcher has no dependencies on other OSC services. Call `create-service-instance` with `serviceId: "eyevinn-lambda-stitch"`:
 
-## Step 1: Create a stitcher proxy
+```json
+{ "name": "guide" }
+```
 
-Click on the button "Create stitcher" in the web user interface.
+Then `wait-for-service-ready` (or `get-instance-status`) and `describe-service-instance` to get the instance URL, which has the form `https://<tenant>-<name>.eyevinn-lambda-stitch.auto.prod-se.osaas.io`.
 
-<img width="691" alt="Skärmavbild 2024-09-18 kl  13 12 48" src="https://github.com/user-attachments/assets/794f4563-b223-47d1-8381-19ab802bdfb9">
+## Options
 
-Give the stitcher a name, in this case we name it `guide`
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore (`^\w+$`); OSC limits names to 20 characters. |
+| AssetListBaseUrl | No | string | The catalog gives no description for this option and the upstream README does not document it. Presumably a base URL used when building asset list URLs for interstitials; not verified. |
 
-<img width="458" alt="Skärmavbild 2024-09-18 kl  13 13 54" src="https://github.com/user-attachments/assets/f914c390-847f-47fb-b27d-5f176ef67032">
+## Using the instance
 
-## Step 2: Generate a payload
-
-To insert an ad in the beginning (pre-roll) generate a payload with the following curl command. Replace `eyevinn` with your tenant id:
+### Step 1: Generate a payload
+POST a JSON body to `/stitch/` on the instance. This example inserts an ad at the beginning (pre-roll). Replace the host with your instance URL:
 
 ```
 curl -v -X POST -H "Content-Type: application/json" -d '{
@@ -29,24 +37,32 @@ curl -v -X POST -H "Content-Type: application/json" -d '{
 }' https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod-se.osaas.io/stitch/
 ```
 
-In response you then get the following JSON object:
+The response is a JSON object with a `uri` such as `/stitch/master.m3u8?payload=<base64>`; the payload is the base64 encoding of the JSON you posted.
+
+### Step 2: Play the stitched stream
+Append the returned path to the instance URL and give it to a video player:
 
 ```
-{"uri":"/stitch/master.m3u8?payload=eyJ1cmkiOiJodHRwczovL21haXR2LXZvZC5sYWIuZXlldmlubi50ZWNobm9sb2d5L1ZJTk4ubXA0L21hc3Rlci5tM3U4IiwiYnJlYWtzIjpbeyJwb3MiOjAsImR1cmF0aW9uIjoxNTAwMCwidXJsIjoiaHR0cHM6Ly9tYWl0di12b2QubGFiLmV5ZXZpbm4udGVjaG5vbG9neS9hZHMvYXBvdGVhLTE1cy5tcDQvbWFzdGVyLm0zdTgifV19"}
+https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod-se.osaas.io/stitch/master.m3u8?payload=<base64>
 ```
 
-basically what you get is a base64 encoded version of the JSON that you posted above.
+### HLS interstitials
+* `i=1` on the master playlist URL returns an HLS with a DATERANGE interstitial whose `X-ASSET-LIST` points back to the stitcher (`/stitch/assetlist/...`), instead of splicing the ad segments.
+* `c=1` both inserts the interstitial tags and splices in the ad segments.
+* A break can use your own asset list by giving `assetListUrl` instead of `url`, and optionally `sn` and `re` (for example `"sn": "IN", "re": "SKIP,JUMP"`):
 
-## Step 3: Provide payload to stitcher
-
-To playback the stitched version enter the provided payload as a query parameter to the stitcher, e.g (where `eyevinn` is replaced with your tenant id): 
-
+```json
+{
+  "uri": "https://lab.cdn.eyevinn.technology/VINN-OpbZjryxa3.mp4/manifest.m3u8",
+  "breaks": [
+    { "pos": 0, "duration": 15000, "assetListUrl": "https://urlto.your.adserving/service/hls/15-seconds-of-ads/assets" },
+    { "pos": 75000, "duration": 45000, "assetListUrl": "https://urlto.your.adserving/service/hls/45-seconds-of-ads/assets", "sn": "IN", "re": "SKIP,JUMP" }
+  ]
+}
 ```
-https://eyevinn-guide.eyevinn-lambda-stitch.auto.prod-se.osaas.io/stitch/master.m3u8?payload=eyJ1cmkiOiJodHRwczovL21haXR2LXZvZC5sYWIuZXlldmlubi50ZWNobm9sb2d5L1ZJTk4ubXA0L21hc3Rlci5tM3U4IiwiYnJlYWtzIjpbeyJwb3MiOjAsImR1cmF0aW9uIjoxNTAwMCwidXJsIjoiaHR0cHM6Ly9tYWl0di12b2QubGFiLmV5ZXZpbm4udGVjaG5vbG9neS9hZHMvYXBvdGVhLTE1cy5tcDQvbWFzdGVyLm0zdTgifV19
-```
 
-Provide the URL to the video player
+Each `assetListUrl` must return a JSON list: `[ { "URI": "https://ad.content.origin/ad1/master.m3u8", "DURATION": 30 }, ... ]`. Use `i=1` together with the payload for this mode.
 
-<img width="868" alt="Skärmavbild 2024-09-18 kl  13 24 42" src="https://github.com/user-attachments/assets/cec4475c-3fe4-44da-b3fe-b695f19a3993">
-
-
+## Resources
+* [lambda-stitch on GitHub](https://github.com/Eyevinn/lambda-stitch)
+* [Apple: Getting started with HLS Interstitials](https://developer.apple.com/streaming/GettingStartedWithHLSInterstitials.pdf)
