@@ -1,57 +1,49 @@
-# Getting Started
+# S3 Sync Vectorstore
 
-Vector stores in OpenAI augments the Assistant with knowledge from outside its model, such as proprietary product information or documents provided by your users. OpenAI automatically parses and chunks your documents, creates and stores the embeddings, and use both vector and keyword search to retrieve relevant content to answer user queries.
+[S3 Sync Vectorstore](https://app.osaas.io/dashboard/service/eyevinn-s3-sync-vectorstore) (serviceId `eyevinn-s3-sync-vectorstore`) uploads the contents of an S3-compatible bucket to an OpenAI vector store. In Eyevinn Open Source Cloud (OSC) it is a **job** service: it runs once to completion rather than as a long-running instance. License: MIT. Source: [Eyevinn/s3-sync-vectorstore](https://github.com/Eyevinn/s3-sync-vectorstore).
 
-With the open web service [S3 Sync Vectorstore](https://app.osaas.io/dashboard/service/eyevinn-s3-sync-vectorstore) you can upload the contents on an S3 compatible store to a vector store in OpenAI. This tutorial help you get started with this service.
+Vector stores in OpenAI augment an Assistant with knowledge from outside its model, such as proprietary product information or user documents. OpenAI parses and chunks the documents, creates and stores the embeddings, and uses vector and keyword search to retrieve relevant content.
 
-## Prerequisites
+## What it can do
+* Sync files from one or more S3 or S3-compatible buckets (AWS S3, OSC MinIO) into an OpenAI vector store.
+* Be run on demand, or automated from a script or a GitHub Actions workflow, for example to refresh a vector store when documentation has been regenerated.
 
- - If you have not already done so, sign up for an OSC account.
- - An OpenAI account and API key.
+## Creating an instance
+You need an OpenAI account and API key, an existing OpenAI vector store (its id looks like `vs_...`), and an S3-compatible bucket with the documents. Store the OpenAI key and the S3 credentials as service secrets with `create-service-secret` (serviceId `eyevinn-s3-sync-vectorstore`, for example `openaikey`, `accesskeyid`, `secretaccesskey`).
 
-## Step 1: Store credentials as service secrets
+Create the job with `create-service-instance` and `serviceId: "eyevinn-s3-sync-vectorstore"`; the name must be alphanumeric and at most 20 characters.
 
-Navigate to the [S3 Sync Vectorstore service in the Eyevinn Open Source Cloud web console](https://app.osaas.io/dashboard/service/eyevinn-s3-sync-vectorstore) and select the tab titled "Service Secrets". Click on button "New Secret".
+```json
+{
+  "name": "guide1",
+  "cmdLineArgs": "s3://mybucket/files/ vs_<vector-store-id>",
+  "OpenaiApiKey": "{{secrets.openaikey}}",
+  "AwsRegion": "eu-north-1",
+  "AwsAccessKeyId": "{{secrets.accesskeyid}}",
+  "AwsSecretAccessKey": "{{secrets.secretaccesskey}}"
+}
+```
 
-<img width="492" alt="Skärmavbild 2025-03-05 kl  13 33 04" src="https://github.com/user-attachments/assets/29c7ea32-e9b6-4bcc-a491-424a5cb885de" />
+Follow the job with `get-instance-status` and `get-logs-for-instance`. When it has completed, check in OpenAI that the files are in the vector store, then add the vector store as a file search tool on your assistant. Remove a finished job with `delete-service-instance` before reusing its name.
 
-Store the OpenAI API key as a secret.
+## Options
 
-Now create secrets for the S3 access key credentials to the S3 bucket where you have the documents you want to upload to the vector store.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the job. Alphanumeric, at most 20 characters. |
+| cmdLineArgs | Yes | string | The command-line arguments: the source S3 URL followed by the OpenAI vector store id, separated by a space, for example `s3://source/files vs_3434533213`. Several source locations can be comma-separated, for example `s3://source/files/,s3://source2/files/`. |
+| OpenaiApiKey | Yes | string, sensitive | OpenAI API key (`OPENAI_API_KEY`). Store it as a secret, for example `{{secrets.openaikey}}`. |
+| Purpose | No | string | Purpose of the files in the vector store (`OPENAI_PURPOSE`). The OSC guide states the default is `assistants`; see the OpenAI documentation for valid values. |
+| AwsRegion | No | string | Region of the S3 bucket if it is on AWS (`AWS_REGION`), for example `eu-north-1`. |
+| S3Endpoint | No | string | Endpoint URL for buckets in OSC or from non-AWS vendors (`S3_ENDPOINT`). Not needed for standard AWS S3. |
+| AwsAccessKeyId | No | string, sensitive | Access key id for the bucket (`AWS_ACCESS_KEY_ID`). |
+| AwsSecretAccessKey | No | string, sensitive | Secret access key for the bucket (`AWS_SECRET_ACCESS_KEY`). |
 
-<img width="1019" alt="Skärmavbild 2025-03-05 kl  13 32 00" src="https://github.com/user-attachments/assets/674a29e5-9b21-4ca2-9aa5-bac951d64a7e" />
+Sensitive options should be stored as service secrets and passed as `{{secrets.NAME}}`, which only works as the entire field value.
 
-## Step 2: Create a sync job
+## Using the instance
 
-To create and start the job to synchronize the content on your S3 bucket with a vector store choose the tab "My S3 Sync Vectorstore jobs" and click on the button "Create Job".
-
- - `Name`: Give the job a unique name, for example `guide1`.
- - `CmdLineArgs`: Enter the S3 URL to the bucket and the id of the vector store.
- - `OpenaiApiKey`: Enter the reference to the secret containing the OpenAI api key.
- - `Purpose`: What purpose your vector store has, default is `assistants` if you leave this out. Consult the OpenAI documentation for valid options.
- - `AwsRegion`: If the S3 bucket is on AWS specify in which region it is.
- - `S3Endpoint`: For S3 buckets in OSC or provided by non-AWS vendors provide the S3 endpoint url here.
- - `AwsAccessKeyId`: A reference to the secret containing the access key id.
- - `AwsSecretAccessKey`: A reference to the secret containing the secret access key.
-
-<img width="464" alt="Skärmavbild 2025-03-05 kl  13 39 30" src="https://github.com/user-attachments/assets/67883b82-42c5-455a-a752-1a211ab3a329" />
-
-Now press the button "Create" to create and start the job.
-
-## Step 3: Verify result
-
-When the job is marked as completed you can go to OpenAI and check that all files have been added to the vector store.
-
-<img width="600" alt="Skärmavbild 2025-03-05 kl  13 43 53" src="https://github.com/user-attachments/assets/c90e73d8-4654-4aa3-8404-5a625c154597" />
-
-You can now add this vector store as a file search tool with your assistant.
-
-<img width="491" alt="Skärmavbild 2025-03-05 kl  13 47 51" src="https://github.com/user-attachments/assets/6d4e9a24-339c-4cce-a327-4c2b12d4ddec" />
-
-## Using the Command Line tool
-
-For automating this process you can use the OSC Command line tool to create a job.
-
+### CLI
 ```bash
 % export OSC_ACCESS_TOKEN=<your-osc-pat>
 % npx @osaas/cli@latest create eyevinn-s3-sync-vectorstore guide2 \
@@ -62,10 +54,7 @@ For automating this process you can use the OSC Command line tool to create a jo
   -o AwsSecretAccessKey="{{secrets.secretaccesskey}}"
 ```
 
-## GitHub action
-
-You can also trigger this in a GitHub action workflow for example to update the vector store when new documentation has been generated.
-
+### GitHub Actions
 ```yaml
   rag:
     needs: build_docs
@@ -89,7 +78,7 @@ You can also trigger this in a GitHub action workflow for example to update the 
           OSC_ACCESS_TOKEN: ${{ secrets.OSC_ACCESS_TOKEN }}
 ```
 
-## Additional Documentation
-
- - [Guide to setup a MinIO server instance](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
- - [Guide to setup a Web user interface for your storage](https://docs.osaas.io/osaas.wiki/Service%3A-Filestash.html)
+## Resources
+* [Set up a MinIO server instance](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
+* [Web user interface for your storage (Filestash)](https://docs.osaas.io/osaas.wiki/Service%3A-Filestash.html)
+* [S3 Sync Vectorstore on GitHub](https://github.com/Eyevinn/s3-sync-vectorstore)
