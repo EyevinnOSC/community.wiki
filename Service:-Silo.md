@@ -1,81 +1,56 @@
-# Getting Started
+# Silo
 
-[Silo](https://app.osaas.io/dashboard/service/pgsty-silo) is an independent, community-maintained fork of the open source MinIO server, published by PGSTY (Pigsty). It provides S3-compatible object storage with a web console. Silo is not affiliated with or endorsed by MinIO, Inc. The project describes itself as a maintained line of the MinIO server, with security fixes and the full web console. The version running on Eyevinn Open Source Cloud is `RELEASE.2026-09-16T00-00-00Z`, licensed under AGPL-3.0. If you want the original upstream build, see [the MinIO service](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html).
+[Silo](https://app.osaas.io/dashboard/service/pgsty-silo) (serviceId `pgsty-silo`) is an independent, community-maintained fork of the open source MinIO server, published by PGSTY (Pigsty). It provides S3-compatible object storage with a web console and preserves S3 API and storage-format compatibility, including the `MINIO_*` environment variables. Silo is not affiliated with or endorsed by MinIO, Inc. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with a 50 GiB persistent volume, running release `RELEASE.2026-09-16T00-00-00Z`. License: AGPL-3.0. For the original upstream build, see the [MinIO service](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html).
 
-**Storage:** up to 50 GiB per instance.
+## What it can do
+* Provide an S3-compatible endpoint for backups, artifacts, media assets or application data.
+* Serve a web console at `<instance-url>/ui/`.
+* Work with any S3-compatible client or SDK using the root user as access key.
 
-## Prerequisites
+## Creating an instance
+Silo has no dependencies on other OSC services. Store the root password as a service secret first with `create-service-secret` (`serviceId: "pgsty-silo"`, for example name `silorootpassword`, value a long random string). Then create the instance with `create-service-instance` using `serviceId: "pgsty-silo"`. The instance name must be alphanumeric and at most 20 characters.
 
-- An [Eyevinn Open Source Cloud](https://www.osaas.io) account
-- An S3 client of your choice (see Usage Example)
-
-## Step 1: Store the root password as a secret
-The root password is sensitive. Navigate to the [Silo service](https://app.osaas.io/dashboard/service/pgsty-silo) and go to the "Service Secrets" tab. Click "New Secret" and create:
-
-* `silorootpassword` with a long random string as its value
-
-## Step 2: Create the Silo instance
-Go to the "My silo" tab and click "Create silo". Fill in:
-
-| Option | Description | Example |
-|--------|-------------|---------|
-| Name | Instance name (lowercase letters and digits) | `mystorage` |
-| RootUser | Root/admin user name. Used as the S3 access key | `<access-key>` |
-| RootPassword | Root password. Used as the S3 secret key | `{{secrets.silorootpassword}}` |
-
-The instance gets a 50 GB persistent volume.
-
-## Step 3: Open the instance
-
-When the instance shows as running, its URL is:
-
-```
-https://<tenant>-<name>.pgsty-silo.auto.prod-se.osaas.io
+```json
+{
+  "name": "mystorage",
+  "RootUser": "<access-key>",
+  "RootPassword": "{{secrets.silorootpassword}}"
+}
 ```
 
-This URL is both the S3 endpoint and the base for the web console, which is at `<URL>/ui/`. The health endpoint `<URL>/minio/health/live` returns 200 when the server is up.
+Wait with `wait-for-service-ready` or `get-instance-status`, then read the URL with `describe-service-instance`. The URL has the form `https://<tenant>-<name>.pgsty-silo.auto.prod-se.osaas.io` and is both the S3 endpoint and the base of the web console (`<URL>/ui/`). The health endpoint `<URL>/minio/health/live` returns 200 when the server is up. Right after the instance first reports ready, S3 requests can return 401 for a short while; wait and retry.
 
-Note: right after the instance first reports ready, S3 requests can return 401 for a short while (about a minute was observed). Wait and retry.
+## Options
 
-## Usage Example
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only; on OSC at most 20 characters (lowercase letters and digits recommended). |
+| RootUser | Yes | string | Name of the root (admin) user. Used as the S3 access key. Feeds `MINIO_ROOT_USER`. |
+| RootPassword | Yes | string, sensitive | Password of the root user. Used as the S3 secret key. Use a long random value; store as a service secret and pass as `{{secrets.NAME}}`. Feeds `MINIO_ROOT_PASSWORD`. |
 
-Configure any S3-compatible client with these settings:
+A `{{secrets.NAME}}` reference must be the whole field value. The root credentials are set when the instance is created.
+
+## Using the instance
+Configure any S3-compatible client with:
 
 | Setting | Value |
 |---------|-------|
 | Endpoint URL | `https://<tenant>-<name>.pgsty-silo.auto.prod-se.osaas.io` |
-| Access key | the RootUser value (`<access-key>`) |
-| Secret key | the RootPassword value (`<secret-key>`) |
+| Access key | the RootUser value |
+| Secret key | the RootPassword value |
 | Region | `us-east-1` |
 | Addressing style | path-style |
 
-Then, with your client, create a bucket (for example `my-bucket`), upload a file into it, and download it again to confirm the content matches. Requests without valid credentials, or with a wrong password, are rejected with HTTP 403.
-
-## Configuration
-
-| Option | Required | Description |
-|--------|----------|-------------|
-| Name | Yes | Instance name, lowercase letters and digits |
-| RootUser | Yes | Root/admin user name, used as the S3 access key |
-| RootPassword | Yes | Root password, used as the S3 secret key. Store as a service secret and reference it as `{{secrets.<secret-name>}}` |
-
-The root credentials are set only when the instance is created.
+Create a bucket (for example `my-bucket`), upload a file and download it again to confirm. Requests without valid credentials, or with a wrong password, are rejected with HTTP 403.
 
 ## Limitations
-
-- Single node, single drive: Silo runs on one drive, so there is no redundancy. Data lives only on the 50 GB persistent volume. Keep an independent copy of important data. Data written before an instance restart was still readable after it.
-- Use path-style addressing. Virtual-hosted style (bucket as subdomain) is not available with this hostname pattern.
-- Console login with the root credentials in a browser was not tested (the console page loads at `/ui/`).
-- Only signed HTTP requests (SigV4) were tested. AWS CLI, `mc`/`mcli`, and SDK clients were not run.
-- Not tested: large uploads, multipart uploads, versioning, lifecycle rules, anonymous/public bucket policies, and IAM users and policies beyond the root user.
-- IP-based bucket policy conditions (`aws:SourceIp`) were not tested. Do not rely on them.
-- Changing RootUser or RootPassword after creation was not tested.
-- arm64 was not tested.
+* Single node, single drive: there is no redundancy. Data lives only on the 50 GiB persistent volume, so keep an independent copy of important data.
+* Use path-style addressing. Virtual-hosted style (bucket as subdomain) is not available with this hostname pattern.
+* Do not rely on IP-based bucket policy conditions (`aws:SourceIp`).
+* Changing RootUser or RootPassword after creation is not verified to work.
 
 ## Resources
-
-- [Silo on Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/pgsty-silo)
-- [Silo source code](https://github.com/pgsty/silo)
-- [Silo documentation](https://silo.pgsty.com/docs/)
-- [The MinIO service](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
-- [Eyevinn Open Source Cloud](https://www.osaas.io)
+* [Silo on Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/pgsty-silo)
+* [Silo source code](https://github.com/pgsty/silo)
+* [Silo documentation](https://silo.pgsty.com/docs/)
+* [The MinIO service](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
