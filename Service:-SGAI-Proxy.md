@@ -1,72 +1,72 @@
-# Getting Started
-The [SGAI-Proxy](https://github.com/Eyevinn/sgai-ad-proxy) is a simple HTTP proxy server that inserts ads into a video stream. It is designed to be used together with a video player (e.g., QuickTime Player) that supports Server Guided Ad Insertion (SGAI). The proxy server intercepts the video stream from the origin server and inserts ads into the media playlist as interstitials at specified time points.
+# SGAI Proxy
 
-## Prerequisites
+SGAI Proxy (serviceId `eyevinn-sgai-ad-proxy`, [catalog page](https://app.osaas.io/dashboard/service/eyevinn-sgai-ad-proxy)) is an HTTP proxy that inserts ads into an HLS stream using Server Guided Ad Insertion (SGAI). It intercepts the stream from the origin server and adds ads to the media playlist as interstitials at specified time points. It is a long-running service instance. License: Apache-2.0.
 
-- If you have not already done so, sign up for an OSC account.
+## What it can do
+* Proxy an HLS origin (live or VoD) and insert ad interstitials, for players that support SGAI such as QuickTime Player, AVPlayer or HLS.js 1.6.0+.
+* Fetch ads from any VAST 4.0/4.1 XML compatible endpoint, such as the OSC [Test Ad Server](https://docs.osaas.io/osaas.wiki/Service%3A-Test-Adserver.html) or [Ad Normalizer](https://docs.osaas.io/osaas.wiki/Service%3A-Ad-Normalizer.html).
+* Insert ad breaks on demand (dynamic mode, live content only) or at fixed intervals (static mode, also for VoD).
+* Personalize ads through query parameters in the ad server URL and in the playlist URL.
 
-## Step 1: (Optional) Create the origin stream
-You can use any HLS (VoD or Live) stream as the origin stream. For testing with a VoD stream, consider using the [OSC demo reel](https://lab.cdn.eyevinn.technology/osc/osc-reel/a4e1156e-f872-455f-9f1f-be73b5effba8/index.m3u8) as input. Alternatively, you can use your own HLS stream, such as a live stream hosted on your server, as the origin stream.
+## Creating an instance
+Create and confirm running first:
+* An origin HLS stream: any HLS (VoD or live) URL, or an OSC [Test Source HLS Live](https://docs.osaas.io/osaas.wiki/Service%3A-Test-Source-HLS-Live.html) instance (`eyevinn-docker-testsrc-hls-live`, stream at `https://<tenant>-<name>.eyevinn-docker-testsrc-hls-live.auto.prod-se.osaas.io/loop/master.m3u8`).
+* A VAST ad server: a Test Ad Server instance (`eyevinn-test-adserver`, VAST endpoint `https://<tenant>-<name>.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/vast`) or an Ad Normalizer instance (`eyevinn-ad-normalizer`). The Ad Normalizer proxies an ad server and returns creatives that are ready to stream; unprocessed creatives are sent to SVT Encore for transcoding.
 
-Another option is to create a test stream using the [Test Source HLS VoD](https://app.osaas.io/dashboard/service/eyevinn-docker-testsrc-hls-vod) service. To do this, click the "Create testsource" button in the web interface and provide a name for the test source stream (e.g., sgai).
+Then call `create-service-instance` with `serviceId: "eyevinn-sgai-ad-proxy"`:
 
-<img width="634" alt="Screenshot 2024-11-12 at 14 33 36" src="https://github.com/user-attachments/assets/9d7a15c6-2ccb-4e17-a6ba-02253406571a">
+```json
+{
+  "name": "demo",
+  "VastEndpoint": "https://<tenant>-<name>.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/vast?dur=[template.duration]&uid=[template.sessionId]&ps=[template.pod]",
+  "OriginHost": "<tenant>-<name>.eyevinn-docker-testsrc-hls-live.auto.prod-se.osaas.io",
+  "OriginUrl": "https://<tenant>-<name>.eyevinn-docker-testsrc-hls-live.auto.prod-se.osaas.io/loop/master.m3u8",
+  "InsertionMode": "dynamic"
+}
+```
 
-Then the stream will be available at https://${TENANT_ID}-${SOURCE_NAME}.eyevinn-docker-testsrc-hls-live.auto.prod-se.osaas.io/loop/master.m3u8
+Verify with `wait-for-service-ready` or `get-instance-status`, then `describe-service-instance` for the URL. The `[template.*]` placeholders in `VastEndpoint` are replaced by the proxy before it calls the ad server.
 
-For example, https://eyevinnlab-sgai.eyevinn-docker-testsrc-hls-live.auto.prod-se.osaas.io/loop/master.m3u8
+## Options
 
-## Step 2: (Optional) Preview the origin stream in Safari
-Open the stream URL in Safari to preview the content. This step is optional but can help you verify that the stream is working correctly before proceeding with ad insertion.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| VastEndpoint | Yes | string | VAST 4.0/4.1 XML compatible ad server endpoint URL. May include `[template.duration]`, `[template.sessionId]` and `[template.pod]` placeholders, e.g. `...?dur=[template.duration]&uid=[template.sessionId]&ps=[template.pod]`; other query parameters are passed as is. |
+| OriginHost | Yes | string | Hostname or IP address of the origin HLS streaming server. Catalog marks it required; the upstream README only documents the full master playlist URL. |
+| OriginUrl | No | string | Complete URL to the master playlist of the origin HLS stream. |
+| InsertionMode | Yes | string | `static` or `dynamic` (upstream default `static`). `static` adds an interstitial every 30 seconds (1000 in total) and must be used for VoD. `dynamic` inserts a break when requested via `/command` and works for live content only. |
+| DefaultAdDuration | No | string | Default ad break duration in seconds (upstream default `13`). |
+| DefaultRepeatingCycle | No | string | Repeat the ad break every n seconds in static mode (upstream default `30`). |
+| DefaultAdNumber | No | string | Default number of ad slots to generate in static mode (upstream default `1000`). |
+| TestAssetUrl | No | string | Replaces raw MP4 ad assets with this asset, which must be a fragmented MP4 VoD media playlist. Use when the player only accepts fMP4 and the ad server returns raw MP4. |
 
-## Step 3: Create a [Test Ad Server](https://app.osaas.io/dashboard/service/eyevinn-test-adserver) instance
-Click on the "Create test-adserver" button and name it (e.g., sgai).
+## Using the instance
+The proxied stream is served at the instance URL with the origin's path, for example origin `.../loop/master.m3u8` becomes `https://<tenant>-<name>.eyevinn-sgai-ad-proxy.auto.prod-se.osaas.io/loop/master.m3u8`. For a VoD origin such as `https://lab.cdn.eyevinn.technology/osc/osc-reel/<id>/index.m3u8`, the path `/osc/osc-reel/<id>/index.m3u8` is used on the proxy URL. Open it in a player that supports SGAI.
 
-<img width="634" alt="Screenshot 2024-11-12 at 14 38 16" src="https://github.com/user-attachments/assets/f5b16b4c-dc33-4d63-990c-53cae54de9da">
+In dynamic mode, insert an ad break at the live edge with a request to `/command`:
 
-Then the VAST endpoint will be https://${TENANT_ID}-${AD_SERVER_NAME}.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/vast
+```bash
+curl "https://<instance-url>/command?in=0&dur=10&pod=2"
+```
 
-For example, https://eyevinnlab-sgai.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/vast
+`in` is the time in seconds, `dur` the break duration in seconds and `pod` the number of creatives. `GET /status` returns the proxy status. A player can add query parameters to the master playlist URL, and they are forwarded to the ad server request.
 
-To request ad breaks, one could use URL: https://eyevinnlab-sgai.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/vast?dur=[template.duration]&uid=[template.sessionId]&ps=[template.pod]
+Example with the OSC CLI:
 
-Here the _dur_ and _ps_ specify the duration and ad number of the break while _uid_ stands for the user ID. Query parameter values like [template.*] will be handled by the proxy server later.
+```bash
+npx -y @osaas/cli create eyevinn-sgai-ad-proxy demo \
+  -o VastEndpoint="https://<ad-server>/api/v1/vast?dur=[template.duration]&uid=[template.sessionId]&ps=[template.pod]" \
+  -o OriginUrl="https://<origin>/loop/master.m3u8" \
+  -o InsertionMode=dynamic
+```
 
-## Step 4: (Optional) Create an Ad Normalizer instance
-Optionally, you can use the [Ad Normalizer service] (https://github.com/EyevinnOSC/community/wiki/Service:-Ad-Normalizer) to proxy the test ad server. This service acts as middleware between an ad server and our SGAI proxy which needs processed assets for stitching or playback. The ad normalizer accepts VAST requests and returns a list containing the relevant creatives that are immediately available to stream. Creatives that have not been processed are sent to SVT Encore for transcoding.
+## Limitations
+* Each proxy instance handles one HLS stream at a time; restart is needed to switch streams (upstream README).
+* VoD origins require `InsertionMode` `static`; dynamic insertion is for live only.
+* Static mode creates a fixed set of breaks in advance and gives no real-time ad decisioning or targeting.
 
-## Step 5: Create a [SGAI proxy](https://app.osaas.io/dashboard/service/eyevinn-sgai-ad-proxy) instance
-Click on the "Create proxy" button.
-
-<img width="467" alt="Skärmavbild 2025-05-26 kl  12 36 22" src="https://github.com/user-attachments/assets/06c89180-bf0e-4706-9c6f-d14e230299a8" />
-
-1. Fill in a name (e.g., demo)
-2. Parse Test Ad Server VAST endpoint from Step 3: https://eyevinnlab-sgai.eyevinn-test-adserver.auto.prod-se.osaas.io/api/v1/vast?dur=[template.duration]&uid=[template.sessionId]&ps=[template.pod]
-3. (Optional) Or Ad normalizer VAST endpoint from Step 4: https://eyevinnlab-sgai.eyevinn-ad-normalizer.auto.prod-se.osaas.io/api/v1/vast?dur=[template.duration]&uid=[template.sessionId]&ps=[template.pod]
-4. And Origin URL from Step 1: https://eyevinnlab-sgai.eyevinn-docker-testsrc-hls-live.auto.prod-se.osaas.io/loop/master.m3u8
-5. Choose insertion mode: dynamic
-6. Skip the rest and create it
-
-Then the proxied stream will be available at https://${TENANT_ID}-${PROXY_NAME}.eyevinn-sgai-ad-proxy.auto.prod-se.osaas.io/${PATH_TO_PLAYLIST}
-
-For example, https://eyevinnlab-demo.eyevinn-sgai-ad-proxy.auto.prod-se.osaas.io/loop/master.m3u8
-
-Alternatively, if the origin stream is VoD e.g., https://lab.cdn.eyevinn.technology/osc/osc-reel/a4e1156e-f872-455f-9f1f-be73b5effba8/index.m3u8, the proxied stream will be available at https://eyevinnlab-demo.eyevinn-sgai-ad-proxy.auto.prod-se.osaas.io/osc/osc-reel/a4e1156e-f872-455f-9f1f-be73b5effba8/index.m3u8
-
-## Step 6: View the stream in QuickTime Player
-Open the stream URL in QuickTime Player to view the proxied stream.
-
-## Step 7: Insert ad breaks with the `curl` command
-via `/command` endpoint
-
-For example, `curl https://eyevinnlab-demo.eyevinn-sgai-ad-proxy.auto.prod-se.osaas.io/command?in=0&dur=10&pod=2`
-
-This command will insert an ad break at 0 seconds to the live edge with a duration of 10 seconds and a pod number of 2. 
-
-## Step 8: (Optional) Static ad insertion for VoD streams
-If you want to insert ads into a VoD stream, you **MUST** choose `static` ad insertion mode instead. This is essential for VoD streams, as they do not support real-time ad insertion.
-
-This option will create a fixed set of ad breaks in advance and have them inserted into the stream without the need for dynamic ad requests. It is useful for testing purposes or when you want to have a predictable ad experience. However, it may not be suitable for all use cases, as it does not allow for real-time ad decisioning or targeting.
-
-## Step 9: Test with custom fragmented MP4 assets
-In cases where the video player only accepts fMP4 assets but the ad server only returns raw MP4 assets, one could specify a test asset via field TestAssetUrl, e.g., https://eyevinnlab-adtracking.minio-minio.auto.prod-se.osaas.io/tutorial/index.m3u8. Then the proxy will replace the raw MP4 assets from ad server with this fMP4 asset.
+## Resources
+* [SGAI Proxy on GitHub](https://github.com/Eyevinn/sgai-ad-proxy)
+* [Test Ad Server](https://docs.osaas.io/osaas.wiki/Service%3A-Test-Adserver.html)
+* [Ad Normalizer](https://docs.osaas.io/osaas.wiki/Service%3A-Ad-Normalizer.html)
