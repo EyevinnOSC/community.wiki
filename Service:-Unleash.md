@@ -1,53 +1,66 @@
-# Getting Started
-Unleash is an open source feature flag management platform that lets you toggle features on and off, run A/B tests, and perform gradual rollouts without redeploying your application. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/unleash-unleash), Unleash supports 30+ official SDKs for both frontend and backend applications. This tutorial walks you through the steps to get started.
+# Unleash
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+[Unleash](https://app.osaas.io/dashboard/service/unleash-unleash) (serviceId `unleash-unleash`) is an open source feature flag management platform for toggling features, running A/B tests and gradual rollouts without redeploying. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: Apache-2.0.
 
-## Step 1: Create a PostgreSQL database
-Unleash requires a PostgreSQL database to store feature flags, strategies, user data, and configuration. Navigate to the [PostgreSQL service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql). Click on the button "Create psql-db" and enter a name for the instance and a password.
+## What it can do
+* Create feature flags of type Release, Experiment, Operational, Kill switch or Permission.
+* Use activation strategies such as gradual rollout, UserIDs, IPs, Hostnames or custom strategies, and manage flags across environments such as development, staging and production.
+* Serve backend SDKs (main API) and frontend SDKs (frontend API) with API tokens created at start-up.
+* Connect to applications through the official Unleash SDKs for backend and frontend languages.
 
-Based on the IP and port, the URI to your PostgreSQL database is `postgres://postgres:<password>@<IP>:<PORT>/postgres`.
+## Creating an instance
+Unleash needs a PostgreSQL database. Create it first and confirm it is running:
 
-## Step 2: Store connection URL and API tokens as secrets
-It is a good practice to store credentials as secrets and refer to them when creating an instance. Navigate to the [Unleash service in Eyevinn Open Source Cloud web console](https://app.osaas.io/dashboard/service/unleash-unleash). Go to the tab "Service Secrets" and click on "New Secret".
+1. Create a PostgreSQL instance (`birme-osc-postgresql`, see [Service: PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)) with a password. Use `describe-service-instance` to read its address and port. The URL has the form `postgres://postgres:<password>@<host>:<port>/postgres`.
+2. Store values as service secrets with `create-service-secret` (serviceId `unleash-unleash`): `dburl` (the PostgreSQL URL), `frontendtoken` (frontend SDK token) and `backendtoken` (backend SDK token). Unleash API tokens have the format `<project>:<environment>.<secret>`, for example `default:development.<random-string>`.
+3. Create the instance with `create-service-instance`, `serviceId: "unleash-unleash"`. A `{{secrets.NAME}}` reference only works as the entire field value.
 
-Create the following secrets:
+```json
+{
+  "name": "myunleash",
+  "DatabaseUrl": "{{secrets.dburl}}",
+  "InitFrontendApiTokens": "{{secrets.frontendtoken}}",
+  "InitBackendApiTokens": "{{secrets.backendtoken}}"
+}
+```
 
-* `dburl` with the PostgreSQL connection URL from Step 1 (e.g. `postgres://postgres:mypassword@203.0.113.10:10505/postgres`)
-* `frontendtoken` with a token string for frontend SDK authentication (e.g. `my-frontend-token`)
-* `backendtoken` with a token string for backend/server-side SDK authentication (e.g. `my-backend-token`)
+Use `wait-for-service-ready` or `get-instance-status`, then `describe-service-instance` for the instance URL. With the OSC CLI:
 
-## Step 3: Create the Unleash instance
-Go to the tab "My unleashes" and click on "Create unleash". Fill in:
+```bash
+osc create birme-osc-postgresql mydb -o PostgresPassword="mypassword"
+osc create unleash-unleash myunleash \
+  -o DatabaseUrl="postgres://postgres:mypassword@<IP>:<PORT>/postgres" \
+  -o InitFrontendApiTokens="<frontend-token>" \
+  -o InitBackendApiTokens="<backend-token>"
+```
 
-* **Name**: a name for your instance (alphanumeric only)
-* **DatabaseUrl**: `{{secrets.dburl}}`
-* **InitFrontendApiTokens**: `{{secrets.frontendtoken}}`
-* **InitBackendApiTokens**: `{{secrets.backendtoken}}`
+## Options
 
-Click on the instance card when the status is green and "running".
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| DatabaseUrl | Yes | string, sensitive | PostgreSQL connection URL where Unleash persists feature flags, strategies, users, configuration and audit logs. |
+| InitFrontendApiTokens | Yes | string, sensitive | Comma-separated list of API tokens to initialize for frontend (client-side) SDK authentication, used against the frontend API at `/api/frontend/`. |
+| InitBackendApiTokens | Yes | string, sensitive | Comma-separated list of API tokens to initialize for backend (server-side) SDK authentication, used against the main API at `/api/`. |
 
-## Step 4: Log in to Unleash
-Open the instance URL in your browser. Login using the default admin credentials:
+Store the sensitive options as secrets and pass them as `{{secrets.NAME}}`, as the entire field value. A comma-separated list of several tokens must therefore be stored whole in one secret.
 
-`username: admin`
+### Dependency: PostgreSQL options (`birme-osc-postgresql`)
 
-`password: unleash4all`
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. |
+| PostgresPassword | Yes | string, sensitive | Password for the PostgreSQL superuser. |
+| PostgresUser | No | string | Superuser name. Defaults to `postgres`. |
+| PostgresDb | No | string | Name of the default database created at start. Defaults to the same name as the user. |
+| PostgresInitDbArgs | No | string | Extra arguments passed to `initdb`. |
+| PostgresInitDbSql | No | string | SQL executed during database initialization. |
 
-**Important**: Change the default password immediately after your first login. Navigate to the admin settings to update the admin password.
+## Using the instance
+Open the instance URL and log in with the default admin credentials `admin` / `unleash4all`. Change the password immediately after the first login in the admin settings. Click **New feature flag** to create a flag.
 
-## Step 5: Create your first feature flag
-Once logged in, click "New feature flag" to create your first toggle. You can configure:
+Backend SDK (Node.js):
 
-* **Flag type**: Release, Experiment, Operational, Kill switch, or Permission
-* **Activation strategies**: Gradual rollout, UserIDs, IPs, Hostnames, or custom strategies
-* **Environments**: Manage flags across development, staging, and production
-
-## Step 6: Connect your application
-Use one of the 30+ official Unleash SDKs to connect your application.
-
-**Backend SDK example (Node.js)**:
 ```javascript
 const { initialize } = require('unleash-client');
 
@@ -64,7 +77,8 @@ unleash.on('ready', () => {
 });
 ```
 
-**Frontend SDK example (React)**:
+Frontend SDK (React):
+
 ```javascript
 import { FlagProvider } from '@unleash/proxy-client-react';
 
@@ -83,24 +97,13 @@ function App() {
 }
 ```
 
-Replace `<your-instance-url>` with your Unleash instance URL and use the API tokens you configured in Step 2.
+Replace `<your-instance-url>` with the instance URL and use the tokens you configured.
 
-## Using the CLI
-
-You can also create an Unleash instance using the OSC CLI:
-
-```bash
-# First create a PostgreSQL database
-osc create birme-osc-postgresql mydb -o PostgresPassword="mypassword"
-
-# Create the Unleash instance
-osc create unleash-unleash myunleash \
-  -o DatabaseUrl="postgres://postgres:mypassword@<IP>:<PORT>/postgres" \
-  -o InitFrontendApiTokens="my-frontend-token" \
-  -o InitBackendApiTokens="my-backend-token"
-```
+## Limitations
+* Initial admin credentials are the Unleash defaults; change them on first login.
 
 ## Resources
 * [Unleash Documentation](https://docs.getunleash.io/)
+* [Unleash API tokens](https://docs.getunleash.io/reference/api-tokens-and-client-keys)
 * [Unleash SDK Overview](https://docs.getunleash.io/reference/sdks)
 * [Unleash on GitHub](https://github.com/Unleash/unleash)
