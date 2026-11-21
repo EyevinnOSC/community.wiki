@@ -1,51 +1,52 @@
-# Getting Started
+# Airflow
 
-Apache Airflow is an open-source workflow orchestration platform for authoring, scheduling, and monitoring data pipelines as code. DAGs (Directed Acyclic Graphs) written in Python define your pipeline logic. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/apache-airflow), Airflow gives you a visual web UI for triggering and monitoring runs, a scheduler, and a metadata database to persist state.
+Apache Airflow (serviceId `apache-airflow`, [catalog page](https://app.osaas.io/dashboard/service/apache-airflow)) is an open source workflow orchestration platform for authoring, scheduling and monitoring data pipelines as code. It is a long-running service instance with up to 10 GiB of storage per instance. License: Apache-2.0.
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Define pipelines as Python DAGs (directed acyclic graphs).
+* Schedule and monitor runs from the Airflow web UI.
+* Trigger runs programmatically through the Airflow REST API.
+* Store DAG metadata and task state in a PostgreSQL, MySQL or SQLite metadata database.
 
-## Prerequisites
+## Creating an instance
+Airflow needs a metadata database. Create a PostgreSQL instance first (serviceId `birme-osc-postgresql`, see [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)) and confirm it is running before creating Airflow.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+1. Create PostgreSQL with `create-service-instance`, `serviceId: "birme-osc-postgresql"`, config `{ "name": "airflowdb", "PostgresPassword": "{{secrets.pgpwd}}" }` (create the secret first with `create-service-secret`). Read the address and port with `describe-service-instance`.
+2. Store the connection string as a secret named `dburl` (`create-service-secret`, `serviceId: "apache-airflow"`). Format: `postgres://postgres:<password>@<host>:<port>/postgres`.
+3. Create Airflow with `serviceId: "apache-airflow"`:
 
-## Step 1: Create a PostgreSQL database
-
-Airflow requires a metadata database. Create a PostgreSQL instance first by navigating to the [PostgreSQL service in the OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql). Click **Create psql-db** and enter a name and password.
-
-Once running, note the IP and port from the instance card. The connection string is:
-
+```json
+{
+  "name": "myairflow",
+  "AdminPassword": "{{secrets.airflowadmin}}",
+  "DatabaseUrl": "{{secrets.dburl}}"
+}
 ```
-postgres://postgres:<password>@<IP>:<PORT>/postgres
-```
 
-## Step 2: Store the database URL as a secret
+4. Verify with `wait-for-service-ready` or `get-instance-status`; get the URL with `describe-service-instance`. Log in to the web UI as user `admin` with the password you set.
 
-It is good practice to store credentials as a service secret rather than entering them in plain text. Navigate to the [Airflow service page](https://app.osaas.io/dashboard/service/apache-airflow), open the **Service Secrets** tab, and click **New Secret**. Name the secret `dburl` and paste in the full PostgreSQL connection string.
+## Options
 
-## Step 3: Create an Airflow instance
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| AdminPassword | No | string, sensitive | Password of the `admin` user for the web UI and administrative operations. Store as a secret and pass `{{secrets.NAME}}`. |
+| DatabaseUrl | No | string, sensitive | Connection string to the metadata database where Airflow stores DAG information and task state. Supports PostgreSQL, MySQL and SQLite. Contains the database password, so keep it in a secret. |
 
-Go to the **My airflows** tab on the Airflow service page and click **Create airflow**.
+`{{secrets.NAME}}` must be the entire field value. Overwriting a secret does not restart a running instance.
 
-| Field | Description |
-|---|---|
-| **name** | Unique name for this Airflow instance |
-| **AdminPassword** | Password for the `admin` user (used to log in to the web UI) |
-| **DatabaseUrl** | PostgreSQL connection string — reference the secret with `{{secrets.dburl}}` |
+### PostgreSQL options (`birme-osc-postgresql`)
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Instance name. |
+| PostgresPassword | Yes | string, sensitive | Password of the PostgreSQL superuser. |
+| PostgresUser | No | string | Superuser name. Defaults to `postgres`. |
+| PostgresDb | No | string | Default database to create at start. Defaults to the same name as the user. |
+| PostgresInitDbArgs | No | string | Extra arguments passed to `initdb`. |
+| PostgresInitDbSql | No | string | SQL commands or script content run at initialization. |
 
-Click **Create**. Wait for the instance status to turn green.
-
-## Step 4: Log in
-
-Click the instance card to open the Airflow web UI. Log in with:
-
-- **Username:** `admin`
-- **Password:** the `AdminPassword` you set in Step 3
-
-Change the password after first login under **Security → Users**.
-
-## Usage example
-
-Deploy DAGs by placing Python files in the `dags/` directory of a repository and pointing the agent at it. Or use the Airflow REST API to trigger runs programmatically:
+## Using the instance
+Change the admin password after first login under Security, Users. Trigger a DAG run through the REST API:
 
 ```bash
 curl -X POST \
@@ -55,16 +56,17 @@ curl -X POST \
   -d '{"conf": {}}'
 ```
 
-## CLI usage
+Example with the OSC CLI:
 
 ```bash
-osc create apache-airflow myairflow \
-  -o AdminPassword="mysecretpassword" \
+npx @osaas/cli create apache-airflow myairflow \
+  -o AdminPassword="{{secrets.airflowadmin}}" \
   -o DatabaseUrl="{{secrets.dburl}}"
 ```
 
-## Resources
+## Limitations
+* Storage is limited to 10 GiB per instance.
 
-- [Apache Airflow documentation](https://airflow.apache.org/docs/)
-- [GitHub repository](https://github.com/apache/airflow)
-- [Airflow service on OSC](https://app.osaas.io/dashboard/service/apache-airflow)
+## Resources
+* [Apache Airflow documentation](https://airflow.apache.org/docs/)
+* [GitHub repository](https://github.com/apache/airflow)
