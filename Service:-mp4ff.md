@@ -1,40 +1,28 @@
-# Getting Started
+# mp4ff
 
-[mp4ff](https://app.osaas.io/dashboard/service/eyevinn-mp4ff) is a collection of command-line tools for working with MP4/ISOBMFF files, with a focus on fragmented files used in MPEG-DASH, HLS fMP4, and CMAF streaming workflows. Tools include `mp4ff-info` for inspecting files, `mp4ff-encrypt` and `mp4ff-decrypt` for Common Encryption (CENC), `mp4ff-crop` for trimming, and `mp4ff-nallister` for listing NAL units. It is built from the [Eyevinn/mp4ff](https://github.com/Eyevinn/mp4ff) open source library.
+[mp4ff](https://app.osaas.io/dashboard/service/eyevinn-mp4ff) (serviceId `eyevinn-mp4ff`) is a collection of command-line tools for working with MP4/ISOBMFF files, with a focus on fragmented files used in MPEG-DASH, HLS fMP4 and CMAF streaming workflows. It is built from the [Eyevinn/mp4ff](https://github.com/Eyevinn/mp4ff) open source library. In Eyevinn Open Source Cloud (OSC) it is a **job**: you create an instance with the command line you need, and it exits when the job completes. License: MIT.
 
-On OSC, mp4ff runs as an on-demand job: you create an instance with the command-line arguments you need and it exits when the job completes.
+## What it can do
+* Inspect MP4 files (`mp4ff-info`), list NAL units (`mp4ff-nallister`), parameter sets (`mp4ff-pslister`) and subtitles (`mp4ff-subslister`).
+* Trim a fragmented MP4 to a time range (`mp4ff-crop`).
+* Encrypt and decrypt fragmented MP4 with Common Encryption (`mp4ff-encrypt`, `mp4ff-decrypt`).
+* Other tools in the repository's `cmd` directory, such as `mp4ff-mvhevc` and `mp4ff-defragment`.
+* Read inputs from and write outputs to S3-compatible storage such as MinIO using `s3://` paths.
 
-## Prerequisites
+## Creating an instance
+If your files are in S3-compatible storage (for example [MinIO on OSC](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html), `minio-minio`), store the credentials as service secrets with `create-service-secret` (`serviceId: "eyevinn-mp4ff"`), for example `accesskeyid` and `secretaccesskey` (see [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html)). Then call `create-service-instance` with `serviceId: "eyevinn-mp4ff"`:
 
-- An OSC account ([sign up here](https://app.osaas.io/))
-- An S3-compatible bucket (e.g. [MinIO on OSC](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)) if your input or output files are stored in object storage
+```json
+{
+  "name": "inspectclip",
+  "cmdLineArgs": "mp4ff-info -l s3://mybucket/clip.mp4",
+  "awsAccessKeyId": "{{secrets.accesskeyid}}",
+  "awsSecretAccessKey": "{{secrets.secretaccesskey}}",
+  "s3EndpointUrl": "https://myminio.minio-minio.auto.prod-se.osaas.io"
+}
+```
 
-## Step 1: Store S3 credentials as secrets (if using object storage)
-
-If your MP4 files are in a MinIO or S3 bucket, create secrets for your credentials before creating an mp4ff instance. Navigate to the [mp4ff service page](https://app.osaas.io/dashboard/service/eyevinn-mp4ff), go to the **Service Secrets** tab, and click **New Secret** for each value:
-
-| Secret name | Value |
-|---|---|
-| `accesskeyid` | Your S3/MinIO access key ID |
-| `secretaccesskey` | Your S3/MinIO secret access key |
-
-See the [Working with Secrets guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for full instructions.
-
-## Step 2: Create an mp4ff instance
-
-Go to the **My mp4ffs** tab and click **Create mp4ff**. Fill in:
-
-- **Name**: a unique name for this job (alphanumeric only, e.g. `inspectclip`)
-- **cmdLineArgs**: the full mp4ff command and arguments (see examples below)
-- **awsAccessKeyId**: `{{secrets.accesskeyid}}` (if using S3/MinIO)
-- **awsSecretAccessKey**: `{{secrets.secretaccesskey}}` (if using S3/MinIO)
-- **s3EndpointUrl**: your MinIO endpoint URL, e.g. `https://myminio.minio-minio.auto.prod-se.osaas.io` (if using MinIO on OSC)
-
-Click **Create**. The instance runs the job and exits automatically.
-
-## CLI usage
-
-Inspect a local MP4 file stored in MinIO:
+The tool output appears in the job logs (`get-logs-for-instance`); check progress with `get-instance-status`. The same job with the OSC CLI:
 
 ```bash
 osc create eyevinn-mp4ff inspectclip \
@@ -44,7 +32,20 @@ osc create eyevinn-mp4ff inspectclip \
   -o s3EndpointUrl="https://myminio.minio-minio.auto.prod-se.osaas.io"
 ```
 
-## Available tools
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the job. Alphanumeric/word characters only (`^\w+$`), at most 20 characters. |
+| cmdLineArgs | Yes | string | Full command line of the mp4ff tool to run: tool name, flags, and input/output paths. Example: `mp4ff-crop s3://input/VINN.mp4 s3://output/VINN-crop2.mp4` reads from the `input` bucket and writes the cropped file to the `output` bucket. Add `-h` to see a tool's usage, for example `mp4ff-info -h`. |
+| awsAccessKeyId | No | string, sensitive | Access key ID of the S3-compatible storage holding the `s3://` paths used in `cmdLineArgs`. |
+| awsSecretAccessKey | No | string, sensitive | Secret access key that pairs with awsAccessKeyId. |
+| s3EndpointUrl | No | string | URL of the S3-compatible server (for example a MinIO instance on OSC) hosting the input and output buckets. |
+
+Pass sensitive options as `{{secrets.NAME}}`; a reference must be the whole field value. The three S3 options can be omitted when the command does not use `s3://` paths.
+
+## Using the instance
+Tools usable in `cmdLineArgs`:
 
 | Tool | What it does |
 |---|---|
@@ -54,10 +55,10 @@ osc create eyevinn-mp4ff inspectclip \
 | `mp4ff-crop` | Trim a fragmented MP4 to a time range |
 | `mp4ff-nallister` | List NAL units (video elementary stream analysis) |
 
-Run any tool with `-h` in `cmdLineArgs` to see its full usage, e.g. `cmdLineArgs="mp4ff-info -h"`.
+## Limitations
+* A job runs once and exits; create a new instance (new name) for each run.
 
 ## Resources
-
-- [mp4ff on GitHub](https://github.com/Eyevinn/mp4ff) — source code, full CLI reference, and examples
-- [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) — S3-compatible object storage on OSC
-- [Service: EasyVMAF](https://docs.osaas.io/osaas.wiki/Service%3A-EasyVMAF.html) — companion service for VMAF video quality analysis
+* [mp4ff on GitHub](https://github.com/Eyevinn/mp4ff), with source code, full CLI reference and examples
+* [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html), S3-compatible object storage on OSC
+* [Service: EasyVMAF](https://docs.osaas.io/osaas.wiki/Service%3A-EasyVMAF.html), companion service for VMAF video quality analysis
