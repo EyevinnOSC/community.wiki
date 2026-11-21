@@ -1,48 +1,46 @@
-# Getting Started
+# OpenTofu Deployer
 
-OpenTofu Deployer is a web-based deployment tool for running [OpenTofu](https://opentofu.org/) (the open source Terraform fork) plans from GitHub repositories. It provides a UI for triggering infrastructure deployments, monitoring real-time progress, and reviewing apply output — without setting up a local OpenTofu environment. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-tf-deployer).
+[OpenTofu Deployer](https://app.osaas.io/dashboard/service/eyevinn-tf-deployer) (serviceId `eyevinn-tf-deployer`) is a web-based deployment tool for running [OpenTofu](https://opentofu.org/) (the open-source Terraform fork) plans from GitHub repositories, without a local OpenTofu environment. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. License: MIT.
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Connect a GitHub repository containing an OpenTofu or Terraform configuration.
+* Trigger `plan` and `apply` runs from a web UI.
+* Show real-time output and deployment status, and keep a history of runs.
 
-## Prerequisites
+## Creating an instance
+Call `create-service-instance` with `serviceId: "eyevinn-tf-deployer"`. The instance name must be alphanumeric and at most 20 characters. No other OSC service is required. You need an OpenTofu or Terraform repository on GitHub, and a GitHub personal access token if it is private.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-- An OpenTofu (or Terraform) configuration repository on GitHub
-- A GitHub personal access token if the repository is private
+```json
+{ "name": "mydeployer" }
+```
 
-## Step 1: Create an OpenTofu Deployer instance
+Verify with `wait-for-service-ready` or `get-instance-status`; `describe-service-instance` returns the URL of the web UI.
 
-Navigate to the [OpenTofu Deployer service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/eyevinn-tf-deployer). Click **Create tf-deployer** and fill in:
+## Options
 
-| Field | Description |
-|---|---|
-| **Name** | Short alphanumeric name for your instance |
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
 
-Click the instance card once the status turns green and **running**.
+The service has no other options.
 
-## Step 2: Open the deployer UI
+## Using the instance
+1. Open the instance URL to reach the deployer UI.
+2. Point the deployer at a GitHub repository with a valid OpenTofu (or Terraform) configuration. It runs `tofu init` and `tofu apply` on your behalf.
+3. Trigger `plan` and `apply` runs and follow the output.
 
-Click **Open** on the instance card to launch the web interface. From there you can:
+Do not commit sensitive values such as cloud provider credentials to the repository. Store them as OSC service secrets (`create-service-secret`, serviceId `eyevinn-tf-deployer`) and reference them as environment variables in your configuration.
 
-- Connect a GitHub repository containing your OpenTofu configuration
-- Trigger `plan` and `apply` runs
-- Monitor real-time output and deployment status
-- Review historical runs
-
-## Step 3: Configure your OpenTofu workspace
-
-Point the deployer at a GitHub repository that contains a valid OpenTofu (or Terraform) configuration. The deployer runs `tofu init` and `tofu apply` on your behalf.
-
-Sensitive values such as cloud provider credentials should be supplied as environment variables via OSC Service Secrets rather than committed to the repository. Create a secret in the service's **Service Secrets** tab and reference it as an environment variable in your configuration.
-
-## CLI usage
+CLI:
 
 ```bash
 osc create eyevinn-tf-deployer mydeployer
 ```
 
-## Resources
+## Limitations
+* Storage is limited to 10 GiB per instance.
 
-- [OpenTofu official documentation](https://opentofu.org/docs/)
-- [OpenTofu on GitHub](https://github.com/opentofu/opentofu)
-- [Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-tf-deployer)
+## Resources
+* [OpenTofu documentation](https://opentofu.org/docs/)
+* [OpenTofu on GitHub](https://github.com/opentofu/opentofu)
+* [OpenTofu Deployer on GitHub](https://github.com/Eyevinn/tf-deployer)
