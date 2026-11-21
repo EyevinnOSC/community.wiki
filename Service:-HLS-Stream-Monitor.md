@@ -51,7 +51,7 @@ The metrics endpoint can be scraped by Prometheus and shown in Grafana. Instance
 
 ```bash
 % osc create eyevinn-web-runner myadapter \
-  -o GitHubUrl=https://github.com/EyevinnOSC/basic-auth-adapter \
+  -o SourceUrl=https://github.com/EyevinnOSC/basic-auth-adapter \
   -o GitHubToken="{{secrets.ghtoken}}" \
   -o OscAccessToken="{{secrets.osctoken}}"
 ```
