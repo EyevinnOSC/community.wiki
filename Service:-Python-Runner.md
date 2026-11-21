@@ -1,63 +1,80 @@
-# Getting Started
+# Python Runner
 
-[Python Runner](https://app.osaas.io/dashboard/service/eyevinn-python-runner) lets you deploy a Python web application directly from your GitHub repository (or an S3 zip archive) and run it as a managed service in Open Source Cloud. OSC clones your repository, installs dependencies from `requirements.txt`, and starts your application automatically.
+[Python Runner](https://app.osaas.io/dashboard/service/eyevinn-python-runner) (serviceId `eyevinn-python-runner`) deploys a Python web application directly from a GitHub repository (or an S3 zip archive) and runs it as a managed service. OSC clones the source, installs dependencies from `requirements.txt` and starts the application automatically. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT. Source: [Eyevinn/python-runner](https://github.com/Eyevinn/python-runner).
 
-## Prerequisites
+## What it can do
+* Run Flask (with Gunicorn), FastAPI/Starlette (with uvicorn) or plain Python applications, with framework auto-detection.
+* Take source from a public or private GitHub repository (optionally a branch) or from a zipped project in S3 or S3-compatible storage such as MinIO.
+* Inject environment variables at startup from an [Application Config Service](https://docs.osaas.io/osaas.wiki/Service%3A-App-Config-Svc.html) instance.
+* Install OS-level packages with a `setup.sh` (My App deployments) or a custom `Dockerfile.osc` (direct service instances).
 
-- An OSC account. [Sign up here](https://app.osaas.io/).
-- A Python web application in a GitHub repository (public or private) or packaged as a zip file in an S3 bucket.
-- Your application must listen on port `8080` (the default port used by the Python runner).
+## Creating an instance
+Call `create-service-instance` with `serviceId: "eyevinn-python-runner"`. The instance name must be alphanumeric and at most 20 characters. No other OSC service is required; an Application Config Service instance (`eyevinn-app-config-svc`) is only needed to inject environment variables, and it must be running first. Your app needs a `requirements.txt` at the repository root and must listen on `$PORT` (default `8080`).
 
-## Create a Python Runner instance
+```json
+{ "name": "myapp", "SourceUrl": "https://github.com/myorg/myapp" }
+```
 
-Navigate to [Python Runner](https://app.osaas.io/dashboard/service/eyevinn-python-runner) in the OSC web console, click **Create python-runner**, and fill in the fields:
+Private repository, with the token stored first via `create-service-secret` (serviceId `eyevinn-python-runner`, name `githubtoken`):
 
-| Field | Required | Description |
-|---|---|---|
-| **name** | Yes | Unique name for this instance. Alphanumeric and underscores only. |
-| **SourceUrl** | Yes | GitHub repository URL (e.g. `https://github.com/org/repo`) or S3 URL to a zip archive (e.g. `s3://bucket/app.zip`). Append `#branch` to target a specific branch. |
-| **GitHubToken** | No | Personal access token for private GitHub repositories. Store as a service secret and reference it as `{{secrets.mytoken}}`. |
-| **AwsAccessKeyId** | No | AWS access key for S3 sources. |
-| **AwsSecretAccessKey** | No | AWS secret key for S3 sources. Use a service secret reference. |
-| **AwsRegion** | No | AWS region for S3 access. |
-| **S3EndpointUrl** | No | S3-compatible endpoint URL (e.g. a MinIO instance URL). |
-| **OscAccessToken** | No | OSC personal access token, required if your application calls other OSC services. |
-| **ConfigService** | No | Name of an [Application Config Service](https://app.osaas.io/dashboard/service/eyevinn-app-config-svc) instance used to inject environment variables at startup. |
+```json
+{ "name": "myapp", "SourceUrl": "https://github.com/myorg/myapp", "GitHubToken": "{{secrets.githubtoken}}" }
+```
 
-Click **Create**. OSC clones the repository, installs dependencies, and starts your application. Once the status shows **Running**, click the generated URL to reach your app.
+Verify with `wait-for-service-ready` or `get-instance-status`; `describe-service-instance` returns the URL and `get-logs-for-instance` shows clone, install and run output.
 
-## How auto-detection works
+## Options
 
-The Python runner examines your dependencies and repository root to decide how to start your application. The following table shows all four paths, evaluated in this order:
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| SourceUrl | Yes | string | Where the application source is. Either a GitHub repository URL (`https://github.com/org/repo`, append `#branch` for a specific branch) or an S3 URL to a zipped application (`s3://bucket/app.zip`). |
+| GitHubToken | No | string, sensitive | GitHub personal access token (`repo` scope) for private repositories. Not needed for public repositories or S3 sources. |
+| AwsAccessKeyId | No | string, sensitive | Access key ID for S3 or S3-compatible storage (AWS S3, MinIO). Needed when the source is S3. |
+| AwsSecretAccessKey | No | string, sensitive | Secret access key; pair it with `AwsAccessKeyId`. Needed when the source is S3. |
+| AwsRegion | No | string | Region of the S3 bucket. May not be needed for S3-compatible services with a custom endpoint. |
+| S3EndpointUrl | No | string | Custom endpoint for S3-compatible storage other than AWS S3, for example `http://minio:9000`. |
+| OscAccessToken | No | string, sensitive | OSC personal access token, used for the OSC config service integration and by applications that call other OSC services. |
+| ConfigService | No | string | URL of the config service endpoint (an Application Config Service instance) from which environment variables are loaded at startup. Used together with `OscAccessToken`. |
+| ConfigApiKey | No | string, sensitive | Optional API key; when set together with `OscAccessToken` and `ConfigService`, secret parameters are decrypted before being injected as environment variables. |
+| SubPath | No | string | No catalog description. The name suggests a subdirectory of the source to use. |
+
+Sensitive options should be stored as service secrets and passed as `{{secrets.NAME}}`, which only works as the entire field value. Overwriting a secret does not restart a running instance.
+
+## Application Config Service options
+Service `eyevinn-app-config-svc` (MIT), a configuration store backed by Redis or a Redis-compatible store such as Valkey (`valkey-io-valkey`, associated with `RedisUrl`). It has a Swagger API at `/api/docs` and a frontend for managing configuration. Create the Valkey instance first and confirm it is running.
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. |
+| RedisUrl | Yes | string, sensitive | Connection URL of the Redis-compatible store holding all configuration key/value pairs, for example `redis://<ip>:<port>`. |
+| ParameterEncryptionKey | No | string, sensitive | Encryption key for sensitive configuration parameters stored in the service. |
+| ConfigApiKey | No | string, sensitive | API key securing access to the configuration endpoints. |
+
+## Using the instance
+
+### How auto-detection works
+The runner examines your dependencies and repository root. Rules are evaluated in this order:
 
 | Detected condition | What the runner does |
 |---|---|
 | `flask` AND `gunicorn` in `requirements.txt` | Runs `python -m gunicorn <module>:app --bind 0.0.0.0:${PORT}` |
-| `gunicorn` in `requirements.txt` AND `gunicorn.conf.py` or `gunicorn_config.py` present at repo root | Runs `python -m gunicorn -c <config_file> <module>:app` |
+| `gunicorn` in `requirements.txt` AND `gunicorn.conf.py` or `gunicorn_config.py` at repo root | Runs `python -m gunicorn -c <config_file> <module>:app` |
 | `fastapi` or `starlette` in `requirements.txt` (with `uvicorn`) | Runs `python -m uvicorn <module>:app --host 0.0.0.0 --port ${PORT}` |
-| None of the above | Runs `python app.py` or `python main.py` (plain Python) |
+| None of the above | Runs `python app.py` or `python main.py` |
 
-A few things to note:
+* `gunicorn` alone, without `flask` and without a config file, does not start Gunicorn; the runner falls through to plain Python.
+* FastAPI and Starlette apps use uvicorn directly, even if `gunicorn` is listed.
+* Only `--bind` (Flask path) or `-c` (config-file path) is passed. No workers, timeout or log-level settings are injected.
+* Use a supported entry point name (`app.py`, `wsgi.py` or `main.py`).
+* A `Procfile` is not supported and is silently ignored.
+* The port is `8080` by default (`ENV PORT=8080`); listen on `$PORT`.
 
-- `gunicorn` installed alone, without `flask` and without a `gunicorn.conf.py`, does NOT start Gunicorn. The runner falls through to plain Python.
-- FastAPI and Starlette apps use uvicorn directly, even if `gunicorn` is also listed in `requirements.txt`.
-- The runner passes only `--bind` (Flask path) or `-c` (config-file path). No workers, timeout, or log-level settings are injected by the platform.
+### Custom Dockerfile.osc
+`Dockerfile.osc` is supported only when `eyevinn-python-runner` is provisioned as a direct catalog service instance, and is only needed when auto-detection cannot handle your startup (a non-standard entry point, a multi-stage build). My App deployments (`create-my-app`) do not read `Dockerfile.osc`; use `setup.sh` instead (below).
 
-**Procfile is NOT supported.** The Python runner does not parse or honor a `Procfile`. If your repository contains a `Procfile`, it is silently ignored. Use the auto-detection patterns above instead.
-
-**Port**: the runner uses port `8080` by default (`ENV PORT=8080` in the runner Dockerfile). Your application must listen on `$PORT` (or hardcode `8080`).
-
-**Custom Dockerfile**: a custom `Dockerfile.osc` is supported only when using `eyevinn-python-runner` as a **directly-provisioned catalog service instance**. If you are deploying a **My App** (via `create-my-app` or the OSC web console My Apps section), My App runners do NOT read `Dockerfile.osc` from your repository — use `setup.sh` instead (see [System Dependencies](#system-dependencies-setupsh) below). For direct service instances, `Dockerfile.osc` is only needed when auto-detection cannot handle your startup requirements (for example, a non-standard entry point name or a multi-stage build). For standard Flask and FastAPI apps, auto-detection works without any extra files.
-
-## Configuring Gunicorn
-
-By default, Gunicorn runs with its built-in defaults (one worker process, 30-second timeout). To adjust workers, timeouts, logging, or any other setting, place a `gunicorn.conf.py` file at the repository root.
-
-### Using gunicorn.conf.py
-
-When the runner finds `gunicorn.conf.py` or `gunicorn_config.py` at the repo root, it passes it to Gunicorn via `-c`. This works for both the Flask+Gunicorn path and the standalone config-file path.
-
-Example `gunicorn.conf.py`:
+### Configuring Gunicorn
+By default Gunicorn runs with its built-in defaults (one worker, 30-second timeout). Place a `gunicorn.conf.py` at the repository root; it is passed with `-c` on both the Flask+Gunicorn and config-file paths.
 
 ```python
 import os
@@ -70,41 +87,14 @@ errorlog = "-"
 loglevel = "info"
 ```
 
-**Important: always read the port from the environment.** The platform sets the `PORT` variable at runtime. If you hardcode a port number in `gunicorn.conf.py`, it will conflict with the `--bind` argument the runner passes for Flask apps, or produce the wrong port for other configurations. Use `os.environ.get('PORT', '8080')` as shown above.
+Always read the port from the environment; a hardcoded port conflicts with the `--bind` the runner passes for Flask apps. `workers = 2` is a starting point; each instance runs in a container with limited CPU. `accesslog = "-"` and `errorlog = "-"` send logs to stdout/stderr so they appear in the instance logs. See the [Gunicorn configuration reference](https://docs.gunicorn.org/en/stable/configure.html).
 
-The `workers = 2` value is a starting point. A common rule of thumb is `(2 * CPU cores) + 1`, but on OSC each instance runs in a container with limited CPU, so start with 2 and adjust based on observed load.
+Gunicorn configuration does not apply to FastAPI and Starlette; a `gunicorn.conf.py` is ignored there. Configure uvicorn through a custom `Dockerfile.osc` (direct instance) or `setup.sh` (My App).
 
-`accesslog = "-"` and `errorlog = "-"` send logs to stdout and stderr, making them visible in the OSC log viewer. Without these, Gunicorn writes to files by default and the logs are not visible in the platform UI.
+You can also pass settings with the `GUNICORN_CMD_ARGS` environment variable, injected from an Application Config Service instance: add the key `GUNICORN_CMD_ARGS` with a value such as `--workers=4 --timeout=60` and set `ConfigService`. `GUNICORN_CMD_ARGS` takes precedence over the same option in `gunicorn.conf.py`.
 
-For the full list of supported settings, see the [official Gunicorn configuration reference](https://docs.gunicorn.org/en/stable/configure.html).
-
-### FastAPI and Starlette apps
-
-Gunicorn configuration does not apply to FastAPI or Starlette applications. These frameworks are started with uvicorn directly, and any `gunicorn.conf.py` in the repository root is ignored. To configure uvicorn settings for these frameworks when using a direct service instance, use a custom `Dockerfile.osc`. For My App deployments, use `setup.sh` instead (see [System Dependencies](#system-dependencies-setupsh) below).
-
-### Advanced: GUNICORN_CMD_ARGS environment variable
-
-Gunicorn reads the `GUNICORN_CMD_ARGS` environment variable and treats its value as additional command-line arguments. This lets you pass settings without a config file, using the platform parameter store to inject them at runtime.
-
-To use this approach:
-
-1. Create an [Application Config Service](https://app.osaas.io/dashboard/service/eyevinn-app-config-svc) instance (the parameter store).
-2. Add a key named `GUNICORN_CMD_ARGS` with the value of your arguments, for example: `--workers=4 --timeout=60`.
-3. Set `ConfigService` to the name of your App Config Service instance when creating the Python Runner.
-
-The platform loads the parameter store values as environment variables before starting your application, so Gunicorn picks up `GUNICORN_CMD_ARGS` automatically.
-
-Note that `GUNICORN_CMD_ARGS` does not override values set in `gunicorn.conf.py`. If you use both, settings in `GUNICORN_CMD_ARGS` take precedence over config file values for the same option.
-
-## Minimal Flask example
-
-This example requires no Procfile, no Dockerfile, and no extra configuration:
-
-```
-myapp/
-├── app.py
-└── requirements.txt
-```
+### Minimal Flask example
+Files `app.py` and `requirements.txt` (`flask`, `gunicorn`); no Procfile or Dockerfile needed.
 
 ```python
 # app.py
@@ -121,25 +111,13 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 8080)))
 ```
 
-```
-# requirements.txt
-flask
-gunicorn
-```
+The runner starts it with `python -m gunicorn app:app --bind 0.0.0.0:8080`.
 
-The runner detects `flask` and `gunicorn` in `requirements.txt`, then starts the app with `python -m gunicorn app:app --bind 0.0.0.0:8080`.
-
-## Minimal FastAPI example
-
-```
-myapi/
-├── main.py
-└── requirements.txt
-```
+### Minimal FastAPI example
+Files `main.py` and `requirements.txt` (`fastapi`, `uvicorn[standard]`).
 
 ```python
 # main.py
-import os
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -149,79 +127,23 @@ def root():
     return {'message': 'Hello from Python Runner!'}
 ```
 
-```
-# requirements.txt
-fastapi
-uvicorn[standard]
-```
+The runner starts it with `python -m uvicorn main:app --host 0.0.0.0 --port 8080`.
 
-The runner detects `uvicorn` in `requirements.txt` and `main.py`, then starts the app with `python -m uvicorn main:app --host 0.0.0.0 --port 8080`.
-
-## Application requirements
-
-To summarise, OSC expects your Python application to:
-
-1. Include a `requirements.txt` at the repository root listing all dependencies.
-2. Listen on port `8080` (or read from the `PORT` environment variable).
-3. Use a supported entry point name (`app.py`, `wsgi.py`, or `main.py`) so auto-detection can locate your app object.
-
-**Do not add a Procfile** — it will be silently ignored by the runner.
-
-## Using a private GitHub repository
-
-1. [Create a GitHub personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) with `repo` scope.
-2. Go to [Python Runner](https://app.osaas.io/dashboard/service/eyevinn-python-runner) → **Service Secrets** → **New Secret**. Name it (e.g. `githubtoken`) and paste the token.
-3. When creating the instance, set `SourceUrl` to your private repository URL and `GitHubToken` to `{{secrets.githubtoken}}`.
-
-## Using Application Config Service
-
-To inject runtime configuration as environment variables, create an [Application Config Service](https://app.osaas.io/dashboard/service/eyevinn-app-config-svc) instance first, add your key-value pairs, and set the `ConfigService` field to the name of that instance when creating the Python Runner. OSC loads the config values as environment variables before starting your application.
-
-## Source code from S3
-
-Package your project as a zip file:
-
+### Source code from S3
 ```bash
 cd myproject && zip -r ../myproject.zip ./
 ```
+Upload the zip to your bucket, set `SourceUrl` to `s3://mybucket/myproject.zip` and provide `AwsAccessKeyId`, `AwsSecretAccessKey` and `AwsRegion` (or `S3EndpointUrl` for MinIO).
 
-Upload to your S3 bucket, then set `SourceUrl` to `s3://mybucket/myproject.zip` and provide `AwsAccessKeyId`, `AwsSecretAccessKey`, and `AwsRegion` (or `S3EndpointUrl` for MinIO).
+### Application Config Service
+Create an Application Config Service instance, add key-value pairs, and set `ConfigService` (with `OscAccessToken`) on the Python Runner. The values are loaded as environment variables before the application starts.
 
-## CLI usage
+### System dependencies (setup.sh)
+For My App Python deployments needing OS packages such as `ffmpeg`, `libsrt` or `gcc`, place a `setup.sh` at the repository root. It runs as root at container start. With a direct service instance you can also use `Dockerfile.osc`.
 
-```bash
-osc create eyevinn-python-runner myapp \
-  -o SourceUrl="https://github.com/myorg/myapp"
-```
+Execution order: (1) config-service environment variables are loaded, so they are available during `pip install`; (2) `pip install` (from `requirements.txt`, `pyproject.toml` or `setup.py`); (3) `setup.sh` runs as root, no `sudo` needed; (4) the application starts.
 
-With a private repository:
-
-```bash
-osc create eyevinn-python-runner myapp \
-  -o SourceUrl="https://github.com/myorg/myapp" \
-  -o GitHubToken="{{secrets.githubtoken}}"
-```
-
-## System Dependencies (setup.sh)
-
-If your Python My App (deployed via the OSC My Apps feature) needs OS-level packages such as `ffmpeg`, `libsrt`, or `gcc`, place a `setup.sh` file at the repository root. The python-runner executes this script as root at container start, after `pip install` completes and before the application process starts.
-
-> **Note:** `setup.sh` applies to My App python deployments. When using `eyevinn-python-runner` as a direct catalog service instance, system dependencies can also be installed via `Dockerfile.osc`.
-
-**Execution order in the python-runner container:**
-
-1. Config-service environment variables are loaded (parameter store) — pip-time env vars work here
-2. `pip install` (reads `requirements.txt`, `pyproject.toml`, or `setup.py`)
-3. `setup.sh` runs (as root, after pip install)
-4. Application process starts
-
-**Key constraints:**
-
-- `setup.sh` runs **after** `pip install`. It cannot install C headers or shared libraries that a compiled wheel needs at build/compile time. If a package requires `libsrt-dev` to compile a wheel, the compile step has already failed by the time `setup.sh` runs. Use `setup.sh` for runtime binaries, not build-time dependencies.
-- Config-service environment variables are available during `pip install` (step 1), so you can use env-var-controlled index URLs or auth tokens for private packages.
-- `setup.sh` runs as root — no `sudo` is required.
-
-**Example `setup.sh` to install ffmpeg:**
+`setup.sh` runs after `pip install`, so it cannot provide C headers or shared libraries that a wheel needs at compile time; use it for runtime binaries.
 
 ```bash
 #!/bin/bash
@@ -231,38 +153,34 @@ apt-get install -y --no-install-recommends ffmpeg
 apt-get clean && rm -rf /var/lib/apt/lists/*
 ```
 
-Place this file at the root of your repository alongside `requirements.txt`.
-
-## Runtime identity
-
-Every Python Runner pod exposes two environment variables that you can read from your application code for observability purposes.
-
-| Variable | Value | Stability |
-|---|---|---|
-| `HOSTNAME` | The Kubernetes pod name (e.g. `myapp-6d9f7b8c4-xkzpt`) | Stable for the lifetime of the pod. Gunicorn forks worker processes from the main process, so all workers inherit the same `HOSTNAME`. Changes when the pod restarts (for example after a deploy or an OOM kill). |
-| `PORT` | Always `8080` | Fixed. |
-
-Use `HOSTNAME` to correlate log lines from the same pod within a single session:
+### Runtime identity
+Each instance pod exposes `HOSTNAME` (the Kubernetes pod name, stable for the pod's lifetime and shared by Gunicorn workers, changes on restart) and `PORT` (always `8080`). Use `HOSTNAME` to correlate log lines from the same pod:
 
 ```python
 import os
-import logging
-
-logger = logging.getLogger(__name__)
 pod_name = os.environ.get('HOSTNAME', 'unknown')
-
-@app.route('/health')
-def health():
-    logger.info('health check', extra={'pod': pod_name})
-    return {'status': 'ok', 'pod': pod_name}
 ```
 
-The platform does not currently provide a persistent instance ID that survives pod restarts. If you need stable cross-restart identity, store it yourself (for example in the Application Config Service or an external database).
+There is no persistent instance ID that survives pod restarts; store your own if you need one.
+
+### CLI
+```bash
+osc create eyevinn-python-runner myapp \
+  -o SourceUrl="https://github.com/myorg/myapp"
+
+# Private repository
+osc create eyevinn-python-runner myapp \
+  -o SourceUrl="https://github.com/myorg/myapp" \
+  -o GitHubToken="{{secrets.githubtoken}}"
+```
+
+## Limitations
+* `Procfile` is ignored.
+* `setup.sh` cannot install build-time dependencies for wheels.
+* `Dockerfile.osc` is read only for direct service instances, not My Apps.
 
 ## Resources
-
-- [Python Runner on OSC](https://app.osaas.io/dashboard/service/eyevinn-python-runner)
-- [GitHub repository](https://github.com/Eyevinn/python-runner)
-- [Application Config Service](Service:-App-Config-Svc) — inject environment variables at startup
-- [Web Runner](Service:-Web-Runner) — same concept for Node.js applications
-- [Golang Runner](Service:-Golang-Runner) — same concept for Go applications
+* [Python Runner on GitHub](https://github.com/Eyevinn/python-runner)
+* [Application Config Service](https://docs.osaas.io/osaas.wiki/Service%3A-App-Config-Svc.html)
+* [Web Runner](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html)
+* [Golang Runner](https://docs.osaas.io/osaas.wiki/Service%3A-Golang-Runner.html)
