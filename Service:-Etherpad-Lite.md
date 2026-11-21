@@ -1,69 +1,65 @@
-# Getting Started
-Etherpad Lite is an open-source real-time collaborative document editor. Multiple users can edit the same document simultaneously, with each contributor's text shown in a different color. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/ether-etherpad-lite), Etherpad Lite is ideal for teams that need lightweight, self-hosted collaborative writing without sending documents to third-party services.
+# Etherpad Lite
 
-**Storage:** up to 10 GiB per instance.
+Etherpad Lite (serviceId `ether-etherpad-lite`, [catalog page](https://app.osaas.io/dashboard/service/ether-etherpad-lite)) is an open source real-time collaborative document editor. It is a long-running service instance with up to 10 GiB of storage per instance. License: Apache-2.0.
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## What it can do
+* Let multiple users edit the same pad simultaneously, with each contributor's text shown in a different color.
+* Give lightweight, self-hosted collaborative writing without sending documents to third-party services.
+* Share pads by link; anyone with the pad URL can edit without signing in.
+* Provide an admin panel at `/admin`.
 
-## Step 1: Create a PostgreSQL database (recommended for production)
+## Creating an instance
+By default Etherpad uses the embedded dirtyDB file store, which is suitable for evaluation only. For persistent or production use, give it a PostgreSQL database.
 
-By default Etherpad Lite uses an embedded "dirtyDB" file store that is suitable for evaluation only. For any persistent or production use, connect it to a PostgreSQL database.
+1. Create PostgreSQL first (serviceId `birme-osc-postgresql`) with `create-service-instance`, config `{ "name": "padsdb", "PostgresPassword": "{{secrets.pgpwd}}" }` (create the secret with `create-service-secret` first). Confirm it is running and read its host and port with `describe-service-instance`.
+2. Store the connection string as a secret named `dburl` (`serviceId: "ether-etherpad-lite"`). Format: `postgres://postgres:<password>@<host>:<port>/postgres`.
+3. Create Etherpad Lite:
 
-Navigate to the [PostgreSQL service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql). Click on "Create psql-db" and fill in:
-
-* **Name**: a name for your database instance (alphanumeric only)
-* **Password**: a strong password for the `postgres` user
-
-Once the instance is running, note the IP and port. The connection URL will be:
-
-```
-postgres://postgres:<password>@<IP>:<PORT>/postgres
+```json
+{ "name": "mypad", "DatabaseUrl": "{{secrets.dburl}}" }
 ```
 
-## Step 2: Store the database URL as a secret
+Without a database (evaluation only): `{ "name": "mypad" }`.
 
-Navigate to the [Etherpad Lite service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/ether-etherpad-lite). Go to the tab "Service Secrets" and click "New Secret".
+4. Verify with `wait-for-service-ready` or `get-instance-status`; get the URL with `describe-service-instance`.
 
-Create a secret named `dburl` containing the PostgreSQL connection URL from Step 1.
+## Options
 
-## Step 3: Create the Etherpad Lite instance
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| DatabaseUrl | No | string, sensitive | Connection URL of an external database for Etherpad. When omitted, the embedded dirtyDB driver is used (not for production). Contains the database password, so keep it in a secret and pass `{{secrets.NAME}}`. |
 
-Go to the tab "My etherpad-lite" and click "Create etherpad-lite". Fill in:
+`{{secrets.NAME}}` must be the entire field value. Overwriting a secret does not restart a running instance.
 
-* **Name**: a name for your instance (alphanumeric only)
-* **DatabaseUrl** (optional): `{{secrets.dburl}}` — leave empty to use the built-in dirtyDB (development only)
+### PostgreSQL options (`birme-osc-postgresql`)
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Instance name. |
+| PostgresPassword | Yes | string, sensitive | Password of the PostgreSQL superuser. |
+| PostgresUser | No | string | Superuser name. Defaults to `postgres`. |
+| PostgresDb | No | string | Default database to create at start. Defaults to the same name as the user. |
+| PostgresInitDbArgs | No | string | Extra arguments passed to `initdb`. |
+| PostgresInitDbSql | No | string | SQL commands or script content run at initialization. |
 
-Click the instance card when the status is green and "running" to open Etherpad Lite in your browser.
+## Using the instance
+Open the instance URL, enter a name in the New Pad field and share the pad URL with collaborators. The admin panel is at `/admin`; the previous documentation for this service lists the default credentials as `admin` / `admin`, so change the admin password immediately via the admin settings.
 
-## Step 4: Create a pad and start collaborating
-
-From the Etherpad Lite home page, enter a name in the "New Pad" field and click "OK". Share the pad URL with your collaborators — anyone with the link can edit in real time with no sign-in required.
-
-To access the admin panel, navigate to `/admin`. The default credentials are:
-
-* **Username**: `admin`
-* **Password**: `admin`
-
-Change the admin password immediately after first login via the admin settings panel.
-
-## Using the CLI
+Example with the OSC CLI:
 
 ```bash
-# Without a database (development/evaluation only)
+# Without a database (evaluation only)
 npx @osaas/cli create ether-etherpad-lite mypad
 
 # With PostgreSQL
 npx @osaas/cli create ether-etherpad-lite mypad \
-  -o DatabaseUrl="postgres://postgres:mypassword@<IP>:<PORT>/postgres"
+  -o DatabaseUrl="{{secrets.dburl}}"
 ```
 
-## Configuration Options
-
-| Option | Required | Description |
-|--------|----------|-------------|
-| `DatabaseUrl` | No | PostgreSQL connection string. When omitted, the embedded dirtyDB is used (not suitable for production). |
+## Limitations
+* Storage is limited to 10 GiB per instance.
+* dirtyDB (no `DatabaseUrl`) is not suitable for production.
 
 ## Resources
-* [Etherpad Documentation](https://etherpad.org/doc/v2.2.6/)
+* [Etherpad documentation](https://etherpad.org/doc/v2.2.6/)
 * [Etherpad on GitHub](https://github.com/ether/etherpad-lite)
