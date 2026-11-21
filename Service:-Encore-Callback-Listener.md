@@ -1,42 +1,43 @@
-# Getting Started
+# Encore Callback Listener
 
-Encore Callback Listener is an open source HTTP service that bridges [SVT Encore](https://github.com/svt/encore) transcoding job callbacks to a Redis queue. When Encore finishes a transcoding job, it sends an HTTP callback to this service. The listener posts the completed job ID and output URL to a configured Redis queue so downstream services (such as a packager) can pick up the work. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener), it is a key component in automated encode-and-package pipelines built on SVT Encore. This tutorial walks you through the steps to get started.
+[Encore Callback Listener](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener) (serviceId `eyevinn-encore-callback-listener`) is an HTTP server that receives [SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html) job callbacks and posts the job ID and output URL of successful jobs to a Redis queue. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT.
 
-## Prerequisites
+## What it can do
+* Receive progress callbacks from SVT Encore transcoding jobs.
+* On a successful job, post `jobId` and `url` to a configured Redis queue so downstream services (such as a packager) can pick up the work.
+* Act as a building block in automated encode-and-package pipelines on SVT Encore.
 
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-* A running **SVT Encore** instance on OSC ([encore](https://app.osaas.io/dashboard/service/encore))
-* A running **Valkey** instance on OSC ([valkey](https://app.osaas.io/dashboard/service/valkey-io-valkey)) — Valkey is a Redis-compatible key-value store used as the message queue
+## Creating an instance
+Create the dependencies first and confirm they are running:
+* [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html) (`valkey-io-valkey`), the Redis-compatible queue. Read its address from `describe-service-instance`; the URL has the form `redis://<host>:<port>` (include the password if you set one).
+* [SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html) (`encore`). Note the instance URL.
 
-## Step 1: Create a Valkey instance
+Optionally store the URLs as secrets with `create-service-secret` (serviceId `eyevinn-encore-callback-listener`), for example `redisurl` and `encoreurl`. Then create the instance with `create-service-instance` using `serviceId: "eyevinn-encore-callback-listener"`. The name must be alphanumeric and at most 20 characters.
 
-Navigate to the [Valkey service](https://app.osaas.io/dashboard/service/valkey-io-valkey). Click **Create valkey** and enter a name. Note the connection URL shown on the instance card — it will be in the form `redis://<IP>:<PORT>`.
+```json
+{
+  "name": "mycallback",
+  "RedisUrl": "{{secrets.redisurl}}",
+  "EncoreUrl": "{{secrets.encoreurl}}",
+  "RedisQueue": "packaging-queue"
+}
+```
 
-## Step 2: Create an SVT Encore instance
+OSC CLI form: `osc create eyevinn-encore-callback-listener mycallback -o RedisUrl="redis://<IP>:<PORT>" -o EncoreUrl="https://<encore-url>" -o RedisQueue="packaging-queue"`.
 
-If you do not already have an Encore instance running, navigate to the [SVT Encore service](https://app.osaas.io/dashboard/service/encore) and create one. Note the instance URL.
+## Options
 
-## Step 3: Store connection URLs as secrets
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only, at most 20 characters. |
+| RedisUrl | Yes | string, sensitive | URL of the Redis/Valkey server to post to, for example `redis://<host>:6379` (`REDIS_URL`). |
+| EncoreUrl | Yes | string | URL of the SVT Encore instance, for example `https://<encore-instance-url>` (`ENCORE_URL`). |
+| RedisQueue | No | string | Name of the Redis queue to post completed jobs to (`REDIS_QUEUE`). Default `packaging-queue`. |
 
-Navigate to the [Encore Callback Listener service](https://app.osaas.io/dashboard/service/eyevinn-encore-callback-listener). Go to the **Service Secrets** tab and create:
+RedisUrl is sensitive; store it as a secret and reference it as `{{secrets.NAME}}`, which only works as the entire field value.
 
-* `redisurl` — the Valkey connection URL (e.g. `redis://172.x.x.x:6379`)
-* `encoreurl` — the Encore instance URL (e.g. `https://<encore-instance-url>`)
-
-## Step 4: Create the Encore Callback Listener instance
-
-Go to **My encore-callback-listeners** and click **Create encore-callback-listener**. Fill in:
-
-* **Name**: a name for your instance (alphanumeric and underscores only)
-* **RedisUrl**: `{{secrets.redisurl}}`
-* **EncoreUrl**: `{{secrets.encoreurl}}`
-* **RedisQueue** *(optional)*: name of the Redis queue to post completed jobs to (default: `packaging-queue`)
-
-Click the instance card when the status is green and running.
-
-## Step 5: Configure Encore to send callbacks
-
-In your Encore job submissions, set the callback URL to your Encore Callback Listener instance URL:
+## Using the instance
+Set the callback URL in your Encore job submissions to the listener's instance URL:
 
 ```bash
 curl -X POST https://<encore-url>/encoreJobs \
@@ -50,11 +51,7 @@ curl -X POST https://<encore-url>/encoreJobs \
   }'
 ```
 
-When Encore completes the job, it calls back to your listener, which posts the job result to the configured Redis queue.
-
-## Usage example
-
-A downstream packaging service reads from the Redis queue:
+When Encore completes the job it calls back to the listener, which posts the result to the Redis queue. A downstream packaging service can read the queue:
 
 ```javascript
 import Redis from 'ioredis';
@@ -73,17 +70,8 @@ async function processQueue() {
 processQueue();
 ```
 
-## CLI usage
-
-```bash
-osc create eyevinn-encore-callback-listener mycallback \
-  -o RedisUrl="redis://<IP>:<PORT>" \
-  -o EncoreUrl="https://<encore-url>" \
-  -o RedisQueue="packaging-queue"
-```
-
 ## Resources
-
 * [Encore Callback Listener on GitHub](https://github.com/eyevinn/encore-callback-listener)
-* [SVT Encore Documentation](https://github.com/svt/encore)
+* [SVT Encore documentation](https://github.com/svt/encore)
 * [Service: SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html)
+* [Service: Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html)
