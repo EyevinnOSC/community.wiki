@@ -1,60 +1,49 @@
-# Getting Started
+# DocuSeal
 
-DocuSeal is an open source document signing platform that lets you create fillable PDF forms, collect electronic signatures, and track document completion — without sending documents to a third-party service. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/docusealco-docuseal), DocuSeal is a self-hosted alternative to DocuSign and HelloSign. It stores all documents and signatures on your own infrastructure.
+[DocuSeal](https://app.osaas.io/dashboard/service/docusealco-docuseal) (serviceId `docusealco-docuseal`) is an open source document signing platform: create fillable PDF forms, collect electronic signatures and track document completion without sending documents to a third-party service. It is a self-hosted alternative to DocuSign and HelloSign. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. License: AGPL-3.0. Source: [docusealco/docuseal](https://github.com/docusealco/docuseal).
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Create templates from PDFs or blank pages with signature, text, initials and date fields.
+* Send documents to signers by email and track completion in the Submissions view.
+* Store documents and signatures on your own instance.
 
-## Prerequisites
+## Creating an instance
+Call `create-service-instance` with `serviceId: "docusealco-docuseal"`. The instance name must be alphanumeric and at most 20 characters. DocuSeal uses an embedded SQLite database by default, so no external database or other OSC service is required.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+```json
+{ "name": "mysigning" }
+```
 
-## Step 1: Create a DocuSeal instance
+Wait with `wait-for-service-ready` (or `get-instance-status`) and read the URL with `describe-service-instance`.
 
-Navigate to the [DocuSeal service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/docusealco-docuseal). Click **Create docuseal** and fill in:
+## Options
 
-| Field | Description | Example |
-|---|---|---|
-| **Name** | Short alphanumeric name for your instance | `mysigning` |
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/underscore only, at most 20 characters. |
 
-Click **Create** and wait for the status indicator to turn green and show **running**. DocuSeal uses an embedded SQLite database by default, so no external database is required.
+The service has no other options and no secrets.
 
-## Step 2: Create your admin account
+## Using the instance
 
-Click the instance URL to open DocuSeal in your browser. On the first visit you will see a setup wizard asking you to:
+### Create the admin account
+Open the instance URL. On first visit a setup wizard asks for an admin email address, a password and, optionally, outgoing email (SMTP) settings for signature requests. DocuSeal has no preset admin credentials; they are created in this wizard and are not stored by OSC.
 
-1. Enter an **email address** for the admin account
-2. Set a **password**
-3. Optionally configure outgoing email (SMTP) for sending signature requests
-
-Complete the wizard and click **Save**. You are now logged in as the admin.
-
-> DocuSeal does not ship with a preset admin email or password. Your credentials are created during this first-run setup and are not stored anywhere by OSC.
-
-## Step 3: Create and send a document for signing
-
+### Create and send a document
 1. In the DocuSeal dashboard, click **Create Template** and upload a PDF or start from a blank template.
-2. Drag signature fields, text fields, initials, and date fields onto the document pages.
+2. Drag signature, text, initials and date fields onto the pages.
 3. Save the template, then click **Send** to create a signing submission.
-4. Enter the signer's email address. DocuSeal sends them a link to fill in and sign the document.
-5. Track completion status from the **Submissions** view in the dashboard.
+4. Enter the signer's email address; DocuSeal sends a link to fill in and sign.
+5. Track completion in the **Submissions** view.
 
-## Configuring email notifications
-
-DocuSeal sends signing request emails and completion notifications. To configure SMTP:
-
-1. Go to **Settings > Email**.
-2. Enter your SMTP host, port, and credentials.
-3. Send a test email to verify the connection.
-
-If you have an [OSC Team Email](User-Guide:-Team-Email) instance, you can use its SMTP credentials here.
+### Email notifications
+Signing requests and completion notifications are sent by email. Configure SMTP under **Settings > Email** (host, port, credentials) and send a test email. If you have an [OSC Team Email](User-Guide:-Team-Email) instance, you can use its SMTP credentials.
 
 ## CLI usage
-
 ```bash
 osc create docusealco-docuseal mysigning
 ```
 
 ## Resources
-
-- [DocuSeal documentation](https://www.docuseal.com/docs/welcome-to-docuseal)
-- [DocuSeal on GitHub](https://github.com/docusealco/docuseal)
+* [DocuSeal documentation](https://www.docuseal.com/docs/welcome-to-docuseal)
+* [DocuSeal on GitHub](https://github.com/docusealco/docuseal)
