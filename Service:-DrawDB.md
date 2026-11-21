@@ -1,49 +1,42 @@
-# Getting Started
+# DrawDB
 
-[DrawDB](https://drawdb.app/) is an open source, browser-based database schema designer and SQL generator. It lets you draw entity-relationship diagrams, define tables and relationships visually, and export the schema as SQL DDL statements for PostgreSQL, MySQL, SQLite, MariaDB, and other databases. No account or back-end connection is needed — everything runs in the browser. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/drawdb-io-drawdb).
+[DrawDB](https://app.osaas.io/dashboard/service/drawdb-io-drawdb) (serviceId `drawdb-io-drawdb`) is an open-source, browser-based database schema designer and SQL generator. Everything runs in the browser; no account or back-end connection is needed. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: AGPL-3.0.
 
-## Prerequisites
+## What it can do
+* Draw entity-relationship diagrams: tables, columns, data types, default values, constraints and relationships.
+* Export the schema as SQL `CREATE TABLE` statements for PostgreSQL, MySQL, SQLite, MariaDB and MSSQL.
+* Import existing `CREATE TABLE` DDL and render it as a diagram.
+* Export the diagram as PNG or as a DrawDB JSON file to share a design.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+DrawDB has no dependencies on other OSC services. Create it with `create-service-instance`, `serviceId: "drawdb-io-drawdb"`:
 
-## Step 1: Create a DrawDB instance
+```json
+{ "name": "myschema" }
+```
 
-Navigate to the [DrawDB service in the OSC web console](https://app.osaas.io/dashboard/service/drawdb-io-drawdb). Go to the **My drawdbs** tab and click **Create drawdb**. Enter:
+Wait for it to be running (`wait-for-service-ready` or `get-instance-status`) and get the URL with `describe-service-instance`.
 
-- **Name**: a unique name for your instance (alphanumeric only, e.g. `myschema`)
+## Options
 
-Click **Create** and wait for the status indicator to turn green.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only (`^\w+$`), at most 20 characters. |
 
-## Step 2: Design your schema
+DrawDB has no other options.
 
-Click the instance URL to open DrawDB in your browser. No login is required.
+## Using the instance
+Open the instance URL; no login is required. The left toolbar lets you add a table, a relationship (foreign-key link between fields), an area (labelled box grouping tables) and a note. Changes are saved automatically in your browser's local storage. Click Export and pick the SQL dialect to get DDL, or use Import, SQL to paste existing DDL.
 
-Use the toolbar on the left to:
-
-- **Add table** — create a new entity; define columns, data types, default values, and constraints
-- **Add relationship** — draw foreign-key links between tables by connecting fields
-- **Add area** — group related tables visually with a labelled bounding box
-- **Add note** — annotate the diagram with free-text comments
-
-All changes are saved automatically in your browser's local storage.
-
-## Step 3: Export SQL
-
-When your schema is ready, click **Export** in the top toolbar and choose your target database dialect (PostgreSQL, MySQL, SQLite, MariaDB, MSSQL). DrawDB generates `CREATE TABLE` statements with constraints, indexes, and foreign keys that you can run directly against your database.
-
-You can also export the diagram as a PNG image or as a DrawDB JSON file to share the design with teammates.
-
-## Importing an existing schema
-
-DrawDB can reverse-engineer an existing database. Paste the `CREATE TABLE` DDL from your database into **Import → SQL** and DrawDB renders the tables and relationships as a diagram.
-
-## CLI usage
+With the OSC CLI:
 
 ```bash
 osc create drawdb-io-drawdb myschema
 ```
 
-## Resources
+## Limitations
+* Diagrams are saved in the browser's local storage, so they stay in that browser unless exported.
 
-- [DrawDB documentation](https://drawdb.app/docs)
-- [DrawDB on GitHub](https://github.com/drawdb-io/drawdb)
+## Resources
+* [DrawDB documentation](https://drawdb.app/docs)
+* [DrawDB on GitHub](https://github.com/drawdb-io/drawdb)
