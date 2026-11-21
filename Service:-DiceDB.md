@@ -1,22 +1,31 @@
-# Getting Started
+# DiceDB
 
-[DiceDB](https://dicedb.io/) is an open source, in-memory database that is wire-compatible with Redis and adds reactive query support. Unlike Redis, DiceDB lets clients subscribe to SQL-like queries and receive real-time push updates whenever the result set changes — without polling. It is a good fit for leaderboards, live dashboards, multiplayer game state, and any workload where clients need to react immediately to data changes. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/dicedb-dice).
+[DiceDB](https://app.osaas.io/dashboard/service/dicedb-dice) (serviceId `dicedb-dice`) is an open source, in-memory database that is wire-compatible with Redis and adds reactive query support. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: AGPL-3.0.
 
-## Prerequisites
+## What it can do
+* Act as a Redis-compatible in-memory store: any Redis client works, since DiceDB speaks the Redis Serialisation Protocol (RESP).
+* Let clients subscribe to SQL-like queries with `QWATCH` and receive a push notification whenever the result changes, without polling (`QUNWATCH` unsubscribes).
+* Fit leaderboards, live dashboards, multiplayer game state and other workloads where clients must react immediately to data changes.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+Create the instance with `create-service-instance` using `serviceId: "dicedb-dice"`. The name must be alphanumeric and at most 20 characters. DiceDB has no dependencies on other OSC services and no other options.
 
-## Step 1: Create a DiceDB instance
+```json
+{ "name": "myleaderboard" }
+```
 
-Navigate to the [DiceDB service in the OSC web console](https://app.osaas.io/dashboard/service/dicedb-dice). Go to the **My dices** tab and click **Create dice**. Enter:
+Wait with `wait-for-service-ready`, then use `describe-service-instance` to read the host and port. OSC CLI form: `osc create dicedb-dice myleaderboard`.
 
-- **Name**: a unique name for your instance (alphanumeric only, e.g. `myleaderboard`)
+## Options
 
-Click **Create** and wait for the status indicator to turn green. Note the host and port shown on the instance card.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only, at most 20 characters. |
 
-## Step 2: Connect with redis-cli
+DiceDB has no other options.
 
-DiceDB speaks the Redis Serialisation Protocol (RESP), so any Redis-compatible client works out of the box.
+## Using the instance
+Connect with `redis-cli`:
 
 ```bash
 redis-cli -h <host> -p <port>
@@ -30,41 +39,26 @@ GET player:alice
 INCR player:alice
 ```
 
-## Step 3: Use reactive queries
-
-DiceDB extends Redis commands with `QWATCH` (subscribe to a query) and `QUNWATCH` (unsubscribe). Clients that open a persistent connection receive a push notification every time the query result changes.
-
-Example — subscribe to the top 3 players sorted by score:
+Reactive queries use a persistent connection. Subscribe to the top 3 players by score:
 
 ```
 QWATCH "SELECT $key, $value WHERE $key LIKE 'player:*' ORDER BY $value DESC LIMIT 3"
 ```
 
-Every `INCR player:alice` or `SET player:bob 1500` executed by any other client triggers an immediate push to all subscribers of that query.
+Every `INCR player:alice` or `SET player:bob 1500` from any other client then pushes an update to all subscribers of that query.
 
-## Usage example (Node.js)
+Node.js example for standard commands (for reactive queries, use a second persistent connection via `redis-cli` or the DiceDB SDK):
 
 ```javascript
 import { createClient } from 'redis';
 
 const client = createClient({ url: 'redis://<host>:<port>' });
 await client.connect();
-
-// Standard Redis commands
 await client.set('player:alice', 1200);
 const score = await client.get('player:alice');
 console.log(score); // "1200"
 ```
 
-For reactive queries, use a second persistent connection via `redis-cli` or the DiceDB SDK.
-
-## CLI usage
-
-```bash
-osc create dicedb-dice myleaderboard
-```
-
 ## Resources
-
-- [DiceDB documentation](https://dicedb.io/get-started/installation/)
-- [DiceDB on GitHub](https://github.com/dicedb/dice)
+* [DiceDB documentation](https://dicedb.io/get-started/installation/)
+* [DiceDB on GitHub](https://github.com/dicedb/dice)
