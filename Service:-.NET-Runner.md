@@ -1,18 +1,17 @@
-# Getting Started
+# .NET Runner
 
-The [.NET Runner](https://app.osaas.io/dashboard/service/eyevinn-dotnet-runner) deploys any ASP.NET Core application from a Git repository as a public service instance on Eyevinn Open Source Cloud. Point it at a repository, and OSC builds and hosts the application with a public HTTPS URL — no Dockerfile or infrastructure management required.
+The [.NET Runner](https://app.osaas.io/dashboard/service/eyevinn-dotnet-runner) (serviceId `eyevinn-dotnet-runner`) deploys an ASP.NET Core application from a Git repository as a public, long-running service instance in Eyevinn Open Source Cloud (OSC). OSC builds the application from the repository and hosts it with a public HTTPS URL, so no Dockerfile is needed. Source: [Eyevinn/dotnet-runner](https://github.com/Eyevinn/dotnet-runner).
 
-> If you want to deploy private code as a managed app (with CI/CD, Agentic SDLC, and HA support), use [My Apps](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Deploy-a-dotnet-App.html) instead. The .NET Runner is designed for open source .NET projects you want to expose as a shared service instance.
+For private code that needs CI/CD and HA, use [My Apps](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Deploy-a-dotnet-App.html) instead. The .NET Runner is intended for open source .NET projects exposed as a shared service instance.
 
-## Prerequisites
+## What it can do
+* Build and run an ASP.NET Core app straight from a public Git repository (or a private one with an access token).
+* Target a branch (`#branch` suffix on the URL) or a subdirectory of the repository.
+* Override the build command and the entry DLL when auto-detection is not enough.
+* Load environment variables for the app from an [App Config Service](https://docs.osaas.io/osaas.wiki/Service%3A-App-Config-Svc.html) instance.
 
-- An [Eyevinn OSC account](https://app.osaas.io/)
-- An ASP.NET Core application in a public Git repository (or a private one with a personal access token)
-- The application must listen on the port provided by the `PORT` environment variable
-
-## Step 1: Prepare your .NET application
-
-Your application must read the port from the `PORT` environment variable:
+## Creating an instance
+The application must listen on the port given by the `PORT` environment variable:
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
@@ -24,67 +23,51 @@ app.MapGet("/health", () => "OK");
 app.Run();
 ```
 
-Commit and push to a Git host accessible over HTTPS (GitHub, GitLab, Gitea, etc.).
+Push the code to a Git host reachable over HTTPS. Then call `create-service-instance` with `serviceId: "eyevinn-dotnet-runner"`:
 
-## Step 2: Create a .NET Runner instance
-
-Navigate to the [.NET Runner service page](https://app.osaas.io/dashboard/service/eyevinn-dotnet-runner) and click **Create dotnet-runner**. Fill in:
-
-| Field | Description |
-|---|---|
-| **Name** | Unique identifier for this instance (alphanumeric, no spaces) |
-| **SourceUrl** | HTTPS URL to your repository. Append `#branch` to target a specific branch, e.g. `https://github.com/myorg/myapp#main` |
-| **GitHubToken** *(optional)* | Personal access token for private repositories |
-| **SubPath** *(optional)* | Subdirectory within the repository if your project is not at the root, e.g. `src/Api` |
-
-Click **Create** and wait for the instance to reach **Running** status.
-
-## Step 3: Access your application
-
-Once running, the instance is accessible at:
-
-```
-https://<name>.eyevinn-dotnet-runner.auto.prod-se.osaas.io
+```json
+{ "name": "myapp", "SourceUrl": "https://github.com/myorg/myapp#main" }
 ```
 
-Click the instance card in the dashboard to see the full URL.
+Check that it runs with `wait-for-service-ready` or `get-instance-status`, and use `describe-service-instance` to read the URL. The instance is reachable at `https://<name>.eyevinn-dotnet-runner.auto.prod-se.osaas.io`. Use `get-logs-for-instance` to see build and runtime output.
 
-## Configuration and environment variables
+## Options
 
-To inject environment variables (connection strings, API keys, feature flags) at runtime, use an [App Config Service](https://docs.osaas.io/osaas.wiki/Service%3A-App-Config-Svc.html) instance:
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/underscore only (`^\w+$`), at most 20 characters. |
+| SourceUrl | Yes | string | HTTPS URL to the Git repository with the .NET application. Append `#branch` to use a specific branch, for example `https://github.com/myorg/myapp#main`. Also aliased as `GITHUB_URL`. |
+| GitHubToken | No | string, sensitive | Personal access token for private repositories; not needed for public ones. Alias for `GIT_TOKEN`. |
+| OscAccessToken | No | string, sensitive | OSC personal access token. Required when `ConfigService` is set, so the runner can read the config service. |
+| ConfigService | No | string | Name of an App Config Service instance to load additional environment variables from. Requires `OscAccessToken`. |
+| ConfigApiKey | No | string, sensitive | API key used to decrypt secret parameters from the parameter store before they are injected as environment variables. Must be used together with `OscAccessToken` and `ConfigService`. |
+| SubPath | No | string | Subdirectory within the repository where the .NET project is located, for example `src/Api`. |
+| OscBuildCmd | No | string | Replaces the auto-detected `dotnet publish` build command. |
+| OscEntry | No | string | Entry DLL filename inside the published output, for example `MyApp.dll`. Without it the runner uses the first `.dll` found in `/app/published/` (excluding `.deps.dll` files). |
 
-1. Create an App Config Svc instance and populate your key-value pairs
-2. When creating the .NET Runner instance, set **ConfigService** to the name of your App Config Svc instance
-3. Set **OscAccessToken** to your OSC personal access token (required to read from the config service)
+Store `GitHubToken`, `OscAccessToken` and `ConfigApiKey` as service secrets with `create-service-secret` (serviceId `eyevinn-dotnet-runner`) and pass them as `{{secrets.NAME}}`; the reference must be the entire field value. Overwriting a secret does not restart a running instance.
 
-## CLI usage
+## Using the instance
+To give the app environment variables (connection strings, API keys, feature flags):
+1. Create an App Config Service instance (`eyevinn-app-config-svc`) and populate its key-value pairs.
+2. Create the .NET Runner instance with `ConfigService` set to that instance name and `OscAccessToken` set to your OSC personal access token (as a secret).
+
+Example with branch and subdirectory:
+
+```json
+{ "name": "myapi", "SourceUrl": "https://github.com/myorg/monorepo#main", "SubPath": "src/Api" }
+```
+
+OSC CLI equivalents:
 
 ```bash
-osc create eyevinn-dotnet-runner myapp \
-  -o SourceUrl="https://github.com/myorg/myapp"
-```
-
-With a specific branch and subdirectory:
-
-```bash
-osc create eyevinn-dotnet-runner myapi \
-  -o SourceUrl="https://github.com/myorg/monorepo#main" \
-  -o SubPath="src/Api"
-```
-
-List your running instances:
-
-```bash
+osc create eyevinn-dotnet-runner myapp -o SourceUrl="https://github.com/myorg/myapp"
+osc create eyevinn-dotnet-runner myapi -o SourceUrl="https://github.com/myorg/monorepo#main" -o SubPath="src/Api"
 osc list eyevinn-dotnet-runner
-```
-
-Remove an instance:
-
-```bash
 osc remove eyevinn-dotnet-runner myapp
 ```
 
 ## Resources
-
-- [Developer Guide: Deploy a .NET App](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Deploy-a-dotnet-App.html) — deploying private .NET apps via My Apps
-- [App Config Service](https://docs.osaas.io/osaas.wiki/Service%3A-App-Config-Svc.html) — managing environment variables
+* [Developer Guide: Deploy a .NET App](https://docs.osaas.io/osaas.wiki/Developer-Guide%3A-Deploy-a-dotnet-App.html)
+* [App Config Service](https://docs.osaas.io/osaas.wiki/Service%3A-App-Config-Svc.html)
+* [dotnet-runner on GitHub](https://github.com/Eyevinn/dotnet-runner)
