@@ -1,38 +1,45 @@
-# Getting Started
+# HLS Preview Generator
 
-[HLS Preview Generator](https://app.osaas.io/dashboard/service/eyevinn-preview-hls-service) is a stateless REST API service that generates thumbnail preview images from HLS video streams. Given an HLS manifest URL it returns a set of still images at configurable intervals, suitable for video seekbar previews, content thumbnails, or editorial review workflows. No video processing infrastructure is required — the service fetches, decodes, and renders frames on demand.
+[HLS Preview Generator](https://app.osaas.io/dashboard/service/eyevinn-preview-hls-service) (serviceId `eyevinn-preview-hls-service`) is a stateless REST API service that generates a preview video (mp4) or an image (png) from an HLS stream. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT.
 
-## Prerequisites
+## What it can do
+* Generate preview images or preview videos from an HLS manifest URL.
+* Provide still images for video seekbar previews, content thumbnails and editorial review workflows.
+* Run without any video processing infrastructure of your own; the service fetches the stream and renders on demand.
 
-- An OSC account ([sign up here](https://app.osaas.io/))
-- An HLS stream URL accessible from the internet (public or served from an OSC-hosted streaming service)
+## Creating an instance
+Find the id with `list-available-services`, then call `create-service-instance` with `serviceId: "eyevinn-preview-hls-service"`. The instance name must be alphanumeric and at most 20 characters. The service has no dependencies on other OSC services.
 
-## Step 1: Create an instance
+```json
+{ "name": "mypreviews" }
+```
 
-Navigate to the [HLS Preview Generator service page](https://app.osaas.io/dashboard/service/eyevinn-preview-hls-service) and click **Create preview-hls-service**. Fill in:
+Verify with `wait-for-service-ready` or `get-instance-status`, and read the instance URL with `describe-service-instance`.
 
-- **Name**: a unique name for your instance (alphanumeric only, e.g. `mypreviews`)
+## Options
 
-Click **Create** and wait for the status indicator to turn green.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
 
-## Step 2: Generate previews
+The service has no other options.
 
-Once the instance is running, copy its URL from the service page. Send a request to the API with the HLS manifest URL as a query parameter:
+## Using the instance
+You need an HLS stream URL that is reachable from the internet (public or served from an OSC-hosted streaming service). Send a request with the HLS manifest URL as a query parameter:
 
 ```bash
 curl "https://<instance-url>/preview?url=https://example.com/stream/index.m3u8"
 ```
 
-The service fetches the stream, captures frames at regular intervals, and returns the preview images or a manifest pointing to them.
+The service fetches the stream, captures frames at regular intervals and returns the preview images or a manifest pointing to them. See the repository for the API reference.
 
-## CLI usage
+CLI:
 
 ```bash
 osc create eyevinn-preview-hls-service mypreviews
 ```
 
 ## Resources
-
-- [HLS Preview Service on GitHub](https://github.com/Eyevinn/hls-preview-service) — source code and API reference
-- [Service: HLS Stream Monitor](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-Stream-Monitor.html) — monitor HLS stream health and availability
-- [Service: HLS Playlist Viewer](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-Playlist-Viewer.html) — inspect and visualize HLS playlists
+* [HLS Preview Service on GitHub](https://github.com/Eyevinn/preview-hls-service)
+* [HLS Stream Monitor](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-Stream-Monitor.html)
+* [HLS Playlist Viewer](https://docs.osaas.io/osaas.wiki/Service%3A-HLS-Playlist-Viewer.html)
