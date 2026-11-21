@@ -1,71 +1,63 @@
-# Getting Started
+# Encore Transfer
 
-Encore Transfer is an open source worker service from [Eyevinn Technology](https://github.com/Eyevinn/encore-transfer) that listens for completed [SVT Encore](https://app.osaas.io/dashboard/service/encore) transcoding jobs and transfers the output files to a destination — typically an S3-compatible object store or an OSC storage bucket. It is the final stage in a complete Encore-based transcoding pipeline. Available in [Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-encore-transfer).
+Encore Transfer (serviceId `eyevinn-encore-transfer`, [catalog page](https://app.osaas.io/dashboard/service/eyevinn-encore-transfer)) is an open source worker service from Eyevinn that listens on a Redis queue for completed [SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html) transcoding jobs and transfers the output files to a destination, typically an S3 bucket. It is a long-running service instance. License: MIT.
 
-## Prerequisites
+## What it can do
+* Pick up completed Encore jobs from a Redis queue and transfer their output to an S3 destination.
+* Act as the transfer stage in an Encore pipeline: Encore (transcode), Valkey (queue), Encore Transfer, and optionally [Encore Packager](https://docs.osaas.io/osaas.wiki/Service%3A-Encore-Packager.html) for HLS/DASH packaging.
+* Write each job's output to a subfolder named from the job id under the configured output location.
 
-- If you have not already done so, [sign up for an OSC account](https://app.osaas.io).
-- A running [SVT Encore](https://app.osaas.io/dashboard/service/encore) instance for transcoding.
-- A [Valkey](https://app.osaas.io/dashboard/service/valkey-io-valkey) instance to use as the job queue (shared with your Encore instance).
-- An OSC access token (create one on the [API Access](https://app.osaas.io/dashboard/profile/api) page, see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)).
-- A destination URL for the transferred files (S3 bucket or OSC storage).
+## Creating an instance
+Create first and confirm running:
+* An SVT Encore instance (serviceId `encore`) for transcoding.
+* A Valkey instance (serviceId `valkey-io-valkey`, see [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html)) used as the job queue, shared with Encore. The catalog links the Valkey TCP address to `RedisUrl`.
 
-## Step 1: Store credentials as secrets
+You also need an OSC personal access token and, for AWS S3 output, the AWS credentials. Store sensitive values as secrets with `create-service-secret` (`serviceId: "eyevinn-encore-transfer"`), for example `oscat`, `awsaccesskeyid`, `awssecretaccesskey`. Then call `create-service-instance`:
 
-Navigate to the [Encore Transfer service](https://app.osaas.io/dashboard/service/eyevinn-encore-transfer), open the **Service Secrets** tab, and create secrets for any sensitive values:
-
-- `oscat` — your OSC access token
-- `awsaccesskeyid` — AWS S3 access key ID (if transferring to AWS S3)
-- `awssecretaccesskey` — AWS S3 secret access key (if transferring to AWS S3)
-
-## Step 2: Create a Valkey queue instance
-
-If you do not already have a Valkey instance shared with your Encore deployment, create one:
-
-1. Navigate to the [Valkey service](https://app.osaas.io/dashboard/service/valkey-io-valkey).
-2. Click **Create valkey** and enter a name (e.g., `encorequeue`).
-3. Wait for the instance to reach **Running** status.
-4. Note the **External IP** and **External Port** to construct the Redis URL: `redis://<IP>:<PORT>`.
-
-## Step 3: Create the Encore Transfer instance
-
-Click **Create encore-transfer** and fill in:
-
-| Field | Description | Example |
-|---|---|---|
-| **Name** | Name for this worker instance | `my-transfer` |
-| **RedisUrl** | Redis URL for the shared Encore job queue | `redis://203.0.113.10:12345` |
-| **RedisQueue** | Queue name (optional, defaults to the Encore default queue) | `encore-jobs` |
-| **Output** | Destination URL for transferred files | `s3://my-bucket/output/` |
-| **OscAccessToken** | OSC access token | `{{secrets.oscat}}` |
-| **AwsAccessKeyIdSecret** | S3 access key ID (optional) | `{{secrets.awsaccesskeyid}}` |
-| **AwsSecretAccessKeySecret** | S3 secret access key (optional) | `{{secrets.awssecretaccesskey}}` |
-
-Click **Create** and the worker will start listening for completed Encore jobs on the queue.
-
-## CLI Usage
-
-```bash
-npx -y @osaas/cli create eyevinn-encore-transfer my-transfer \
-  -o RedisUrl="redis://203.0.113.10:12345" \
-  -o Output="s3://my-bucket/output/" \
-  -o OscAccessToken="{{secrets.oscat}}" \
-  -o AwsAccessKeyIdSecret="{{secrets.awsaccesskeyid}}" \
-  -o AwsSecretAccessKeySecret="{{secrets.awssecretaccesskey}}"
+```json
+{
+  "name": "mytransfer",
+  "RedisUrl": "redis://<valkey-host>:<valkey-port>",
+  "RedisQueue": "transfer-queue",
+  "Output": "s3://my-bucket/output/",
+  "OscAccessToken": "{{secrets.oscat}}",
+  "AwsAccessKeyIdSecret": "awsaccesskeyid",
+  "AwsSecretAccessKeySecret": "awssecretaccesskey"
+}
 ```
 
-## Transcoding Pipeline Overview
+Get the Valkey address and port from `describe-service-instance`. Verify with `wait-for-service-ready` or `get-instance-status`, and check progress with `get-logs-for-instance`.
 
-A complete Encore pipeline in OSC consists of:
+## Options
 
-1. **[SVT Encore](https://app.osaas.io/dashboard/service/encore)** — transcodes video according to a profile
-2. **[Valkey](https://app.osaas.io/dashboard/service/valkey-io-valkey)** — Redis-compatible queue connecting Encore to downstream workers
-3. **Encore Transfer** — picks up completed jobs and moves output files to storage
-4. **[Encore Packager](https://app.osaas.io/dashboard/service/eyevinn-encore-packager)** (optional) — packages transcoded files into HLS/DASH adaptive bitrate streams
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| RedisUrl | Yes | string, sensitive | URL of the Redis server holding the queue, format `redis://<host>:<port>` (`REDIS_URL`; upstream default `redis://localhost:6379`). |
+| RedisQueue | No | string | Name of the Redis queue to listen to (`REDIS_QUEUE`; upstream default `transfer-queue`). |
+| Output | Yes | string | S3 bucket and base folder for output, e.g. `s3://my-bucket/output/`. The actual output goes in a subfolder named from the job id (`S3_OUTPUT`). |
+| OscAccessToken | Yes | string, sensitive | OSC access token used to reach the Encore instance in OSC (`OSC_ACCESS_TOKEN`). |
+| AwsAccessKeyIdSecret | No | string | Name of the OSC service secret that holds the AWS access key id for `Output` (`AWS_ACCESS_KEY_ID_SECRET`). Per upstream this is a secret name, not the key itself. |
+| AwsSecretAccessKeySecret | No | string | Name of the OSC service secret that holds the AWS secret access key for `Output` (`AWS_SECRET_ACCESS_KEY_SECRET`). Per upstream this is a secret name, not the key itself. |
+
+`{{secrets.NAME}}` must be the entire field value. Overwriting a secret does not restart a running instance. The two `...Secret` options take the secret's name according to the upstream README; the previous version of this page used the `{{secrets.NAME}}` form for them, so check with `get-service-schema` or the logs if credentials are not picked up.
+
+## Using the instance
+Point your Encore instance's job callbacks and queue at the same Valkey queue, then submit transcoding jobs to Encore. When jobs complete, Encore Transfer moves the output to `Output`. Use `get-logs-for-instance` to follow transfers.
+
+Example with the OSC CLI:
+
+```bash
+npx -y @osaas/cli create eyevinn-encore-transfer mytransfer \
+  -o RedisUrl="redis://<valkey-host>:<valkey-port>" \
+  -o Output="s3://my-bucket/output/" \
+  -o OscAccessToken="{{secrets.oscat}}" \
+  -o AwsAccessKeyIdSecret="awsaccesskeyid" \
+  -o AwsSecretAccessKeySecret="awssecretaccesskey"
+```
 
 ## Resources
-
-- [SVT Encore in OSC](https://app.osaas.io/dashboard/service/encore)
-- [Encore Transfer on GitHub](https://github.com/Eyevinn/encore-transfer)
-- [Encore Packager](https://app.osaas.io/dashboard/service/eyevinn-encore-packager) — HLS/DASH packaging for Encore output
-- [Service: SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html)
+* [Encore Transfer on GitHub](https://github.com/Eyevinn/encore-transfer)
+* [SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html)
+* [Encore Packager](https://docs.osaas.io/osaas.wiki/Service%3A-Encore-Packager.html)
+* [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html)
