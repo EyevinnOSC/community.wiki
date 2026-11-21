@@ -1,50 +1,46 @@
-# Getting Started
-OpenProject is a widely-used open source project management platform offering Gantt charts, Kanban boards, issue tracking, time logging, and team collaboration tools. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/opf-openproject), OpenProject gives teams a self-hosted alternative to Jira or Basecamp with full data ownership. This tutorial walks you through the steps to get started.
+# OpenProject
 
-**Storage:** up to 10 GiB per instance.
+[OpenProject](https://app.osaas.io/dashboard/service/opf-openproject) (serviceId `opf-openproject`) is a widely used open source (GPL-3.0) web-based project management platform with Gantt charts, Kanban boards, issue tracking, time logging and team collaboration tools, agile and scrum support and budgeting. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. It is a self-hosted alternative to Jira or Basecamp with full data ownership. Source: [opf/openproject](https://github.com/opf/openproject).
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## What it can do
+* Plan and track projects with work packages, Gantt charts, boards (classic, Scrum, Kanban) and time tracking.
+* Enable or disable modules such as Work packages, Gantt charts, Time tracking and Wiki per project, and invite members with roles.
+* Be driven programmatically through the OpenProject REST API.
 
-## Step 1: Create a PostgreSQL database
-OpenProject requires a PostgreSQL database to store projects, work packages, users, and configuration. Navigate to the [PostgreSQL service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql). Click on the button "Create psql-db" and enter a name for the instance and a password.
+## Creating an instance
+OpenProject needs a PostgreSQL database for projects, work packages, users and configuration. Create it first with [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html) (serviceId `birme-osc-postgresql`, with `name` and `PostgresPassword`; `PostgresUser` defaults to `postgres` and `PostgresDb` to the user name) and confirm it is running. Use `describe-service-instance` to read its address and port, which give the URL `postgres://postgres:<password>@<IP>:<PORT>/postgres`.
 
-Based on the IP and port, the URI to your PostgreSQL database is `postgres://postgres:<password>@<IP>:<PORT>/postgres`.
+Store that URL as a service secret with `create-service-secret` on serviceId `opf-openproject` (for example `dburl`). Then call `create-service-instance` with `serviceId: "opf-openproject"`:
 
-## Step 2: Store the connection URL as a secret
-It is good practice to store database credentials as a secret and reference them when creating an instance. Navigate to the [OpenProject service in Eyevinn Open Source Cloud web console](https://app.osaas.io/dashboard/service/opf-openproject). Go to the tab "Service Secrets" and click on "New Secret".
+```json
+{
+  "name": "myproject",
+  "DatabaseUrl": "{{secrets.dburl}}"
+}
+```
 
-Create the following secret:
+Wait for the instance to be running (`wait-for-service-ready`) and use `describe-service-instance` to get the URL.
 
-* `dburl` with the PostgreSQL connection URL from Step 1 (e.g. `postgres://postgres:mypassword@203.0.113.10:10505/postgres`)
+CLI equivalent:
 
-## Step 3: Create the OpenProject instance
-Go to the tab "My openprojects" and click on "Create openproject". Fill in:
+```bash
+osc create opf-openproject myproject \
+  -o DatabaseUrl="postgres://postgres:<password>@<IP>:<PORT>/postgres"
+```
 
-* **Name**: a name for your instance (alphanumeric and underscores only)
-* **DatabaseUrl**: `{{secrets.dburl}}`
+## Options
 
-Click on the instance card when the status is green and "running".
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| DatabaseUrl | Yes | string, sensitive | PostgreSQL connection URL as `postgres://USER:PWD@IP:PORT/DB`. Sets `DATABASE_URL`; the database holds projects, work packages, users and all other application data. |
 
-## Step 4: Log in to OpenProject
-Open the instance URL in your browser. Login using the default admin credentials:
+`DatabaseUrl` is sensitive: store it as a service secret and pass it as `{{secrets.NAME}}` as the whole field value. Changing the secret later does not restart a running instance.
 
-`username: admin`
+## Using the instance
+Open the instance URL and log in with the default admin credentials `admin` / `admin`. You are required to change the password on first login and can set the admin email address. Then click "+ Project" to create a project and choose its type (classic with backlog and board, Scrum or Kanban), modules and members.
 
-`password: admin`
-
-**Important**: You are required to change the default password on first login. Follow the on-screen prompts to set a new password and configure the admin email address.
-
-## Step 5: Create your first project
-Once logged in, click **+ Project** to create a new project. You can configure:
-
-* **Project type**: Classic (backlog + board), Scrum, or Kanban
-* **Modules**: Enable or disable Work packages, Gantt charts, Time tracking, Wiki, and more
-* **Members**: Invite team members and assign roles
-
-## Usage example
-
-Connect to the OpenProject REST API from your application to create and update work packages programmatically:
+The REST API can create and update work packages. Generate an API key under My account, Access tokens:
 
 ```javascript
 const response = await fetch(
@@ -61,15 +57,6 @@ const response = await fetch(
     }),
   }
 );
-```
-
-Generate an API key in OpenProject under **My account → Access tokens**.
-
-## CLI usage
-
-```bash
-osc create opf-openproject myproject \
-  -o DatabaseUrl="postgres://postgres:mypassword@<IP>:<PORT>/postgres"
 ```
 
 ## Resources
