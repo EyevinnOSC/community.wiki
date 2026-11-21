@@ -1,62 +1,55 @@
-# Getting Started
+# OSC Command
 
-[OSC Command](https://app.osaas.io/dashboard/service/eyevinn-osaas-client-ts) lets you run OSC CLI commands as an OSC job — a short-lived service instance that executes a command against the platform and then exits. It is useful for orchestrating other OSC services, automating one-off operations, and running maintenance scripts without a local development environment.
+[OSC Command](https://app.osaas.io/dashboard/service/eyevinn-osaas-client-ts) (serviceId `eyevinn-osaas-client-ts`) runs OSC CLI commands as an OSC job. It is a job, not a long-running service: a short-lived instance that executes one command against the platform and then exits. License: MIT. Source: [Eyevinn/osaas-client-ts](https://github.com/Eyevinn/osaas-client-ts).
 
-## Prerequisites
+## What it can do
+* Orchestrate other OSC services and jobs from inside OSC.
+* Automate one-off operations and maintenance scripts without a local development environment.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-- An OSC Personal Access Token (PAT) — find yours under **Profile → Access Tokens**
+## Creating an instance
+You need an OSC Personal Access Token (PAT). Store it as a service secret with `create-service-secret` (`serviceId: "eyevinn-osaas-client-ts"`, name for example `osctoken`, value your PAT). Then call `create-service-instance` with `serviceId: "eyevinn-osaas-client-ts"`:
 
-## Step 1: Store your OSC access token as a secret
-
-Navigate to the [OSC Command service page](https://app.osaas.io/dashboard/service/eyevinn-osaas-client-ts), go to the **Service Secrets** tab, and click **New Secret**. Enter a name such as `osctoken` and paste your OSC PAT as the value.
-
-## Step 2: Create an OSC Command instance
-
-Click **Create osaas-client-ts** and fill in:
-
-- **Name**: a unique name for this job (alphanumeric only, e.g. `myjob`)
-- **CmdLineArgs**: the CLI arguments to pass to the OSC command (e.g. `list services`)
-- **OscAccessToken**: `{{secrets.osctoken}}` (references the secret created in Step 1)
-
-Optionally, if your command needs to read from or write to AWS S3:
-
-- **AwsAccessKeyId**: your AWS access key ID
-- **AwsSecretAccessKey**: your AWS secret access key (store this as a secret and reference it with `{{secrets.name}}`)
-
-Click **Create**. The job runs once and exits. Check the instance logs to see the command output.
-
-## Example commands
-
-List all running service instances:
-
-```
-osc list instances
+```json
+{
+  "name": "myjob",
+  "cmdLineArgs": "list instances",
+  "oscAccessToken": "{{secrets.osctoken}}"
+}
 ```
 
-Create a service instance:
+The job runs once and exits. Read the command output with `get-logs-for-instance`.
+
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the job. Alphanumeric/underscore only (`^\w+$`), at most 20 characters. |
+| cmdLineArgs | Yes | string | The arguments passed to the OSC CLI, for example `list instances`. |
+| oscAccessToken | Yes | string, sensitive | OSC Personal Access Token used to authenticate the commands. The `osc` CLI reads it from the `OSC_ACCESS_TOKEN` environment variable. Never put it in plain text; use `{{secrets.NAME}}`. |
+| awsAccessKeyId | No | string, sensitive | AWS access key ID, for commands that need to read from or write to AWS S3. |
+| awsSecretAccessKey | No | string, sensitive | AWS secret access key that goes with `awsAccessKeyId`. Store it as a secret and use `{{secrets.NAME}}`. |
+
+`{{secrets.NAME}}` only works as the entire field value. Overwriting a secret does not restart a running instance.
+
+## Using the instance
+Example values for `cmdLineArgs` (the OSC CLI arguments):
 
 ```
-osc create encore myjob
+list instances
+create encore myjob
+delete encore myjob
 ```
 
-Delete a service instance:
+See the [OSC CLI documentation](https://www.npmjs.com/package/@osaas/cli) for all commands.
 
-```
-osc delete encore myjob
-```
-
-Refer to the [OSC CLI documentation](https://www.npmjs.com/package/@osaas/cli) for the full list of available commands.
-
-## CLI usage
+OSC CLI equivalent of creating the job:
 
 ```bash
 osc create eyevinn-osaas-client-ts myjob \
-  -o CmdLineArgs="list instances" \
-  -o OscAccessToken="{{secrets.osctoken}}"
+  -o cmdLineArgs="list instances" \
+  -o oscAccessToken="{{secrets.osctoken}}"
 ```
 
 ## Resources
-
-- [osaas-client-ts on GitHub](https://github.com/Eyevinn/osaas-client-ts)
-- [OSC CLI on npm](https://www.npmjs.com/package/@osaas/cli)
+* [osaas-client-ts on GitHub](https://github.com/Eyevinn/osaas-client-ts)
+* [OSC CLI on npm](https://www.npmjs.com/package/@osaas/cli)
