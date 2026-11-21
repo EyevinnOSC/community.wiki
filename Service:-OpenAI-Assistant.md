@@ -1,36 +1,40 @@
-# Getting Started
-OpenAI Assistant is a ready-to-deploy chatbot application built on the [OpenAI Assistants API](https://platform.openai.com/docs/assistants/overview). It wraps your existing OpenAI Assistant (configured on platform.openai.com) with a chat UI that you can embed in your website or use standalone. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/boldare-openai-assistant).
+# OpenAI Assistant
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-* An [OpenAI account](https://platform.openai.com/) with an API key
-* An OpenAI Assistant already created at [platform.openai.com/assistants](https://platform.openai.com/assistants)
+[OpenAI Assistant](https://app.osaas.io/dashboard/service/boldare-openai-assistant) (serviceId `boldare-openai-assistant`) is a ready-to-deploy chatbot application built on the [OpenAI Assistants API](https://platform.openai.com/docs/assistants/overview). It wraps an existing OpenAI Assistant (configured on platform.openai.com) with a chat UI that you can embed in a website or use standalone. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT. Source: [boldare/openai-assistant](https://github.com/boldare/openai-assistant).
 
-## Step 1: Create an OpenAI Assistant (if you don't have one)
-1. Go to [platform.openai.com/assistants](https://platform.openai.com/assistants)
-2. Click **Create assistant**
-3. Give it a name, instructions, and choose a model (e.g. `gpt-4o`)
-4. Copy the **Assistant ID** — it looks like `asst_abc123...`
+## What it can do
+* Provide a chat UI for an OpenAI Assistant you have already created.
+* Be embedded in a website with an iframe; CORS is configured for the domain given in `AppUrl`.
 
-## Step 2: Store your OpenAI API key as a secret
-Navigate to the [OpenAI Assistant service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/boldare-openai-assistant). Go to the **Service Secrets** tab and click **New Secret**.
+## Creating an instance
+Prerequisites: an OpenAI account with an API key (`sk-...`) and an OpenAI Assistant created at [platform.openai.com/assistants](https://platform.openai.com/assistants) (give it a name, instructions and a model; copy its Assistant ID, which looks like `asst_abc123...`).
 
-Create a secret named `openaikey` with your OpenAI API key (starts with `sk-...`).
+Store the API key as a secret with `create-service-secret` (`serviceId: "boldare-openai-assistant"`, name `openaikey`), then call `create-service-instance`:
 
-## Step 3: Create an OpenAI Assistant instance
-Go to the **My openai-assistants** tab and click **Create openai-assistant**. Fill in:
+```json
+{
+  "name": "mychatbot",
+  "OpenAiApiKey": "{{secrets.openaikey}}",
+  "AssistantId": "asst_abc123...",
+  "AppUrl": "https://www.example.com"
+}
+```
 
-| Field | Description |
-|---|---|
-| **Name** | Name for your instance (alphanumeric and underscores only) |
-| **OpenAiApiKey** | `{{secrets.openaikey}}` |
-| **AssistantId** | Your OpenAI Assistant ID, e.g. `asst_abc123...` |
-| **AppUrl** | (optional) URL of the website where you will embed the chat widget |
+Verify with `wait-for-service-ready` or `get-instance-status`; `describe-service-instance` returns the instance URL, which opens the chatbot UI.
 
-Click the instance card when the status is green and "running" to open the chatbot UI.
+## Options
 
-## Step 4: Embed in your website (optional)
-If you provided an `AppUrl`, the service configures CORS to allow embedding from that domain. Add an iframe to your page:
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/underscore only (`^\w+$`), at most 20 characters. |
+| OpenAiApiKey | Yes | string, sensitive | OpenAI API key (starts with `sk-`). Store it as a secret and pass `{{secrets.NAME}}`. |
+| AssistantId | Yes | string | ID of your existing OpenAI Assistant, for example `asst_abc123...`. |
+| AppUrl | No | string | URL of the website where the chat will be embedded; the service configures CORS to allow embedding from that domain. |
+
+`{{secrets.NAME}}` only works as the entire field value. Overwriting a secret does not restart a running instance.
+
+## Using the instance
+Embed it in a page with an iframe (set `AppUrl` to that site's URL):
 
 ```html
 <iframe
@@ -41,7 +45,8 @@ If you provided an `AppUrl`, the service configures CORS to allow embedding from
 ></iframe>
 ```
 
-## CLI usage
+OSC CLI equivalent of creating the instance:
+
 ```bash
 osc create boldare-openai-assistant my-chatbot \
   -o OpenAiApiKey="sk-..." \
@@ -49,6 +54,6 @@ osc create boldare-openai-assistant my-chatbot \
 ```
 
 ## Resources
-- [GitHub repository](https://github.com/boldare/openai-assistant)
-- [OpenAI Assistants API documentation](https://platform.openai.com/docs/assistants/overview)
-- [OpenAI Assistant playground](https://platform.openai.com/assistants)
+* [boldare/openai-assistant on GitHub](https://github.com/boldare/openai-assistant)
+* [OpenAI Assistants API documentation](https://platform.openai.com/docs/assistants/overview)
+* [OpenAI Assistants playground](https://platform.openai.com/assistants)
