@@ -1,56 +1,46 @@
-# Getting Started
+# Automatisch
 
-Automatisch is a business automation tool that lets you connect different services like Twitter, Slack, and [more](https://automatisch.io/docs/guide/available-apps) to automate your business processes. Automating your workflows doesn't have to be a difficult or expensive process. You also don't need any programming knowledge to use Automatisch. Available as an [open web service](https://app.osaas.io/dashboard/service/automatisch-automatisch) you can quickly get started. This guide describes how.
+[Automatisch](https://app.osaas.io/dashboard/service/automatisch-automatisch) (serviceId `automatisch-automatisch`) is an open source business automation tool that connects services such as Twitter and Slack, and [many more](https://automatisch.io/docs/guide/available-apps), into automated workflows (flows). No programming knowledge is needed. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance that needs a PostgreSQL database and a Redis-compatible store.
 
-## Prerequisites
+## What it can do
+* Build flows that connect apps and automate business processes without writing code.
+* Keep control of your data by running the automation tool yourself instead of using a hosted automation service.
+* Use a PostgreSQL database for its data and a Valkey (Redis-compatible) store for its queues.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/).
+## Creating an instance
+Create the dependencies first and confirm they are running:
 
-## Step 1: Setup a Postgres Database
+1. PostgreSQL: serviceId `birme-osc-postgresql` (see [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)). The earlier version of this guide used these options: `name` `automatisch`, `PostgresPassword` `{{secrets.dbpassword}}`, `PostgresUser` `automatisch`, `PostgresDb` `automatisch`. Create the secret `dbpassword` first with `create-service-secret`.
+2. Valkey: serviceId `valkey-io-valkey` (see [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html)).
 
-Navigate to the [PostgreSQL service in the Open Source Cloud web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql) and decide for a database password that you store in a secret. For instructions on how to work with secrets in Open Source Cloud read this [guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html). Store the password in a secret called `dbpassword`.
+Use `describe-service-instance` on both to read their address and port. Build the URLs `postgres://automatisch:<db-password>@<host>:<port>/automatisch` and `redis://<host>:<port>`. Store the Postgres URL as a service secret (for example `psql`) with `create-service-secret` on serviceId `automatisch-automatisch`.
 
-Now click on the "Create psql-db" button and enter the following values:
+Then call `create-service-instance` with `serviceId: "automatisch-automatisch"`:
 
-- **Name:** `automatisch`
-- **PostgresPassword:** `{{secrets.dbpassword}}`
-- **PostgresUser:** `automatisch`
-- **PostgresDb:** `automatisch`
+```json
+{
+  "name": "guide",
+  "RedisUrl": "redis://<valkey-host>:<valkey-port>",
+  "PostgresUrl": "{{secrets.psql}}"
+}
+```
 
-<img width="454" alt="Skärmavbild 2025-07-04 kl  08 32 10" src="https://github.com/user-attachments/assets/604484f2-e8f8-4da2-a88c-60cb4e4dbf88" />
+Wait for the instance to be running (`wait-for-service-ready`) and use `describe-service-instance` to find its URL. Log in with the default `user@automatisch.io` and password `sample`, and change both from the settings page right away.
 
-Now the Postgres database is created and once it is up and running take a note of the URL to the database. The URL is constructed as `postgres://automatisch:<db-password>@<instance-ip>:<instance-port>/automatisch`
+## Options
 
-Replace the `<db-password>`, `<instance-ip>` and `<instance-port>` with the values of your instance. See example in picture below.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| RedisUrl | Yes | string, sensitive | Redis server address as `redis://host:port`, for example `redis://redis.example.com:6379`. Sets `REDIS_URL`. The OSC entrypoint splits it into `REDIS_HOST` and `REDIS_PORT`, so credentials and a database path are not supported. Defaults to localhost:6379 if unset. |
+| PostgresUrl | Yes | string, sensitive | PostgreSQL connection URL as `postgres://username:password@host:port/database`, for example `postgres://automatisch:secret@db.example.com:5432/automatisch`. Sets `POSTGRES_URL`. The OSC entrypoint splits it into the `POSTGRES_*` variables Automatisch reads. |
 
-<img width="416" alt="Skärmavbild 2025-07-04 kl  08 34 02" src="https://github.com/user-attachments/assets/77275378-91f8-4a3a-8911-d9a89d75eb1c" />
+`RedisUrl` and `PostgresUrl` are sensitive. Store them as service secrets and pass them as `{{secrets.NAME}}`; a reference must be the whole field value. Changing a secret later does not restart a running instance.
 
-## Step 2: Create a Valkey store
+## Using the instance
+Open the instance URL and log in. To get started with a flow, follow the Automatisch guide on [creating a flow](https://automatisch.io/docs/guide/create-flow).
 
-Next step is to create a Valkey store that you will use. Navigate to the [Valkey service in Open Source Cloud](https://app.osaas.io/dashboard/service/valkey-io-valkey). Click on "Create valkey" button and enter a name of the instance, in this example we name it "automatisch".
-
-<img width="470" alt="Skärmavbild 2025-07-04 kl  08 38 27" src="https://github.com/user-attachments/assets/8d6eaac1-743f-4041-abb4-e5623f5a3b1f" />
-
-Note down the URL to this store that is constructed as `redis://<instance-ip>:<instance-port>`. In this example it is `redis://203.0.113.10:10545`
-
-<img width="407" alt="Skärmavbild 2025-07-04 kl  08 40 42" src="https://github.com/user-attachments/assets/5e3413c6-0569-46a2-a333-84a2f3e2acc7" />
-
-## Step 3: Create an Automatisch instance
-
-Now it is time to create your Automatisch instance. Navigate to its [service page in OSC](https://app.osaas.io/dashboard/service/automatisch-automatisch). Store the URL to the Postgres database in a secret called `psql`.
-
-Click on the button "Create automatisch" and enter the following parameters.
-
-- **Name:** `guide`
-- **RedisUrl:** `redis://203.0.113.10:10545` - the URL to the valkey store
-- **PostgresUrl:** `{{secrets.psql}}`
-
-<img width="439" alt="Skärmavbild 2025-07-04 kl  08 47 46" src="https://github.com/user-attachments/assets/57588eb8-5bee-455c-b52f-b66f279762db" />
-
-Once the instance is up and running you can click on the instance card.
-
-You can use `user@automatisch.io` email address and `sample` password to login to Automatisch. Please do not forget to change your email and password from the settings page.
-
-<img width="1392" alt="Skärmavbild 2025-07-04 kl  08 47 06" src="https://github.com/user-attachments/assets/613d8102-dd02-41de-806f-231c42120a7d" />
-
-Now you can get started with automating your business. Read [this example](https://automatisch.io/docs/guide/create-flow) from the user guide how to get started with a "flow".
+## Resources
+* [Automatisch on GitHub](https://github.com/automatisch/automatisch)
+* [Available apps](https://automatisch.io/docs/guide/available-apps)
+* [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html)
