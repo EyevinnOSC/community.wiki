@@ -1,48 +1,39 @@
-# Getting Started
-n8n is an open-source workflow automation platform that lets you connect 400+ apps, build AI-powered automations, and run custom code in a self-hosted environment. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/n8n-io-n8n), n8n gives you the flexibility of a no-code/low-code tool combined with full control over your data. This tutorial walks you through the steps to get started.
+# n8n
 
-**Storage:** up to 10 GiB per instance.
+[n8n](https://app.osaas.io/dashboard/service/n8n-io-n8n) (serviceId `n8n-io-n8n`) is an open-source workflow automation platform that connects 400+ apps, builds AI-powered automations and runs custom code in a self-hosted environment. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance.
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## What it can do
+* Build workflows with trigger nodes (HTTP webhooks, schedules, app events from Slack, GitHub, Gmail and more) and action nodes (transform data, call APIs, run JavaScript or Python code, query databases).
+* Build AI workflows with nodes for OpenAI, Anthropic and other LLMs.
+* Act as both an MCP client and an MCP server for AI agent workflows.
+* Run code in separate task runner processes, authenticated with a runners token.
 
-## Step 1: Create a PostgreSQL database
-n8n requires a PostgreSQL database to store workflow data, execution history, and credentials across restarts. Navigate to the [PostgreSQL service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql). Click on "Create psql-db" and enter a name for the instance and a password.
+## Creating an instance
+Create a PostgreSQL instance first (`birme-osc-postgresql`, see [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)) and confirm it is running. Read its IP and port with `describe-service-instance`; the connection URL is `postgres://postgres:<password>@<IP>:<PORT>/postgres`. Store the URL as a service secret with `create-service-secret` (serviceId `n8n-io-n8n`, for example name `dburl`).
 
-Based on the IP and port, the connection URL to your PostgreSQL database is `postgres://postgres:<password>@<IP>:<PORT>/postgres`.
+Then call `create-service-instance` with `serviceId: "n8n-io-n8n"`; the instance name must be alphanumeric and at most 20 characters.
 
-## Step 2: Store the database URL as a secret
-It is a good practice to store credentials as secrets and refer to them when creating an instance. Navigate to the [n8n service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/n8n-io-n8n). Go to the tab "Service Secrets" and click on "New Secret".
+```json
+{ "name": "myn8n", "DatabaseUrl": "{{secrets.dburl}}" }
+```
 
-Create the following secret:
+Leave `RunnersAuthToken` out to have the platform generate it. Verify with `wait-for-service-ready` or `get-instance-status`, and use `describe-service-instance` for the URL.
 
-* `dburl` with the PostgreSQL connection URL from Step 1 (e.g. `postgres://postgres:mypassword@203.0.113.10:10505/postgres`)
+## Options
 
-## Step 3: Create the n8n instance
-Go to the tab "My n8n" and click on "Create n8n". Fill in:
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| DatabaseUrl | No | string | Connection URL of the database where n8n stores workflow data, execution history and credentials. Use a PostgreSQL URL such as `postgres://postgres:<password>@<IP>:<PORT>/postgres`. If omitted, n8n uses SQLite and data is lost on restart, so it is strongly recommended for production. In OSC this option is associated with the PostgreSQL service (`birme-osc-postgresql`). |
+| RunnersAuthToken | Yes | string | Token that authenticates communication between the n8n main process and its task runners. The platform generates it automatically if left empty. |
 
-* **Name**: a name for your instance (alphanumeric only)
-* **DatabaseUrl**: `{{secrets.dburl}}`
-* **RunnersAuthToken**: leave empty to have the platform generate a secure token automatically
+Store the database URL as a service secret and pass it as `{{secrets.NAME}}`, which only works as the entire field value. Overwriting a secret does not restart a running instance.
 
-Click on the instance card when the status is green and "running".
+## Using the instance
+1. Open the instance URL. The first time, n8n prompts you to create an owner account with name, email and password. There are no default credentials; complete this step before sharing the URL with others.
+2. Create a workflow with "New workflow" and add trigger, action and AI nodes.
 
-## Step 4: Set up your owner account
-Open the instance URL in your browser. The first time you open n8n, you will be prompted to create an owner account with your name, email address, and a password.
-
-**Important**: This setup step is required before you can use n8n. There are no default credentials to guess. Complete the owner account setup before sharing the instance URL with others.
-
-## Step 5: Build your first workflow
-Once logged in, click "New workflow" to start building automations. n8n supports:
-
-* **Trigger nodes**: HTTP webhooks, scheduled triggers, and app events from Slack, GitHub, Gmail, and 400+ more
-* **Action nodes**: Transform data, call APIs, run JavaScript or Python code, and query databases
-* **AI nodes**: Connect to OpenAI, Anthropic, and other LLMs for AI-powered workflows
-* **MCP integration**: n8n can act as both an MCP client and MCP server for AI agent workflows
-
-## Using the CLI
-
-You can also create an n8n instance using the OSC CLI:
+CLI:
 
 ```bash
 # First create a PostgreSQL database
@@ -53,14 +44,11 @@ npx @osaas/cli create n8n-io-n8n myn8n \
   -o DatabaseUrl="postgres://postgres:mypassword@<IP>:<PORT>/postgres"
 ```
 
-## Configuration Options
-
-| Option | Required | Description |
-|--------|----------|-------------|
-| `DatabaseUrl` | No | PostgreSQL connection string. If omitted, n8n uses SQLite and data is lost on restart. Strongly recommended for production. |
-| `RunnersAuthToken` | Yes | Authentication token for communication between the n8n main process and task runners. Auto-generated by the platform if left empty. |
+## Limitations
+* Storage is limited to 10 GiB per instance.
+* Without `DatabaseUrl`, data is lost on restart.
 
 ## Resources
-* [n8n Documentation](https://docs.n8n.io/)
-* [n8n Integrations](https://n8n.io/integrations/)
+* [n8n documentation](https://docs.n8n.io/)
+* [n8n integrations](https://n8n.io/integrations/)
 * [n8n on GitHub](https://github.com/n8n-io/n8n)
