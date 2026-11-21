@@ -1,62 +1,54 @@
-# Getting Started
-Gitea Backuper is an open source service that creates encrypted, full-mirror backups of a [Gitea](https://docs.osaas.io/osaas.wiki/Service%3A-Gitea.html) instance and stores them in S3-compatible object storage (such as [MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)). It supports both backup and restore operations. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-gitea-backuper).
+# Gitea Backuper
 
-Gitea Backuper is a one-shot service: each instance run performs a single backup or restore operation, then stops. Schedule it as an OSC Agent Task (or run it manually) to automate regular backups.
+[Gitea Backuper](https://app.osaas.io/dashboard/service/eyevinn-gitea-backuper) (serviceId `eyevinn-gitea-backuper`, license MIT) creates encrypted, full Git mirror backups of a [Gitea](https://docs.osaas.io/osaas.wiki/Service%3A-Gitea.html) instance and stores them in S3-compatible object storage such as [MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html). It also restores such backups. In Eyevinn Open Source Cloud (OSC) it is a **job** (one-shot) service: each instance performs a single backup or restore operation and then stops. Schedule it as an OSC Agent Task, or create a new instance each time, to automate regular backups.
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-* A running [Gitea](https://docs.osaas.io/osaas.wiki/Service%3A-Gitea.html) instance on OSC
-* A running [MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) instance (or other S3-compatible storage) with a bucket created
-* A Gitea admin API token (generated in Gitea under **Settings → Applications → Access Tokens**)
+## What it can do
+* Back up a Gitea instance (repositories, user lists, organization data) as a full Git mirror archive.
+* Encrypt the archive with AES-256-CBC using a passphrase you provide.
+* Store the archive in MinIO or any S3-compatible bucket.
+* Restore an archive from the bucket to a target Gitea instance (download, decrypt, restore).
+* Use an archive format compatible with [Database Backuper](https://docs.osaas.io/osaas.wiki/Service%3A-Database-Backuper.html) (same encryption format).
 
-## Step 1: Store credentials as secrets
+## Creating an instance
+Prerequisites, created and running first:
+* A [Gitea](https://docs.osaas.io/osaas.wiki/Service%3A-Gitea.html) instance on OSC.
+* A [MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) instance (or other S3-compatible storage) with a bucket already created.
+* A Gitea admin API token (generated in Gitea under Settings, Applications, Access Tokens).
 
-Navigate to the [Gitea Backuper service](https://app.osaas.io/dashboard/service/eyevinn-gitea-backuper). Go to the **Service Secrets** tab and create the following secrets:
+Store credentials as service secrets with `create-service-secret` (serviceId `eyevinn-gitea-backuper`):
 
 | Secret name | Value |
 |---|---|
-| `giteatoken` | Your Gitea admin API token |
-| `s3accesskey` | Your MinIO/S3 access key |
-| `s3secretkey` | Your MinIO/S3 secret key |
-| `encryptionkey` | A passphrase for AES-256-CBC encryption (keep this safe — you need it to restore) |
+| `giteatoken` | Gitea admin API token |
+| `s3accesskey` | MinIO/S3 access key |
+| `s3secretkey` | MinIO/S3 secret key |
+| `encryptionkey` | Passphrase for AES-256-CBC encryption (keep it safe, it is needed to restore) |
 
-## Step 2: Create a backup instance
+Then call `create-service-instance` with `serviceId: "eyevinn-gitea-backuper"`:
 
-Go to **My gitea-backupers** and click **Create gitea-backuper**. Fill in:
+```json
+{
+  "name": "mybackup",
+  "Operation": "backup",
+  "GiteaUrl": "https://myorg-mygitea.go-gitea-gitea.auto.prod-se.osaas.io",
+  "GiteaToken": "{{secrets.giteatoken}}",
+  "S3Endpoint": "https://myminio.minio-minio.auto.prod-se.osaas.io",
+  "S3Bucket": "backups",
+  "S3ObjectKey": "gitea/2026-05-12T08:00:00Z.tar.gz.enc",
+  "S3AccessKey": "{{secrets.s3accesskey}}",
+  "S3SecretKey": "{{secrets.s3secretkey}}",
+  "EncryptionKey": "{{secrets.encryptionkey}}"
+}
+```
 
-* **Name**: a name for this run (alphanumeric only, e.g. `mybackup`)
-* **Operation**: `backup`
-* **GiteaUrl**: the URL of your Gitea instance (e.g. `https://myorg-mygitea.go-gitea-gitea.auto.prod-se.osaas.io`)
-* **GiteaToken**: `{{secrets.giteatoken}}`
-* **S3Endpoint**: the URL of your MinIO instance (e.g. `https://myminio.minio-minio.auto.prod-se.osaas.io`)
-* **S3Bucket**: the name of your backup bucket (e.g. `backups`)
-* **S3ObjectKey**: a path for the backup archive (e.g. `gitea/2026-05-12T08:00:00Z.tar.gz.enc`)
-* **S3AccessKey**: `{{secrets.s3accesskey}}`
-* **S3SecretKey**: `{{secrets.s3secretkey}}`
-* **EncryptionKey**: `{{secrets.encryptionkey}}`
+The service performs the backup and stops. Check `get-logs-for-instance` to confirm success.
 
-Click **Create**. The service performs the backup and stops when complete. Check the instance logs to confirm success.
+To restore, create a new instance with `"Operation": "restore"`, the same connection fields, and `S3ObjectKey` set to the object key of the archive to restore from. The `EncryptionKey` must match the one used for the backup.
 
-## Step 3: Restore from backup
-
-To restore, create a new instance with:
-
-* **Operation**: `restore`
-* All the same connection fields as above
-* **S3ObjectKey**: the object key of the backup archive to restore from
-
-The service will download, decrypt, and restore the archive to the target Gitea instance.
-
-## Using the CLI
+Equivalent OSC CLI usage:
 
 ```bash
-# Create secrets first
 osc secret create eyevinn-gitea-backuper giteatoken --value "<your-admin-token>"
-osc secret create eyevinn-gitea-backuper s3accesskey --value "<access-key>"
-osc secret create eyevinn-gitea-backuper s3secretkey --value "<secret-key>"
-osc secret create eyevinn-gitea-backuper encryptionkey --value "<passphrase>"
-
-# Run a backup
 osc create eyevinn-gitea-backuper mybackup \
   -o Operation="backup" \
   -o GiteaUrl="https://myorg-mygitea.go-gitea-gitea.auto.prod-se.osaas.io" \
@@ -69,14 +61,31 @@ osc create eyevinn-gitea-backuper mybackup \
   -o EncryptionKey="{{secrets.encryptionkey}}"
 ```
 
-## Notes
+## Options
 
-* The `EncryptionKey` must match exactly between backup and restore operations. Store it securely — there is no way to recover a backup without it.
-* The backup archive format is compatible with [Database Backuper](https://docs.osaas.io/osaas.wiki/Service%3A-Database-Backuper.html).
-* Omitting `EncryptionKey` stores the archive unencrypted — not recommended for production use.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance (a name for this run). Letters, digits and underscore (`^\w+$`); OSC limits names to 20 characters. |
+| Operation | Yes | string | `backup` to create a full Git mirror backup, or `restore` to restore from a previously created backup. |
+| GiteaUrl | Yes | string | Base URL of the Gitea instance to back up or restore. Example: `https://acme-acmegit.go-gitea-gitea.auto.prod.osaas.io`. |
+| GiteaToken | Yes | string, sensitive | Admin API token for the Gitea instance. Needed to access all repositories, user lists and organization data. |
+| S3Endpoint | No | string | Endpoint URL of the MinIO or S3-compatible storage. Example: `https://minio.example.com`. Needed in practice to store or fetch archives. |
+| S3Bucket | No | string | Bucket where backups are stored or retrieved from. Example: `backups`. The bucket must exist and be accessible with the credentials. |
+| S3ObjectKey | No | string | Object key (path) of the archive in the bucket. For backup it often includes a timestamp, for example `gitea/my-instance/2026-05-01T12:00:00Z.tar.gz.enc`; for restore it points to the existing archive. |
+| S3AccessKey | No | string, sensitive | Access key for the S3/MinIO storage; used together with `S3SecretKey`. |
+| S3SecretKey | No | string, sensitive | Secret key for the S3/MinIO storage; used together with `S3AccessKey`. |
+| S3Region | No | string | Region of the S3 service. Optional for S3-compatible storage. |
+| EncryptionKey | No | string, sensitive | AES-256-CBC passphrase for encrypting or decrypting the archive. If omitted, the archive is stored unencrypted. Must match between backup and restore. |
+
+The S3 options are marked optional in the catalog but are needed in practice to store or retrieve an archive. Sensitive options should be given as `{{secrets.NAME}}`, which must be the entire field value.
+
+## Limitations
+* Each instance performs one operation and stops.
+* There is no way to recover an encrypted backup without the `EncryptionKey`; store it securely.
+* Omitting `EncryptionKey` stores the archive unencrypted, which is not recommended for production.
 
 ## Resources
 * [Gitea Backuper on GitHub](https://github.com/Eyevinn/gitea-backuper)
-* [Service: Gitea](https://docs.osaas.io/osaas.wiki/Service%3A-Gitea.html) — self-hosted Git service
-* [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) — S3-compatible object storage
-* [User Guide: Database Backups](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Database-Backups.html) — backup patterns for OSC services
+* [Service: Gitea](https://docs.osaas.io/osaas.wiki/Service%3A-Gitea.html)
+* [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
+* [User Guide: Database Backups](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Database-Backups.html)
