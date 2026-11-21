@@ -1,36 +1,36 @@
 # AT Protocol CLI
 
-AT Protocol CLI (GOAT CLI) is a command-line tool for interacting with the [AT Protocol](https://atproto.com), the open protocol behind Bluesky. Running it on OSC gives you a Docker-based environment for AT Protocol operations such as identity resolution and data backup to S3, without needing a local AT Protocol toolchain.
+AT Protocol CLI ([GOAT CLI](https://github.com/birme/goatcli), serviceId `birme-goatcli`) packages the `goat` command-line tool for the [AT Protocol](https://atproto.com), the open protocol behind Bluesky, in a container. In Eyevinn Open Source Cloud (OSC) it is a **job**: it runs the command you give it once and exits. Service page: https://app.osaas.io/dashboard/service/birme-goatcli. License: MIT.
 
-## Getting Started
+## What it can do
+* Resolve an AT Protocol identity (handle or DID) with the `resolve` subcommand.
+* Back up a Bluesky repository to an S3 bucket with the `backup` subcommand.
+* Run any other `goat` subcommand by passing its arguments in `cmdLineArgs`, without a local AT Protocol toolchain.
 
-Create an AT Protocol CLI instance at [https://app.osaas.io/dashboard/service/birme-goatcli](https://app.osaas.io/dashboard/service/birme-goatcli).
+## Creating an instance
+Find the id with `list-available-services`, read the options with `get-service-schema`, then call `create-service-instance` with `serviceId: "birme-goatcli"`. The service has no dependencies on other OSC services. The instance name must be alphanumeric (underscore allowed) and at most 20 characters.
 
-## Prerequisites
+```json
+{ "name": "resolveidentity", "cmdLineArgs": "resolve birme.social.eyevinn.technology" }
+```
 
-- An OSC account. Sign up at [https://app.osaas.io](https://app.osaas.io).
-- An AT Protocol handle or DID to operate on.
-- Optional: AWS credentials if you want to back up data to S3.
+The job runs the command and ends. Read the output with `get-logs-for-instance`, and check state with `get-instance-status` or `describe-service-instance`.
 
-## Create an Instance
+## Options
 
-1. Go to [AT Protocol CLI](https://app.osaas.io/dashboard/service/birme-goatcli) in the OSC dashboard.
-2. Click **Create new instance**.
-3. Fill in the required fields:
-   - **name**: A name for this CLI job instance.
-   - **cmdLineArgs**: The GOAT CLI command-line arguments to run (for example, `resolve did:plc:abc123`).
-4. Optionally provide AWS credentials if the command writes output to S3:
-   - **awsAccessKeyId**
-   - **awsSecretAccessKey**
-   - **awsSessionToken** (for temporary credentials)
-   - **awsRegion**
-5. Click **Create**.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only (`^\w+$`). |
+| cmdLineArgs | Yes | string | Arguments passed to the `goat` binary, for example `resolve birme.social.eyevinn.technology` or `backup birme.social.eyevinn.technology s3://backup/bluesky/`. |
+| awsAccessKeyId | No | string, sensitive | AWS access key id (AWS_ACCESS_KEY_ID). Needed only when a command such as `backup` writes to S3. |
+| awsSecretAccessKey | No | string, sensitive | AWS secret access key (AWS_SECRET_ACCESS_KEY) paired with the access key id. Needed only for S3 operations. |
+| awsSessionToken | No | string, sensitive | Session token for temporary AWS credentials (for example from STS or an IAM role), used together with the two keys above. |
+| awsRegion | No | string | AWS region of the S3 bucket. |
 
-The instance runs the specified command and you can retrieve the output from the logs.
+Store the three sensitive options as service secrets with `create-service-secret` (serviceId `birme-goatcli`) and reference them as `{{secrets.NAME}}`; the reference must be the whole field value.
 
-## Usage Example
-
-Resolve an AT Protocol identity:
+## Using the instance
+Resolve an identity with the OSC CLI:
 
 ```bash
 osc create birme-goatcli resolve-identity \
@@ -41,13 +41,13 @@ Back up a Bluesky repo to S3:
 
 ```bash
 osc create birme-goatcli backup-repo \
-  -o cmdLineArgs="repo export did:plc:abc123 --output s3://mybucket/backup.car" \
-  -o awsAccessKeyId="AKIAIOSFODNN7EXAMPLE" \
-  -o awsSecretAccessKey="wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY" \
+  -o cmdLineArgs="backup birme.social.eyevinn.technology s3://mybucket/backup/" \
+  -o awsAccessKeyId="<aws-access-key-id>" \
+  -o awsSecretAccessKey="<aws-secret-access-key>" \
   -o awsRegion="eu-west-1"
 ```
 
 ## Resources
-
-- [AT Protocol documentation](https://atproto.com/docs)
-- [Bluesky developer portal](https://docs.bsky.app)
+* [GOAT CLI on GitHub](https://github.com/birme/goatcli)
+* [AT Protocol documentation](https://atproto.com/docs)
+* [Bluesky developer portal](https://docs.bsky.app)
