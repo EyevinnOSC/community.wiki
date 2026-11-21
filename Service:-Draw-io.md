@@ -1,39 +1,38 @@
-# Getting Started
+# draw.io
 
-draw.io (also known as diagrams.net) is a free, open-source diagramming tool for creating flowcharts, network diagrams, UML, entity-relationship diagrams, and more. It runs entirely in the browser and supports real-time collaboration. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/jgraph-drawio), draw.io gives you a self-hosted diagramming environment — no data is sent to any third-party server.
+[draw.io](https://app.osaas.io/dashboard/service/jgraph-drawio) (diagrams.net, serviceId `jgraph-drawio`) is an open-source diagramming tool for flowcharts, network diagrams, UML, entity-relationship diagrams and more. It runs in the browser, so on Eyevinn Open Source Cloud (OSC) you get your own self-hosted diagramming environment where no data is sent to a third-party server. It is a long-running service instance. License: Apache-2.0.
 
-## Prerequisites
+## What it can do
+* Create flowcharts, network diagrams, UML and entity-relationship diagrams in the browser.
+* Work without login.
+* Save diagrams to browser local storage, or to a file on your computer (XML, PNG, SVG, PDF), or to a configured storage backend (Google Drive, OneDrive, GitHub, GitLab).
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+draw.io has no dependencies on other OSC services. Create it with `create-service-instance`, `serviceId: "jgraph-drawio"`:
 
-## Step 1: Create a draw.io instance
+```json
+{ "name": "mydiagrams" }
+```
 
-Navigate to the [draw.io service in the OSC web console](https://app.osaas.io/dashboard/service/jgraph-drawio). Click **Create drawio** and enter a name for your instance.
+Wait for it to be running (`wait-for-service-ready` or `get-instance-status`) and get the URL with `describe-service-instance`.
 
-| Field | Description |
-|---|---|
-| **name** | Unique name for this draw.io instance |
+## Options
 
-Click **Create**. Wait for the status to turn green.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only (`^\w+$`), at most 20 characters. |
 
-## Step 2: Start diagramming
+draw.io has no other options.
 
-Click the instance card to open draw.io in your browser. No login is required. Create a new diagram or open an existing one using **File → Open**.
+## Using the instance
+Open the instance URL in a browser, create a new diagram or open an existing one with File, Open.
 
-Diagrams can be saved to:
-
-- Your browser's local storage
-- A file on your computer (XML, PNG, SVG, PDF)
-- Any configured storage backend (Google Drive, OneDrive, GitHub, GitLab)
-
-## CLI usage
+With the OSC CLI:
 
 ```bash
 osc create jgraph-drawio mydiagrams
 ```
 
 ## Resources
-
-- [draw.io documentation](https://www.drawio.com/doc/)
-- [GitHub repository](https://github.com/jgraph/drawio)
-- [draw.io service on OSC](https://app.osaas.io/dashboard/service/jgraph-drawio)
+* [draw.io documentation](https://www.drawio.com/doc/)
+* [GitHub repository](https://github.com/jgraph/drawio)
