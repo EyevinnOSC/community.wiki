@@ -1,73 +1,43 @@
-# Getting Started
+# Valkey
 
-[Valkey](https://app.osaas.io/dashboard/service/valkey-io-valkey) is a community driven high-performance key-value store compatible with Redis clients. This tutorial walks you through using Valkey in Eyevinn Open Source Cloud.
+[Valkey](https://app.osaas.io/dashboard/service/valkey-io-valkey) (serviceId `valkey-io-valkey`) is a community-driven, high-performance in-memory key-value store that is compatible with Redis clients. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance.
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Act as a cache, session store, counter store, queue or pub/sub broker for your applications.
+* Serve as the backing store for other OSC services that need a Redis-compatible database, for example Application Config Service and Automatisch.
+* Be reached with any Redis client, such as `redis-cli`, over the TCP address and port that the instance exposes.
 
-## Prerequisites
+## Creating an instance
+Create the instance with `create-service-instance` using `serviceId: "valkey-io-valkey"` and a config object. The instance name must be alphanumeric and at most 20 characters. Valkey has no dependencies on other OSC services.
 
-- If you have not already done so, sign up for an [Eyevinn OSC](https://app.osaas.io) account.
-
-## Step 1: Create a Valkey instance
-
-In the web console of Eyevinn Open Source Cloud navigate to the [Valkey service page](https://app.osaas.io/dashboard/service/valkey-io-valkey).
-
-Click on the tab "Service Secrets" and create a secret that will contain the password you want to use for allowing access to the store.
-
-![Skärmavbild 2025-02-07 kl  10 34 04](https://github.com/user-attachments/assets/3460abaa-48fc-44da-b2ab-3f88a9e63678)
-
-Now click on the tab "My valkeys" and the button "Create valkey" to create a new store.
-
-![Skärmavbild 2025-02-07 kl  10 46 21](https://github.com/user-attachments/assets/8bb8ee6a-f4ed-4670-8306-6458b214da63)
-
-Provide a name of the instance and a reference to the secret containing the password you want to use. When the instance is created the status is Running and the IP and port to access the store is shown on the instance card.
-
-![Skärmavbild 2025-02-07 kl  10 47 36](https://github.com/user-attachments/assets/f90fb522-5207-4304-b64c-9a712de492d3)
-
-## Step 2: Verify access
-
-To verify it works and we can access the store we can use the Redis CLI. Use the IP and port that you obtain in previous step.
-
-```
-% redis-cli -h 203.0.113.10 -p 10523 INCR mycounter
-(error) NOAUTH Authentication required.
+```json
+{ "name": "mystore", "Password": "{{secrets.valkeypwd}}" }
 ```
 
-As we have set a password it requires us to first authenticate. We can provide the password using the `REDISCLI_AUTH` environment variable.
+After creation, wait for the instance to reach running state and use `describe-service-instance` to read the address, port and internal cluster endpoint. Other OSC services in the same workspace can use the internal endpoint.
+
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| Password | No | string, sensitive | Password that clients must supply to authenticate. Store it as a service secret and pass it as `{{secrets.NAME}}`. If you leave it empty, OSC generates a random password, stores it as a service secret named `<name>-password` and never returns the plaintext in the create result. |
+
+Creating a secret first: `create-service-secret` with `serviceId: "valkey-io-valkey"`, a secret name and its value. A `{{secrets.NAME}}` reference must be the whole field value. Changing a secret later does not restart or reconfigure a running instance.
+
+## Connecting
+Use the address and port from `describe-service-instance`. Without the password a client gets `NOAUTH Authentication required`. With `redis-cli`, supply the password through `REDISCLI_AUTH`:
 
 ```
-% export REDISCLI_AUTH=secret
-% redis-cli -h 203.0.113.10 -p 10523 INCR mycounter
+% export REDISCLI_AUTH=<password>
+% redis-cli -h <host> -p <port> INCR mycounter
 (integer) 1
 ```
 
-## Create a store using OSC CLI
+## Limitations
+* Storage is limited to 10 GiB per instance.
+* A password you supply is used unchanged; rotating it means updating the secret and restarting the instance.
 
-You can also create a store using the [OSC CLI](https://docs.osaas.io/osaas.wiki/User-Guide%3A-OSC-CLI.html)
-
-```
-% export OSC_ACCESS_TOKEN=<your-personal-access-token>
-% npx @osaas/cli create valkey-io-valkey guide -o "Password={{secrets.mypwd}}"
-Instance created:
-{
-  name: 'guide',
-  url: 'https://eyevinnlab-guide.valkey-io-valkey.auto.prod-se.osaas.io',
-  resources: {
-    license: { url: 'https://api-valkey-io-valkey.auto.prod-se.osaas.io/license' },
-    app: {
-      url: 'https://eyevinnlab-guide.valkey-io-valkey.auto.prod-se.osaas.io/'
-    }
-  },
-  Password: '{{secrets.mypwd}}'
-}
-```
-
-To obtain the IP and port we use the command `describe` to get details for an instance.
-
-```
-% npx @osaas/cli describe valkey-io-valkey guide
-name: guide
-url: https://eyevinnlab-guide.valkey-io-valkey.auto.prod-se.osaas.io
-Password: '{{secrets.mypwd}}'
-203.0.113.10:10523 => 6379
-```
+## Resources
+* [Valkey on GitHub](https://github.com/valkey-io/valkey)
+* [OSC CLI](https://docs.osaas.io/osaas.wiki/User-Guide%3A-OSC-CLI.html)
