@@ -1,48 +1,67 @@
-# Getting Started
+# Symphony Media Bridge WHIP Gateway
 
-The [Symphony Media Bridge](https://github.com/finos/SymphonyMediaBridge) (SMB) is a media server application that handles audio, video and screen sharing media streams in an RTC conference system. The SMB WHIP Gateway provides a WHIP endpoint for a Symphony Media Bridge and enables any WHIP compatible media client to push video to a Symphony Media Bridge. This tutorial walks you through how to setup this WHIP endpoint in Open Source Cloud.
+[Symphony Media Bridge WHIP Gateway](https://app.osaas.io/dashboard/service/eyevinn-smb-whip-bridge) (serviceId `eyevinn-smb-whip-bridge`) provides a WHIP (WebRTC HTTP Ingestion Protocol) endpoint for a [Symphony Media Bridge](https://github.com/finos/SymphonyMediaBridge) (SMB) SFU. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT. SMB is a media server that handles audio, video and screen sharing streams in an RTC conference system.
 
-## Prerequisites
+## What it can do
+* Let any WHIP-compatible client push a media stream to a Symphony Media Bridge instance.
+* Expose the WHIP endpoint at `/api/v2/whip/sfu-broadcaster` on the instance URL.
+* Protect the WHIP endpoint with an API key (`WhipApiKey`).
+* Optionally register ingested streams with a WHEP playback endpoint ([Service: Symphony Media Bridge WHEP Gateway](https://docs.osaas.io/osaas.wiki/Service%3A-Symphony-Media-Bridge-WHEP-Gateway.html) and the `eyevinn-wrtc-egress` service) for playback.
 
-- If you have not already done so, sign up for an OSC account.
-- A Symphony Media Bridge instance running
+## Creating an instance
+Create a Symphony Media Bridge instance first (`eyevinn-docker-wrtc-sfu`, see [Service: Symphony Media Bridge](https://docs.osaas.io/osaas.wiki/Service%3A-Symphony-Media-Bridge.html)) and confirm it is running. Then:
 
-## Step 1: Setup secrets
+1. Store values as service secrets with `create-service-secret` (serviceId `eyevinn-smb-whip-bridge`), for example `smburl` (`https://my-smb.example.org/`), `smbapikey` (the SMB API key) and `apikey` (the key WHIP clients must present).
+2. Create the gateway with `create-service-instance`, `serviceId: "eyevinn-smb-whip-bridge"`. A `{{secrets.NAME}}` reference only works as the entire field value.
 
-Create three service secrets in the Symphony Media Bridge WHIP gateway service in the OSC web user interface.
+```json
+{
+  "name": "guide",
+  "SmbUrl": "{{secrets.smburl}}",
+  "SmbApiKey": "{{secrets.smbapikey}}",
+  "WhipApiKey": "{{secrets.apikey}}"
+}
+```
 
-- `smburl=https://my-smb.example.org/`
-- `smbapikey=mysecret`
-- `apikey=guide`
+Use `wait-for-service-ready` or `get-instance-status`, then `describe-service-instance` for the instance URL.
 
-## Step 2: Create gateway
+## Options
 
-Click on the button "Create gateway" in the web user interface.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| SmbUrl | Yes | string | URL of the Symphony Media Bridge instance (feeds `SMB_URL`), for example `https://my-smb.example.org/`. A missing trailing slash or wrong instance causes request failures. |
+| SmbApiKey | No | string, sensitive | API key for the Symphony Media Bridge API (feeds `SMB_API_KEY`). Needed if your SMB instance requires one. |
+| WhepEndpointUrl | No | string | URL of a WHEP endpoint service (`eyevinn-wrtc-egress`, internal endpoint) used to register ingested streams for playback (feeds `WHEP_ENDPOINT_URL`). |
+| WhipApiKey | No | string, sensitive | API key that WHIP clients must present in the Authorization field (feeds `API_KEY`). If not set, the WHIP endpoint is not protected by a key. |
 
-![Skärmavbild 2024-08-15 kl  19 50 36](https://github.com/user-attachments/assets/b18e87e9-3de0-44f0-bb32-1c9ffa2c4744)
+Sensitive options should be stored as secrets and passed as `{{secrets.NAME}}`.
 
-Then enter the following values in the create instance dialog.
+### Dependency: Symphony Media Bridge options (`eyevinn-docker-wrtc-sfu`)
 
-![Skärmavbild 2024-08-15 kl  19 52 39](https://github.com/user-attachments/assets/d114c6ec-d02d-48e3-a039-ce71410d6b96)
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. |
+| ApiKey | No | string, sensitive | Key for access to the SFU's HTTP API. The default is `eyevinn` if not specified; OSC can generate one. |
+| VideoCodec | No | string | `VP8` (default) or `H264`. |
+| H264ProfileLevelId | No | string | H264 profile-level-id, default `42001f`; `42e01f` (Constrained Baseline) is what WebRTC mandates and Safari expects. |
+| H264PacketizationMode | No | string | H264 packetization mode, default `1`. |
+| RctlInitialEstimate | No | string | Initial bandwidth estimate in kbps, default `1200`. |
+| RctlFloor | No | string | Rate control floor in kbps, default `300`. |
+| RctlCeiling | No | string | Rate control ceiling in kbps, default `9000`. |
 
-Press the button Create and wait for the instance to be in status Running.
+See [Service: Symphony Media Bridge](https://docs.osaas.io/osaas.wiki/Service%3A-Symphony-Media-Bridge.html) for details; these settings are read at start and cannot be changed on a running instance.
 
-![Skärmavbild 2024-08-15 kl  19 53 24](https://github.com/user-attachments/assets/eae68b9e-115b-4987-b87f-524741cd3e18)
+## Using the instance
+Use any WHIP-compatible client to send media. An example browser-based client is https://web.whip.eyevinn.technology/. Enter the WHIP URL
 
-Copy to clipboard the URL to the instance.
+`https://<tenant>-<instance-name>.eyevinn-smb-whip-bridge.auto.prod-se.osaas.io/api/v2/whip/sfu-broadcaster`
 
-## Step 3: Send media
+(for an instance named `guide` in a tenant named `demo`: `https://demo-guide.eyevinn-smb-whip-bridge.auto.prod-se.osaas.io/api/v2/whip/sfu-broadcaster`) and put the WHIP API key (the `WhipApiKey` value) in the Authorization field. Press Camera; if everything works you receive a WHIP resource URL. Media is then flowing to Symphony Media Bridge and a new conference with an endpoint with id `ingest` is created.
 
-Now that we have a WHIP endpoint up and running we can use a WHIP compatible client to send media to Symphony Media Bridge. An example of a web browser based WHIP client is available at https://web.whip.eyevinn.technology/ that we can use.
+For a combined WHIP-to-WHEP setup see [Integration: WHIP to WHEP with SMB](https://docs.osaas.io/osaas.wiki/Integration%3A-WHIP-to-WHEP-with-SMB.html).
 
-Enter the address `https://demo-guide.eyevinn-smb-whip-bridge.auto.prod-se.osaas.io/api/v2/whip/sfu-broadcaster` as WHIP URL in the client. Replace `demo` with the name of your tenant. Enter the api-key `guide` that we chosen in the Authorization field.
-
-![Skärmavbild 2024-08-15 kl  20 00 28](https://github.com/user-attachments/assets/7f1cf946-6af3-4fbd-863a-b9359e2cdba6)
-
-Then press the button Camera and you will receive a WHIP resource URL if everything is correctly working.
-
-![Skärmavbild 2024-08-15 kl  20 01 04](https://github.com/user-attachments/assets/8bc97af7-bdcc-4774-8600-2a984e9c4b83)
-
-Now you are sending media to your Symphony Media Bridge and a new conference with an endpoint with id `ingest` should have been created.
-
-
+## Resources
+* [Symphony Media Bridge](https://github.com/finos/SymphonyMediaBridge)
+* [SMB WHIP Bridge on GitHub](https://github.com/Eyevinn/smb-whip-bridge)
+* [WHIP web client](https://web.whip.eyevinn.technology/)
