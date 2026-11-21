@@ -1,69 +1,48 @@
-# Getting Started
+# Uptime Kuma
 
-Uptime Kuma is a self-hosted monitoring tool that tracks the availability of your websites, APIs, and services. It supports HTTP/HTTPS, TCP, DNS, ping, and more, and sends alerts via Slack, email, Telegram, and dozens of other channels. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/louislam-uptime-kuma), Uptime Kuma gives your team a clear, real-time status dashboard with no external dependencies.
+[Uptime Kuma](https://app.osaas.io/dashboard/service/louislam-uptime-kuma) (serviceId `louislam-uptime-kuma`) is a self-hosted monitoring tool that tracks the availability of websites, APIs and services. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT. Source: [louislam/uptime-kuma](https://github.com/louislam/uptime-kuma).
 
-## Prerequisites
+## What it can do
+* Monitor HTTP/HTTPS, TCP, DNS, ping and more.
+* Send alerts through Slack, Discord, Telegram, email (SMTP), PagerDuty and many other channels.
+* Show a real-time status dashboard.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+Create the database first and confirm it is running: a [MariaDB](https://docs.osaas.io/osaas.wiki/Service%3A-MariaDB.html) instance (serviceId `linuxserver-docker-mariadb`) with a database and user, for example:
 
-## Step 1: Create a MariaDB database
-
-Uptime Kuma uses MariaDB to store monitor configuration, status history, and alert settings. Navigate to the [MariaDB service in the OSC web console](https://app.osaas.io/dashboard/service/linuxserver-docker-mariadb). Click **Create mariadb**, enter a name, a root password, a database name (e.g. `uptimekuma`), and a user and password for that database, then click **Create**.
-
-Once the instance is running, note the IP address and port. The connection URL will be:
-
-```
-mysql://<user>:<password>@<IP>:<PORT>/<database>
+```json
+{ "name": "kumadb", "RootPassword": "{{secrets.mariadbroot}}", "Database": "uptimekuma", "User": "kuma", "Password": "{{secrets.mariadbpwd}}" }
 ```
 
-For example:
+Use `describe-service-instance` on it to get its address and port; the connection URL is `mysql://<user>:<password>@<IP>:<PORT>/<database>`. Store it as a service secret: `create-service-secret` with `serviceId: "louislam-uptime-kuma"`, name `dburl`. Then call `create-service-instance` with `serviceId: "louislam-uptime-kuma"`:
 
+```json
+{ "name": "mymonitoring", "DatabaseUrl": "{{secrets.dburl}}" }
 ```
-mysql://kuma:mypassword@203.0.113.10:10520/uptimekuma
-```
 
-## Step 2: Store the connection URL as a secret
+Verify with `wait-for-service-ready` or `get-instance-status`; `describe-service-instance` returns the instance URL.
 
-Navigate to the [Uptime Kuma service page](https://app.osaas.io/dashboard/service/louislam-uptime-kuma), go to the **Service Secrets** tab, and click **New Secret**. Enter a name such as `dburl` and paste the full MariaDB connection URL as the value.
+## Options
 
-## Step 3: Create an Uptime Kuma instance
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/underscore only (`^\w+$`), at most 20 characters. |
+| DatabaseUrl | Yes (marked mandatory in the catalog) | string, sensitive | MariaDB connection URL in the form `mysql://user:password@hostname:port/dbname` (`mariadb://` is also accepted; the port defaults to 3306). When set, the OSC wrapper writes it to Uptime Kuma's `db-config.json` as an external MariaDB. When empty, the built-in SQLite database in `/app/data` is used. The catalog associates it with a MariaDB instance (`linuxserver-docker-mariadb`, TCP, credentials and path included). Store as a secret and pass `{{secrets.NAME}}`. |
 
-Go to the **My uptime-kumas** tab and click **Create uptime-kuma**. Fill in:
+`{{secrets.NAME}}` only works as the entire field value. Overwriting a secret does not restart a running instance.
 
-- **Name**: a unique name for your instance (alphanumeric only, e.g. `mymonitoring`)
-- **DatabaseUrl**: `{{secrets.dburl}}` (references the secret created in Step 2)
+## Using the instance
+1. Open the instance URL. On the first visit you are prompted to create an admin username and password.
+2. Click Add New Monitor and set the Monitor Type (HTTP/HTTPS for web endpoints, TCP for raw port checks), a Friendly Name, the URL (for example `https://api.example.com/health`) and the Heartbeat Interval (default 60 seconds). Save, and checking starts immediately.
+3. Configure alert channels in Settings, Notifications, then assign a channel to a monitor in the monitor settings.
 
-Click **Create** and wait for the status indicator to turn green.
-
-## Step 4: Set up your admin account
-
-Click the instance URL to open Uptime Kuma in your browser. On the first visit, you will be prompted to create an admin username and password. Choose your credentials and click **Create**.
-
-You are now logged in to the Uptime Kuma dashboard.
-
-## Step 5: Add your first monitor
-
-Click **Add New Monitor** and configure:
-
-- **Monitor Type**: HTTP/HTTPS for web endpoints, TCP for raw port checks
-- **Friendly Name**: a label for this monitor (e.g. `My API`)
-- **URL**: the endpoint to monitor (e.g. `https://api.example.com/health`)
-- **Heartbeat Interval**: how often to check (default: 60 seconds)
-
-Click **Save**. Uptime Kuma immediately begins checking the endpoint and displays the status on the dashboard.
-
-## Setting up notifications
-
-Go to **Settings > Notifications** to configure alert channels. Uptime Kuma supports Slack, Discord, Telegram, email (SMTP), PagerDuty, and many more. Add a notification channel, then assign it to any monitor via the monitor settings panel.
-
-## CLI usage
+OSC CLI equivalent:
 
 ```bash
 osc create louislam-uptime-kuma mymonitoring \
-  -o DatabaseUrl="mysql://kuma:mypassword@203.0.113.10:10520/uptimekuma"
+  -o DatabaseUrl="mysql://kuma:<password>@<IP>:<PORT>/uptimekuma"
 ```
 
 ## Resources
-
-- [Uptime Kuma documentation](https://github.com/louislam/uptime-kuma/wiki)
-- [Uptime Kuma on GitHub](https://github.com/louislam/uptime-kuma)
+* [Uptime Kuma documentation](https://github.com/louislam/uptime-kuma/wiki)
+* [Uptime Kuma on GitHub](https://github.com/louislam/uptime-kuma)
