@@ -1,54 +1,71 @@
-# Getting started
+# MariaDB
 
-The open source project [MariaDB](https://github.com/MariaDB/server) is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry. This tutorial walks you through how to setup a [MariaDB server](https://app.osaas.io/dashboard/service/mariadb-mariadb) in Open Source Cloud.
+[MariaDB](https://app.osaas.io/dashboard/service/linuxserver-docker-mariadb) (serviceId `linuxserver-docker-mariadb`) is a community developed fork of the MySQL server, packaged by LinuxServer.io. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. License: GPL-3.0. This page also covers [MariaDB Backup to S3](#mariadb-backup-to-s3-options).
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Run a MySQL-compatible SQL database server, reachable over TCP with any MySQL/MariaDB client.
+* Create an initial database and user on first start.
+* Serve as the database for other OSC services, for example FreeScout.
+* Be backed up with the MariaDB Backup to S3 job or with [Database Backuper](https://docs.osaas.io/osaas.wiki/Service%3A-Database-Backuper.html).
 
-## Prerequisites
+## Creating an instance
+Create the instance with `create-service-instance` using `serviceId: "linuxserver-docker-mariadb"`. The name must be alphanumeric and at most 20 characters. MariaDB has no dependencies on other OSC services. Store the root password first with `create-service-secret` (serviceId `linuxserver-docker-mariadb`).
 
-- If you have not already done so, [sign up for an OSC account](https://app.osaas.io).
+```json
+{
+  "name": "dbserver",
+  "RootPassword": "{{secrets.rootpassword}}",
+  "Database": "mydb",
+  "User": "myuser",
+  "Password": "{{secrets.dbpassword}}"
+}
+```
 
-## Step 1: Setup secrets
+Wait with `wait-for-service-ready`, then use `describe-service-instance` to obtain the IP and port.
 
-Create a service secret for the database root password.
+## Options
 
-![Skärmavbild 2024-09-27 kl  22 31 23](https://github.com/user-attachments/assets/544c3927-0b64-429b-b115-189168741628)
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the database server. Letters, digits and underscore only, at most 20 characters. |
+| RootPassword | Yes | string, sensitive | Administrator password. Minimum 4 characters; non-alphanumeric passwords must be properly escaped. Valid only for the first run: changing it after initial setup has no effect. |
+| Database | No | string | Name of a database to create during initial setup (`MYSQL_DATABASE`). First run only. Must be set together with User and Password; all three or none. |
+| User | No | string | User created with superuser access to the database named in Database (`MYSQL_USER`). Do not use `root`. First run only. Must be set together with Database and Password. |
+| Password | No | string, sensitive | Password of User (`MYSQL_PASSWORD`). Minimum 4 characters; non-alphanumeric passwords must be properly escaped. First run only. Must be set together with Database and User. |
 
-- `rootpassword=guide`
+RootPassword and Password are sensitive: store them as service secrets and reference them as `{{secrets.NAME}}`, which only works as the entire field value. The credential options only take effect on the first run, so changing a secret later does not change the password of an existing database.
 
-The root password to just serve as an example.
-
-## Step 2: Create database server
-
-Click on the button "Create dbserver" in the web user interface. Then enter the following values in the create dbserver dialog.
-
-![Skärmavbild 2024-09-27 kl  22 33 39](https://github.com/user-attachments/assets/0535817c-b951-4333-a621-9708d6318867)
-
-Press the button Create and wait for the instance to be in status Running.
-
-## Step 3: Connect to database
-
-Obtain the IP and port on the service instance card.
-
-![Skärmavbild 2024-09-27 kl  22 34 39](https://github.com/user-attachments/assets/e7b2880a-ecc4-429c-a7dd-507f5dd81cef)
-
-In this case we have IP `203.0.113.10` and port `10504`
-
-To test a connection launch the mysql client with the following options:
+## Using the instance
+Connect with the `mysql` client using the IP and port from `describe-service-instance`:
 
 ```
-% mysql -h 203.0.113.10 -P 10504 -p
-Enter password: guide
+% mysql -h <ip> -P <port> -p
+Enter password: <root password>
 Welcome to the MySQL monitor.  Commands end with ; or \g.
-Your MySQL connection id is 8
-Server version: 5.5.5-10.11.8-MariaDB-log Alpine Linux
-
-Copyright (c) 2000, 2024, Oracle and/or its affiliates.
-
-Oracle is a registered trademark of Oracle Corporation and/or its
-affiliates. Other names may be trademarks of their respective
-owners.
-
-Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 ```
 
+For other services that need a database URL, use `mysql://<user>:<password>@<ip>:<port>/<database>`.
+
+## MariaDB Backup to S3 options
+[MariaDB Backup to S3](https://app.osaas.io/dashboard/service/birme-mariadb-backup-s3) (serviceId `birme-mariadb-backup-s3`, license MIT) is a **job** that takes a backup of a MariaDB database directly to an S3 bucket and exits. Create it with `create-service-instance` (the destination goes in `cmdLineArgs`, for example `s3://<s3-bucket-for-backup>/`) and read results with `get-logs-for-instance`. Store credentials as secrets. OSC CLI form: `osc create birme-mariadb-backup-s3 mybackup -o MariaDbUrl="{{secrets.mariadburl}}" -o cmdLineArgs="s3://<bucket>/" -o awsAccessKeyId="{{secrets.awsaccesskeyid}}" -o awsSecretAccessKey="{{secrets.awssecretaccesskey}}" -o awsRegion="eu-north-1"`.
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the job. Letters, digits and underscore only, at most 20 characters. |
+| MariaDbUrl | Yes | string, sensitive | Connection URL of the database, for example `mariadb://root:<rootpwd>@<ip>:<port>/<database>` (`DB_URL`). |
+| cmdLineArgs | Yes | string | Command line argument to the backup tool: the destination `s3://<s3-bucket-for-backup>/`. |
+| awsAccessKeyId | No | string, sensitive | S3 access key id (`AWS_ACCESS_KEY_ID`). |
+| awsSecretAccessKey | No | string, sensitive | S3 secret access key (`AWS_SECRET_ACCESS_KEY`). |
+| awsSessionToken | No | string, sensitive | Session token for temporary AWS credentials (`AWS_SESSION_TOKEN`, standard AWS convention; not shown in the project README). |
+| awsRegion | No | string | S3 region, for example `eu-north-1` (`AWS_REGION`). |
+
+See also [MariaDB Backup to S3](https://docs.osaas.io/osaas.wiki/Service%3A-MariaDB-Backup-to-S3.html).
+
+## Limitations
+* Storage is limited to 10 GiB per instance.
+* Root via localhost inside the container does not require a password (upstream behavior).
+
+## Resources
+* [MariaDB server](https://github.com/MariaDB/server)
+* [linuxserver/docker-mariadb](https://github.com/linuxserver/docker-mariadb)
+* [birme/mariadb-backup-s3](https://github.com/birme/mariadb-backup-s3)
