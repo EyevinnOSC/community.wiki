@@ -1,40 +1,55 @@
-# Getting Started
+# GraphQL Engine
 
-[Hasura GraphQL Engine](https://app.osaas.io/dashboard/service/hasura-graphql-engine) gives you an instant GraphQL API on top of a PostgreSQL database, with role-based permissions and an admin console for managing schemas and testing queries. Available as an open web service in Eyevinn Open Source Cloud.
+[Hasura GraphQL Engine](https://app.osaas.io/dashboard/service/hasura-graphql-engine) (serviceId `hasura-graphql-engine`) gives you an instant GraphQL API on top of a database, with role-based permissions and an admin console for managing schemas and testing queries. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: Apache-2.0. Its OSC dependency is PostgreSQL (`birme-osc-postgresql`), which Hasura uses for its own metadata and as the first data source.
 
-## Prerequisites
+## What it can do
+* Expose a GraphQL API (`/v1/graphql`) over your database tables.
+* Apply role-based permissions, with JWT authentication or an unauthorized role for anonymous access.
+* Provide a web console for tracking tables, managing schema and trying queries.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+1. Create a PostgreSQL instance (`serviceId: "birme-osc-postgresql"`, options below) with `create-service-instance` and wait until it is running. Use `describe-service-instance` to get its address and port. The connection URL has the form `postgres://postgres:<password>@<IP>:<PORT>/postgres`.
+2. Store two secrets with `create-service-secret` (serviceId `hasura-graphql-engine`): `hasuradb` with the connection URL, and `hasuraadmin` with a long random string (the admin secret that protects the console and the metadata API).
+3. Create the instance with `create-service-instance`, `serviceId: "hasura-graphql-engine"`:
 
-## Step 1: Create a PostgreSQL database
+```json
+{
+  "name": "myhasura",
+  "DatabaseUrl": "{{secrets.hasuradb}}",
+  "AdminSecret": "{{secrets.hasuraadmin}}",
+  "EnableConsole": true
+}
+```
 
-Navigate to the [PostgreSQL service](https://app.osaas.io/dashboard/service/birme-osc-postgresql) and click "Create psql-db". Enter a name and a password. The connection URL has the form `postgres://postgres:<password>@<IP>:<PORT>/postgres`. Hasura uses this database both for its own metadata and as the first data source.
+4. Wait for it to be running (`wait-for-service-ready` or `get-instance-status`) and get the URL with `describe-service-instance`.
 
-## Step 2: Store credentials as secrets
+## Options
 
-Open the [GraphQL Engine service](https://app.osaas.io/dashboard/service/hasura-graphql-engine), go to the tab "Service Secrets" and create two secrets:
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only (`^\w+$`), at most 20 characters. |
+| DatabaseUrl | Yes | string, sensitive | Connection string of the primary database, used for Hasura's metadata and as a data source. For PostgreSQL: `postgres://<user>:<password>@<host>:<port>/<db>`. Associated with `birme-osc-postgresql`. |
+| AdminSecret | Yes | string, sensitive | Admin secret that authenticates admin requests: console, metadata API and schema changes. Admin access bypasses all permission rules. Sent in the `x-hasura-admin-secret` header. |
+| EnableConsole | No | boolean | Turns the Hasura web console on. Useful for development; consider leaving it off in production. |
+| JwtSecret | No | string, sensitive | JWT authentication configuration as a JSON object (key, algorithm and other JWT settings), used to verify tokens sent by clients. |
+| UnauthorizedRole | No | string | Role used for unauthenticated requests. The role must have permissions defined, otherwise anonymous access gives nothing. |
 
-- `hasuradb` with the PostgreSQL connection URL
-- `hasuraadmin` with a long random string. This is the admin secret that protects the console and the metadata API.
+Store sensitive options as service secrets and pass them as `{{secrets.NAME}}` (whole field value only). Overwriting a secret does not restart a running instance.
 
-## Step 3: Create the instance
+## PostgreSQL options
+`birme-osc-postgresql` (https://app.osaas.io/dashboard/service/birme-osc-postgresql) is a long-running PostgreSQL instance. License: MIT.
 
-Go to the tab "My graphql-engines" and click "Create graphql-engine". Enter these values:
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance (`^\w+$`, at most 20 characters). |
+| PostgresPassword | Yes | string, sensitive | Password of the PostgreSQL superuser account. Use a secret, for example `{{secrets.postgrespwd}}`. |
+| PostgresUser | No | string | Superuser name. Defaults to `postgres`. |
+| PostgresDb | No | string | Name of the default database created at startup. Defaults to the user name. |
+| PostgresInitDbArgs | No | string | Extra arguments for `initdb` when the cluster is initialized (for example encoding or locale). |
+| PostgresInitDbSql | No | string | SQL executed during initialization. |
 
-| Field | Value |
-|---|---|
-| name | `myhasura` |
-| DatabaseUrl | `{{secrets.hasuradb}}` |
-| AdminSecret | `{{secrets.hasuraadmin}}` |
-| EnableConsole | `true` (optional, turns on the web console) |
-| JwtSecret | JWT configuration (optional) |
-| UnauthorizedRole | Role for unauthenticated requests (optional) |
-
-## Step 4: Open the console
-
-There is no default username or password. Click the instance card, open the console and enter the admin secret from `hasuraadmin` when asked. Use the Data tab to track your tables and the API tab to try queries.
-
-## Usage example
+## Using the instance
+There is no default username or password. Open the instance URL, open the console and enter the admin secret from `hasuraadmin`. Use the Data tab to track tables and the API tab to try queries.
 
 Send requests to `https://<your-instance-url>/v1/graphql` with the admin secret in the `x-hasura-admin-secret` header:
 
@@ -45,9 +60,7 @@ curl -X POST https://<your-instance-url>/v1/graphql \
   -d '{"query":"{ __typename }"}'
 ```
 
-For applications, do not ship the admin secret to browsers. Set `JwtSecret` and `UnauthorizedRole` and define permissions per role instead.
-
-## CLI usage
+With the OSC CLI:
 
 ```bash
 osc create hasura-graphql-engine myhasura \
@@ -56,7 +69,9 @@ osc create hasura-graphql-engine myhasura \
   -o EnableConsole="true"
 ```
 
-## Resources
+## Limitations
+* For applications, do not ship the admin secret to browsers. Set `JwtSecret` and `UnauthorizedRole` and define permissions per role instead.
 
-- [Hasura documentation](https://hasura.io/docs/)
-- [Hasura GraphQL Engine on GitHub](https://github.com/hasura/graphql-engine)
+## Resources
+* [Hasura documentation](https://hasura.io/docs/)
+* [Hasura GraphQL Engine on GitHub](https://github.com/hasura/graphql-engine)
