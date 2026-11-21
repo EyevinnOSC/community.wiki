@@ -1,299 +1,137 @@
-# Getting Started with Claude Code Slack Bot
+# Claude Code Slack Bot
 
-The Claude Code Slack Bot brings AI-powered coding assistance directly to your Slack workspace, enabling seamless collaboration and productivity enhancement for development teams.
+The [Claude Code Slack Bot](https://app.osaas.io/dashboard/service/mpociot-claude-code-slack-bot) (serviceId `mpociot-claude-code-slack-bot`) brings Claude Code coding assistance into your Slack workspace. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance that connects to Slack over Socket Mode. Source: [mpociot/claude-code-slack-bot](https://github.com/mpociot/claude-code-slack-bot). Video tutorial: [Claude Code Slackbot Setup Tutorial](https://youtu.be/A-L21IFxPIA?si=cdvcVmtCZ4LQGME9).
 
-## Overview
+## What it can do
+* Answer coding questions, review code and help debug, in channels, threads and direct messages.
+* Keep conversation context across messages in a thread and stream responses.
+* Format replies in Markdown and manage a working directory.
+* Access GitHub repositories, preferably through a GitHub App, or with a personal access token as a legacy fallback.
 
-**Service URL**: https://app.osaas.io/browse/mpociot-claude-code-slack-bot  
+## Creating an instance
+Prerequisites: a Slack workspace where you can create apps, and optionally an Anthropic API key (the catalog marks it required; upstream it is only needed if you do not use a Claude subscription or Bedrock/Vertex) and a GitHub App or personal access token for repository access.
 
-### Key Features
-- AI-driven coding assistance in Slack
-- Thread-based conversations with context maintenance
-- Streaming responses for real-time interaction
-- Markdown formatting support
-- Working directory management
-- GitHub integration with App support for enhanced security
-- Open-source with no vendor lock-in
+### Step 1: Create the Slack app
+Go to [api.slack.com/apps](https://api.slack.com/apps), choose Create New App, then "From an app manifest", pick your workspace and paste this manifest (recommended; manual setup needs the same bot scopes, event subscriptions, Socket Mode and an app-level token):
 
-## Video Tutorial
-
-Watch the complete setup guide: [Claude Code Slackbot Setup Tutorial](https://youtu.be/A-L21IFxPIA?si=cdvcVmtCZ4LQGME9)
-
-## Prerequisites
-
-Before setting up the Claude Code Slack Bot, ensure you have:
-
-- Node.js 18+ installed
-- A Slack workspace with admin permissions
-- An Anthropic API key for Claude access
-- (Optional) GitHub App or personal access token for repository integration
-
-## Step-by-Step Setup Instructions
-
-### Step 1: Create a Slack App
-
-#### Method 1: Using App Manifest (Recommended)
-
-1. Visit [api.slack.com/apps](https://api.slack.com/apps)
-2. Click **"Create New App"**
-3. Select **"From an app manifest"**
-4. Choose your workspace
-5. Copy the following manifest content:
 ```json
 {
-     "display_information": {
-       "name": "Claude Code Bot",
-       "description": "AI-powered coding assistant using Claude Code SDK",
-       "background_color": "#4A154B",
-       "long_description": "This bot integrates Claude Code SDK with Slack to provide AI-powered coding assistance directly in your workspace. It supports streaming responses, maintains conversation context, and can help with code reviews, debugging, and general programming questions."
-     },
-     "features": {
-       "app_home": {
-         "home_tab_enabled": false,
-         "messages_tab_enabled": true,
-         "messages_tab_read_only_enabled": false
-       },
-       "bot_user": {
-         "display_name": "Claude Code",
-         "always_online": true
-       }
-     },
-     "oauth_config": {
-       "scopes": {
-         "bot": [
-           "app_mentions:read",
-           "channels:history",
-           "chat:write",
-           "chat:write.public",
-           "im:history",
-           "im:read",
-           "im:write",
-           "users:read",
-           "reactions:read",
-           "reactions:write",
-           "channels:read"
-         ]
-       }
-     },
-     "settings": {
-       "event_subscriptions": {
-         "bot_events": [
-           "app_mention",
-           "message.im",
-           "member_joined_channel"
-         ]
-       },
-       "interactivity": {
-         "is_enabled": false
-       },
-       "org_deploy_enabled": false,
-       "socket_mode_enabled": true,
-       "token_rotation_enabled": false
-     }
-   }
-```
-6. Paste the manifest content and create the app
-
-#### Method 2: Manual Setup
-
-If you prefer manual setup, create a new Slack app and configure:
-- Bot token scopes
-- Event subscriptions
-- Socket mode
-- App-level tokens
-
-### Step 2: Configure Slack App Permissions
-
-1. **Install the app to your workspace**:
-   - Go to "Install App" in your app settings
-   - Click "Install to Workspace"
-   - Authorize the required permissions
-
-2. **Copy the Bot User OAuth Token**:
-   - Navigate to "OAuth & Permissions"
-   - Copy the "Bot User OAuth Token" (starts with `xoxb-`)
-
-3. **Generate App-Level Token**:
-   - Go to "Basic Information" → "App-Level Tokens"
-   - Click "Generate Token and Scopes"
-   - Add `connections:write` scope
-   - Copy the generated token (starts with `xapp-`)
-
-4. **Get Signing Secret**:
-   - In "Basic Information" section
-   - Copy the "Signing Secret"
-
-### Step 3: GitHub Integration Setup (Optional)
-
-The bot supports GitHub integration for enhanced repository operations. You can choose between two authentication methods:
-
-#### Option A: GitHub App Integration (Recommended)
-
-GitHub Apps provide better security, granular permissions, and higher API rate limits compared to personal access tokens.
-
-**Step-by-Step GitHub App Setup:**
-
-1. **Create a GitHub App**:
-   - Go to [GitHub Settings → Developer settings → GitHub Apps](https://github.com/settings/apps)
-   - Click "New GitHub App"
-   - Fill in the required fields:
-     - **App name**: Choose a unique name (e.g., "Claude Code Bot - [Your Organization]")
-     - **Description**: "AI-powered coding assistant for Slack"
-     - **Homepage URL**: Your organization's URL or the bot's documentation
-     - **Webhook URL**: Leave empty (not needed for this integration)
-
-2. **Configure App Permissions**:
-   - **Repository permissions**:
-     - Contents: Read & Write
-     - Issues: Read & Write
-     - Pull requests: Read & Write
-     - Metadata: Read
-   - **Account permissions** (if needed):
-     - Members: Read
-     - Organization administration: Read
-
-3. **Generate Authentication Credentials**:
-   - In the app settings, scroll to "Private keys"
-   - Click "Generate a private key"
-   - Download the `.pem` file and keep it secure
-   - Note the **App ID** (displayed at the top of the settings page)
-
-4. **Install the App**:
-   - Click "Install App" in the left sidebar
-   - Choose the account/organization to install on
-   - Select repositories (all or specific ones)
-   - Note the **Installation ID** from the URL after installation (e.g., `https://github.com/settings/installations/12345678`)
-
-5. **Prepare Configuration Values**:
-   - **App ID**: From step 3
-   - **Private Key**: Content of the `.pem` file
-   - **Installation ID**: From step 4
-
-#### Option B: Personal Access Token (Legacy)
-
-For simpler setups or testing purposes:
-
-1. Go to [GitHub Settings → Developer settings → Personal access tokens](https://github.com/settings/tokens)
-2. Click "Generate new token (classic)"
-3. Select appropriate scopes based on your needs:
-   - `repo` - for private repository access
-   - `public_repo` - for public repository access
-   - `read:org` - for organization access
-4. Generate and copy the token
-
-**Note**: GitHub Apps are recommended for production use as they provide better security, institutional identity, and don't depend on a specific user account.
-
-### Step 4: Deploy via Open Source Cloud
-
-1. **Access the service**:
-   - Visit https://app.osaas.io/browse/mpociot-claude-code-slack-bot
-   - Click on the service to deploy
-
-2. **Configure instance options**:
-   - **Name**: Give your instance a descriptive name
-   - **Slack Bot Token**: Your `xoxb-` token
-   - **Slack App Token**: Your `xapp-` token  
-   - **Slack Signing Secret**: From your app's Basic Information
-   - **Anthropic API Key**: Your Claude API key
-   
-3. **For GitHub Integration** (choose one option):
-   - **Option A - GitHub App** (Recommended):
-     - **GitHub App ID**: Your GitHub App ID
-     - **GitHub Private Key**: Content of your `.pem` file
-     - **GitHub Installation ID**: Your installation ID
-   - **Option B - Personal Access Token**:
-     - **GitHub Token**: Your GitHub personal access token
-
-   **Recommended**: Store sensitive tokens and API keys as service secrets in Open Source Cloud for enhanced security. See the [Working with Secrets guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for detailed instructions.
-
-4. **Deploy the service**:
-   - Review your configuration
-   - Click deploy
-   - Wait for the service to start
-
-### Step 5: Test Your Bot
-
-1. **Invite the bot to a channel**:
-   ```
-   /invite @your-bot-name
-   ```
-
-2. **Test direct messaging**:
-   - Send a direct message to the bot
-   - Try asking for coding help or explanations
-
-3. **Test in threads**:
-   - Start a conversation in a thread
-   - Verify context is maintained across messages
-
-## Usage Examples
-
-### Basic Coding Help
-```
-@claude-code-bot Can you help me write a Python function to reverse a string?
-```
-
-### Code Review
-```
-@claude-code-bot Please review this JavaScript code:
-```javascript
-function calculateTotal(items) {
-    let total = 0;
-    for (let i = 0; i < items.length; i++) {
-        total += items[i].price;
+  "display_information": {
+    "name": "Claude Code Bot",
+    "description": "AI-powered coding assistant using Claude Code SDK",
+    "background_color": "#4A154B",
+    "long_description": "This bot integrates Claude Code SDK with Slack to provide AI-powered coding assistance directly in your workspace. It supports streaming responses, maintains conversation context, and can help with code reviews, debugging, and general programming questions."
+  },
+  "features": {
+    "app_home": {
+      "home_tab_enabled": false,
+      "messages_tab_enabled": true,
+      "messages_tab_read_only_enabled": false
+    },
+    "bot_user": {
+      "display_name": "Claude Code",
+      "always_online": true
     }
-    return total;
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": [
+        "app_mentions:read",
+        "channels:history",
+        "chat:write",
+        "chat:write.public",
+        "im:history",
+        "im:read",
+        "im:write",
+        "users:read",
+        "reactions:read",
+        "reactions:write",
+        "channels:read"
+      ]
+    }
+  },
+  "settings": {
+    "event_subscriptions": {
+      "bot_events": [
+        "app_mention",
+        "message.im",
+        "member_joined_channel"
+      ]
+    },
+    "interactivity": {
+      "is_enabled": false
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": true,
+    "token_rotation_enabled": false
+  }
 }
 ```
 
-### Debugging Assistance
+Then:
+1. Install the app to the workspace (Install App) and copy the Bot User OAuth Token from OAuth & Permissions (starts with `xoxb-`).
+2. Under Basic Information, App-Level Tokens, generate a token with the `connections:write` scope (starts with `xapp-`).
+3. Copy the Signing Secret from Basic Information.
+
+### Step 2: GitHub access (optional)
+Option A, GitHub App (recommended: better security, granular permissions, higher rate limits, not tied to a user account):
+1. In [GitHub Settings, Developer settings, GitHub Apps](https://github.com/settings/apps) create a new GitHub App. The webhook URL can be left empty.
+2. Repository permissions: Contents read & write, Issues read & write, Pull requests read & write, Metadata read.
+3. Generate a private key (a `.pem` file) and note the App ID.
+4. Install the app on the account or organization and choose repositories. The Installation ID is in the URL after installation, for example `https://github.com/settings/installations/12345678`.
+
+Option B, personal access token (legacy): create a classic token in [GitHub token settings](https://github.com/settings/tokens) with `repo` (private repositories), `public_repo` (public repositories) and `read:org` (organization access) as needed.
+
+### Step 3: Store the tokens as secrets and create the instance
+Create one service secret per token with `create-service-secret` on serviceId `mpociot-claude-code-slack-bot` (for example `slackbot`, `slackapp`, `slacksecret`, `anthropickey`). Then call `create-service-instance` with `serviceId: "mpociot-claude-code-slack-bot"`:
+
+```json
+{
+  "name": "claudebot",
+  "SlackBotToken": "{{secrets.slackbot}}",
+  "SlackAppToken": "{{secrets.slackapp}}",
+  "SlackSigningSecret": "{{secrets.slacksecret}}",
+  "AnthropicApiKey": "{{secrets.anthropickey}}"
+}
 ```
+
+Add the GitHub options (`GithubAppId`, `GithubPrivateKey`, `GithubInstallationId`, or `GithubToken`) if you want repository access. Wait for the instance to be running (`wait-for-service-ready`) and check `get-logs-for-instance` if the bot does not respond.
+
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| SlackBotToken | Yes | string, sensitive | Slack Bot User OAuth Token, under OAuth & Permissions after installing the app; format `xoxb-...`. Sets `SLACK_BOT_TOKEN`. |
+| SlackAppToken | Yes | string, sensitive | Slack App-Level Token with the `connections:write` scope, generated under Basic Information, App-Level Tokens, used for Socket Mode; format `xapp-...`. Sets `SLACK_APP_TOKEN`. |
+| SlackSigningSecret | Yes | string, sensitive | Signing Secret of the Slack app, under Basic Information. Sets `SLACK_SIGNING_SECRET`. |
+| AnthropicApiKey | Yes | string, sensitive | Anthropic API key used by Claude Code to answer requests; format `sk-ant-...`. Sets `ANTHROPIC_API_KEY`. Upstream it is only needed if you do not use a Claude subscription or Bedrock/Vertex. |
+| GithubAppId | No | string | Numeric ID of the GitHub App the bot uses to access GitHub (recommended over a personal token). Sets `GITHUB_APP_ID`; used together with the private key and installation ID. |
+| GithubPrivateKey | No | string, sensitive | PEM private key of the GitHub App. The upstream `.env` example gives it as one quoted line with literal `\n` line breaks (`-----BEGIN RSA PRIVATE KEY-----...`). Sets `GITHUB_PRIVATE_KEY`. |
+| GithubInstallationId | No | string | Numeric installation ID of the GitHub App on the account or organization whose repositories the bot should access. Sets `GITHUB_INSTALLATION_ID`; the bot logs available installation IDs if it is not set. |
+| GithubToken | No | string, sensitive | GitHub personal access token (format `ghp_...`) for Git CLI and GitHub access, a legacy fallback when no GitHub App is configured. Sets `GITHUB_TOKEN`. |
+
+All sensitive options should be service secrets passed as `{{secrets.NAME}}` as the whole field value. Changing a secret later does not restart a running instance.
+
+## Using the instance
+Invite the bot to a channel with `/invite @your-bot-name`, or send it a direct message. Start a thread to verify context is kept across messages. Examples:
+
+```
+@claude-code-bot Can you help me write a Python function to reverse a string?
+@claude-code-bot Please review this JavaScript code: ...
 @claude-code-bot I'm getting a "Cannot read property 'length' of undefined" error. Here's my code...
 ```
 
-## Troubleshooting
+Troubleshooting:
+* Bot not responding: check that all tokens are correct, the bot is invited to the channel and the instance is running.
+* Permission errors: check the bot scopes in the Slack app settings and that the app is installed to the workspace.
+* GitHub authentication problems: verify the App ID, Installation ID and private key, or the token scopes.
 
-### Common Issues
+## Limitations
+* Review code shared with the bot for sensitive information.
+* Restrict the bot to the channels that need it and rotate tokens regularly.
 
-**Bot not responding:**
-- Verify all tokens are correctly configured
-- Check that the bot is invited to the channel
-- Ensure the service is running in Open Source Cloud dashboard
-
-**Permission errors:**
-- Verify bot has necessary scopes in Slack app settings
-- Ensure app is installed to workspace
-
-**Authentication issues:**
-- Double-check all API keys and tokens
-- For GitHub App integration: Verify App ID, Installation ID, and private key are correct
-- For GitHub tokens: Verify token has appropriate scopes for your repositories
-
-### Support
-
-- **Open Source Cloud Support**: Contact support through the Open Source Cloud platform
-- **Community**: Join discussions in the [Open Source Cloud Slack community](https://slack.osaas.io)
-
-## Usage
-
-Running an instance of this service consumes 10 usage tokens from your Open Source Cloud account.
-
-## Security Considerations
-
-- Store all tokens and API keys as service secrets in Open Source Cloud (see [Working with Secrets guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html))
-- Regularly rotate access tokens
-- Monitor bot usage and access logs
-- Restrict bot permissions to necessary channels only
-- Review code shared with the bot for sensitive information
-
-## Next Steps
-
-Once your Claude Code Slack Bot is running:
-
-1. Train your team on how to interact with the bot effectively
-2. Set up dedicated channels for coding discussions
-3. Explore advanced features like GitHub App integration for enhanced security and functionality
-4. Monitor usage and optimize configurations
-5. Consider integrating with your existing development workflows
-
-The Claude Code Slack Bot transforms your development process by bringing powerful AI assistance directly into your team's communication hub.
+## Resources
+* [Claude Code Slack Bot on GitHub](https://github.com/mpociot/claude-code-slack-bot)
+* [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html)
+* [Open Source Cloud Slack community](https://slack.osaas.io)
