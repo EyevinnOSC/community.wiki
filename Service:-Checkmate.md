@@ -1,42 +1,56 @@
-# Getting Started
+# Checkmate
 
-[Checkmate](https://github.com/bluewave-labs/checkmate) is an open source uptime and infrastructure monitoring tool. It tracks HTTP endpoints, ping targets, and services, sends alerts when they go down, and displays response time history and availability percentages on a clean dashboard. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/bluewave-labs-checkmate).
+Checkmate (serviceId `bluewave-labs-checkmate`, [catalog page](https://app.osaas.io/dashboard/service/bluewave-labs-checkmate)) is an open source uptime and infrastructure monitoring tool. It is a long-running service instance. License: AGPL-3.0.
 
-## Prerequisites
+## What it can do
+* Monitor HTTP/HTTPS endpoints (status code or response body), ping targets and TCP ports.
+* Show uptime percentage and response time history on a dashboard.
+* Send alerts when a monitor changes state (up to down, down to up) through channels such as email, Slack webhook or PagerDuty.
+* Invite additional users from the web UI.
 
-- An [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+Call `create-service-instance` with `serviceId: "bluewave-labs-checkmate"`. Only `name` is required (alphanumeric, at most 20 characters). No other OSC service is needed.
 
-## Step 1: Create a Checkmate instance
+```json
+{ "name": "mycheckmate" }
+```
 
-Navigate to the [Checkmate service page](https://app.osaas.io/dashboard/service/bluewave-labs-checkmate) and click **Create checkmate**. Enter a name (alphanumeric, no spaces) and click **Create**.
+With email notifications through your own SMTP server:
 
-Wait for the instance status to turn green.
+```json
+{
+  "name": "mycheckmate",
+  "SystemEmailHost": "smtp.example.com",
+  "SystemEmailPort": "587",
+  "SystemEmailAddress": "alerts@example.com",
+  "SystemEmailPassword": "{{secrets.smtppwd}}"
+}
+```
 
-## Step 2: Create your admin account
+Verify with `wait-for-service-ready` or `get-instance-status`, then use `describe-service-instance` for the URL. Open it: Checkmate has no default credentials and shows a registration form on first launch; the first account you create is the admin account.
 
-Click the running instance URL to open the Checkmate web UI. Checkmate does not ship with default credentials — on first launch it shows a registration form. Enter your email and password to create the admin account. Subsequent users can be invited from **Settings → Team**.
+## Options
 
-## Step 3: Add a monitor
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| SystemEmailHost | No | string | Hostname of the SMTP server Checkmate uses to send system emails. Catalog gives no description; meaning inferred from the name. |
+| SystemEmailPort | No | string | Port of that SMTP server. |
+| SystemEmailAddress | No | string | Email address (SMTP account) used as sender. |
+| SystemEmailPassword | No | string, sensitive | Password for that SMTP account. Store as a secret and pass `{{secrets.NAME}}`. |
 
-1. Click **Add Monitor** in the dashboard.
-2. Choose a monitor type:
-   - **HTTP/HTTPS** — checks a URL for a specific status code or response body
-   - **Ping** — ICMP ping to a hostname or IP
-   - **Port** — checks whether a TCP port is open
-3. Set the check interval (e.g. every 1 minute) and optionally configure alert thresholds.
-4. Save the monitor. Checkmate starts checking immediately and displays uptime and response time history.
+`{{secrets.NAME}}` must be the entire field value. Overwriting a secret does not restart a running instance.
 
-## Step 4: Configure alerts
+## Using the instance
+1. In the web UI choose Add Monitor and pick a type: HTTP/HTTPS, Ping or Port.
+2. Set the check interval and optional alert thresholds and save; checks start immediately.
+3. Add alert channels under Settings, Notifications. Invite users under Settings, Team.
 
-Go to **Settings → Notifications** to add alert channels — email, Slack webhook, or PagerDuty. Alerts fire when a monitor changes state (up → down or down → up).
-
-## CLI usage
+Example with the OSC CLI:
 
 ```bash
-osc create bluewave-labs-checkmate mycheckmate
+npx @osaas/cli create bluewave-labs-checkmate mycheckmate
 ```
 
 ## Resources
-
-- [Checkmate GitHub repository](https://github.com/bluewave-labs/checkmate)
-- [Checkmate documentation](https://github.com/bluewave-labs/checkmate#readme)
+* [Checkmate GitHub repository](https://github.com/bluewave-labs/checkmate)
