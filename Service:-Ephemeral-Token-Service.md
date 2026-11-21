@@ -1,27 +1,33 @@
-# Getting Started
+# Ephemeral Token Service
 
-Ephemeral Token Service creates short-lived API tokens for the [OpenAI Realtime API](https://platform.openai.com/docs/guides/realtime). It lets browser and mobile apps connect directly to OpenAI without shipping your permanent OpenAI API key to the client. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-ephtoken-svc).
+Ephemeral Token Service ([source](https://github.com/Eyevinn/ephtoken-svc), serviceId `eyevinn-ephtoken-svc`) creates short-lived API tokens for the [OpenAI Realtime API](https://platform.openai.com/docs/guides/realtime), so browser and mobile apps can connect directly to OpenAI without shipping your permanent OpenAI API key to the client. Service page: https://app.osaas.io/dashboard/service/eyevinn-ephtoken-svc. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT.
 
-## Prerequisites
+## What it can do
+* Issue an ephemeral OpenAI Realtime client token from a `/session` endpoint.
+* Keep the permanent OpenAI API key on the server side only.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-- An OpenAI API key with access to the Realtime API
+## Creating an instance
+You need an OpenAI API key with access to the Realtime API. The service has no dependencies on other OSC services.
 
-## Step 1: Store the OpenAI API key as a secret
+1. Store the key with `create-service-secret` (serviceId `eyevinn-ephtoken-svc`, for example name `openaikey`).
+2. Create the instance with `create-service-instance`, `serviceId: "eyevinn-ephtoken-svc"`:
 
-Navigate to the [Ephemeral Token Service page](https://app.osaas.io/dashboard/service/eyevinn-ephtoken-svc) in the OSC web console and open the **Service Secrets** tab. Create a secret named `openaikey` and paste your OpenAI API key as the value.
+```json
+{ "name": "mytokens", "OpenAiApiKey": "{{secrets.openaikey}}" }
+```
 
-## Step 2: Create the instance
+3. Wait for it to be running (`wait-for-service-ready` or `get-instance-status`) and get the URL with `describe-service-instance`.
 
-Click **Create ephtoken-svc** and fill in:
+## Options
 
-- **Name**: a name for your instance (alphanumeric only, e.g. `mytokens`)
-- **OpenAiApiKey**: `{{secrets.openaikey}}`
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only (`^\w+$`), at most 20 characters. |
+| OpenAiApiKey | Yes | string, sensitive | OpenAI API key used by the service to create Realtime sessions. Store it as a service secret and pass it as `{{secrets.NAME}}` (whole field value only). |
 
-Click **Create** and wait for the status indicator to turn green.
+Overwriting a secret does not restart a running instance.
 
-## Step 3: Request an ephemeral token
-
+## Using the instance
 The service has no default admin user and no web UI. Call the `/session` endpoint to get a token:
 
 ```bash
@@ -41,33 +47,27 @@ The response contains a `client_secret` with the token value and its expiry time
 
 If OpenAI rejects the request, the service returns HTTP 500 with `{ "message": "..." }`. A `GET /` request returns a plain-text greeting and can be used as a health check.
 
-## Usage example
-
-Fetch a token from your own backend or directly from the browser, then use it as the credential when opening a Realtime session:
+Fetch a token from your backend or browser and use it as the bearer credential when opening a Realtime session:
 
 ```typescript
 const res = await fetch(`${tokenServiceUrl}/session`);
 const { client_secret } = await res.json();
-
-// Use client_secret.value as the bearer token towards the OpenAI Realtime API
 const ephemeralKey = client_secret.value;
 ```
 
 The token is short-lived, so request a new one each time a session starts.
 
-## CLI usage
+With the OSC CLI:
 
 ```bash
 osc secret create eyevinn-ephtoken-svc openaikey --value "<your-openai-api-key>"
 osc create eyevinn-ephtoken-svc mytokens -o OpenAiApiKey="{{secrets.openaikey}}"
 ```
 
-## Notes
-
-- The `/session` endpoint has no authentication of its own. Anyone who can reach the instance URL can request tokens that are billed to your OpenAI account, so restrict access to the instance if the URL is not meant to be public.
-- Sessions are created with the model `gpt-4o-realtime-preview-2024-12-17` and the voice `verse`.
+## Limitations
+* The `/session` endpoint has no authentication of its own. Anyone who can reach the instance URL can request tokens billed to your OpenAI account, so restrict access if the URL is not meant to be public.
+* Sessions are created with the model `gpt-4o-realtime-preview-2024-12-17` and the voice `verse`.
 
 ## Resources
-
-- [Ephemeral Token Service on GitHub](https://github.com/Eyevinn/ephtoken-svc)
-- [OpenAI Realtime API documentation](https://platform.openai.com/docs/guides/realtime)
+* [Ephemeral Token Service on GitHub](https://github.com/Eyevinn/ephtoken-svc)
+* [OpenAI Realtime API documentation](https://platform.openai.com/docs/guides/realtime)
