@@ -1,60 +1,62 @@
-# Getting Started
+# Encore Profile Server
 
-[Encore Profile Server](https://app.osaas.io/dashboard/service/grusell-encore-profile-server) is an open source HTTP server that stores and serves [SVT Encore](Service:-SVT-Encore) transcoding profiles from an S3-compatible object store. Instead of embedding profiles inside Encore's configuration, you store YAML or JSON profile files in a bucket and point Encore at this server — making it easy to update profiles without restarting your transcoding pipeline.
+[Encore Profile Server](https://app.osaas.io/dashboard/service/grusell-encore-profile-server) (serviceId `grusell-encore-profile-server`) is an open source HTTP server that stores and serves [SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html) transcoding profiles from an S3-compatible object store. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. Source: [grusell/encore-profile-server](https://github.com/grusell/encore-profile-server).
 
-It also exposes a `/feelinglucky` endpoint that can generate new profiles using the Anthropic Claude API, given a free-text instruction.
+## What it can do
+* Serve YAML or JSON Encore profile files stored in a bucket, so profiles can be updated without restarting the transcoding pipeline.
+* List profiles (`/profiles`) and fetch a profile by name (`/profiles/<name>`).
+* Generate new profiles from a free-text instruction through the `/feelinglucky` endpoint using the Anthropic Claude API (requires `anthropicApiKey`).
 
-## Prerequisites
+## Creating an instance
+Create first, and confirm running:
+* A [MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) instance (`minio-minio`), for example `{ "name": "profilestore", "RootUser": "myuser", "RootPassword": "{{secrets.miniopwd}}" }` (the password must be at least 10 characters with lower case, upper case and a digit). Read its internal endpoint with `describe-service-instance`.
+* A bucket named `encore-profiles` (or your own name) in MinIO containing your Encore profile YAML/JSON files.
+* An [SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html) instance that will consume the profiles.
 
-- An OSC account. [Sign up here](https://app.osaas.io/).
-- A running [MinIO](Service:-MinIO) instance (or any S3-compatible store) to hold the profile files.
-- A running [SVT Encore](Service:-SVT-Encore) instance that will consume the profiles.
+Then create the profile server with `create-service-instance` and `serviceId: "grusell-encore-profile-server"`:
 
-## Step 1: Create a MinIO instance
+```json
+{
+  "name": "myprofileserver",
+  "s3Endpoint": "<minio-internal-url>",
+  "s3AccessKey": "{{secrets.miniouser}}",
+  "s3SecretKey": "{{secrets.miniopwd}}",
+  "s3Bucket": "encore-profiles"
+}
+```
 
-Navigate to [MinIO](https://app.osaas.io/dashboard/service/minio-minio) and create an instance. Note the internal URL, root user, and root password shown on the instance card.
+The catalog associates `s3Endpoint` with `minio-minio` over the internal route (http, without credentials or path). Read the instance URL with `describe-service-instance`. Then configure your Encore instance to use the profile server URL as its profile source; see the [SVT Encore documentation](https://github.com/svt/encore) for the configuration key.
 
-Create a bucket named `encore-profiles` inside MinIO (use the MinIO web console at the instance's public URL and log in with the root credentials).
+## Options
 
-Upload your Encore profile YAML files to that bucket.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/word characters only (`^\w+$`), at most 20 characters. |
+| s3Endpoint | No | string | Endpoint URL of the S3-compatible storage holding the profiles (MinIO, AWS S3, others). Default `http://localhost:9000`. Use the MinIO internal URL on OSC. |
+| s3Region | No | string | Region identifier of the storage. Default `us-east-1`. |
+| s3AccessKey | No | string, sensitive | Access key ID for the storage. Default `minioadmin`. For MinIO this is its RootUser. |
+| s3SecretKey | No | string, sensitive | Secret access key for the storage. Default `minioadmin`. For MinIO this is its RootPassword. |
+| s3Bucket | No | string | Bucket containing the profile files (YAML/JSON). Default `encore-profiles`. |
+| s3Prefix | No | string | Path prefix inside the bucket that limits profile discovery, for example `prod/profiles`. Default empty (whole bucket). |
+| anthropicApiKey | No | string, sensitive | Anthropic API key. Only needed for AI profile generation via `/feelinglucky`; without it that endpoint does not work. |
+| anthropicModel | No | string | Claude model used by `/feelinglucky`. Default `claude-sonnet-4-5-20250929`. |
 
-## Step 2: Create an Encore Profile Server instance
+Pass sensitive options as `{{secrets.NAME}}` (created with `create-service-secret`); a reference must be the whole field value.
 
-Navigate to [Encore Profile Server](https://app.osaas.io/dashboard/service/grusell-encore-profile-server) → **Create encore-profile-server** and fill in:
-
-| Field | Required | Description |
-|---|---|---|
-| **name** | Yes | Instance name (alphanumeric). |
-| **s3Endpoint** | No | Internal URL of your MinIO instance. Default: `http://localhost:9000`. |
-| **s3Region** | No | S3 region identifier. Default: `us-east-1`. |
-| **s3AccessKey** | No | MinIO root user (access key). Default: `minioadmin`. |
-| **s3SecretKey** | No | MinIO root password (secret key). Default: `minioadmin`. |
-| **s3Bucket** | No | Bucket containing the profile files. Default: `encore-profiles`. |
-| **s3Prefix** | No | Optional path prefix to limit profile discovery to a subfolder. |
-| **anthropicApiKey** | No | Anthropic API key — only required for the `/feelinglucky` AI profile generation endpoint. |
-| **anthropicModel** | No | Claude model to use for profile generation. Default: `claude-sonnet-4-5-20250929`. |
-
-Click **Create**. Once the status turns green, note the instance URL.
-
-## Step 3: Point SVT Encore at the profile server
-
-Update your Encore instance configuration to use the profile server URL as its profile source. Refer to the [SVT Encore documentation](https://github.com/svt/encore) for the specific configuration key — typically `profilesUrl` or an equivalent field in the Encore config.
-
-## Usage example
-
+## Using the instance
 List available profiles:
 
 ```bash
 curl https://<profile-server-url>/profiles
 ```
 
-Fetch a specific profile by name:
+Fetch a specific profile:
 
 ```bash
 curl https://<profile-server-url>/profiles/program
 ```
 
-Generate a new profile with AI (requires `anthropicApiKey`):
+Generate a profile with AI (requires `anthropicApiKey`):
 
 ```bash
 curl -X POST https://<profile-server-url>/feelinglucky \
@@ -62,7 +64,7 @@ curl -X POST https://<profile-server-url>/feelinglucky \
   -d '{"instruction": "Create a profile for 1080p ABR with 3 quality levels targeting streaming"}'
 ```
 
-## CLI usage
+OSC CLI:
 
 ```bash
 # Create a MinIO instance first
@@ -78,9 +80,17 @@ osc create grusell-encore-profile-server myprofileserver \
   -o s3Bucket="encore-profiles"
 ```
 
-## Resources
+## MinIO options
+The storage dependency is service `minio-minio` (see [MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)). License AGPL-3.0.
 
-- [OSC service page](https://app.osaas.io/dashboard/service/grusell-encore-profile-server)
-- [Service: SVT Encore](Service:-SVT-Encore) — the transcoding backend that consumes these profiles
-- [Service: MinIO](Service:-MinIO) — S3-compatible storage for profile files
-- [Service: SVT Encore GUI](Service:-SVT-Encore-GUI) — browser dashboard for submitting Encore jobs
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric/word characters only, at most 20 characters. |
+| RootUser | No | string | Admin user name; the access key ID (AWS_ACCESS_KEY_ID / S3_ACCESS_KEY_ID) for S3 clients. Generated by the system if left empty. |
+| RootPassword | No | string, sensitive | Admin password; the secret access key (AWS_SECRET_ACCESS_KEY / S3_SECRET_ACCESS_KEY) for S3 clients. Must match `^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{10,}$` (at least 10 characters with a lower case letter, an upper case letter and a digit). Generated by the system if left empty. |
+
+## Resources
+* [Encore Profile Server on GitHub](https://github.com/grusell/encore-profile-server)
+* [SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html), the transcoding backend that consumes these profiles
+* [MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html), S3-compatible storage for profile files
+* [SVT Encore GUI](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore-GUI.html), browser dashboard for submitting Encore jobs
