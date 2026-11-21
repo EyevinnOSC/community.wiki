@@ -1,135 +1,81 @@
-# Getting Started
+# Web Video Review
 
-Stream and analyze broadcast video files stored in S3-compatible storage with the open source tool [Web Video Review](https://github.com/Eyevinn/web-video-review) running as a [service in Eyevinn Open Source Cloud](https://app.osaas.io/browse/eyevinn-web-video-review). This professional web application provides real-time video streaming, advanced analysis tools, and comprehensive video review capabilities without the need to host your own infrastructure.
+[Web Video Review](https://app.osaas.io/dashboard/service/eyevinn-web-video-review) (serviceId `eyevinn-web-video-review`) streams and analyzes broadcast video files stored in S3-compatible storage, in the browser. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 50 GiB of storage per instance. License: MIT. Source: [Eyevinn/web-video-review](https://github.com/Eyevinn/web-video-review).
 
-**Storage:** up to 50 GiB per instance.
+## What it can do
+* Stream videos directly from an S3 bucket with real-time HLS, transcoding on demand for various formats (MP4, MOV, AVI, MKV, MXF, MPEG-TS, M2TS).
+* Measure EBU R128 loudness, show audio waveforms and generate video thumbnails.
+* Navigate with a dynamic, frame-accurate timeline with thumbnails.
+* Review and switch between multiple audio tracks.
+* Cache thumbnails and analysis data for performance.
 
-## Prerequisites
+## Creating an instance
+You need a bucket with video files in S3-compatible storage, for example a MinIO instance on OSC (`minio-minio`, see [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)). Confirm it is running first.
 
-- If you have not already done so, [sign up for an OSC account](https://app.osaas.io/).
-- A storage bucket containing video files for review. Create and manage storage buckets with the [open web service MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html).
-- Video files stored in S3-compatible storage in supported formats (MP4, MOV, AVI, MKV, MXF, MPEG-TS, M2TS).
+1. Store the storage credentials as service secrets with `create-service-secret` (serviceId `eyevinn-web-video-review`), for example `accesskeyid` and `secretaccesskey`. The credentials need `s3:ListBucket` and `s3:GetObject` on the bucket.
+2. Create the instance with `create-service-instance`, `serviceId: "eyevinn-web-video-review"`:
 
-## Store access credentials as secrets
+```json
+{
+  "name": "videoreview",
+  "AccessKeyId": "{{secrets.accesskeyid}}",
+  "SecretAccessKey": "{{secrets.secretaccesskey}}",
+  "Bucket": "your-video-bucket-name",
+  "s3Endpoint": "https://your-minio-endpoint.com"
+}
+```
 
-Create secrets for the access credentials to the storage server, for example `accesskeyid` and `secretaccesskey`. Read the [guide on how to work with secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for instructions on how to create a secret and refer to it.
-
-## What is Web Video Review?
-
-Web Video Review is a professional video review application that enables you to:
-
-- **Stream videos directly from S3**: Access video files stored in S3-compatible storage with real-time HLS streaming
-- **Advanced video analysis**: EBU R128 loudness measurement, audio waveform visualization, and video thumbnail generation
-- **Timeline navigation**: Dynamic timeline controls for precise video navigation and review
-- **Multi-track audio support**: Review and analyze multiple audio tracks within video files
-- **Broadcast format support**: Native support for professional broadcast formats including MXF, TS, and M2TS
-
-<img width="1463" height="842" alt="Skärmavbild 2025-11-05 kl  14 30 52" src="https://github.com/user-attachments/assets/d369e354-5742-4585-8520-947b3cac2951" />
-
-## Setting up Web Video Review
-
-### Step 1: Create Web Video Review Instance
-
-Navigate to the [Web Video Review service](https://app.osaas.io/browse/eyevinn-web-video-review) in the OSC web user interface.
-
-Click on the "Create service" button to create a new instance.
-
-Enter the following required values in the creation dialog:
-
-- **Name**: `video-review` (or your preferred instance name)
-- **AccessKeyId**: `{{secrets.accesskeyid}}`
-- **SecretAccessKey**: `{{secrets.secretaccesskey}}`
-- **Bucket**: `your-video-bucket-name`
-
-Optional configuration parameters:
-
-- **s3Region**: Specify if using AWS S3 (e.g., `us-east-1`)
-- **s3Endpoint**: Custom S3 endpoint URL (required for MinIO or other S3-compatible services)
-- **awsSessionToken**: AWS session token if using temporary credentials
-
-You can also create the instance using the [OSC command line tool](https://docs.osaas.io/osaas-api-docs/docs/cli/usage.html):
+Use `wait-for-service-ready` or `get-instance-status`, then `describe-service-instance` for the instance URL. With the OSC CLI:
 
 ```bash
-% npx -y @osaas/cli create eyevinn-web-video-review video-review \
+npx -y @osaas/cli create eyevinn-web-video-review video-review \
   -o AccessKeyId="{{secrets.accesskeyid}}" \
   -o SecretAccessKey="{{secrets.secretaccesskey}}" \
   -o Bucket="your-video-bucket-name" \
   -o s3Endpoint="https://your-minio-endpoint.com"
 ```
 
-### Step 2: Access the Video Review Interface
-
-Once the instance is created, you can access the video review interface using the provided URL from the instance card. Open the URL in your web browser to access the Web Video Review application.
-
-## Using Web Video Review
-
-### Browsing Video Files
-
-1. **Video Library**: Browse your video files in the sidebar, organized by your S3 bucket structure
-2. **File Selection**: Click on any video file to load it for review
-3. **Format Support**: The application automatically handles transcoding for various video formats
-
-### Video Analysis Features
-
-<img width="1464" height="844" alt="Skärmavbild 2025-11-05 kl  14 31 12" src="https://github.com/user-attachments/assets/3590f770-ea45-43ad-b955-d70638190afc" />
-
-#### Timeline Navigation
-- Use the timeline controls for precise navigation through your video content
-- Scrub through videos with frame-accurate positioning
-- View video thumbnails along the timeline for quick visual reference
-
-#### Audio Analysis
-- **EBU R128 Loudness Measurement**: Real-time loudness analysis for broadcast compliance
-- **Audio Waveform Visualization**: Visual representation of audio levels and characteristics
-- **Multi-track Support**: Switch between and analyze different audio tracks in your video files
-
-#### Video Review Tools
-- **Live HLS Streaming**: Smooth video playback directly from S3 storage
-- **Dynamic Thumbnail Generation**: Automatic thumbnail creation for timeline navigation
-- **Broadcast Format Support**: Native support for professional formats like MXF and MPEG-TS
-
-### Example Use Cases
-
-#### Broadcast Content Review
-Review broadcast-ready content for technical compliance:
+For AWS S3, omit `s3Endpoint` and set `s3Region`, for example:
 
 ```bash
-% npx -y @osaas/cli create eyevinn-web-video-review broadcast-review \
-  -o AccessKeyId="{{secrets.accesskeyid}}" \
-  -o SecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o Bucket="broadcast-content" \
-  -o s3Endpoint="https://broadcast-storage.minio.example.com"
-```
-
-Access the interface to review MXF files, check audio levels, and verify technical specifications.
-
-#### Post-Production Review
-Set up a review workflow for post-production content:
-
-```bash
-% npx -y @osaas/cli create eyevinn-web-video-review post-production \
+npx -y @osaas/cli create eyevinn-web-video-review post-production \
   -o AccessKeyId="{{secrets.accesskeyid}}" \
   -o SecretAccessKey="{{secrets.secretaccesskey}}" \
   -o Bucket="post-production-files" \
   -o s3Region="us-west-2"
 ```
 
-Review final cuts, check audio synchronization, and validate content before distribution.
+## Options
 
-## Performance and Technical Notes
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| AccessKeyId | Yes | string, sensitive | Access key ID for the S3-compatible storage (AWS S3, MinIO and others) holding the videos. Maps to `S3_ACCESS_KEY_ID`. |
+| SecretAccessKey | Yes | string, sensitive | Secret access key paired with the access key ID. Maps to `S3_SECRET_ACCESS_KEY`. |
+| Bucket | Yes | string | Name of the S3 bucket containing the video files, for example `my-video-bucket`. Maps to `S3_BUCKET`. |
+| s3Region | No | string | S3 region of the bucket, for example `us-east-1` (upstream default). Maps to `S3_REGION`. |
+| s3Endpoint | No | string | Endpoint URL for S3-compatible storage such as MinIO, for example `https://your-minio-endpoint.com`. Leave empty for AWS S3. Maps to `S3_ENDPOINT`; path-style access is used. |
+| awsSessionToken | No | string, sensitive | Temporary session token, needed only with temporary AWS (STS) credentials. Maps to `AWS_SESSION_TOKEN`; leave empty for long-lived keys. |
 
-- **On-demand Transcoding**: The application performs video transcoding as needed for optimal streaming performance
-- **Dynamic Caching**: Thumbnails and analysis data are cached for improved performance
-- **HLS Streaming**: Efficient adaptive streaming ensures smooth playback across different network conditions
-- **S3 Integration**: Direct integration with S3-compatible storage eliminates the need for local file transfers
+The credential options are secrets: pass them as `{{secrets.NAME}}`, as the entire field value.
+
+## Using the instance
+Open the instance URL in a browser. The video library in the sidebar mirrors your bucket structure; select a file to load it for review. The application handles transcoding for various formats automatically.
+
+![Web Video Review player](https://github.com/user-attachments/assets/d369e354-5742-4585-8520-947b3cac2951)
+
+![Web Video Review analysis](https://github.com/user-attachments/assets/3590f770-ea45-43ad-b955-d70638190afc)
+
+Typical uses: reviewing broadcast-ready content (MXF files, audio levels, technical specs) and post-production review (final cuts, audio synchronization) before distribution.
 
 ## Troubleshooting
+* Videos not loading: verify the S3 credentials are correct and the bucket is accessible.
+* Access denied: check that the credentials have read permissions (`s3:ListBucket`, `s3:GetObject`) on the bucket.
+* Playback issues: make sure the files are in a supported format and stored in S3.
+* Slow loading: check network connectivity to the S3 endpoint; a CDN can help.
 
-- **Videos not loading**: Verify that your S3 credentials are correct and the bucket is accessible
-- **Playback issues**: Ensure your video files are in supported formats and properly stored in S3
-- **Access denied errors**: Check that your S3 credentials have read permissions for the specified bucket
-- **Slow loading**: Verify network connectivity to your S3 endpoint and consider using a CDN for better performance
-
-## Support
-
-Join our [Slack workspace](https://slack.osaas.io/) for real-time support and to connect with other users working with video review workflows.
+## Resources
+* [Web Video Review on GitHub](https://github.com/Eyevinn/web-video-review)
+* [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
+* [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html)
+* [Slack workspace](https://slack.osaas.io/) for support
