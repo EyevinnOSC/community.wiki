@@ -1,71 +1,72 @@
-# Getting Started
+# Lyrion Music Server
 
-[Lyrion Music Server](https://lyrion.org) (formerly Logitech Media Server / Squeezebox Server) is an open source music streaming server that organises your music library and streams it to Squeezebox hardware players, software players (Squeezelite, the Lyrion app), or any UPnP/DLNA renderer. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/lms-community-slimserver).
+[Lyrion Music Server](https://app.osaas.io/dashboard/service/lms-community-slimserver) (serviceId `lms-community-slimserver`), formerly Logitech Media Server / Squeezebox Server, is an open source music streaming server that organises a music library and streams it to Squeezebox hardware players, software players (Squeezelite, the Lyrion app) or any UPnP/DLNA renderer. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 50 GiB of storage per instance. Source: [LMS-Community/slimserver](https://github.com/LMS-Community/slimserver).
 
-**Storage:** up to 50 GiB per instance.
+## What it can do
+* Stream local and internet music to players on Windows, macOS, Linux and hardware players.
+* Read a music library from an S3-compatible bucket (AWS S3, MinIO and others) in addition to uploaded files.
+* Provide a web UI with a first-run setup wizard (music folder, audio formats and plugins, optional server password).
 
-## Prerequisites
+## Creating an instance
+A music bucket is optional. To use MinIO on OSC for the library, create a MinIO instance first (`minio-minio`, see [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)), upload your music, and read its endpoint and credentials with `describe-service-instance`. Store the credentials with `create-service-secret` (serviceId `lms-community-slimserver`).
 
-- An [Eyevinn OSC account](https://app.osaas.io/)
-- A music library stored in an S3-compatible bucket (optional — you can also use the server's built-in scanner with uploaded files)
+Create the instance with `create-service-instance`, `serviceId: "lms-community-slimserver"`. A minimal instance needs only a name:
 
-## Step 1: Create a Lyrion Music Server instance
-
-Navigate to the [Lyrion Music Server service page](https://app.osaas.io/dashboard/service/lms-community-slimserver) and click **Create slimserver**. Fill in:
-
-| Field | Required | Description |
-|---|---|---|
-| **name** | Yes | Alphanumeric identifier for this instance |
-| **MusicBucketUrl** | No | URL or path to an S3 bucket containing your music files (e.g. `s3://my-music-bucket`) |
-| **S3EndpointUrl** | No | Endpoint for S3-compatible storage other than AWS (e.g. `https://minio.example.com`) |
-| **S3AccessKeyId** | No | AWS or S3-compatible access key ID |
-| **S3SecretAccessKey** | No | AWS or S3-compatible secret access key |
-| **S3Region** | No | AWS region of the bucket (e.g. `eu-north-1`) |
-
-Click **Create** and wait for the instance to turn green.
-
-## Step 2: Open the web interface
-
-Click the running instance URL. The Lyrion Music Server web UI runs on the default HTTP port. On first run it launches a setup wizard that walks you through:
-
-1. Choosing the music folder (point it at the mounted S3 bucket or an uploaded directory)
-2. Selecting audio formats and plugins
-3. Setting an optional server password under **Settings → Security**
-
-The default setup has **no password** — set one immediately if the instance is reachable from the internet.
-
-## Step 3: Connect a player
-
-Install [Squeezelite](https://github.com/ralph-irving/squeezelite) or the [Lyrion app](https://lyrion.org/getting-started/) on your device. Point it at your server's hostname (shown in the OSC instance URL). The server auto-discovers players on the local network.
-
-## Using S3 as a music library
-
-If you store your music in MinIO on OSC:
-
-1. Create a [MinIO instance](https://app.osaas.io/dashboard/service/minio-minio) and upload your music files.
-2. Get the MinIO endpoint URL and credentials from the instance detail page.
-3. Create the Lyrion Music Server instance with:
-   - `MusicBucketUrl`: `s3://your-bucket-name`
-   - `S3EndpointUrl`: your MinIO instance URL
-   - `S3AccessKeyId` and `S3SecretAccessKey`: your MinIO root credentials
-
-## CLI usage
-
-```bash
-# Minimal instance (no S3)
-osc create lms-community-slimserver mylms
-
-# With MinIO S3 backend
-osc create lms-community-slimserver mylms \
-  -o MusicBucketUrl="s3://music" \
-  -o S3EndpointUrl="https://<minio-instance>.minio-minio.auto.prod-se.osaas.io" \
-  -o S3AccessKeyId="minioadmin" \
-  -o S3SecretAccessKey="<password>" \
-  -o S3Region="us-east-1"
+```json
+{ "name": "mylms" }
 ```
 
-## Resources
+With a MinIO music bucket:
 
-- [Lyrion Music Server documentation](https://lyrion.org/getting-started/)
-- [Lyrion GitHub repository](https://github.com/LMS-Community/slimserver)
-- [Squeezelite player](https://github.com/ralph-irving/squeezelite)
+```json
+{
+  "name": "mylms",
+  "MusicBucketUrl": "s3://music",
+  "S3EndpointUrl": "https://<minio-instance>.minio-minio.auto.prod-se.osaas.io",
+  "S3AccessKeyId": "{{secrets.s3key}}",
+  "S3SecretAccessKey": "{{secrets.s3secret}}",
+  "S3Region": "us-east-1"
+}
+```
+
+Use `wait-for-service-ready` or `get-instance-status`, then `describe-service-instance` for the instance URL. With the OSC CLI:
+
+```bash
+osc create lms-community-slimserver mylms
+```
+
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| MusicBucketUrl | No | string | URL or path of an S3 bucket containing music files for the server to access and stream, for example `s3://my-music-bucket`. |
+| S3EndpointUrl | No | string | Endpoint URL of S3-compatible storage other than AWS S3, such as MinIO or DigitalOcean Spaces, for example `https://minio.example.com`. |
+| S3AccessKeyId | No | string, sensitive | Access key ID for the S3 or S3-compatible storage. |
+| S3SecretAccessKey | No | string, sensitive | Secret access key paired with the access key ID. |
+| S3Region | No | string | AWS region of the bucket, for example `eu-north-1`. |
+
+Store the credential options as secrets and pass them as `{{secrets.NAME}}`, as the entire field value.
+
+### Dependency: MinIO options (`minio-minio`)
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. |
+| RootUser | No | string | Admin user name; used as the access key ID (`AWS_ACCESS_KEY_ID` / `S3_ACCESS_KEY_ID`) by S3 clients. |
+| RootPassword | No | string, sensitive | Admin password; used as the secret access key (`AWS_SECRET_ACCESS_KEY` / `S3_SECRET_ACCESS_KEY`) by S3 clients. |
+
+## Using the instance
+Open the instance URL. On first run a setup wizard walks you through choosing the music folder (point it at the S3 music bucket or an uploaded directory), selecting audio formats and plugins, and optionally setting a server password under **Settings > Security**. The default setup has no password; set one immediately if the instance is reachable from the internet.
+
+To connect a player, install [Squeezelite](https://github.com/ralph-irving/squeezelite) or the [Lyrion app](https://lyrion.org/getting-started/) and point it at the server's hostname from the instance URL.
+
+## Limitations
+* Storage is limited to 50 GiB per instance.
+* No password is set by default.
+
+## Resources
+* [Lyrion Music Server documentation](https://lyrion.org/getting-started/)
+* [Lyrion GitHub repository](https://github.com/LMS-Community/slimserver)
+* [Squeezelite player](https://github.com/ralph-irving/squeezelite)
+* [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
