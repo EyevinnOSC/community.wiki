@@ -1,44 +1,52 @@
-# Getting Started
-AI Code Reviewer is an open source service that uses the OpenAI API to automatically review pull requests and provide inline feedback on code quality, potential bugs, and style issues. Point it at your GitHub repository and it posts review comments directly on your PRs. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-ai-code-reviewer).
+# AI Code Reviewer
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-* An [OpenAI API key](https://platform.openai.com/api-keys) with access to the GPT-4 model family
+AI Code Reviewer (serviceId `eyevinn-ai-code-reviewer`, [catalog page](https://app.osaas.io/dashboard/service/eyevinn-ai-code-reviewer)) is an open source web service that uses the OpenAI API to review a GitHub repository or pull request and produce findings with file and line references. It is a long-running service instance. License: MIT.
 
-## Step 1: Store your OpenAI API key as a secret
+## What it can do
+* Review a GitHub repository (default branch or a `/tree/<ref>` URL) or a single pull request (`/pull/<number>` URL) from a web UI.
+* Report findings on code quality, potential bugs and style, with file and line references where they can be proven from the supplied context.
+* Return the exact commit reviewed, the files included, and any truncation or limitations.
 
-Before creating the instance, store your OpenAI API key as a Service Secret so it is never stored in plaintext. Navigate to the [AI Code Reviewer service](https://app.osaas.io/dashboard/service/eyevinn-ai-code-reviewer). Go to the **Service Secrets** tab and click **New Secret**.
+## Creating an instance
+Find the id with `list-available-services`, read the options with `get-service-schema`, then call `create-service-instance` with `serviceId: "eyevinn-ai-code-reviewer"`. Instance names are alphanumeric, at most 20 characters. The service has no OSC service dependencies, but you need an OpenAI API key.
 
-Create a secret named `openaikey` with your OpenAI API key as the value.
+1. Store the key as a secret: `create-service-secret` with `serviceId: "eyevinn-ai-code-reviewer"`, name `openaikey` and your OpenAI API key as value.
+2. Create the instance:
 
-## Step 2: Create the AI Code Reviewer instance
+```json
+{ "name": "myreviewer", "OpenAiApiKey": "{{secrets.openaikey}}" }
+```
 
-Go to the **My ai-code-reviewers** tab and click **Create ai-code-reviewer**. Fill in:
+3. Use `wait-for-service-ready` or `get-instance-status`, then `describe-service-instance` to get the instance URL.
 
-* **Name**: a name for your instance (alphanumeric only, e.g. `myreviewer`)
-* **OpenAiApiKey**: `{{secrets.openaikey}}`
-* **AssistantId** (optional): the ID of a custom OpenAI Assistant to use for reviews. Leave empty to use the default review prompt.
+## Options
 
-Click **Create** and wait for the instance to reach **running** status.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| OpenAiApiKey | Yes | string, sensitive | OpenAI API key used for the reviews. Store it as a service secret and pass `{{secrets.NAME}}`. |
+| AssistantId | No | string | ID of an OpenAI Assistant. The catalog gives no further description; the upstream README does not document it. Leave empty unless you know you need it. |
 
-## Step 3: Configure your repository
+`{{secrets.NAME}}` must be the entire field value. Overwriting a secret does not restart a running instance; use `restart-service-instance` afterwards. Use `update-service-instance` to change options (rolling restart).
 
-Once running, open the instance URL to find the webhook endpoint and setup instructions. Add the webhook URL to your GitHub repository under **Settings → Webhooks**, selecting the **Pull requests** event.
+## Using the instance
+Open the instance URL and enter a GitHub repository or pull request URL in the UI. Accepted input is an HTTPS `github.com` URL for a repository, a repository `/tree/<ref>`, or a `/pull/<number>` URL. API docs are served by the service at `/api/docs` (upstream README).
 
-The reviewer will post comments on new pull requests automatically.
-
-## Using the CLI
+Example with the OSC CLI:
 
 ```bash
-# Create a service secret for the OpenAI key
-osc secret create eyevinn-ai-code-reviewer openaikey --value "sk-..."
-
-# Create the AI Code Reviewer instance
-osc create eyevinn-ai-code-reviewer myreviewer \
+npx @osaas/cli create eyevinn-ai-code-reviewer myreviewer \
   -o OpenAiApiKey="{{secrets.openaikey}}"
 ```
+
+## Limitations
+From the upstream README:
+* Repository reviews include up to 20 prioritized text files; pull request reviews include up to 50 patches. Files are limited to 20,000 characters each and the total context to 100,000 characters.
+* Selected source files or patches are sent to the OpenAI model. Do not submit code that your OpenAI data policy does not permit.
+* The default limit is 10 reviews per client IP per hour and 2 simultaneous reviews per server process. These limits are not authentication; OSC's gate on instance URLs (everything except `/` unless the service defines public paths) is what restricts access.
+* Only GitHub URLs are supported.
 
 ## Resources
 * [AI Code Reviewer on GitHub](https://github.com/Eyevinn/ai-code-reviewer)
 * [OpenAI API documentation](https://platform.openai.com/docs)
-* [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) — how to store API keys securely
+* [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html)
