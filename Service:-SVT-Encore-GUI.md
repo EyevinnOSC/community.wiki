@@ -1,45 +1,48 @@
-# Getting Started
+# SVT Encore GUI
 
-SVT Encore GUI is an open source web interface for [SVT Encore](https://app.osaas.io/dashboard/service/encore), Eyevinn's cloud-native video transcoding system. Available as a [managed service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-encore-ui), it gives you a browser-based dashboard to submit transcoding jobs, monitor queue status, and inspect job results — without writing API calls manually.
+[SVT Encore GUI](https://app.osaas.io/dashboard/service/eyevinn-encore-ui) (serviceId `eyevinn-encore-ui`) is an open-source (MIT) React web interface for [SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html), the cloud-native video transcoding system. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance.
 
-## Prerequisites
+## What it can do
+* Submit transcoding jobs from the browser by providing a source video URL and selecting an Encore profile.
+* Monitor queue status and job progress in real time.
+* Inspect job results and details.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-- A running **SVT Encore** instance (see [Service: SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html))
+## Creating an instance
+Create an SVT Encore instance first (`encore`) and confirm it is running. Both instances must be created in the same environment, because the GUI reaches Encore through its internal cluster DNS name. Get that name with `describe-service-instance` (the `serviceDns` field, the "Internal DNS" line in the CLI output).
 
-## Step 1: Create an SVT Encore instance
+Then call `create-service-instance` with `serviceId: "eyevinn-encore-ui"`; the name must be alphanumeric and at most 20 characters.
 
-If you do not have an Encore instance yet, navigate to the [SVT Encore service](https://app.osaas.io/dashboard/service/encore) and create one. Note the instance URL shown on the instance card — you will need it in the next step.
-
-## Step 2: Create an SVT Encore GUI instance
-
-Navigate to the [SVT Encore GUI service](https://app.osaas.io/dashboard/service/eyevinn-encore-ui) in the OSC web console. Click **Create encore-ui** and fill in:
-
-| Field | Description | Required |
-|---|---|---|
-| **name** | Instance name (alphanumeric) | Yes |
-| **EncoreUrl** | Internal DNS name of your Encore instance | Yes |
-| **OscAccessToken** | OSC access token (required if Encore is not publicly accessible) | No |
-
-The **EncoreUrl** should use the internal cluster DNS name of your Encore instance. You can retrieve it by calling `describe-service-instance` via MCP or by running:
-
-```bash
-npx -y @osaas/cli describe encore <your-encore-name>
+```json
+{ "name": "myencoreui", "EncoreUrl": "<internal-dns-name-of-your-encore-instance>" }
 ```
 
-Look for the "Internal DNS" line (`serviceDns` field) in the output. Note that this internal DNS name only resolves within the same Kubernetes cluster the Encore instance runs on, so both instances must be created in the same environment.
+Verify with `wait-for-service-ready` or `get-instance-status`; `describe-service-instance` returns the URL of the dashboard.
 
-Click **Create**. Once the status turns green, click the instance card and then **Open** to access the dashboard.
+## Options
 
-## Default credentials
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| EncoreUrl | Yes | string | Internal DNS name of your Encore instance. In OSC it is associated with an Encore instance (`encore`, internal routing). |
+| OscAccessToken | No | string, sensitive | OSC access token, needed if the Encore instance is not publicly accessible. Store it as a service secret and pass it as `{{secrets.NAME}}`, which only works as the entire field value. |
 
-SVT Encore GUI does not require login credentials — access is controlled by the OSC platform. If your Encore instance requires an OSC token, supply it via the **OscAccessToken** field when creating the GUI instance.
+## SVT Encore options
+Service `encore` (EUPL-1.2), the transcoding backend. See its own page for details.
 
-## Usage example
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the Encore instance. |
+| profilesUrl | No | string | URL pointing to a list of transcoding profiles. |
+| s3AccessKeyId | No | string, sensitive | Access key id for S3 storage. |
+| s3SecretAccessKey | No | string, sensitive | Secret access key for S3 storage. |
+| s3SessionToken | No | string, sensitive | Session token for temporary S3 credentials. |
+| s3Region | No | string | AWS region used for S3 access, for example `eu-north-1`. Encore defaults to `us-east-1` if unset (`AWS_REGION`). |
+| s3Endpoint | No | string | Endpoint of the S3 service. In OSC it is associated with a MinIO instance (`minio-minio`, internal routing). |
 
-Once the GUI is running, you can submit a transcoding job from the browser by providing the source video URL and selecting an Encore profile. Job progress and output details are displayed in real time.
+## Using the instance
+The GUI has no login of its own; access is controlled by the OSC platform. Open the instance URL, provide the source video URL and select an Encore profile. Progress and output details are shown in real time.
 
-To submit a job via the Encore API directly (bypassing the GUI):
+To submit a job through the Encore API directly:
 
 ```bash
 curl -X POST https://<encore-instance-url>/encoreJobs \
@@ -52,19 +55,21 @@ curl -X POST https://<encore-instance-url>/encoreJobs \
   }'
 ```
 
-## CLI usage
+CLI:
 
 ```bash
-# First, get the internal DNS name of your Encore instance
+# Get the internal DNS name of your Encore instance
 npx -y @osaas/cli describe encore myencore
 
-# Then create the GUI instance
+# Create the GUI instance
 npx -y @osaas/cli create eyevinn-encore-ui myencore-ui \
   -o EncoreUrl="<internal-dns-name-from-above>"
 ```
 
-## Resources
+## Limitations
+* The internal DNS name only resolves within the Kubernetes cluster the Encore instance runs on, so both instances must be in the same environment.
 
-- [GitHub: eyevinn-technology/encore-ui](https://github.com/Eyevinn/encore-ui)
-- [Service: SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html) — the transcoding backend
-- [OSC service page](https://app.osaas.io/dashboard/service/eyevinn-encore-ui)
+## Resources
+* [Encore UI on GitHub](https://github.com/Eyevinn/encore-ui)
+* [SVT Encore](https://docs.osaas.io/osaas.wiki/Service%3A-SVT-Encore.html)
+* [SVT Encore GUI on OSC](https://app.osaas.io/dashboard/service/eyevinn-encore-ui)
