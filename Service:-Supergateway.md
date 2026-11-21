@@ -1,17 +1,14 @@
-# Getting Started
+# Supergateway
 
-[Supergateway](https://github.com/supercorp-ai/supergateway) is an open source gateway that runs stdio-based MCP (Model Context Protocol) servers over SSE (Server-Sent Events) or WebSockets. It lets you expose any MCP server — including command-line tools — as a network-accessible endpoint that AI agents and MCP clients can connect to remotely. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/supercorp-ai-supergateway).
+[Supergateway](https://app.osaas.io/dashboard/service/supercorp-ai-supergateway) (serviceId `supercorp-ai-supergateway`) is an open source gateway that runs stdio-based MCP (Model Context Protocol) servers over SSE (Server-Sent Events) or WebSockets. It exposes any MCP server, including command-line tools, as a network-accessible endpoint that AI agents and MCP clients can connect to remotely. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT.
 
-## Prerequisites
+## What it can do
+* Wrap a stdio MCP server and make it available over HTTP as an SSE endpoint.
+* Give a private or local-only MCP server a stable public HTTPS endpoint without managing your own infrastructure.
+* Let remote AI agents and MCP clients (Claude Desktop, Continue, any SSE-compatible client) use the wrapped server.
 
-- An [Eyevinn OSC account](https://app.osaas.io/)
-- An MCP server command to expose (e.g. `npx @modelcontextprotocol/server-filesystem /data`)
-
-## Step 1: Identify the MCP server command
-
-Supergateway wraps a stdio MCP server and makes it available over HTTP. The `McpServer` field takes the full shell command used to launch the MCP server process.
-
-Common examples:
+## Creating an instance
+Supergateway has no dependencies on other OSC services. The `McpServer` option takes the full shell command that launches the stdio MCP server process. Common examples:
 
 | MCP server | McpServer value |
 |---|---|
@@ -19,29 +16,50 @@ Common examples:
 | Fetch server | `npx -y @modelcontextprotocol/server-fetch` |
 | Custom server | `node /app/my-mcp-server.js` |
 
-## Step 2: Create the Supergateway instance
+Create the instance with `create-service-instance` using `serviceId: "supercorp-ai-supergateway"`. The instance name must be alphanumeric and at most 20 characters.
 
-Navigate to the [Supergateway service page](https://app.osaas.io/dashboard/service/supercorp-ai-supergateway) and click **Create supergateway**. Fill in:
+```json
+{
+  "name": "mygateway",
+  "McpServer": "npx -y @modelcontextprotocol/server-fetch"
+}
+```
 
-| Field | Description |
-|---|---|
-| **Name** | Alphanumeric name for the instance |
-| **McpServer** | The shell command to launch your stdio MCP server |
-| **EnvVars** | (Optional) Environment variables to inject, as `KEY=value` pairs separated by spaces |
+With environment variables for the wrapped server:
 
-Click **Create** and wait for the instance to start.
+```json
+{
+  "name": "mygateway",
+  "McpServer": "node /app/server.js",
+  "EnvVars": "API_KEY=<value> DEBUG=true"
+}
+```
 
-## Step 3: Connect an MCP client
+Wait with `wait-for-service-ready` or `get-instance-status`, then read the URL with `describe-service-instance`.
 
-Once running, the instance exposes an SSE endpoint at:
+OSC CLI example:
+
+```bash
+osc create supercorp-ai-supergateway mygateway \
+  -o McpServer="npx -y @modelcontextprotocol/server-fetch"
+```
+
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only; on OSC at most 20 characters. |
+| McpServer | Yes | string | The full shell command used to launch the stdio MCP server to expose, for example `npx -y @modelcontextprotocol/server-fetch`. |
+| EnvVars | No | string | Environment variables to inject for the MCP server process, as `KEY=value` pairs separated by spaces, for example `API_KEY=<value> DEBUG=true`. The catalog does not mark it sensitive; if it contains credentials, store the whole string as a service secret and pass it as `{{secrets.NAME}}` (a secret reference must be the entire field value). |
+
+## Using the instance
+The instance exposes an SSE endpoint at:
 
 ```
 https://<instance-url>/sse
 ```
 
-Configure your MCP client (Claude Desktop, Continue, or any SSE-compatible client) to connect to this URL.
-
-**Claude Desktop example** (`claude_desktop_config.json`):
+Configure your MCP client to connect to this URL. Claude Desktop example (`claude_desktop_config.json`):
 
 ```json
 {
@@ -53,27 +71,7 @@ Configure your MCP client (Claude Desktop, Continue, or any SSE-compatible clien
 }
 ```
 
-## Use case: exposing a private MCP server publicly
-
-If you have an MCP server that only runs locally, Supergateway on OSC gives it a stable public HTTPS endpoint without managing your own infrastructure. Any AI agent that supports SSE-based MCP connections can then reach it over the internet.
-
-## CLI usage
-
-```bash
-osc create supercorp-ai-supergateway mygateway \
-  -o McpServer="npx -y @modelcontextprotocol/server-fetch"
-```
-
-With environment variables:
-
-```bash
-osc create supercorp-ai-supergateway mygateway \
-  -o McpServer="node /app/server.js" \
-  -o EnvVars="API_KEY=abc123 DEBUG=true"
-```
-
 ## Resources
-
-- [Supergateway on GitHub](https://github.com/supercorp-ai/supergateway)
-- [MCP specification](https://modelcontextprotocol.io/)
-- [OSC MCP connection guide](User-Guide:-Enable-OSC-with-AI-agents)
+* [Supergateway on GitHub](https://github.com/supercorp-ai/supergateway)
+* [MCP specification](https://modelcontextprotocol.io/)
+* [OSC MCP connection guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Enable-OSC-with-AI-agents.html)
