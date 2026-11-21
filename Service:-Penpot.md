@@ -1,88 +1,67 @@
 # Penpot
 
-[Penpot](https://penpot.app/) is an open-source design tool for teams. It runs in the browser and supports vector design, prototyping, and developer handoff — similar to Figma. Files are stored as open SVG-based formats with no vendor lock-in.
+[Penpot](https://app.osaas.io/dashboard/service/penpot-penpot) (serviceId `penpot-penpot`) is an open-source design tool for teams. It runs in the browser and supports vector design, prototyping and developer handoff, similar to Figma. Files are stored as open SVG-based formats with no vendor lock-in. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. License: MPL-2.0.
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Create vector designs and prototypes in the browser.
+* Collaborate in real time with teammates and invite them to teams.
+* Share design specs with developers using View Mode and the Inspect panel.
+* Be used from the Penpot desktop app by pointing it to your instance.
 
-## Getting Started
+## Creating an instance
+Penpot needs two dependencies. Create them first and confirm both are running:
 
-Go to [Penpot on OSC](https://app.osaas.io/dashboard/service/penpot-penpot) to create your instance.
+1. [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html) (serviceId `birme-osc-postgresql`), where Penpot stores projects, files, users and teams.
+2. [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html) (serviceId `valkey-io-valkey`), a Redis-compatible store used for real-time collaboration, caching and session management.
 
-## Prerequisites
+Read the address and port of each with `describe-service-instance`, and store the URLs as secrets with `create-service-secret` (`serviceId: "penpot-penpot"`), for example `dburl` (`postgresql://<host>:<port>/<database>`), `dbpassword` and `redisurl` (`redis://:<password>@<host>:<port>`). Then create Penpot with `create-service-instance` using `serviceId: "penpot-penpot"`. The instance name must be alphanumeric and at most 20 characters.
 
-- An OSC account (sign up at [app.osaas.io](https://app.osaas.io))
-- A PostgreSQL database instance
-- A Valkey (Redis-compatible) instance for real-time collaboration
-
-## Step-by-Step Setup
-
-### Step 1: Create a PostgreSQL Database
-
-Penpot stores all projects, files, users, and teams in PostgreSQL:
-
-```bash
-osc create birme-osc-postgresql mypostgres
+```json
+{
+  "name": "mypenpot",
+  "DbUrl": "{{secrets.dburl}}",
+  "DbUsername": "postgres",
+  "DbPassword": "{{secrets.dbpassword}}",
+  "RedisUrl": "{{secrets.redisurl}}"
+}
 ```
 
-Note the connection URL (e.g. `postgresql://user:password@host:5432/db`) and the database username and password.
+Wait for the instance with `wait-for-service-ready` and get its URL with `describe-service-instance`.
 
-Store the database password as a service secret:
-
-```bash
-osc secret set penpot-db-password <your-db-password>
-```
-
-### Step 2: Create a Valkey Instance
-
-Valkey is required for Penpot's real-time collaboration features:
-
-```bash
-osc create valkey-io-valkey myvalkey
-```
-
-Store the Valkey password as a service secret:
-
-```bash
-osc secret set penpot-valkey-password <your-valkey-password>
-```
-
-The Redis URL format is: `redis://:password@host:6379`
-
-### Step 3: Create the Penpot Instance
+With the OSC CLI:
 
 ```bash
 osc create penpot-penpot mypenpot \
   -o DbUrl="postgresql://host:5432/db" \
   -o DbUsername="postgres" \
   -o DbPassword="{{secrets.penpot-db-password}}" \
-  -o RedisUrl="redis://:{{secrets.penpot-valkey-password}}@host:6379"
+  -o RedisUrl="<redis-url>"
 ```
 
-### Step 4: Create Your Account
+## Options
 
-Navigate to your Penpot URL and register a new account. The first user to register gets admin privileges.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| DbUrl | Yes | string, sensitive | Connection URI of the PostgreSQL database where Penpot stores all application data (projects, files, users, teams), for example `postgresql://host:5432/db`. Store it as a secret and pass `{{secrets.NAME}}`. |
+| DbUsername | Yes | string | Username for the PostgreSQL database in `DbUrl`. It needs permission to create, read, update and delete data in the Penpot schema. |
+| DbPassword | No | string, sensitive | Password for `DbUsername`. Store it as a secret and pass `{{secrets.NAME}}`. Needed unless the database does not require a password. |
+| RedisUrl | Yes | string, sensitive | Connection URI of the Redis-compatible instance (Valkey) used for real-time collaboration, caching and sessions, in the format `redis://:<password>@<host>:<port>`. Store the whole URL as a secret and pass `{{secrets.NAME}}`; a secret reference cannot be embedded inside a longer value. |
 
-**Default credentials:** Penpot has no pre-set admin credentials. Register your account on first launch.
+`DbUrl`, `DbPassword` and `RedisUrl` are sensitive. A `{{secrets.NAME}}` reference must be the whole field value, and changing a secret later does not restart a running instance.
 
-## Usage Example
+## Using the instance
+* Open the instance URL and register a new account. Penpot has no pre-set admin credentials; the first user to register gets admin privileges.
+* Create a project, invite teammates from Team Settings, and share design specs with developers using View Mode or the Inspect panel.
+* **Desktop app:** in Penpot Desktop choose "Use custom server" on the login screen and enter your OSC instance URL.
 
-Access Penpot via its URL and create your first project:
-
-1. Log in at your Penpot instance URL
-2. Click **New Project** to create a design project
-3. Invite teammates by email from **Team Settings**
-4. Share design specs with developers using **View Mode** or the **Inspect** panel
-
-## Penpot Desktop App
-
-Penpot also has a desktop application. Point it to your self-hosted instance URL instead of the cloud version:
-
-1. Open Penpot Desktop
-2. On the login screen, click **Use custom server**
-3. Enter your OSC instance URL
+## Limitations
+* Storage is limited to 10 GiB per instance.
+* Both a PostgreSQL and a Valkey instance are required.
 
 ## Resources
-
-- [Penpot Documentation](https://help.penpot.app/)
-- [Penpot GitHub](https://github.com/penpot/penpot)
-- [Penpot User Guide](https://help.penpot.app/user-guide/)
+* [Penpot Documentation](https://help.penpot.app/)
+* [Penpot GitHub](https://github.com/penpot/penpot)
+* [Penpot User Guide](https://help.penpot.app/user-guide/)
+* [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)
+* [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html)
