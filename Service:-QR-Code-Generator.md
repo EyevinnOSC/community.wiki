@@ -1,40 +1,35 @@
-# Getting Started
+# QR Code Generator
 
-QR Code Generator is an open source service that creates a QR code image for any URL, with optional logo overlay. Available as a [managed service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-qr-generator), each instance serves a single QR code at a stable URL — useful for embedding in print materials, landing pages, or digital signage without depending on a third-party QR service.
+[QR Code Generator](https://app.osaas.io/dashboard/service/eyevinn-qr-generator) (serviceId `eyevinn-qr-generator`) is an open source service that creates a QR code image for a URL, with an optional logo overlay. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance; each instance serves a single QR code at a stable URL.
 
-## Prerequisites
+## What it can do
+* Generate a QR code image that encodes a URL (`GotoUrl`).
+* Overlay a logo in the center of the QR code (`LogoUrl`; the upstream project recommends a square logo).
+* Provide a stable image URL to embed in print materials, landing pages or digital signage, without a third-party QR service. To change the QR code, update the instance.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## Creating an instance
+Create the instance with `create-service-instance` using `serviceId: "eyevinn-qr-generator"`. The name must be alphanumeric and at most 20 characters. The service has no dependencies.
 
-## Step 1: Create an instance
-
-Navigate to the [QR Code Generator service](https://app.osaas.io/dashboard/service/eyevinn-qr-generator) in the OSC web console. Click **Create qr-generator** and fill in:
-
-| Field | Description | Required |
-|---|---|---|
-| **name** | Instance name (alphanumeric, used in the URL) | Yes |
-| **GotoUrl** | The URL the QR code should encode | Yes |
-| **LogoUrl** | Public URL of a logo image to overlay in the center of the QR code | No |
-
-Click **Create**. Once the status turns green, click the instance card to open it.
-
-## Step 2: Retrieve the QR code image
-
-The service exposes the QR code at the root path of the instance URL. For an instance named `myqr`, the image URL looks like:
-
-```
-https://myqr.eyevinn-qr-generator.auto.prod-se.osaas.io/
+```json
+{
+  "name": "myqr",
+  "GotoUrl": "https://example.com/landing",
+  "LogoUrl": "https://example.com/logo.png"
+}
 ```
 
-You can embed this directly in an `<img>` tag or download the image for offline use.
+Wait with `wait-for-service-ready`, then use `describe-service-instance` for the instance URL. OSC CLI forms: `npx -y @osaas/cli create eyevinn-qr-generator myqr -o GotoUrl="https://example.com/landing"`, optionally with `-o LogoUrl="https://example.com/logo.png"`.
 
-## Default credentials
+## Options
 
-This service has no authentication — the QR code image is publicly accessible at the instance URL.
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only, at most 20 characters; also part of the instance URL. |
+| GotoUrl | Yes | string | The URL the QR code encodes (the upstream project's `TEXT` setting, which can be any text such as a webpage URL). |
+| LogoUrl | No | string | Public URL of a logo image to place in the center of the QR code (the upstream project's `LOGO` setting). |
 
-## Usage example
-
-Embed the QR code in a web page:
+## Using the instance
+The QR code image is served at the root path of the instance URL, for example `https://myqr.eyevinn-qr-generator.auto.prod-se.osaas.io/`. The service has no authentication; the image is publicly accessible. Embed it directly:
 
 ```html
 <img
@@ -45,7 +40,7 @@ Embed the QR code in a web page:
 />
 ```
 
-Or fetch and display it in a React component:
+React:
 
 ```tsx
 function QRCodeImage({ instanceUrl }: { instanceUrl: string }) {
@@ -53,22 +48,5 @@ function QRCodeImage({ instanceUrl }: { instanceUrl: string }) {
 }
 ```
 
-## CLI usage
-
-```bash
-npx -y @osaas/cli create eyevinn-qr-generator myqr \
-  -o GotoUrl="https://example.com/landing"
-```
-
-With an optional logo:
-
-```bash
-npx -y @osaas/cli create eyevinn-qr-generator myqr \
-  -o GotoUrl="https://example.com/landing" \
-  -o LogoUrl="https://example.com/logo.png"
-```
-
 ## Resources
-
-- [GitHub: eyevinn-technology/qr-generator](https://github.com/Eyevinn/qr-generator)
-- [OSC service page](https://app.osaas.io/dashboard/service/eyevinn-qr-generator)
+* [QR-generator on GitHub](https://github.com/Eyevinn/QR-generator)
