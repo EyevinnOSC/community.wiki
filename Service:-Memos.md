@@ -1,44 +1,37 @@
 # Memos
 
-[Memos](https://www.usememos.com/) is a lightweight, open source note-taking service. It provides a simple timeline-style interface for capturing thoughts, links, code snippets, and Markdown notes — similar to a personal microblog. Notes (called "memos") are stored privately and can be tagged, searched, and pinned.
+[Memos](https://app.osaas.io/dashboard/service/usememos-memos) (serviceId `usememos-memos`) is a lightweight, open source note-taking service with a timeline-style interface, similar to a personal microblog. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT.
 
-## Getting Started
+## What it can do
+* Capture thoughts, links, code snippets and Markdown notes (memos) in a timeline.
+* Store notes privately; tag, search and pin them.
+* Create notes programmatically through the REST API.
 
-Launch a Memos instance from the [OSC dashboard](https://app.osaas.io/dashboard/service/usememos-memos).
+## Creating an instance
+Memos has no dependencies on other OSC services. Create it with `create-service-instance`, `serviceId: "usememos-memos"`:
 
-## Prerequisites
-
-- An OSC account. [Sign up here](https://app.osaas.io).
-
-## Create a Memos Instance
-
-### Using the OSC dashboard
-
-1. Go to [Memos on OSC](https://app.osaas.io/dashboard/service/usememos-memos).
-2. Click **Create instance**.
-3. Fill in the **Name** field (alphanumeric, no spaces).
-4. Click **Create**.
-
-The instance URL is shown once the service is running.
-
-### Using the CLI
-
-```bash
-osc create usememos-memos mynotes
+```json
+{ "name": "mynotes" }
 ```
 
-## Default Credentials
+Use `wait-for-service-ready` or `get-instance-status` to confirm it is running, then `describe-service-instance` for the instance URL. With the OSC CLI:
 
-When you first open Memos, you are prompted to create an admin account. There are no pre-set default credentials — you set the admin username and password on first launch.
+```bash
+npx -y @osaas/cli create usememos-memos mynotes
+```
 
-1. Open the instance URL in your browser.
-2. You will be redirected to the sign-up page.
-3. Enter a username and password to create the admin account.
-4. Click **Sign up** to finish setup.
+## Options
 
-## Usage Example
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
 
-Memos exposes a REST API for programmatic access. After signing in, retrieve your API access token from **Settings → My Account → Access Tokens**, then use it to create notes:
+There are no other options.
+
+## Using the instance
+There are no pre-set default credentials. When you first open the instance URL you are redirected to the sign-up page; enter a username and password to create the admin account.
+
+Memos exposes a REST API. After signing in, get an API access token from **Settings > My Account > Access Tokens** in the Memos UI, then create notes:
 
 ```bash
 curl -X POST https://<your-instance>.auto.prod-se.osaas.io/api/v1/memos \
@@ -48,7 +41,6 @@ curl -X POST https://<your-instance>.auto.prod-se.osaas.io/api/v1/memos \
 ```
 
 ## Resources
-
-- [Memos official website](https://www.usememos.com/)
-- [Memos GitHub repository](https://github.com/usememos/memos)
-- [Memos API documentation](https://memos.apidocumentation.com/)
+* [Memos official website](https://www.usememos.com/)
+* [Memos GitHub repository](https://github.com/usememos/memos)
+* [Memos API documentation](https://memos.apidocumentation.com/)
