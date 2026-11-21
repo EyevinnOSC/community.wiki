@@ -21,7 +21,7 @@ Wait with `wait-for-service-ready` (or `get-instance-status`), then use `describ
 | Option | Required | Type | Meaning |
 |---|---|---|---|
 | name | Yes | string | Name of the instance. Alphanumeric/underscore only, at most 20 characters. |
-| AdminPassword | Yes | string, sensitive | Password for the CouchDB administrator user `admin`. OSC can generate it if you leave it out of the secret flow; otherwise store it as a service secret and pass `{{secrets.NAME}}`. |
+| AdminPassword | Yes | string, sensitive | Password for the CouchDB administrator user `admin`. The catalog marks this option as one OSC can generate. To choose it yourself, store it as a service secret and pass `{{secrets.NAME}}`. |
 
 A `{{secrets.NAME}}` reference must be the entire field value. Overwriting a secret does not restart a running instance.
 
