@@ -1,86 +1,71 @@
-# Getting started
+# WordPress
 
-The [WordPress open source project](https://wordpress.org/about/) has evolved in progressive ways over time—supported by skilled, enthusiastic developers, designers, scientists, bloggers, and more. WordPress provides the opportunity for anyone to create and share, from handcrafted personal anecdotes to world-changing movements. This is a tutorial on how launch a WordPress powered site in Open Source Cloud.
+[WordPress](https://app.osaas.io/dashboard/service/wordpress-wordpress) (serviceId `wordpress-wordpress`) is the open source publishing platform behind a large part of the web, for building anything from a personal blog to a full site. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. It needs a MySQL-compatible database. Source: [WordPress/WordPress](https://github.com/WordPress/WordPress).
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Run a WordPress site that you configure and publish through the WordPress admin.
+* Store all content, settings and users in a MySQL or MariaDB database that you control.
+* Run several sites in one database by using a different table prefix (`DbTablePrefix`).
 
-## Prerequisites
+## Creating an instance
+Create the database first and confirm it is running: [MariaDB](https://docs.osaas.io/osaas.wiki/Service%3A-MariaDB.html) (serviceId `linuxserver-docker-mariadb`) or a MySQL server hosted elsewhere. Create the admin password as a secret first and pass it as `{{secrets.rootpassword}}` when creating the MariaDB instance. Use `describe-service-instance` to read the database host and port (the TCP address).
 
-- If you have not already done so, sign up for an OSC account.
-- Active MariaDB subscription in Open Source Cloud or a MySQL server hosted elsewhere. In this tutorial we will use the MariaDB service.
+Store the database user name and password as service secrets with `create-service-secret` on serviceId `wordpress-wordpress` (for example `dbuser` and `dbpassword`). Then call `create-service-instance` with `serviceId: "wordpress-wordpress"`:
 
-## Step 1: Setup database
+```json
+{
+  "name": "guide",
+  "DbHost": "<db-host>:<db-port>",
+  "DbUser": "{{secrets.dbuser}}",
+  "DbPassword": "{{secrets.dbpassword}}",
+  "DbName": "<database-name>"
+}
+```
 
-First thing is to setup a MySQL database and in this tutorial we will use the MySQL compatible service [MariaDB available in Open Source Cloud](https://app.osaas.io/dashboard/service/linuxserver-docker-mariadb).
+Wait for the instance to be running (`wait-for-service-ready`) and use `describe-service-instance` to get the URL. Open it to configure your WordPress site. The instance URL has the form `<tenantId>-<name>.wordpress-wordpress.auto.prod-se.osaas.io`.
 
-Create a MariaDB database instance with the following settings. The `rootpassword` secret variable holds the admin password for the database and has been created in advance:
+## Options
 
-<img width="464" alt="Skärmavbild 2024-10-07 kl  13 56 18" src="https://github.com/user-attachments/assets/3ccd955d-23d3-4452-ba7a-703e837be988">
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| DbHost | Yes | string | Host of the database server: a hostname, IP address or socket path, optionally with a port such as `mysql:3306`. |
+| DbUser | Yes | string | Database user. It needs privileges (SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER and so on) on the WordPress database, for creating tables at installation and updating the schema on upgrades. |
+| DbPassword | Yes | string, sensitive | Password of the database user. |
+| DbName | No | string | Name of the WordPress database. It must exist on the server, or the user must be allowed to create it. |
+| DbTablePrefix | No | string | Prefix of the WordPress table names. WordPress uses `wp_` (tables such as `wp_posts`, `wp_options`) when none is given. A different prefix lets several sites share one database. |
 
-After a short while you will now have a database up and running. Copy the IP and port in the TCP field as this will be later used in this guide.
+`DbPassword` is sensitive: use a service secret and `{{secrets.NAME}}` as the whole field value. Changing a secret later does not restart a running instance.
 
-<img width="463" alt="Skärmavbild 2024-10-07 kl  13 59 29" src="https://github.com/user-attachments/assets/6a071129-685c-4313-8a8c-ede1aeac3325">
+## Using the instance
+Open the instance URL and configure your site. It is recommended to put a CDN in front of the instance for accelerated delivery and a custom domain name.
 
-## Step 2: Create Wordpress instance
+### AWS CloudFront
+In the CloudFront service in the AWS console, click "Create Distribution". Set the origin domain to `<tenantId>-<name>.wordpress-wordpress.auto.prod-se.osaas.io`, your instance, where `<tenantId>` is the id of your tenant. Set the origin protocol policy to "HTTPS only". For the viewer behavior, set "Redirect http to https" and allow all HTTP methods (GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE). For the cache settings, leave the defaults at first.
 
-Now when the database is up and running we can continue with creating a Wordpress instance. Navigate to the [Wordpress service](https://app.osaas.io/dashboard/service/wordpress-wordpress) in Open Source Cloud.
+Create an Origin Request Policy `WordpressStatic`:
+* Headers: None
+* Cookies: None
+* Query strings: None
 
-Create two secrets for the database username and password that will be used.
+Create an Origin Request Policy `WordpressDynamic`:
+* Headers: Include `CloudFront-Is-Tablet-Viewer`, `CloudFront-Forwarded-Proto`, `CloudFront-Is-Mobile-Viewer`, `CloudFront-Is-Desktop-Viewer`
+* Cookies: Include `comment_*`, `wordpress_*`, `wp-settings-*`
+* Query strings: All
 
-<img width="1085" alt="Skärmavbild 2024-10-07 kl  14 02 38" src="https://github.com/user-attachments/assets/02dd13f6-e2cf-47f6-aa80-151c0cc7eced">
+Create an Origin Request Policy `WordpressDynamicAdmin`:
+* Headers: Include `CloudFront-Is-Tablet-Viewer`, `CloudFront-Forwarded-Proto`, `CloudFront-Is-Mobile-Viewer`, `CloudFront-Is-Desktop-Viewer`
+* Cookies: All
+* Query strings: All
 
-Next step is to create the instance. Click on the button "Create wordpress" and enter the following settings: 
+Create a Cache Policy `WordpressDynamicContent`:
+* Minimum, default and maximum TTL: 60
+* Headers: Include `CloudFront-Is-Tablet-Viewer`, `CloudFront-Forwarded-Proto`, `CloudFront-Is-Mobile-Viewer`, `CloudFront-Is-Desktop-Viewer`, `Authorization`, `X-WP-Nonce`
+* Cookies: Include `comment_*`, `wordpress_*`, `wp-settings-*`
+* Query strings: All
 
-<img width="459" alt="Skärmavbild 2024-10-07 kl  14 04 41" src="https://github.com/user-attachments/assets/b47019e8-1aee-498a-83a0-d2526dda1d26">
+Do not forward the `Host` header to the origin.
 
-Then press the Create button.
-
-## Step 3: Configure Wordpress site
-
-When the instance is up and running you can click on the instance card and a new window will open where you can start to configure your Wordpress site.
-
-<img width="1428" alt="Skärmavbild 2024-10-07 kl  14 06 04" src="https://github.com/user-attachments/assets/f467b382-f56b-4423-b0ff-c94031bf8955">
-
-And that's it. Now you have a fresh Wordpress site up and running that you can configure and publish.
-
-## Step 4: Configure CDN
-
-It is recommended to configure a CDN for accelerated delivery and possibility to use a custom domain name.
-
-### AWS Cloudfront
-
-In the Cloudfront service on the AWS console, click “Create Distribution”. Set the origin domain as `<tenantId>-guide.wordpress-wordpress.auto.prod-se.osaas.io`, the one you just created and where `<tenantId>` is the id of your tenant. Set the origin protocol policy to “HTTPS only”, to enforce only https between CloudFront and the origin (your instance in Open Source Cloud).
-
-For the viewer behavior, set “Redirect http to https”. Allow all HTTP methods (GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE). For the Cache settings, leave the defaults. We’ll update these later. Now tap the “Create distribution” button to create your CloudFront distribution.
-
-Create a Origin Request Policy called `WordpressStatic` with the following settings:
-- Headers: None
-- Cookies: None
-- Query strings: None
-
-Create another Origin Request Policy called `WordpressDynamic` with the following settings:
-- Headers: Include [`CloudFront-Is-Tablet-Viewer`, `CloudFront-Forwarded-Proto`, `CloudFront-Is-Mobile-Viewer`, `CloudFront-Is-Desktop-Viewer`]
-- Cookies: Include [`comment_*`, `wordpress_*`, `wp-settings-*`]
-- Query strings: All
-
-And the final Origin Request policy called `WordpressDynamicAdmin` with these settings:
-- Headers: Include [`CloudFront-Is-Tablet-Viewer`, `CloudFront-Forwarded-Proto`, `CloudFront-Is-Mobile-Viewer`, `CloudFront-Is-Desktop-Viewer`]
-- Cookies: All
-- Query strings: All
-
-Then we will create a Cache Policy we call `WordpressDynamicContent` with these settings:
-- Minimum TTL: 60
-- Default TTL: 60
-- Maximum TTL: 60
-- Headers: Include [`CloudFront-Is-Tablet-Viewer`, `CloudFront-Forwarded-Proto`, `CloudFront-Is-Mobile-Viewer`, `CloudFront-Is-Desktop-Viewer`, `Authorization`, `X-WP-Nonce`]
-- Cookies: Include [`comment_*`, `wordpress_*`, `wp-settings-*`]
-- Query strings: All
-
-What is important is to not forward `Host` header to the origin.
-
-Then assign these policies according to the screenshot below:
-
-![Skärmavbild 2024-10-07 kl  23 46 54](https://github.com/user-attachments/assets/25efdc7e-6603-4e78-8a45-8468e5b7cc34)
-
-
-
+## Resources
+* [About WordPress](https://wordpress.org/about/)
+* [MariaDB on OSC](https://docs.osaas.io/osaas.wiki/Service%3A-MariaDB.html)
