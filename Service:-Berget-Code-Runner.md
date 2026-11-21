@@ -1,66 +1,57 @@
-# Getting Started
-Run headless [OpenCode](https://opencode.ai) agent sessions backed by [Berget AI](https://berget.ai), a sovereign EU cloud with an OpenAI-compatible API, as one-shot jobs in Eyevinn Open Source Cloud. You provide a git repository and a prompt. [Berget Code Runner](https://app.osaas.io/dashboard/service/birme-berget-code-runner) clones the repository, runs the agent against it non-interactively and exits. It is the sibling of Claude Runner and Codex Runner and is used the same way.
+# Berget Code Runner
 
-This tutorial walks you through the steps to get started.
+[Berget Code Runner](https://app.osaas.io/dashboard/service/birme-berget-code-runner) (serviceId `birme-berget-code-runner`) runs headless [OpenCode](https://opencode.ai) agent sessions backed by [Berget AI](https://berget.ai), a sovereign EU cloud with an OpenAI-compatible API. In Eyevinn Open Source Cloud (OSC) it is a **job** (one-shot, exits when done), not a long-running service. License: MIT. It is the sibling of Claude Runner and Codex Runner and is used the same way.
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-* A Berget AI API key
-* A git repository for the agent to work on. Private repositories also need an access token.
+## What it can do
+* Clone a git repository, run `opencode run` non-interactively with your prompt against it, and exit with the agent's exit code.
+* Select the model, branch (`#branch` suffix on the URL) and working subdirectory.
+* Clone private repositories with an access token.
+* Stream formatted events (assistant text, tool calls, tool results, step summaries) or raw JSONL to the job logs.
+* Give the agent access to the OSC MCP server, and load environment variables from an OSC Application Config Service instance before the agent starts.
 
-## Step 1: Store credentials as secrets
-Navigate to the [Berget Code Runner service](https://app.osaas.io/dashboard/service/birme-berget-code-runner) and go to the "Service Secrets" tab. Click "New Secret" and create:
+## Creating an instance
+Create the job with `create-service-instance` using `serviceId: "birme-berget-code-runner"`. The name must be alphanumeric and at most 20 characters. Store credentials first with `create-service-secret` (serviceId `birme-berget-code-runner`), for example `bergetapikey` and, for private repositories, `gittoken`. A `{{secrets.NAME}}` reference only works when it is the entire field value.
 
-* `bergetapikey`: your Berget AI API key
-* `gittoken` (only for private repositories): a personal access token that can read the repository
+```json
+{
+  "name": "bergetjob",
+  "BergetApiKey": "{{secrets.bergetapikey}}",
+  "SourceUrl": "https://github.com/your-org/your-repo#main",
+  "Prompt": "Add a health check endpoint to the Express app",
+  "GitToken": "{{secrets.gittoken}}"
+}
+```
 
-A `{{secrets.NAME}}` reference only works when it is the entire field value.
+Follow the run with `get-logs-for-instance`. The runner prints the settings it uses, clones the repository, starts the agent and streams output.
 
-## Step 2: Create a job
-Go to the "My birme-berget-code-runner" tab and click "Create". Fill in:
+## Options
 
-* **Name**: a name for the job, for example `bergetjob`
-* **BergetApiKey**: `{{secrets.bergetapikey}}`
-* **SourceUrl**: the repository to clone, for example `https://github.com/your-org/your-repo`. Append `#branch` to use a branch.
-* **Prompt**: the task for the agent, for example `Add a health check endpoint to the Express app`
-* **GitToken** (optional): `{{secrets.gittoken}}` for a private repository
-* **Model** (optional): leave empty for the default `moonshotai/Kimi-K2.6`
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the job. Letters, digits and underscore only, at most 20 characters. |
+| Prompt | Yes | string | The task the agent performs against the cloned repository. |
+| BergetApiKey | Yes | string, sensitive | Berget AI API key used by the OpenCode agent to call the model. Pass as `{{secrets.NAME}}`. |
+| SourceUrl | Yes | string | Git repository URL to clone. Append `#branch` to check out a branch, for example `https://github.com/org/repo#main`. |
+| Model | No | string | Model to use. Default `moonshotai/Kimi-K2.6`. Also `google/gemma-4-31B-it` and `mistralai/Mistral-Medium-3.5-128B`. |
+| GitToken | No | string, sensitive | Personal access token for cloning a private repository. Not needed for public repositories. |
+| SubPath | No | string | Subdirectory of the cloned repository to use as the working directory. Default is the repository root. |
+| OscAccessToken | No | string, sensitive | OSC access token. If set, the OSC MCP server is made available to the agent. |
+| OscMcpUrl | No | string | OSC MCP endpoint. Default `https://mcp.osaas.io/mcp`. |
+| ConfigSvc | No | string | Name of an OSC Application Config Service instance. Requires OscAccessToken. Its parameters are loaded as environment variables before the agent starts. |
+| ConfigApiKey | No | string, sensitive | API key for the encrypted parameter store, so secret parameters are decrypted when loaded from ConfigSvc. |
+| BergetBaseUrl | No | string | Berget AI API base URL. Default `https://api.berget.ai/v1`. |
+| Verbose | No | string | Default `1`: events are formatted into readable output. Set `0` or `false` for OpenCode plain text output. |
+| RawJson | No | string | Set `1` or `true` to emit raw JSONL events instead of formatted output. |
 
-Click "Create" to start the job.
+BergetApiKey, GitToken, OscAccessToken and ConfigApiKey are secrets; store them with `create-service-secret` and reference them as `{{secrets.NAME}}`.
 
-## Step 3: Follow the run
-Open the instance and read its logs. The runner prints the settings it uses, clones the repository, starts the agent and streams formatted output: assistant text, tool calls, tool results and step summaries. The job exits with the exit code of the agent.
-
-## Project instructions in the repository
-The agent follows the standard OpenCode files in the cloned repository:
-
-* `AGENTS.md`: project instructions and constraints
-* `.opencode/`: project-level OpenCode configuration
-
-## Configuration
-
-| Option | Required | Description |
-|---|---|---|
-| name | Yes | Instance name |
-| Prompt | Yes | The task the agent performs against the cloned repository. |
-| BergetApiKey | Yes | Berget AI API key. Store it as a secret. |
-| SourceUrl | Yes | Git repository URL to clone. Append `#branch` to check out a branch. |
-| Model | No | `moonshotai/Kimi-K2.6` (default), `google/gemma-4-31B-it` or `mistralai/Mistral-Medium-3.5-128B`. |
-| GitToken | No | Access token for private repositories. Store it as a secret. |
-| SubPath | No | Subdirectory of the repository to use as working directory. |
-| OscAccessToken | No | OSC access token. If set, the OSC MCP server is available to the agent. Store it as a secret. |
-| OscMcpUrl | No | OSC MCP endpoint. Default `https://mcp.osaas.io/mcp`. |
-| ConfigSvc | No | Name of an Application Config Service instance. Requires OscAccessToken. Its parameters are loaded as environment variables before the agent starts. |
-| ConfigApiKey | No | API key for the encrypted parameter store. Store it as a secret. |
-| BergetBaseUrl | No | Berget AI API base URL. Default `https://api.berget.ai/v1`. |
-| Verbose | No | Default `1`, formatted output. `0` or `false` gives OpenCode plain text output. |
-| RawJson | No | `1` or `true` emits raw JSONL events instead of formatted output. |
+## Using the instance
+The agent follows the standard OpenCode files in the cloned repository: `AGENTS.md` for project instructions and constraints, and `.opencode/` for project-level OpenCode configuration.
 
 ## Limitations
 * The agent runs with permission prompts disabled and can read and change everything in the cloned repository and run commands in the container. Point it only at repositories and prompts you trust.
 * The job clones a shallow, single-branch copy and does not push changes back unless your prompt and token allow it.
 * The runner accepts `MAX_TURNS`, `ALLOWEDTOOLS` and `DISALLOWEDTOOLS` for compatibility with Claude Runner but ignores them, so they are not offered as options.
-* Not tested on OSC: a full run with a live Berget key, private repositories, the OSC MCP integration and the config service.
 
 ## Resources
 * [Berget AI](https://berget.ai)
