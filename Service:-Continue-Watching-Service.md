@@ -1,82 +1,65 @@
-# Getting Started
-The Continue Watching Service is an open source REST API that tracks the watch position for users across an OTT or video-on-demand platform. Built on Redis-compatible storage, it records what a user was watching and at what position, so your application can offer a seamless "resume from where you left off" experience. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/eyevinn-continue-watching-api).
+# Continue Watching Service
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+The Continue Watching Service (serviceId `eyevinn-continue-watching-api`, [catalog page](https://app.osaas.io/dashboard/service/eyevinn-continue-watching-api)) is an open source REST API that stores and returns playback positions per user and asset, so an OTT or VOD application can offer "resume where you left off" across devices. It is a long-running service instance. License: MIT.
 
-## Step 1: Create a Valkey instance
+## What it can do
+* Store the last playback position (in seconds) for a user and an asset.
+* Return the stored position for a given user and asset.
+* List all stored positions for a user, newest first.
+* Persist data in a Redis-compatible database such as OSC Valkey.
 
-The Continue Watching Service uses a Redis-compatible store (Valkey) to persist watch state. Navigate to the [Valkey service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/valkey-io-valkey). Click **Create valkey**, enter a name (e.g. `continuestore`), and click **Create**. Wait for the instance status to turn green.
+## Creating an instance
+The service needs a Redis-compatible database. Create a Valkey instance first (serviceId `valkey-io-valkey`, see [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html)) and confirm it is running.
 
-Once running, open the instance and note the **External IP** and **External Port**.
-
-## Step 2: Create the Continue Watching Service instance
-
-Navigate to the [Continue Watching Service](https://app.osaas.io/dashboard/service/eyevinn-continue-watching-api). Click **Create continue-watching-api** and fill in:
-
-* **Name**: a name for your instance (alphanumeric only, e.g. `mywatchtracker`)
-* **RedisHost**: the external IP of your Valkey instance
-* **RedisPort**: the external port (optional — defaults to `6379`)
-
-Leave **RedisUsername** and **RedisPassword** empty unless your Valkey instance has authentication configured.
-
-Click **Create** and wait for the instance to reach **running** status.
-
-## Step 3: Use the API
-
-The service exposes a simple REST API. Your application POSTs a watch event when a user pauses or navigates away, and GETs the last position when a user returns to content.
-
-### Record a watch position
-
-```bash
-curl -X PUT https://<your-instance-url>/api/v1/users/<userId>/progress/<contentId> \
-  -H "Content-Type: application/json" \
-  -d '{"position": 1234}'
-```
-
-* `userId` — unique identifier for the user
-* `contentId` — unique identifier for the content item (e.g. episode ID)
-* `position` — playback position in seconds
-
-### Retrieve the last watch position
-
-```bash
-curl https://<your-instance-url>/api/v1/users/<userId>/progress/<contentId>
-```
-
-Example response:
+1. `create-service-instance` with `serviceId: "valkey-io-valkey"` and config `{ "name": "continuestore" }`.
+2. `describe-service-instance` for the Valkey instance to read its host and port (the internal endpoint can be used from other OSC services in the same workspace).
+3. Create the Continue Watching Service with `serviceId: "eyevinn-continue-watching-api"`:
 
 ```json
 {
-  "userId": "user-abc",
-  "contentId": "episode-42",
-  "position": 1234
+  "name": "mywatchtracker",
+  "RedisHost": "<valkey-host>",
+  "RedisPort": "<valkey-port>"
 }
 ```
 
-### List all watched content for a user
+4. Verify with `wait-for-service-ready` or `get-instance-status`, then `describe-service-instance` for the URL.
+
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| RedisHost | Yes | string | Host of the Redis-compatible database. Corresponds to the `REDIS_URL` variable of the upstream service, which is used as the Redis host (not a full URL). |
+| RedisPort | No | string | Port of the Redis server. Upstream default is `6379`. |
+| RedisUsername | No | string | Redis username, if the database uses one. Leave empty otherwise. |
+| RedisPassword | No | string, sensitive | Redis password. Required if your Valkey instance has a password; store as a service secret and pass `{{secrets.NAME}}`. |
+
+`{{secrets.NAME}}` must be the entire field value. Overwriting a secret does not restart a running instance.
+
+## Using the instance
+The API (from the upstream source) uses these endpoints, with `position` in seconds:
 
 ```bash
-curl https://<your-instance-url>/api/v1/users/<userId>/progress
+# Store a position
+curl -X POST https://<instance-url>/position/<userId>/<assetId>/<position>
+
+# Get the position for one asset (404 if none stored)
+curl https://<instance-url>/position/<userId>/<assetId>
+
+# List all positions for a user, newest first
+curl https://<instance-url>/position/<userId>
 ```
 
-Returns a list of all content items the user has watched with their last recorded positions.
+Note: OSC gates instance URLs (everything except `/`) with authentication unless the service defines public paths, so calls from your application must carry valid credentials.
 
-## Using the CLI
+Example with the OSC CLI:
 
 ```bash
-# Create a Valkey instance
-osc create valkey-io-valkey continuestore
-
-# Get the Valkey instance details to find the host and port
-osc describe valkey-io-valkey continuestore
-
-# Create the Continue Watching Service
-osc create eyevinn-continue-watching-api mywatchtracker \
-  -o RedisHost="<external-ip>" \
-  -o RedisPort="<external-port>"
+npx @osaas/cli create eyevinn-continue-watching-api mywatchtracker \
+  -o RedisHost="<valkey-host>" -o RedisPort="<valkey-port>"
 ```
 
 ## Resources
 * [Continue Watching API on GitHub](https://github.com/Eyevinn/continue-watching-api)
-* [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html) — Redis-compatible storage used by this service
+* [Valkey](https://docs.osaas.io/osaas.wiki/Service%3A-Valkey.html)
