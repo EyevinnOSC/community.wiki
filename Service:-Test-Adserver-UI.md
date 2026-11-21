@@ -1,35 +1,38 @@
-# Getting Started
+# Test Adserver UI
 
-The Test Adserver UI is a web-based frontend for the [Eyevinn Test Adserver](https://docs.osaas.io/osaas.wiki/Service%3A-Test-Adserver.html). Instead of constructing VAST requests and reading raw XML through the Swagger page, the UI gives you a visual interface to browse sessions, inspect ad responses, and review tracking events. Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/ablindberg-adserver-frontend).
+[Test Adserver UI](https://app.osaas.io/dashboard/service/ablindberg-adserver-frontend) (serviceId `ablindberg-adserver-frontend`) is a React web frontend for the [Eyevinn Test Adserver](https://docs.osaas.io/osaas.wiki/Service%3A-Test-Adserver.html). In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. Source: [ABLindberg/adserver-frontend](https://github.com/ABLindberg/adserver-frontend).
 
-## Prerequisites
+## What it can do
+* Browse ad sessions and inspect VAST/VMAP ad responses visually, instead of building VAST requests and reading raw XML through the Swagger page.
+* Check which tracking events fired for each ad session.
+* View analytics in real time.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/).
-- You need a running Test Adserver instance. Follow the [Test Adserver guide](https://docs.osaas.io/osaas.wiki/Service%3A-Test-Adserver.html) to create one first.
+## Creating an instance
+Create a running [Test Adserver](https://docs.osaas.io/osaas.wiki/Service%3A-Test-Adserver.html) instance first (see its page for its serviceId and options). Then call `create-service-instance` with `serviceId: "ablindberg-adserver-frontend"`:
 
-## Step 1: Create a Test Adserver UI instance
-
-Navigate to the [Test Adserver UI service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/ablindberg-adserver-frontend) and click **Create adserver-frontend**.
-
-Enter a name for the instance (alphanumeric, no spaces) and click **Create**. Once the status turns green and shows **running**, click the instance card to open the UI.
-
-## Step 2: Point the UI at your Test Adserver
-
-In the UI, enter the base URL of your Test Adserver instance:
-
-```
-https://<tenant>-<name>.eyevinn-test-adserver.auto.prod-se.osaas.io
+```json
+{ "name": "myui" }
 ```
 
-You can then browse sessions, inspect VAST responses, and check which tracking events fired for each ad session — without writing a single API call by hand.
+Wait for the instance to be running (`wait-for-service-ready`) and use `describe-service-instance` to get the UI URL.
 
-## CLI usage
+CLI equivalent:
 
 ```bash
 osc create ablindberg-adserver-frontend myui
 ```
 
-## Resources
+## Options
 
-- [Test Adserver on GitHub](https://github.com/Eyevinn/test-adserver)
-- [Test Adserver guide on OSC](https://docs.osaas.io/osaas.wiki/Service%3A-Test-Adserver.html)
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+
+The service has no other options. The Test Adserver it talks to is entered in the UI, not as an option.
+
+## Using the instance
+Open the UI and enter the base URL of your Test Adserver instance, which has the form `https://<tenant>-<name>.eyevinn-test-adserver.auto.prod-se.osaas.io` (use `describe-service-instance` on the Test Adserver for the exact URL). You can then browse sessions, inspect VAST responses and review tracking events.
+
+## Resources
+* [Test Adserver on GitHub](https://github.com/Eyevinn/test-adserver)
+* [Test Adserver guide on OSC](https://docs.osaas.io/osaas.wiki/Service%3A-Test-Adserver.html)
