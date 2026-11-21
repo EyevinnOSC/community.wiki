@@ -1,92 +1,60 @@
-# Getting Started
+# Open Events
 
-[Open Events](https://app.osaas.io/dashboard/service/eyevinn-openevents) is an open-source event management and ticketing platform. It provides a complete solution for creating events, selling tickets online, and managing attendees — with Stripe for payment processing and built-in role-based access control for organizers and administrators.
+[Open Events](https://app.osaas.io/dashboard/service/eyevinn-openevents) (serviceId `eyevinn-openevents`) is an open source event management and ticketing platform. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance. License: MIT.
 
-## Prerequisites
+## What it can do
+* Create events and sell tickets online, with multiple ticketing options, and manage attendees.
+* Process payments with Stripe, including automated refund processing and VAT handling (25% included).
+* Role-based access control for organizers (Organizer, Super Admin), with email/password login handled by NextAuth.js.
+* Store event cover images, media uploads and speaker photos in S3-compatible storage.
+* Send order confirmations, tickets and receipts by email through an SMTP service you configure.
 
-- An [Eyevinn OSC account](https://app.osaas.io). If you have not already signed up, the Free plan gives you 100 one-time tokens to explore the platform, no credit card required.
-- A [Stripe account](https://stripe.com) for payment processing. Free to create; you need both secret and publishable API keys plus a webhook endpoint secret.
-- A MinIO or S3-compatible bucket for storing event images and media.
+## Creating an instance
+Open Events needs a PostgreSQL database, S3-compatible storage and a Stripe account. Create the dependencies first and confirm they are running:
 
-## Step 1: Create a PostgreSQL database
-
-Open Events stores all event, order, and user data in PostgreSQL. Navigate to the [PostgreSQL service](https://app.osaas.io/dashboard/service/birme-osc-postgresql) and click **Create psql-db**. Give it a name (for example `events`) and choose a password.
-
-When the instance is running, click on its card to find the host and port. The connection URL format is:
-
-```
-postgres://postgres:<password>@<host>:<port>/postgres
-```
-
-## Step 2: Create a MinIO instance for media storage
-
-Event cover images and speaker photos are stored in S3-compatible object storage. Navigate to the [MinIO service](https://app.osaas.io/dashboard/service/minio-minio) and create an instance. Note the endpoint URL, access key, and secret key — you will need these in Step 4.
-
-Create a bucket in MinIO (for example `events-media`) to store uploaded files.
-
-## Step 3: Configure Stripe
-
-In your [Stripe dashboard](https://dashboard.stripe.com):
-
-1. Copy your **Secret key** and **Publishable key** from the API Keys section.
-2. Create a webhook endpoint pointing to `https://<your-instance-url>/api/webhooks/stripe`. Copy the **Webhook signing secret**.
-
-## Step 4: Store secrets
-
-Navigate to the [Open Events service](https://app.osaas.io/dashboard/service/eyevinn-openevents) and open the **Service Secrets** tab. Create the following secrets:
+1. **PostgreSQL** (`birme-osc-postgresql`, see [Service: PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)): create an instance with a password and use `describe-service-instance` for its address and port. The connection URL has the form `postgres://postgres:<password>@<host>:<port>/postgres`.
+2. **MinIO** (`minio-minio`, see [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)): create an instance, note the endpoint URL, access key and secret key, and create a bucket, for example `events-media`.
+3. **Stripe**: copy the secret key and publishable key from the Stripe API Keys section, and create a webhook endpoint pointing to `https://<your-instance-url>/api/webhooks/stripe`. Copy its webhook signing secret. The instance URL is known once the instance exists, so you may need to create the webhook after the first create.
+4. Create service secrets with `create-service-secret` (serviceId `eyevinn-openevents`), for example:
 
 | Secret name | Value |
 | --- | --- |
-| `dburl` | PostgreSQL connection URL from Step 1 |
-| `nextauthsecret` | Random string — generate with `openssl rand -base64 32` |
+| `dburl` | PostgreSQL connection URL |
+| `nextauthsecret` | Random string, for example from `openssl rand -base64 32` |
 | `stripesk` | Stripe secret key |
 | `stripewebhook` | Stripe webhook signing secret |
 | `s3key` | MinIO access key ID |
 | `s3secret` | MinIO secret access key |
 
-## Step 5: Create an Open Events instance
+5. Create the instance with `create-service-instance`, `serviceId: "eyevinn-openevents"`. A `{{secrets.NAME}}` reference only works as the entire field value.
 
-Go to the **My openevents** tab and click **Create openevents**.
+```json
+{
+  "name": "myevents",
+  "databaseUrl": "{{secrets.dburl}}",
+  "nextauthSecret": "{{secrets.nextauthsecret}}",
+  "stripeSecretKey": "{{secrets.stripesk}}",
+  "stripePublishableKey": "<stripe-publishable-key>",
+  "stripeWebhookSecret": "{{secrets.stripewebhook}}",
+  "s3Endpoint": "https://<your-minio-endpoint>",
+  "s3Region": "us-east-1",
+  "s3BucketName": "events-media",
+  "s3AccessKeyId": "{{secrets.s3key}}",
+  "s3SecretAccessKey": "{{secrets.s3secret}}",
+  "siteUrl": "https://<instance-url>"
+}
+```
 
-| Field | Value |
-| --- | --- |
-| **Name** | A name for your instance |
-| **databaseUrl** | `{{secrets.dburl}}` |
-| **nextauthSecret** | `{{secrets.nextauthsecret}}` |
-| **stripeSecretKey** | `{{secrets.stripesk}}` |
-| **stripePublishableKey** | Your Stripe publishable key (not sensitive) |
-| **stripeWebhookSecret** | `{{secrets.stripewebhook}}` |
-| **s3Endpoint** | MinIO instance URL from Step 2 |
-| **s3Region** | `us-east-1` (or your MinIO region) |
-| **s3BucketName** | `events-media` (bucket you created) |
-| **s3AccessKeyId** | `{{secrets.s3key}}` |
-| **s3SecretAccessKey** | `{{secrets.s3secret}}` |
-| **siteUrl** | The URL of this instance (fill in after the instance starts) |
+Use `wait-for-service-ready` or `get-instance-status`, then `describe-service-instance` for the instance URL. Set `siteUrl` to that URL (with `update-service-instance` if it was not known at creation).
 
-Optional fields for email notifications:
-
-| Field | Value |
-| --- | --- |
-| **smtpHost** | Your SMTP server (e.g. SendGrid, Postmark, AWS SES) |
-| **smtpPort** | SMTP port (typically `587`) |
-| **smtpUser** | SMTP username |
-| **smtpPassword** | SMTP password (store as a secret) |
-| **fromEmail** | Sender address for order confirmations and tickets |
-
-> **Note:** Without SMTP configured, order confirmation emails will not be sent to attendees.
-
-## Step 6: Log in and create your first organizer
-
-When the instance is running, click on its card to open the platform. Register your first account — the first account created gets Super Admin privileges, which lets you manage all events and create additional organizer accounts.
-
-## CLI Usage
+With the OSC CLI:
 
 ```bash
-osc create eyevinn-openevents myevents \
+npx -y @osaas/cli create eyevinn-openevents myevents \
   -o databaseUrl="{{secrets.dburl}}" \
   -o nextauthSecret="{{secrets.nextauthsecret}}" \
   -o stripeSecretKey="{{secrets.stripesk}}" \
-  -o stripePublishableKey="pk_live_..." \
+  -o stripePublishableKey="<stripe-publishable-key>" \
   -o stripeWebhookSecret="{{secrets.stripewebhook}}" \
   -o s3Endpoint="https://myminio.minio-minio.auto.prod-se.osaas.io" \
   -o s3Region="us-east-1" \
@@ -95,9 +63,39 @@ osc create eyevinn-openevents myevents \
   -o s3SecretAccessKey="{{secrets.s3secret}}"
 ```
 
-## Resources
+## Options
 
-- [GitHub: eyevinn/openevents](https://github.com/eyevinn/openevents)
-- [PostgreSQL on OSC](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)
-- [MinIO on OSC](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
-- [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html)
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| nextauthSecret | Yes | string, sensitive | Secret used by NextAuth.js to encrypt JWT tokens and session data. Used by the organizer login. |
+| stripeSecretKey | Yes | string, sensitive | Stripe secret API key for online payments, refunds and VAT handling. |
+| stripePublishableKey | Yes | string | Stripe publishable API key for the client-side payment form. Not sensitive. |
+| stripeWebhookSecret | Yes | string, sensitive | Stripe webhook endpoint signing secret, used to verify payment event notifications (payment confirmations and automated refunds). |
+| s3Endpoint | Yes | string | S3-compatible storage endpoint URL for uploads (event cover images, media and speaker photos). Works with MinIO on OSC. |
+| s3Region | Yes | string | Region of the S3-compatible storage, for example `us-east-1`. |
+| s3BucketName | Yes | string | Name of the existing bucket where uploaded files are stored. |
+| s3AccessKeyId | Yes | string, sensitive | Access key ID for the storage. |
+| s3SecretAccessKey | Yes | string, sensitive | Secret access key for the storage. |
+| smtpHost | No | string | SMTP server hostname for sending email. Emails sent through OSC's default mail service are not delivered, so configure a third-party service (for example SendGrid, Postmark or AWS SES) for order confirmations, tickets and receipts. |
+| smtpPort | No | string | SMTP server port, typically `587`. |
+| smtpUser | No | string | SMTP username. |
+| smtpPassword | No | string, sensitive | SMTP password. |
+| fromEmail | No | string | Sender address for outgoing email (order confirmations, tickets, receipts). Use an address on a reputable domain for deliverability. |
+| siteName | No | string | Name of the platform displayed in the application. |
+| siteUrl | No | string | Base URL of the deployed application, used to generate absolute URLs in emails and redirects. |
+| databaseUrl | Yes | string, sensitive | PostgreSQL connection string for the database that stores events, orders, users and all platform data (accessed with Prisma). |
+
+Store the sensitive options as secrets and pass them as `{{secrets.NAME}}`, as the entire field value.
+
+## Using the instance
+Open the instance URL and register your first account. The first account created gets Super Admin privileges, which lets you manage all events and create additional organizer accounts.
+
+## Limitations
+* Without SMTP configured, order confirmation emails are not sent to attendees.
+
+## Resources
+* [GitHub: Eyevinn/openevents](https://github.com/Eyevinn/openevents)
+* [Service: PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)
+* [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)
+* [Working with Secrets](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html)
