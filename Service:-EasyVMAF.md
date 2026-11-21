@@ -1,31 +1,33 @@
-# Getting Started
+# EasyVMAF
 
-[EasyVMAF](https://app.osaas.io/dashboard/service/eyevinn-easyvmaf-s3) runs VMAF video quality analysis on files stored in an S3-compatible bucket. Given a reference video and a distorted version, it computes a VMAF score and writes the result as a JSON file back to S3. No local Python or FFmpeg installation is required.
+[EasyVMAF](https://app.osaas.io/dashboard/service/eyevinn-easyvmaf-s3) (serviceId `eyevinn-easyvmaf-s3`) runs VMAF video quality analysis on files stored in an S3-compatible bucket. In Eyevinn Open Source Cloud (OSC) it is a job: the instance runs one analysis from the command-line arguments you give it and then exits. License: MIT.
 
-VMAF (Video Multi-Method Assessment Fusion) is Netflix's open source perceptual video quality metric. It is widely used to validate transcoded renditions against a source before publication.
+## What it can do
+* Compute a VMAF score for a distorted (encoded) video against a reference (original) video, both read from S3-compatible storage.
+* Write the result as a JSON file back to S3.
+* Choose the VMAF model: default HD, `--model 4K`, or `--phone`.
+* Work with AWS S3 or S3-compatible storage such as MinIO (see [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html)).
+* Validate transcoded renditions against the source before publication. VMAF (Video Multi-Method Assessment Fusion) is Netflix's open source perceptual quality metric.
 
-## Prerequisites
+## Creating an instance
+Prerequisite: a bucket with the reference and distorted video files, for example a MinIO instance on OSC (`minio-minio`).
 
-- An OSC account ([sign up here](https://app.osaas.io/))
-- A MinIO or S3-compatible bucket containing the reference and distorted video files. See [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) if you need object storage on OSC.
+1. Store the S3 credentials as service secrets with `create-service-secret` (serviceId `eyevinn-easyvmaf-s3`), for example `accesskeyid` and `secretaccesskey`.
+2. Use `get-service-schema` to confirm the options, then `create-service-instance` with `serviceId: "eyevinn-easyvmaf-s3"`. The instance name must be alphanumeric, at most 20 characters.
 
-## Store access credentials as secrets
-
-Create secrets for your S3 credentials before creating an EasyVMAF instance. See the [Working with Secrets guide](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Working-with-Secrets.html) for instructions.
-
-For example, create secrets named `accesskeyid` and `secretaccesskey` containing your S3 credentials.
-
-## Run a VMAF analysis
-
-Set your personal access token:
-
-```bash
-export OSC_ACCESS_TOKEN=<your-personal-access-token>
+```json
+{
+  "name": "myvmafrun",
+  "AwsAccessKeyId": "{{secrets.accesskeyid}}",
+  "AwsSecretAccessKey": "{{secrets.secretaccesskey}}",
+  "S3EndpointUrl": "https://<your-minio-endpoint>",
+  "cmdLineArgs": "-r s3://videos/reference.mp4 -d s3://videos/distorted_1080p.mp4 -o s3://videos/distorted_1080p_vmaf.json"
+}
 ```
 
-You find your token on the [API Access](https://app.osaas.io/dashboard/profile/api) page in the OSC console (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token)).
+The job runs the analysis and exits. Use `get-instance-status`, `describe-service-instance` or `get-logs-for-instance` to follow progress. The output file appears at the `-o` location when the analysis is complete.
 
-Create an EasyVMAF instance with the analysis arguments in `cmdLineArgs`:
+The same example with the OSC CLI:
 
 ```bash
 npx -y @osaas/cli create eyevinn-easyvmaf-s3 myvmafrun \
@@ -35,48 +37,56 @@ npx -y @osaas/cli create eyevinn-easyvmaf-s3 myvmafrun \
   -o cmdLineArgs="-r s3://videos/reference.mp4 -d s3://videos/distorted_1080p.mp4 -o s3://videos/distorted_1080p_vmaf.json"
 ```
 
-Replace the S3 endpoint URL and bucket paths with your actual values. The instance runs the analysis and exits. The output file `distorted_1080p_vmaf.json` will appear in the specified S3 bucket when complete.
+## Options
 
-### CLI arguments
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
+| cmdLineArgs | Yes | string | Command-line arguments passed to the `easyvmaf_s3.py` script: `-r REFERENCE_INPUT -d DISTORTED_INPUT -o OUTPUT [--phone] [--model MODEL]`. See the argument table below. |
+| AwsAccessKeyId | No | string, sensitive | Access key ID for the S3 bucket (or S3-compatible service) holding the reference, distorted and output files. Passed to the tool as `AWS_ACCESS_KEY_ID`. |
+| AwsSecretAccessKey | No | string, sensitive | Secret access key paired with the access key ID. Passed as `AWS_SECRET_ACCESS_KEY`. |
+| AwsSessionToken | No | string, sensitive | Temporary AWS session token, for use with temporary security credentials together with the key pair above. |
+| S3EndpointUrl | No | string | Custom S3 endpoint URL for S3-compatible storage such as MinIO, for example `https://minio.example.com`. Passed as `S3_ENDPOINT_URL`. If not set, the default AWS S3 endpoint is used. |
 
-The `cmdLineArgs` value is passed directly to the easyVmaf tool:
+The credential options are secrets: create them with `create-service-secret` and pass them as `{{secrets.NAME}}`, which only works as the entire field value.
+
+### cmdLineArgs arguments
 
 | Argument | Required | Description |
 |---|---|---|
 | `-r <s3-url>` | Yes | S3 URL of the reference (original) video |
 | `-d <s3-url>` | Yes | S3 URL of the distorted (encoded) video |
-| `-o <s3-url>` | Yes | S3 URL where the JSON result will be written |
+| `-o <s3-url>` | Yes | S3 URL where the JSON result is written |
 | `--phone` | No | Use the VMAF phone model instead of the default HD model |
-| `--model HD\|4K` | No | Specify HD (default) or 4K VMAF model |
+| `--model HD\|4K` | No | HD (default) or 4K VMAF model |
 
-### Example: compare two renditions
+Example comparing two 4K renditions:
 
-```bash
-npx -y @osaas/cli create eyevinn-easyvmaf-s3 vmaf4k \
-  -o AwsAccessKeyId="{{secrets.accesskeyid}}" \
-  -o AwsSecretAccessKey="{{secrets.secretaccesskey}}" \
-  -o S3EndpointUrl="https://myminio.minio-minio.auto.prod-se.osaas.io" \
-  -o cmdLineArgs="-r s3://videos/source_4k.mp4 -d s3://videos/transcoded_4k.mp4 -o s3://videos/result_4k_vmaf.json --model 4K"
+```json
+{
+  "name": "vmaf4k",
+  "AwsAccessKeyId": "{{secrets.accesskeyid}}",
+  "AwsSecretAccessKey": "{{secrets.secretaccesskey}}",
+  "S3EndpointUrl": "https://<your-minio-endpoint>",
+  "cmdLineArgs": "-r s3://videos/source_4k.mp4 -d s3://videos/transcoded_4k.mp4 -o s3://videos/result_4k_vmaf.json --model 4K"
+}
 ```
 
-## Read the result
-
+## Using the instance
 The output is a JSON file with per-frame VMAF scores and an aggregate score:
 
 ```json
 {
   "VMAF score": 94.32,
   "frames": [
-    { "frameNum": 0, "metrics": { "vmaf": 96.1 } },
-    ...
+    { "frameNum": 0, "metrics": { "vmaf": 96.1 } }
   ]
 }
 ```
 
-A score of 100 means the distorted video is perceptually identical to the reference. Typical thresholds for streaming delivery are 85–95 depending on the use case.
+A score of 100 means the distorted video is perceptually identical to the reference. Typical thresholds for streaming delivery are 85 to 95 depending on the use case.
 
 ## Resources
-
-- [easyVmaf on GitHub](https://github.com/gdavila/easyVmaf) — upstream Python tool
-- [EasyVMAF S3 on GitHub](https://github.com/Eyevinn/easyvmaf_s3) — OSC Docker wrapper
-- [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html) — S3-compatible object storage on OSC
+* [easyVmaf on GitHub](https://github.com/gdavila/easyVmaf), the upstream Python tool
+* [EasyVMAF S3 on GitHub](https://github.com/Eyevinn/easyvmaf_s3), the OSC Docker wrapper
+* [Service: MinIO](https://docs.osaas.io/osaas.wiki/Service%3A-MinIO.html), S3-compatible object storage on OSC
