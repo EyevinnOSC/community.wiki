@@ -1,55 +1,55 @@
-# Getting Started
+# Test Source HLS Live
 
-[Test Source HLS Live](https://app.osaas.io/dashboard/service/eyevinn-docker-testsrc-hls-live) is an open web service that generates a live HLS test stream using FFmpeg. It is a quick way to get a valid, continuously-updating HLS endpoint for developing and testing video applications without needing a real encoder or camera feed.
+[Test Source HLS Live](https://app.osaas.io/dashboard/service/eyevinn-docker-testsrc-hls-live) (serviceId `eyevinn-docker-testsrc-hls-live`) generates a live HLS test stream using FFmpeg. It gives you a valid, continuously-updating HLS endpoint for developing and testing video applications without a real encoder or camera. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. License: MIT.
 
-**Storage:** up to 10 GiB per instance.
+## What it can do
+* Serve a live HLS stream with a test pattern video and timecode overlay, updated continuously.
+* Provide a reliable input for testing HLS player implementations.
+* Validate stream monitoring and alerting systems.
+* Feed transcoding or packaging pipelines during development.
 
-## Prerequisites
+## Creating an instance
+There are no dependencies and no options besides the name. Create the instance with `create-service-instance` using `serviceId: "eyevinn-docker-testsrc-hls-live"`. The instance name must be alphanumeric and at most 20 characters.
 
-- If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
-
-## Step 1: Create a Test Source HLS Live instance
-
-Navigate to the [Test Source HLS Live service in the OSC web console](https://app.osaas.io/dashboard/service/eyevinn-docker-testsrc-hls-live). Click **Create docker-testsrc-hls-live** and enter a name for your instance (alphanumeric only, e.g. `mytest`).
-
-Click **Create** and wait for the status indicator to turn green.
-
-## Step 2: Get the stream URL
-
-Once the instance is running, the service exposes a live HLS stream at:
-
-```
-https://<instance-url>/live/master.m3u8
+```json
+{ "name": "mytest" }
 ```
 
-Click the instance URL in the web console to see the base address of your instance, then append `/live/master.m3u8` to get the master playlist URL.
+Wait with `wait-for-service-ready` or `get-instance-status`, then read the base URL with `describe-service-instance`.
 
-## Using the stream
-
-You can play the stream in any HLS-compatible player. For example, using `ffplay`:
-
-```bash
-ffplay https://<instance-url>/live/master.m3u8
-```
-
-Or test it with `curl`:
-
-```bash
-curl -I https://<instance-url>/live/master.m3u8
-```
-
-The stream generates a test pattern video with timecode overlay, updated continuously. It is suitable for:
-
-- Testing HLS player implementations
-- Validating stream monitoring and alerting systems
-- Providing a reliable input for transcoding or packaging pipelines during development
-
-## CLI usage
+OSC CLI example:
 
 ```bash
 osc create eyevinn-docker-testsrc-hls-live mytest
 ```
 
-## Resources
+## Options
 
-- [docker-testsrc-hls-live on GitHub](https://github.com/Eyevinn/docker-testsrc-hls-live)
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore only; on OSC at most 20 characters. |
+
+## Using the instance
+The live HLS master playlist is at:
+
+```
+https://<instance-url>/live/master.m3u8
+```
+
+Play it in any HLS-compatible player, for example:
+
+```bash
+ffplay https://<instance-url>/live/master.m3u8
+```
+
+Check that it is up:
+
+```bash
+curl -I https://<instance-url>/live/master.m3u8
+```
+
+## Limitations
+* Storage is limited to 10 GiB per instance.
+
+## Resources
+* [docker-testsrc-hls-live on GitHub](https://github.com/Eyevinn/docker-testsrc-hls-live)
