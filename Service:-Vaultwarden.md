@@ -1,73 +1,82 @@
-# Getting Started
-Vaultwarden is a lightweight, self-hosted Bitwarden-compatible password manager server written in Rust. It implements the Bitwarden server API and works with all official Bitwarden client apps (browser extensions, desktop apps, and mobile apps). Available as an [open web service in Eyevinn Open Source Cloud](https://app.osaas.io/dashboard/service/dani-garcia-vaultwarden), Vaultwarden lets you keep full control of your passwords and secrets without relying on third-party cloud storage.
+# Vaultwarden
 
-**Storage:** up to 10 GiB per instance.
+[Vaultwarden](https://app.osaas.io/dashboard/service/dani-garcia-vaultwarden) (serviceId `dani-garcia-vaultwarden`, license AGPL-3.0) is a lightweight, self-hosted Bitwarden-compatible password manager server written in Rust. It implements the Bitwarden server API and works with the official Bitwarden client apps (browser extensions, desktop and mobile). In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance.
 
-## Prerequisites
-* If you have not already done so, sign up for an [Eyevinn OSC account](https://app.osaas.io/)
+## What it can do
+* Store passwords and secrets for individuals and organizations, with full control over where the data lives.
+* Work with all official Bitwarden clients and the Bitwarden CLI.
+* Provide an admin backend (`/admin`) protected by an admin token.
+* Send email (invitations, password hints, email-based two-factor, notifications) through an SMTP server you configure.
+* Control who can join through open signups or invitations.
 
-## Step 1: Create a PostgreSQL database
-Vaultwarden requires a PostgreSQL database to store user accounts, vault items, and organization data. Navigate to the [PostgreSQL service in the Eyevinn OSC web console](https://app.osaas.io/dashboard/service/birme-osc-postgresql). Click "Create psql-db" and enter a name and password.
+## Creating an instance
+Create a PostgreSQL database first (`birme-osc-postgresql`) and confirm it is running. Its URL is `postgres://postgres:<password>@<IP>:<PORT>/postgres`; read address and port with `describe-service-instance`.
 
-Based on the IP and port shown, your database URL is: `postgres://postgres:<password>@<IP>:<PORT>/postgres`
+Store the whole database URL as a service secret with `create-service-secret` (serviceId `dani-garcia-vaultwarden`), for example `dburl`, and the admin token as another secret (a strong random string, for example from `openssl rand -base64 48`). Then call `create-service-instance` with `serviceId: "dani-garcia-vaultwarden"`. Option names are camelCase (`databaseUrl`, `adminToken`, ...):
 
-## Step 2: Store the database URL as a secret
-Navigate to the [Vaultwarden service](https://app.osaas.io/dashboard/service/dani-garcia-vaultwarden) and go to the "Service Secrets" tab. Click "New Secret" and create:
-
-* `dburl` with the full PostgreSQL connection URL from Step 1
-
-## Step 3: Create the Vaultwarden instance
-Go to the "My vaultwarden" tab and click "Create vaultwarden". Fill in:
-
-* **Name**: a name for your instance (alphanumeric only)
-* **DatabaseUrl**: `{{secrets.dburl}}`
-* **AdminToken**: a strong random string to secure the admin panel (e.g. generate one with `openssl rand -base64 48`)
-* **SignupsAllowed**: `true` to allow new users to register, or `false` to invite-only
-
-Click on the instance card when the status is green and "running".
-
-## Step 4: Create your account
-Open the instance URL in your browser. Click "Create Account" to register your first user account and set your master password.
-
-To access the admin panel, append `/admin` to your instance URL and enter the admin token you configured in Step 3.
-
-**Important**: The admin token grants full access to user management and server settings. Store it securely.
-
-## Step 5: Install the Bitwarden client
-Vaultwarden is fully compatible with official Bitwarden clients. After installing a client (browser extension, desktop, or mobile app), point it at your self-hosted server:
-
-1. On the login screen, click the region selector (globe icon) or gear icon
-2. Select "Self-hosted" and enter your Vaultwarden instance URL
-3. Log in with the account you created in Step 4
-
-## Usage Example
-Connect to Vaultwarden programmatically using the Bitwarden CLI:
-
-```bash
-# Install the Bitwarden CLI
-npm install -g @bitwarden/cli
-
-# Configure the CLI to use your self-hosted instance
-bw config server https://<your-instance-url>
-
-# Log in
-bw login
-
-# List all items in your vault
-bw list items
+```json
+{
+  "name": "myvault",
+  "databaseUrl": "{{secrets.dburl}}",
+  "adminToken": "{{secrets.vaultadmintoken}}",
+  "signupsAllowed": true
+}
 ```
 
-## CLI
+Wait with `wait-for-service-ready` or `get-instance-status`, then open the instance URL and use Create Account to register the first user and set a master password. The admin panel is at `/admin` on the instance URL; enter the admin token there. The admin token grants full access to user management and server settings, so store it securely.
+
+Equivalent OSC CLI usage:
 
 ```bash
-# First create a PostgreSQL database
 osc create birme-osc-postgresql mydb -o PostgresPassword="mypassword"
-
-# Create the Vaultwarden instance
 osc create dani-garcia-vaultwarden myvault \
   -o databaseUrl="postgres://postgres:mypassword@<IP>:<PORT>/postgres" \
   -o adminToken="<your-admin-token>" \
   -o signupsAllowed=true
+```
+
+## Options
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Name of the instance. Letters, digits and underscore (`^\w+$`); OSC limits names to 20 characters. |
+| databaseUrl | Yes | string, sensitive | Connection URL of the database storing user accounts, vault items and organization data. Use the PostgreSQL URL `postgres://user:password@host:port/dbname`. Associated with `birme-osc-postgresql`. |
+| adminToken | No | string, sensitive | Token that protects the admin backend at `/admin`. Use a strong random string. |
+| webVaultEnabled | No | boolean | Whether the bundled web vault interface is enabled. The web vault needs HTTPS for the Web Crypto API to work. |
+| smtpHost | No | string | SMTP server hostname or IP address, used for invitations, password hints, email-based two-factor and notification emails. |
+| smtpPort | No | string | Port of the SMTP server. |
+| smtpFrom | No | string | Sender address on all outgoing emails. |
+| smtpUsername | No | string | Username for the SMTP server, if it requires authentication. |
+| smtpPassword | No | string, sensitive | Password for the SMTP server, if it requires authentication. |
+| signupsAllowed | No | boolean | Whether new users can register accounts directly. When `false`, users can only be added by invitation or by an administrator. |
+| invitationsAllowed | No | boolean | Whether existing users can invite new users to the instance (also used for organization invitations). |
+| showPasswordHint | No | boolean | Whether password hints are shown to users who request them for their master password. |
+
+Pass `databaseUrl`, `adminToken` and `smtpPassword` as `{{secrets.NAME}}`, which must be the entire field value. Defaults for the boolean options are not documented in the catalog and were not verified.
+
+### PostgreSQL options (`birme-osc-postgresql`)
+
+| Option | Required | Type | Meaning |
+|---|---|---|---|
+| name | Yes | string | Instance name. |
+| PostgresPassword | Yes | string, sensitive | Password for the PostgreSQL superuser, for example `{{secrets.postgrespwd}}`. |
+| PostgresUser | No | string | Superuser name. Defaults to `postgres`. |
+| PostgresDb | No | string | Default database created at start. Defaults to the same name as the user. |
+| PostgresInitDbArgs | No | string | Extra arguments passed to `initdb` (for example encoding or locale). |
+| PostgresInitDbSql | No | string | SQL run during database initialization. |
+
+## Using the instance
+
+### Bitwarden clients
+After installing a Bitwarden client, point it at your server: on the login screen open the region selector (globe icon) or gear icon, choose Self-hosted, enter your Vaultwarden instance URL, and log in with the account you created.
+
+### Bitwarden CLI
+
+```bash
+npm install -g @bitwarden/cli
+bw config server https://<your-instance-url>
+bw login
+bw list items
 ```
 
 ## Resources
