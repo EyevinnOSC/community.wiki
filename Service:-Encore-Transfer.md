@@ -43,7 +43,7 @@ Get the Valkey address and port from `describe-service-instance`. Verify with `w
 `{{secrets.NAME}}` must be the entire field value. Overwriting a secret does not restart a running instance. The two `...Secret` options take the secret's name according to the upstream README; the previous version of this page used the `{{secrets.NAME}}` form for them, so check with `get-service-schema` or the logs if credentials are not picked up.
 
 ## Using the instance
-Point your Encore instance's job callbacks and queue at the same Valkey queue, then submit transcoding jobs to Encore. When jobs complete, Encore Transfer moves the output to `Output`. Use `get-logs-for-instance` to follow transfers.
+Submit transcoding jobs to your Encore instance. Completed jobs announced on the Redis queue are picked up by Encore Transfer, which moves the output to `Output`. Use `get-logs-for-instance` to follow transfers.
 
 Example with the OSC CLI:
 
