@@ -37,7 +37,7 @@ osc create itzg-docker-minecraft-bedrock-server mybedrockserver \
 | name | Yes | string | Name of the instance. Alphanumeric, at most 20 characters. |
 | GameMode | No | string | Game mode of the server, equivalent to the `gamemode` property in `server.properties`. Upstream example: `creative`. Other Bedrock values include `survival` and `adventure`. Sets `GAMEMODE`. |
 | MaxPlayers | No | string | Maximum number of players that can be connected at the same time, equivalent to the `max-players` property in `server.properties`. Sets `MAX_PLAYERS`. |
-| LevelType | No | string | Type of world to generate, equivalent to the `level-type` property in `server.properties`. Upstream example: `flat`; the page earlier used `DEFAULT` for normal terrain and `FLAT`. Sets `LEVEL_TYPE`. |
+| LevelType | No | string | Type of world to generate, equivalent to the `level-type` property in `server.properties`. Upstream example: `flat`. Values used before were `DEFAULT` (normal terrain) and `FLAT`. Sets `LEVEL_TYPE`. |
 | Variables | No | string | Custom server variables, written to `config/default/variables.json`. Either comma-separated pairs such as `var1=value,var2=1234` or a full JSON string such as `{"mobSpawnRate":22,"enableCheats":true}`. Values are typed automatically (numbers versus strings). Sets `VARIABLES`. |
 
 All options are plain values, none are secrets.
