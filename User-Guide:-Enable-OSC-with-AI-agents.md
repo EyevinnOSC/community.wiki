@@ -232,6 +232,65 @@ The returned configuration looks like this:
 
 This is especially useful when you use [My Agent Tasks](Feature:-My-Agent-Tasks) to run orchestrator tasks that spawn their own specialist subagents — each subagent needs this configuration to call OSC tools independently.
 
+### Project-specific OSC workspace connection in Claude Code
+
+Use this when a project works against a different OSC workspace than the one
+your claude.ai "OSC" connector is signed in to.
+
+#### Set up
+
+1. Go to the project directory. The connection is tied to the directory you
+   run the command in.
+
+   ```bash
+   cd /path/to/project
+   ```
+
+2. Add the OSC MCP server with a name that says which workspace it is for.
+
+   ```bash
+   claude mcp add --transport http osc-<workspace> https://mcp.osaas.io/mcp
+   ```
+
+   This uses local scope: it is stored in your own `~/.claude.json`, only
+   applies to this project, and nothing is written to the repo.
+
+3. Sign in. `claude mcp add` does not prompt for this. Start Claude Code in a
+   terminal from the project directory, type `/mcp`, pick the server and choose
+   Authenticate. Select the workspace in the browser sign-in.
+
+   ```bash
+   claude
+   ```
+
+4. Check the status. It should say `✔ Connected`.
+
+   ```bash
+   claude mcp list
+   ```
+
+5. Start a new Claude Code session in the project. Sessions that were already
+   open do not pick up the new server.
+
+#### Verify the workspace
+
+Ask Claude to call `list-access-tokens` through the new server (via
+`osc_call_tool`). Every record carries a `tenantId`, which is the workspace.
+
+#### Good to know
+
+- The local server replaces the claude.ai "OSC" connector in this project,
+  because both point at the same URL. Other projects keep the claude.ai one.
+- Do not use `--scope project`: that writes a `.mcp.json` meant to be committed.
+  Use `--scope user` only if you want the workspace in every project.
+- The sign-in is personal. Each person repeats steps 1 to 3 on their machine.
+
+#### Remove
+
+```bash
+claude mcp remove osc-<workspace> -s local
+```
+
 ### Troubleshooting
 
 If the command above does not work, you can configure the connection manually by editing your Claude configuration file `~/.claude.json`. Replace `<personal-access-token>` with the token from [API Access](https://app.osaas.io/dashboard/profile/api):
