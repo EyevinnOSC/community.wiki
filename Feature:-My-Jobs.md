@@ -139,7 +139,7 @@ curl -s -H "x-pat-jwt: Bearer $PAT" \
   "https://deploy.svc.prod.osaas.io/myjobs/dailysync/runs/$RUN_ID/logs"
 ```
 
-Secrets, bearer tokens and credentials embedded in URLs are redacted from the log text. Run logs are kept for 7 days after a run ends, including runs whose pod has already been removed. After 7 days the response has `logsAvailable: false`. Use the optional `cursor` query parameter (a line offset) to read from a given line.
+Secrets, bearer tokens and credentials embedded in URLs are redacted from the log text. Run logs are kept for 7 days after a run ends, including runs whose pod has already been removed. After 7 days the response has `logsAvailable: false`. Use the optional `cursor` query parameter (a line offset) to read from a given line. Each line of a run's output starts with a UTC timestamp with nanosecond precision (RFC 3339) and then a space, for example `2026-11-27T13:51:36.137242142Z hello`, so code that matches on line content must strip or allow for that prefix.
 
 ### Suspend a job (disable without deleting)
 
