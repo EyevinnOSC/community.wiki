@@ -133,7 +133,7 @@ Two more types exist but are not created here:
 
 For SRT and EFP sources, **Direction** decides who connects to whom:
 
-- **Listener** *(default)*: Strom waits and your encoder connects to it. You do not type an address. When you save, Open Live gives the source a free port from the range reserved for the instance. The source row then reads **sender dials** followed by the address to give your encoder, and a copy button labelled **INGEST ADDRESS** copies it. **Passphrase** is optional, 10 to 79 characters. If the instance has no managed port range, a **Port on the Strom server** box appears instead: type a UDP port that is open on the Strom server and not in use. While the instance is still waiting for its port range from Strom, wait a minute before you save.
+- **Listener** *(default)*: Strom waits and your encoder connects to it. You do not type an address. When you save, Open Live gives the source a free port from the range reserved for the instance. The source row then reads **sender dials** followed by the address to give your encoder, and a copy button labelled **INGEST ADDRESS** copies it. **Passphrase** is optional, 10 to 80 bytes (a letter such as å counts as 2). <!-- UNVALIDATED: code-read only, v0.9.0 source, not seen on screen --> If the instance has no managed port range, a **Port on the Strom server** box appears instead: type a UDP port that is open on the Strom server and not in use. While the instance is still waiting for its port range from Strom, wait a minute before you save.
 - **Caller**: Strom connects out to your encoder. Enter its address in **Sender's address**, for example:
 
 ```
@@ -141,6 +141,14 @@ srt://192.168.1.10:9000?mode=caller
 ```
 
 A caller address must include a host and a port. If it does not, you will see **Enter the sender's host and port, e.g. srt://sender.example.com:9000?mode=caller**. If you leave out `mode=`, Studio adds `mode=caller`.
+
+<!-- UNVALIDATED: code-read only, v0.9.0 source, not seen on screen -->
+
+- **Via relay (one public port)**: Strom and your encoder both connect out to the relay's one public port, and the relay pairs them by a stream ID. You do not type an address. When you save, Open Live generates the stream ID. It never changes after that, not on activation, restart or a Strom redeploy, and it stays the same when you edit the source. The source row then reads **sender dials** followed by the address to give your encoder, and the **INGEST ADDRESS** copy button copies it. The address has the shape `srt://<relay host>:<port>?streamid=<stream ID>`, with no passphrase in it. If you set a **Passphrase**, give it to the encoder separately. The **Passphrase** is optional but recommended, because the relay port is public and anyone who learns the stream ID can connect; with no passphrase set, the dialog shows a warning saying so. The relay never sees the passphrase. A **Relay** picker appears when the instance has more than one relay, or has a single relay that is not the one named `default`. With one `default` relay there is no picker. Moving a source to another relay keeps its stream ID, and a blank **Passphrase** field keeps the stored passphrase.
+
+Which directions you are offered follows what Strom reports. **Via relay** is offered for a new source when Strom reports at least one SRT relay, so you will not see it on every instance. A source that is already saved as a relay keeps the **Via relay** choice when you edit it, even if Strom reports no relay. If Strom says it cannot be reached from outside, **Listener** is greyed out for a new source, with the note **This Strom cannot be reached from outside; use caller or Via relay.** (or **use caller** when there is no relay). Editing a stored listener source keeps **Listener** available.
+
+If the row shows **via relay** and a stream ID followed by a reason instead of an address, Studio cannot work out the relay's public address. For example, the reason reads **Strom reports no SRT relay** when the instance's Strom has no relay.
 
 For HTML sources, enter an `http://` or `https://` URL in **Address**. Inline `data:` addresses are not accepted, and addresses on private or internal networks are refused. An empty address gives **Address is required**, and one that is not an http or https URL gives **Must be a valid http:// or https:// URL**.
 
@@ -262,13 +270,17 @@ Click **+ New Output**:
 
 - **Name**, for example `Program SRT`
 - **Type**: **MPEG-TS/SRT**, **EFP/SRT**, **RTMP**, or **Recording**. RTMP and Recording are described below, under [RTMP outputs](#rtmp-outputs) and [Recording outputs](#recording-outputs)
-- **Direction** (SRT types): **Listener**, the default, or **Caller**
+- **Direction** (SRT types): **Listener**, the default, **Caller**, or **Via relay (one public port)** when the instance's Strom reports an SRT relay
 
-With **Listener**, Strom waits for something to connect and pull the stream. You do not type an address. When you save, Open Live gives the output a free port from the range reserved for the instance. The output row then reads **viewers dial** followed by the address to give your CDN or decoder, and a copy button labelled **VIEWER ADDRESS** copies it. **Passphrase** is optional, 10 to 79 characters, and the row adds **with the passphrase** when one is set. If the instance has no managed port range, a **Port on the Strom server** box appears instead: type a UDP port that is open on the Strom server and not in use.
+With **Listener**, Strom waits for something to connect and pull the stream. You do not type an address. When you save, Open Live gives the output a free port from the range reserved for the instance. The output row then reads **viewers dial** followed by the address to give your CDN or decoder, and a copy button labelled **VIEWER ADDRESS** copies it. **Passphrase** is optional, 10 to 80 bytes (a letter such as å counts as 2) <!-- UNVALIDATED: code-read only, v0.9.0 source, not seen on screen -->, and the row adds **with the passphrase** when one is set. If the instance has no managed port range, a **Port on the Strom server** box appears instead: type a UDP port that is open on the Strom server and not in use.
 
 With **Caller**, Strom pushes to an address you specify. Enter it in **Destination address**, for example `srt://cdn.example.com:9000?mode=caller`. If it does not name a host and a port, you will see **Enter the destination's host and port, e.g. srt://cdn.example.com:9000?mode=caller**.
 
 Use listener when your CDN or decoder will pull; use caller when you are pushing to a fixed ingest point.
+
+<!-- UNVALIDATED: code-read only, v0.9.0 source, not seen on screen -->
+
+**Via relay (one public port)** works for an SRT output the same way as for a source, described under [Direction and address](#direction-and-address). Strom and your viewers (a decoder, a CDN pull) both connect out to the relay's one public port and are paired by a stream ID that Open Live generates on save and never changes. The output row then reads **viewers dial** followed by `srt://<relay host>:<port>?streamid=<stream ID>`, and the **VIEWER ADDRESS** copy button copies it. The passphrase, the **Relay** picker rule and the stream ID kept on edit are as for a source. An output already saved as a relay keeps the **Via relay** choice when you edit it, even if Strom reports no relay; editing a stored listener output keeps **Listener** available.
 
 A caller address can only be used by one output. Reuse one and you will get **Address already used by "…"**. A listener port can only be held by one source or output. If you name a port that another one holds, Open Live refuses it with a message that starts **SRT listener port** and names the holder.
 
@@ -566,9 +578,11 @@ Once active, the card shows:
 | --- | --- |
 | **WHIP IN: INPUT N** | The WebRTC ingest URL for a WHIP source. Paste it into OBS or a browser WHIP client |
 | **WHEP OUT: PGM** | A WHEP playback URL for the programme feed |
-| **SRT OUT:** and the output's name | For a listener output, the address your decoder dials. For a caller output, the destination address you entered |
+| **SRT OUT:** and the output's name | For a listener output, the address your decoder dials. For a relay output, the relay's address with the stream ID, which your decoder dials. For a caller output, the destination address you entered |
 
 <!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+<!-- UNVALIDATED: the relay output pill in the SRT OUT row: code-read only, v0.9.0 source, not seen on screen -->
 
 <!-- UNVALIDATED: code-read only, v0.8.0 source -->
 

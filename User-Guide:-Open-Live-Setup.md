@@ -148,7 +148,7 @@ Open Live connects to a Strom media pipeline instance for video mixing and audio
 
 A shared Strom instance is available for development and testing. [Contact us](https://www.eyevinn.se/) to request access — we will provide you with the URL and access token.
 
-SRT listener ports are assigned automatically when you save a source or output — Open Live shows the port it picked. Capacity on the shared instance is limited, so if it reports that it is waiting for a port range, or you cannot create more listener sources or outputs, [contact us](https://www.eyevinn.se/).
+SRT listener ports are assigned automatically when you save a source or output. Open Live shows the port it picked. Capacity on the shared instance is limited, so if it reports that it is waiting for a port range, or you cannot create more listener sources or outputs, [contact us](https://www.eyevinn.se/). If the instance's Strom reports an SRT relay, Studio also offers **Via relay (one public port)** for SRT sources and outputs, which does not use a listener port. See [Direction and address](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Studio#direction-and-address) in the Studio guide.
 
 ### Locally
 
