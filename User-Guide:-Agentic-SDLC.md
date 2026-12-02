@@ -72,25 +72,21 @@ When the implementation agent finishes work on a sub-task, it opens a pull reque
 
 ### Accessing the Gitea Web UI
 
-OSC manages a private Gitea instance for your app where SDLC tickets, labels, and activity are stored. You can log into the Gitea web UI directly to browse issues, manage labels, or review the full history.
+OSC manages one private Gitea per workspace, where SDLC tickets, labels, and activity are stored, together with the git repository of every app. All of them are under the single account `oscadmin`; there are no per-app credentials. You can log into the Gitea web UI directly to browse issues, manage labels, or review the full history. Neither web console has an option to show the Gitea login today.
 
 **Via MCP (AI Agent):**
 
 ```
-Get the Gitea credentials for my app called myapp
+Reset the Gitea password for my app called myapp
 ```
 
-The `get-myapp-git-credentials` tool returns the Gitea URL, admin username, password, and a direct link to the login page.
+The `get-myapp-git-credentials` tool returns the Gitea URL, the username and the login URL. It never returns the password. The `rotate-myapp-git-credentials` tool resets the `oscadmin` password and returns the new password as a one-time download link (valid 60 minutes, up to 3 downloads). The new password replaces the old one for every repository in that Gitea, so update any git credential you have saved. Sign in at the login URL with `oscadmin` and the password. When you clone a repository, git asks for the username and password; never put the password in the clone URL.
 
-If you need to rotate the admin password (for example, after sharing credentials or as a routine security measure):
+**Without an MCP client:** ask an AI assistant that is connected to OSC through MCP to run `rotate-myapp-git-credentials`, or call `POST https://deploy.svc.prod.osaas.io/myapps/git-repo/credentials/rotate` with the header `x-pat-jwt: Bearer <access token>` and no body. The token needs the `myapps:update` permission on `myapps/*` (see [Access Tokens](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Access-Tokens.html)). The JSON response holds the password in plain text, so store it like a secret.
 
-```
-Rotate the Gitea credentials for my app called myapp
-```
+Sign-up on the Gitea is open to anyone who has its address. A new account sees no private repositories.
 
-The `rotate-myapp-git-credentials` tool generates a new password, updates it in Gitea, and returns the new credentials.
-
-> **Note:** Gitea credential retrieval is only available for apps where Agentic SDLC has been enabled. Apps provisioned before this feature was introduced may need to rotate credentials once to generate the stored password.
+> **Note:** Gitea credentials are only available for apps with a managed Gitea repository. If `get-myapp-git-credentials` answers "credentials not available", run `rotate-myapp-git-credentials` once.
 
 ## Enable via MCP
 
@@ -278,8 +274,8 @@ Pass `null` as the `sourceRef` to unpin the app and revert to tracking `HEAD` on
 | `enable-agentic-sdlc` | Enable autonomous SDLC for a My App; accepts `appId`, optional `sourceUrl`, `gitToken`, `agentType`, `model`, and `acknowledgeNonDefaultRef` (set to `true` to proceed when the app is on a non-default branch) |
 | `disable-agentic-sdlc` | Disable Agentic SDLC and remove the associated agent tasks |
 | `get-agentic-sdlc-status` | Get current status, task IDs, last-run results, and stage/prod state for a given app |
-| `get-myapp-git-credentials` | Retrieve Gitea admin credentials (URL, username, password, login URL) for an app's managed git repository |
-| `rotate-myapp-git-credentials` | Rotate the Gitea admin password and return fresh credentials |
+| `get-myapp-git-credentials` | Get the Gitea URL, the username (`oscadmin`) and the login URL for an app's managed git repository; the password is never returned |
+| `rotate-myapp-git-credentials` | Reset the shared `oscadmin` password of the workspace's Gitea (every repository in it) and return the new password as a one-time download link |
 | `create-myapp-sdlc-issue` | Programmatically ingest SDLC issues for an app; used internally by the Security Audit scanner to report findings and available for custom tooling integrations |
 | `enable-app-stage-prod` | Enable the stage/prod pipeline for a My App; requires a paid plan. Agentic SDLC does not need to be active first. Returns `initStageTaskId` and `initStageRunId` for monitoring initialisation. Once enabled, use `release-myapp-to-prod` and `rollback-myapp-prod`. |
 | `release-myapp-to-prod` | Tag the current stage HEAD and promote it to the production app; accepts an optional version string to override the auto-incremented patch version |

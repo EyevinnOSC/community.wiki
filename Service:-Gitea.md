@@ -38,7 +38,8 @@ osc create go-gitea-gitea mygitea \
 A `{{secrets.NAME}}` reference must be the whole field value, so the entire URL must be the secret. Overwriting a secret does not restart a running instance.
 
 ## Using the instance
-Open the instance URL in a browser. On the first visit Gitea shows an installation wizard where you set the administrator username, password and email. After installing you are redirected to the login page; sign in with those credentials.
+Open the instance URL in a browser. There is no setup wizard and no administrator is set when the instance is created: the first account that signs up becomes the administrator, so register right after the instance is ready. Sign-up stays open to anyone who has the address of the instance, and a new account sees no private repositories.
+This is the Gitea you create from the catalog. The managed Gitea that holds the code of your My Apps is a different one, with a single `oscadmin` account (see [Managing Custom Apps](User-Guide:-Managing-Custom-Apps)).
 
 Clone and push with the standard git CLI:
 

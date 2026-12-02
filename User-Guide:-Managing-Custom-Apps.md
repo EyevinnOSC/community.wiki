@@ -302,30 +302,43 @@ See the [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide
 
 ## Accessing Gitea Credentials
 
-When [Agentic SDLC](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Agentic-SDLC.html) is enabled for an app, OSC provisions a private Gitea instance where SDLC tickets and activity are stored. You can retrieve the admin credentials to log into the Gitea web UI directly.
+Each workspace has one managed Gitea. OSC creates it the first time an app needs a git repository (when the AI assistant sets up a repository for your app, or when [Agentic SDLC](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Agentic-SDLC.html) is enabled) and reuses it after that. Every app's repository is in that Gitea under the single account `oscadmin`. There are no per-app git credentials.
 
-**Via the Web Console:**
-
-1. Go to [My Apps](https://app.osaas.io/dashboard/my-apps)
-2. Click the app row to expand it, then click the app name or the settings icon to open the app detail page
-3. Click the **Git access** tab (only visible for apps with a managed Gitea repository)
-4. The tab shows the git repository URL with a copy button and an **Open in Gitea** link
-5. Click **Show login credentials** to reveal the admin username and password. A confirmation dialog warns that this resets the existing password. Click **Continue** to proceed.
-6. Copy and save the displayed credentials immediately. The password is shown only once.
+Your Liivo or OSC sign-in does not sign you in to Gitea, and neither web console has an option to show the Gitea login today. The old console's **Git access** tab and **Show login credentials** button are retired. Named git credentials (see [My Apps: Git Credentials](Feature:-My-Apps-Git-Credentials)) are a different feature, for cloning private repositories hosted elsewhere.
 
 **Via MCP (AI Agent):**
 
-> "Get the Gitea credentials for my app called myapp"
+> "Reset the Gitea password for my app called myapp"
 
-The `get-myapp-git-credentials` tool returns the Gitea URL, admin username (`oscadmin`), password, and a direct link to the login page.
+- `get-myapp-git-credentials` returns the Gitea URL, the username (`oscadmin`) and the login URL. It never returns the password.
+- `rotate-myapp-git-credentials` resets the `oscadmin` password and returns the new password as a one-time download link, valid for 60 minutes and up to 3 downloads. The tool asks for confirmation first. The new password replaces the old one for every repository in that Gitea, so update any git credential you have saved.
+- No MCP tool reads files in the repository. `commit-files-to-repo` only writes.
 
-To rotate the admin password:
+To get your code, open the login URL and sign in as `oscadmin`, then clone the repository:
 
-> "Rotate the Gitea credentials for my app called myapp"
+```bash
+git clone https://<your-gitea-url>/oscadmin/<repo>.git
+```
 
-The `rotate-myapp-git-credentials` tool generates a new password, updates it in Gitea, and returns the new credentials.
+Git asks for the username and password. Enter `oscadmin` and the password when it does. Never put the password in the clone URL, because it ends up in your shell history and in the repository's git configuration.
 
-> **Note:** Gitea credentials are only available for apps with a managed Gitea repository (apps not using a GitHub URL as the source). Apps provisioned before the credential-storage feature was introduced may return a "credentials not available" response. Use "Show login credentials" in the web console or the `rotate-myapp-git-credentials` MCP tool once to generate and store a fresh password.
+**Without an MCP client:**
+
+You have two options:
+
+1. Ask an AI assistant that is connected to OSC through MCP, for example the one that created the app, to run `rotate-myapp-git-credentials` for you.
+2. Call the deploy API yourself with an access token that has the `myapps:update` permission on `myapps/*` (see [Access Tokens](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Access-Tokens.html)). The route takes no body:
+
+```bash
+curl -X POST https://deploy.svc.prod.osaas.io/myapps/git-repo/credentials/rotate \
+  -H "x-pat-jwt: Bearer $OSC_ACCESS_TOKEN"
+```
+
+The JSON response holds the Gitea URL, `oscadmin`, the new password and the login URL. The password is in plain text, so store it like a secret.
+
+**Sign-up is open:** anyone who has the address of a Gitea can create an account on it, on the managed Gitea as well as on one you create from the catalog. A new account sees no private repositories.
+
+> **Note:** Gitea credentials are only available for apps with a managed Gitea repository (apps not using a GitHub URL as the source). If `get-myapp-git-credentials` answers "credentials not available", run `rotate-myapp-git-credentials` once.
 
 ## Custom Domains
 
@@ -544,8 +557,8 @@ When a user asks about managing their app, use this guide. **The default action 
 | App disappeared from the My Apps dashboard | Ask AI agent (`diagnose-my-app-orphan`) to inspect K8s state and retrieve last-known config | N/A |
 | Set up web analytics | Ask AI agent or see [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html#set-up-analytics) | N/A |
 | View Umami analytics credentials | Click analytics icon in My Apps (web) or ask AI agent | N/A |
-| Access Gitea web UI for SDLC tickets | Ask AI agent (`get-myapp-git-credentials`) or see [Accessing Gitea Credentials](#accessing-gitea-credentials) | N/A |
-| Rotate Gitea admin password | Ask AI agent (`rotate-myapp-git-credentials`) | N/A |
+| Find the Gitea URL, username and login URL | Ask AI agent (`get-myapp-git-credentials`, no password returned) or see [Accessing Gitea Credentials](#accessing-gitea-credentials) | N/A |
+| Log in to Gitea or reset the shared `oscadmin` password | Ask AI agent (`rotate-myapp-git-credentials`, one-time link, resets it for every repository in the workspace's Gitea) | N/A |
 | Invite a collaborator to the Gitea repo | Open app detail → Collaborators tab → Invite collaborator | N/A |
 | Revoke collaborator access | Open app detail → Collaborators tab → Revoke | N/A |
 

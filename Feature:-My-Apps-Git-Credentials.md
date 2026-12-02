@@ -2,6 +2,8 @@
 
 Git Credentials let you deploy My Apps from private GitHub, GitLab, or Gitea repositories without ever sharing your Personal Access Token (PAT) in chat or MCP arguments. You register the PAT once under a friendly name; OSC stores it securely, and you reference it by name thereafter.
 
+> **Not the Gitea login:** Named git credentials are for cloning private repositories hosted elsewhere into a My App. They are not the login of the managed Gitea that holds your app's code. That Gitea has a single `oscadmin` account, see [Accessing Gitea Credentials](User-Guide:-Managing-Custom-Apps#accessing-gitea-credentials).
+
 > **Alternative:** If your repositories are on GitHub, a [GitHub Connection](Feature:-GitHub-Connection) gives apps, jobs and agent tasks short-lived access without a personal access token. Precedence rules are on that page.
 
 ## Why Use Git Credentials
