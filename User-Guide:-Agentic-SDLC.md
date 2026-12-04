@@ -72,7 +72,7 @@ When the implementation agent finishes work on a sub-task, it opens a pull reque
 
 ### Accessing the Gitea Web UI
 
-OSC manages one private Gitea per workspace, where SDLC tickets, labels, and activity are stored, together with the git repository of every app. All of them are under the single account `oscadmin`; there are no per-app credentials. You can log into the Gitea web UI directly to browse issues, manage labels, or review the full history. Neither web console has an option to show the Gitea login today.
+OSC manages one private Gitea per workspace, where SDLC tickets, labels, and activity are stored, together with the git repository of every app. All of them are under the single account `oscadmin`; there are no per-app credentials. You can log into the Gitea web UI directly to browse issues, manage labels, or review the full history. In the Liivo Cloud console, an Owner or Admin can get the login from the **Code** section of the app page (see [Accessing Gitea Credentials](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Managing-Custom-Apps.html#accessing-gitea-credentials)).
 
 **Via MCP (AI Agent):**
 

@@ -304,7 +304,15 @@ See the [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide
 
 Each workspace has one managed Gitea. OSC creates it the first time an app needs a git repository (when the AI assistant sets up a repository for your app, or when [Agentic SDLC](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Agentic-SDLC.html) is enabled) and reuses it after that. Every app's repository is in that Gitea under the single account `oscadmin`. There are no per-app git credentials.
 
-Your Liivo or OSC sign-in does not sign you in to Gitea, and neither web console has an option to show the Gitea login today. The old console's **Git access** tab and **Show login credentials** button are retired. Named git credentials (see [My Apps: Git Credentials](Feature:-My-Apps-Git-Credentials)) are a different feature, for cloning private repositories hosted elsewhere.
+Your Liivo or OSC sign-in does not sign you in to Gitea. The Liivo Cloud console shows the Gitea login (see below). Named git credentials (see [My Apps: Git Credentials](Feature:-My-Apps-Git-Credentials)) are a different feature, for cloning private repositories hosted elsewhere.
+
+**In the Liivo Cloud console:**
+
+Open the app page and find the section **Code**. It appears only for an app whose code is in your workspace's own managed Gitea. An app whose code is on GitHub or in another workspace's Gitea shows no such section.
+
+- Everyone with access to the workspace sees the **Repository address** (with a copy button) and **Open in Gitea**.
+- An Owner or Admin also sees the card **Gitea login** with the button **Reset password and show login**. The console asks for confirmation first, because the reset replaces the password of the `oscadmin` account, which every repository in that Gitea shares. The previous password stops working for everyone who uses it. Running apps are not affected. The console then shows `oscadmin` and the new password once, and it cannot show the password again, so copy it before you hide it.
+- A Member sees a note that only an Owner or Admin can reset the password and show the Gitea login.
 
 **Via MCP (AI Agent):**
 
@@ -324,10 +332,11 @@ Git asks for the username and password. Enter `oscadmin` and the password when i
 
 **Without an MCP client:**
 
-You have two options:
+You have three options:
 
-1. Ask an AI assistant that is connected to OSC through MCP, for example the one that created the app, to run `rotate-myapp-git-credentials` for you.
-2. Call the deploy API yourself with an access token that has the `myapps:update` permission on `myapps/*` (see [Access Tokens](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Access-Tokens.html)). The route takes no body:
+1. Use the Liivo Cloud console, described above.
+2. Ask an AI assistant that is connected to OSC through MCP, for example the one that created the app, to run `rotate-myapp-git-credentials` for you.
+3. Call the deploy API yourself with an access token that has the `myapps:update` permission on `myapps/*` (see [Access Tokens](https://docs.osaas.io/osaas.wiki/User-Guide%3A-Access-Tokens.html)). The route takes no body:
 
 ```bash
 curl -X POST https://deploy.svc.prod.osaas.io/myapps/git-repo/credentials/rotate \
@@ -557,8 +566,8 @@ When a user asks about managing their app, use this guide. **The default action 
 | App disappeared from the My Apps dashboard | Ask AI agent (`diagnose-my-app-orphan`) to inspect K8s state and retrieve last-known config | N/A |
 | Set up web analytics | Ask AI agent or see [AI-Assisted App Management](https://docs.osaas.io/osaas.wiki/User-Guide%3A-AI-Assisted-App-Management.html#set-up-analytics) | N/A |
 | View Umami analytics credentials | Click analytics icon in My Apps (web) or ask AI agent | N/A |
-| Find the Gitea URL, username and login URL | Ask AI agent (`get-myapp-git-credentials`, no password returned) or see [Accessing Gitea Credentials](#accessing-gitea-credentials) | N/A |
-| Log in to Gitea or reset the shared `oscadmin` password | Ask AI agent (`rotate-myapp-git-credentials`, one-time link, resets it for every repository in the workspace's Gitea) | N/A |
+| Find the Gitea URL, username and login URL | Liivo Cloud console (app page, section **Code**) or ask AI agent (`get-myapp-git-credentials`, no password returned) or see [Accessing Gitea Credentials](#accessing-gitea-credentials) | N/A |
+| Log in to Gitea or reset the shared `oscadmin` password | Liivo Cloud console (app page, section **Code**, **Reset password and show login**, Owner or Admin only) or ask AI agent (`rotate-myapp-git-credentials`, one-time link, resets it for every repository in the workspace's Gitea) | N/A |
 | Invite a collaborator to the Gitea repo | Open app detail → Collaborators tab → Invite collaborator | N/A |
 | Revoke collaborator access | Open app detail → Collaborators tab → Revoke | N/A |
 
