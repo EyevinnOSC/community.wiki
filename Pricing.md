@@ -32,7 +32,7 @@ For the need of reserved and dedicated compute nodes we have the Enterprise plan
 | MCP server access | ✓ | ✓ | ✓ | ✓ |
 | Scheduled AI agent tasks | — | ✓ | ✓ | ✓ |
 | Database backups | — | ✓ | ✓ | ✓ |
-| Custom domains (BYOD) | — | — | ✓ | ✓ |
+| Custom domains (BYOD) | — | ✓ | ✓ | ✓ |
 | IMAP/SMTP mail server | — | ✓ | ✓ | ✓ |
 | Connect your apps with OSC | — | — | ✓ | ✓ |
 
@@ -46,21 +46,21 @@ Since the Free plan has no daily token refill, once your one-time 100 tokens are
 
 ## Personal plan
 
-The Personal plan costs 15 EUR per month. With this plan you get 40 usage tokens added each day, plus scheduled AI agent tasks, database backups for your running service instances, and IMAP/SMTP mail server access.
+The Personal plan costs 15 EUR per month. With this plan you get 40 usage tokens added each day, plus custom domains (bring your own domain), scheduled AI agent tasks, database backups for your running service instances, and IMAP/SMTP mail server access.
 
 When you create a new workspace, you choose between the **Free** plan and the **Personal** plan using an explicit plan picker. Selecting Personal redirects you to Stripe to enter your payment details. No credit card is required for the Free plan.
 
 This plan is sufficient for personal projects. You can for example launch a Wordpress blog with an SQL database, create virtual channels with a Web Runner service, and keep your databases backed up automatically.
 
-Custom domains (BYOD) require the Professional plan or higher.
+Custom domains (BYOD) are available on any paid plan, from Personal and up. CDN acceleration for a custom domain (beta) still requires the Professional plan or higher.
 
 ## Professional plan
 
 The Professional plan costs 69 EUR per month. With this plan you get 300 usage tokens added each day.
 
-This plan adds custom domains (bring your own domain), the ability to connect your own applications with OSC services, scheduled AI agent tasks, and database backups.
+This plan adds the ability to connect your own applications with OSC services and CDN acceleration for custom domains (beta), on top of the custom domains, scheduled AI agent tasks and database backups that are already included from the Personal plan.
 
-This is the entry-level plan for professional use cases such as a VOD processing pipeline including transcoding, packaging and storage, or hosting services with your own custom domain names.
+This is the entry-level plan for professional use cases such as a VOD processing pipeline including transcoding, packaging and storage, or hosting services that are served through a CDN.
 
 ## Business plan
 

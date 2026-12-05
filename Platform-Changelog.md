@@ -4,6 +4,14 @@ This page tracks deployed platform functionality, updated daily. It is indexed b
 
 ---
 
+## 2026-12-05
+
+### Custom domains on the Personal plan
+- Custom, wildcard and swapped domains (bring your own domain) now need a paid plan, Personal or above, instead of the Professional plan. The Free plan is still refused, and the refusal now names the Personal plan. See [Custom Domains](User-Guide:-Custom-Domains) and [Pricing](Pricing)
+- CDN acceleration for a custom domain is unchanged and still requires the Professional plan. See [CDN Custom Domains](User-Guide:-CDN-Custom-Domains)
+
+---
+
 ## 2026-11-10
 
 ### GitHub connection

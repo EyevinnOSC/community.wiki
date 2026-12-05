@@ -24,17 +24,17 @@ You choose the subdomain prefix; the platform ensures it is unique and provides 
 
 Custom domains are domain names you own and control (e.g., `myapp.example.com`). They require:
 
-- A **Professional plan or higher**
+- A **paid plan (Personal or above)**
 - DNS configuration at your domain registrar (CNAME record pointing to the OSC load balancer)
 - An individual Let's Encrypt certificate, which the platform provisions automatically once DNS is configured
 
-Custom domains require the **Professional plan** (€69/mo) or higher. They are not available on the Free or Personal plans.
+Custom domains require a **paid plan** (Personal, €15/mo, or above). They are not available on the Free plan. CDN acceleration for a custom domain is a separate feature that still requires the Professional plan; see [CDN Custom Domains](User-Guide:-CDN-Custom-Domains).
 
 ### Wildcard Domains
 
 Wildcard domains map an entire subdomain namespace (e.g., `*.pds.example.com`) to a single service instance. They require:
 
-- A **Professional plan or higher**
+- A **paid plan (Personal or above)**
 - A wildcard TLS certificate in PEM format that you supply
 - An A record in DNS pointing the wildcard entry to the platform's ingress IP (returned as `dnsTarget` after creation)
 
@@ -58,8 +58,8 @@ Once a custom or managed domain is mapped to your application, the `url` field r
 
 - A deployed application in OSC via the My Apps dashboard
 - For managed domains: any plan (including Free)
-- For custom domains: a **Professional plan or higher**, a domain name you own, and access to your DNS provider's settings
-- For wildcard domains: a **Professional plan or higher**, a wildcard TLS certificate (PEM format) from a certificate authority, and access to your DNS provider's settings
+- For custom domains: a **paid plan (Personal or above)**, a domain name you own, and access to your DNS provider's settings
+- For wildcard domains: a **paid plan (Personal or above)**, a wildcard TLS certificate (PEM format) from a certificate authority, and access to your DNS provider's settings
 
 ## Setting Up a Managed Domain
 
@@ -114,7 +114,7 @@ Custom domains require DNS configuration in addition to the steps above.
 1. Navigate to [My Apps](https://app.osaas.io/dashboard/my-apps)
 2. Click the **Domains** tab
 3. Click **Add Domain**
-4. Select **Custom** as the domain type (requires Professional plan or higher)
+4. Select **Custom** as the domain type (requires a paid plan, Personal or above)
 5. Enter your domain name (e.g., `myapp.example.com`)
 6. Select the instance to map to this domain
 7. Click **Add Domain** to confirm
@@ -138,7 +138,7 @@ create-my-domain
 
 The tool returns the domain details including the `dnsTarget` value you need for the next step.
 
-If your workspace is on the Free or Personal plan, the tool returns an error explaining that custom domains require the Professional plan or above, together with a link to the pricing page. In the web console, the Add Domain and Edit Domain dialogs show an **Upgrade** button in the same situation, and so does attaching a custom domain to a My Page. Managed `apps.osaas.io` domains are not plan-gated.
+If your workspace is on the Free plan, the tool returns an error explaining that custom domains require a paid plan (Personal or above), together with a link to the pricing page. In the web console, the Add Domain and Edit Domain dialogs show an **Upgrade** button in the same situation, and so does attaching a custom domain to a My Page. Managed `apps.osaas.io` domains are not plan-gated.
 
 ### Step 2: Get the DNS Target
 
@@ -241,7 +241,7 @@ Wildcard domains let you map an entire subdomain namespace (e.g., `*.pds.example
 
 Wildcard domains require:
 
-- A **Professional plan or higher**
+- A **paid plan (Personal or above)**
 - A wildcard TLS certificate (PEM format) that you supply — OSC does not issue wildcard certificates automatically
 - DNS configuration at your registrar (an **A record** pointing `*.yourdomain.com` to the platform's ingress IP)
 
@@ -264,7 +264,7 @@ Certificate authorities that issue wildcard certificates include Let's Encrypt (
 1. Navigate to [My Apps](https://app.osaas.io/dashboard/my-apps)
 2. Click the **Domains** tab
 3. Click **Add Domain**
-4. Select **Wildcard** as the domain type (requires Professional plan or higher)
+4. Select **Wildcard** as the domain type (requires a paid plan, Personal or above)
 5. Enter your wildcard domain pattern (e.g., `*.pds.example.com`)
 6. Select the target instance
 7. Paste your PEM certificate and PEM private key in the respective fields
@@ -327,7 +327,7 @@ To add a second (or further) custom domain, use the same flow as adding the firs
 
 To change the domain mapped to an existing instance (single-domain instances only):
 
-> **Note:** Switching an existing mapping to a custom domain requires the **Professional plan** or higher, the same as creating a new custom domain mapping. If you are on the Free or Personal plan, swapping a managed domain to a custom one is rejected; re-saving the same domain or switching between managed domains is unaffected.
+> **Note:** Switching an existing mapping to a custom domain requires a **paid plan** (Personal or above), the same as creating a new custom domain mapping. If you are on the Free plan, swapping a managed domain to a custom one is rejected; re-saving the same domain or switching between managed domains is unaffected.
 
 ### Via Web Console
 
@@ -503,7 +503,7 @@ The Domains tab shows a warning indicator next to the certificate expiry date wh
 
 ### Custom domain option is disabled in the web console
 
-Custom and wildcard domains require the **Professional plan** (€69/mo) or higher. If the **Custom** or **Wildcard** option is greyed out in the Add Domain dialog, upgrade to the Professional plan to unlock custom domains.
+Custom and wildcard domains require a **paid plan** (Personal, €15/mo, or above). If the **Custom** or **Wildcard** option is greyed out in the Add Domain dialog, upgrade to the Personal plan or higher to unlock custom domains.
 
 ## Best Practices
 
