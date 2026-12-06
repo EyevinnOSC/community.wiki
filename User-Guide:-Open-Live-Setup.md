@@ -83,6 +83,10 @@ Where `<your-couchdb-host>` is the hostname from OSC **without** the `https://` 
 
 3. Click **Create** and wait for the service to start. Click on the instance card to open the production controller in your browser.
 
+<!-- UNVALIDATED: code-read only, unreleased main (Open Live Studio cf05ba6), not seen on screen -->
+
+**Moving from another instance?** From Open Live and Open Live Studio v0.10.0 you can save your sources, outputs and productions to a file on the old instance and restore them here. Secrets such as stream keys are not in the file and are entered again. See [Saving and restoring your setup](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Live-Studio#saving-and-restoring-your-setup) in the Studio guide.
+
 ---
 
 ## Open Live and Open Live Studio Locally

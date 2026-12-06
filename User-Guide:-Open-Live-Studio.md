@@ -39,8 +39,9 @@ This guide follows the order you will actually work in: first you configure your
 25. [Ending the production](#ending-the-production)
 26. [ISO recording (per-input)](#iso-recording-per-input)
 27. [Recordings](#recordings)
-28. [Troubleshooting](#troubleshooting)
-29. [Stream Deck control](#stream-deck-control)
+28. [Saving and restoring your setup](#saving-and-restoring-your-setup)
+29. [Troubleshooting](#troubleshooting)
+30. [Stream Deck control](#stream-deck-control)
 
 ---
 
@@ -89,6 +90,10 @@ Green means everything is reachable, orange means a partial outage, red means th
 <!-- UNVALIDATED: code-read only, v0.7.0 source -->
 
 The tabs under **I/O** run in this order: **Sources**, **Gateways**, **Storage**, **Intercom**, **Graphics**, **Outputs**, **Recordings**. This guide follows the order you work in, so it describes storage, the intercom connection and recordings after outputs.
+
+<!-- UNVALIDATED: code-read only, unreleased main (Open Live Studio cf05ba6), not seen on screen -->
+
+The top right of **I/O** also has **Save configuration** and **Restore from file**. See [Saving and restoring your setup](#saving-and-restoring-your-setup).
 
 <!-- VALIDATED 2026-11-07 by Magnus on a fresh beta (full talkback checklist); released in Open Live v0.8.0 -->
 
@@ -551,6 +556,8 @@ When you open **Options** on an existing production, name, air time, sources, gr
 Tick **Save**, give it a name like `HD Standard`, and the whole right-hand column is stored as a reusable **config**. Next time, pick it from the **— load saved config —** dropdown instead of setting thirteen fields by hand.
 
 Manage your presets under **Productions → Configs**, where you can create, rename, edit, and delete them.
+
+A preset is not the same as a saved file. To copy a whole setup or production to a file, see [Saving and restoring your setup](#saving-and-restoring-your-setup).
 
 <div align="center">
   <img width="654" alt="Edit Config dialog — a saved preset holding Strom, PGM, multiviewer, audio, and PiP settings" src="https://github.com/user-attachments/assets/d7e9918a-7e12-43b0-95e1-f33aad03d3ef" />
@@ -1456,6 +1463,119 @@ The box stays until the next deactivation of that production that had a recordin
 
 ---
 
+## Saving and restoring your setup
+
+<!-- UNVALIDATED: this whole section is code-read only, from unreleased main (Open Live Studio cf05ba6, Open Live 395629b), not seen on screen -->
+
+Everything you set up in Open Live lives in that instance's database. You can save it to a file and restore it later, on the same instance or on another one. Use it to keep a copy before a venue change or an upgrade, to move to a new instance, or to start a second studio from a known setup.
+
+This needs Open Live and Open Live Studio **v0.10.0** or later.
+
+### What goes in a file
+
+A saved file is plain JSON text and its name ends in `.openlive.json`. There are two kinds:
+
+- **An I/O file** holds your **I/O** setup, in the sections you choose: **Sources**, **Gateways**, **Storage**, **Intercom**, **Graphics**, **Outputs** and **Recordings**. **Recordings** means your recording outputs and the storage connection each one uploads to. It does not mean recorded media.
+- **A production file** holds one production, together with copies of the sources, graphics, outputs and storage it uses. It keeps the production's settings, its source assignments and mixer inputs, its graphics on the DSK pads, its outputs, PiP, macros and audio processing. Graphic overlays that belong to the production come back switched off. The air time is not saved.
+
+Neither kind holds recorded files, the list of recordings, guest invites, anything about a production that is running, or your saved presets (see [Saving configuration as a preset](#saving-configuration-as-a-preset)).
+
+> **Secrets are never written to a file.** Stream keys, S3 secret keys, header credentials on HTML sources, SRT passphrases and the Open Intercom keys are left out, and so is a gateway's token. The save dialog says so. Everything else is saved as it is stored, including source and output addresses and the storage endpoint and access key, so treat the file like any other configuration file. An address that carries a token in its URL is saved with that token.
+
+### Save your I/O setup
+
+1. Go to **I/O** and click **Save configuration** at the top right.
+2. Tick the sections you want. All are ticked at first, and you need at least one. A note in the dialog says that gateways and storage connections used by the saved items are included even when their own section is not ticked.
+3. Click **Save**. The suggested file name is the instance name, `io` and the date, for example `<instance>-io-<date>.openlive.json`.
+
+Where the file goes depends on the browser, and the dialog tells you which applies. Chrome and Edge ask where to save the file. Safari and Firefox cannot ask, so they download it to the browser's downloads folder.
+
+### Save one production
+
+Go to **Productions** and click **Save to file** on the production's card, then **Save**. The suggested file name is the production's name and the date. The dialog lists what is saved: the production and the sources, graphics, outputs and storage it uses. Where the file goes is the same as above.
+
+The button is hidden on a screen narrower than a tablet, where Studio is read only.
+
+### Restore from a file
+
+1. Click **Restore from file**. It is at the top right of **I/O** and at the top of **Productions**. Both open the same dialog, and either takes either kind of file.
+2. Drop the file on the dialog, or click **Choose file**.
+3. Read the plan. **Nothing has changed yet.** The plan shows the file name, when it was saved and by which Open Live version.
+4. Choose what happens to each conflict, described below.
+5. Click **Restore**. A summary shows what was done.
+
+Studio refuses a file that is larger than 10 MB, or that is not an Open Live configuration file, before it asks the server anything.
+
+#### The plan
+
+The plan lists every item in the file under its kind (**Sources**, **Gateways**, **Storage**, **Intercom**, **Graphics**, **Outputs**, **Recording outputs**) with a **Status** and **Details**:
+
+| Status | Meaning |
+| --- | --- |
+| **New** | Not on this instance yet. Restore creates it |
+| **Same, will reuse** | Already here with the same settings. Restore changes nothing, and a restored production uses the item that is already there |
+| **Conflict** | The same item with different settings, or another item with the same name. **Details** reads **Differs in** followed by the fields, or **Another item has the same name.** You choose what to do |
+| **Invalid** | The item cannot be restored. **Details** gives the reason. **Restore** stays off until you choose another file |
+
+Open Live decides that two items are the same by what they connect to, not by name. A source is the same when its type and address match (the passphrase is left out of the comparison). A clip source matches by its storage connection and object, and a gateway source by gateway name and input. An output is the same when its type and URL match, and an RTMP output when its platform and ingest URL match. A graphic matches by URL, a storage connection by endpoint, access key and default bucket, and a gateway by name. There is only one Open Intercom connection, so it always matches. A WHIP source, a WHEP output or a recording output has no address, so it matches by type and name.
+
+If the file has unknown fields, an amber note lists them. They are ignored.
+
+#### Conflicts
+
+Each conflict has a choice. Every conflict starts as **Keep existing**.
+
+| Choice | What it does |
+| --- | --- |
+| **Keep existing** | Leaves the item on the instance as it is. A restored production uses it |
+| **Replace** | Updates the item on the instance with the file's settings. It stays the same item, so productions that use it keep using it |
+| **Keep both** | Adds the file's item as a new one, named with **(restored)** after the name, or **(restored 2)** and so on if that name is taken |
+
+Where a kind has more than one conflict, **Apply the same choice to all** sets them all at once. The Open Intercom connection is a single item, so it offers **Keep existing** and **Replace** only.
+
+**Replace** is greyed out and marked **(in use)** for a source or output that a production uses while it is activating or live. Deactivate that production first, or choose **Keep both**. When **Replace** updates an item that already holds a secret, it keeps the secret if the file says one was set and the place the item connects to has not changed. If the destination changes, you set the secret again.
+
+For a production file the plan also has a **Production** box. If the name is free, it says the production will be created as new. If a production with that name exists, you choose **Restore as a new production**, which adds **(restored)** to the name, or **Replace the settings of the existing production**. The second choice is greyed out while that production is activating or live.
+
+A restored production is created inactive. Activate it when you are ready.
+
+#### What restore never does
+
+Restore adds items and, where you chose **Replace**, updates them. It never deletes anything: items on the instance that are not in the file stay as they are.
+
+It is also all or nothing. If any item fails, Open Live undoes what it had done and the message says **Nothing was changed**.
+
+#### The summary
+
+When the restore is done, the summary lists what happened, under these headings when they apply: **Created**, **Created under a new name**, **Replaced**, **Reused (already the same)** and **Skipped (kept existing)**. If any item still needs a secret, an amber box called **Still needs a secret** lists it.
+
+### Secrets after a restore
+
+An item that had a secret when it was saved is restored without it. The plan marks it, and the summary lists it under **Still needs a secret** with the kind of secret: **SRT passphrase**, **header credential**, **secret key**, **stream key**, **manager API key**, **WHIP key** or **gateway token**. Each item name is a link.
+
+You can type three of these in the plan, in a password box under the item that says **type it now, or set it later**:
+
+- the **stream key** of an RTMP output
+- the **secret key** of a storage connection
+- the **header credential** of an HTML source
+
+The others you set afterwards. For a source, output or storage connection, the link in the summary opens the item's **Edit** dialog. An SRT passphrase is set there, 10 to 80 bytes as described under [Direction and address](#direction-and-address). The link for the Open Intercom connection opens the **Intercom** tab, where you enter its keys again.
+
+A restored gateway is created by name with a new token that nobody has seen yet. The **Gateways** tab is read only, so the summary names the call that issues a token: `POST /api/v1/gateways/<id>/rotate-token`.
+
+Until a secret is set, every production that uses the item and is not active or activating shows an amber line on its card, **Set before going live**, with a link to each item and the secret it needs. It is a reminder and does not stop you activating. Studio keeps this reminder in the browser you restored from, so it does not appear on another computer. An RTMP output with no stream key always shows it, whoever restored it.
+
+### Moving a setup to another instance
+
+Restore the file on the new instance, set the secrets, and then check the addresses that the other side connects to.
+
+- **SRT listener sources and outputs** get a listener port from the new instance's range. If the file's port is taken there, or is not in that range, Open Live gives a new item another port. This applies to items the restore creates, that is **New** items and **Keep both** copies. With **Replace**, a port that is taken stops the whole restore and nothing is changed. Read the address on the item's row, and copy **INGEST ADDRESS** or **VIEWER ADDRESS** from there.
+- **Via relay** keeps its stream ID when you restore on another instance, because Open Live only checks for a clash with items on the same instance. If the ID is taken on the new instance, an item the restore creates (**New** or **Keep both**) gets a new one. With **Replace**, a taken ID stops the whole restore and nothing is changed. The new instance's Strom must report the relay the item uses. If it does not, the restore stops with a message and **Nothing was changed**. The plan does not check this, so you see it when you click **Restore**.
+- **Caller sources and outputs** keep the address you typed. Make sure the far end is reachable from the new instance.
+- **Update the sender.** An encoder, or an app such as Open Live Ingest, still points at the old instance until you change it. Give it the address from the restored source. If it still shows the old address, the new source will wait and nothing arrives.
+
+---
+
 ## Troubleshooting
 
 ### A toast says "Connection issues detected"
@@ -1599,6 +1719,26 @@ The guest is heard only after they press **Talk to producer**, so ask them to pr
 ### A guest's picture or sound is missing
 
 Check the guest's card in the **Guests** panel. A muted-mic icon means they muted themselves; ask them to press **Unmute mic**. If the slot has gone back to **Free**, or the card reads **ERROR**, they have dropped; their page offers **Rejoin**. If they are on a strict corporate network, try a phone on mobile data. <!-- UNVALIDATED: code-read only, v0.7.0 source -->
+
+<!-- UNVALIDATED: the next four entries are code-read only, from unreleased main (Open Live Studio cf05ba6, Open Live 395629b), not seen on screen -->
+
+### Restore says "This is not an Open Live configuration file"
+
+Pick a file that you saved with **Save configuration** or a production's **Save to file**. Its name ends in `.openlive.json`. A file larger than 10 MB, or one that is not valid JSON, gets the same message with the reason in brackets.
+
+### Restore says "This file can't be restored"
+
+The text after it comes from the server. One cause is a file saved by a newer Open Live than the one you are restoring to. The message names the file's version and the version your server reads, and tells you to update Open Live. Another cause is an **Invalid** item in the plan, which keeps **Restore** off. The item's **Details** give the reason.
+
+### A restore stops and says "Nothing was changed"
+
+The restore is all or nothing, so you can fix the cause and try again. The message names it. Common causes are a **Replace** on an item that a live production uses (deactivate it first, or choose **Keep existing** or **Keep both**) and a **Via relay** item when the instance's Strom reports no such relay.
+
+If the message says **The restore failed and could not be fully undone**, it names the items that may be half changed. Check those items before you try again.
+
+### An item still says it needs a secret after I set it
+
+Studio clears the reminder when it can see the secret is set on the item. Open the item from the link and check that you saved it. An SRT passphrase can be left blank; the item then runs without one.
 
 ---
 
