@@ -121,6 +121,37 @@ Token packs are a one-time purchase (not a recurring subscription) and do not ex
 
 > **Tip:** If you run services regularly, a Personal subscription (40 tokens/day for €15/month) is more cost-effective than repeatedly buying token packs.
 
+# Moving to the Free Plan After a Paid Plan
+
+If your workspace has been on a paid plan or a trial and then moves to the Free plan, the tokens it earned from that plan are put on hold instead of being left spendable. This applies when you cancel a subscription, when a downgrade takes effect, and when an administrator sets the workspace to Free. It does not apply to a workspace that signed up on the Free plan and has never been on a paid plan or a trial.
+
+This behaviour is switched on by the platform operators in steps. Until it is switched on for the platform, a workspace that moves to the Free plan keeps its tokens as before.
+
+## What is put on hold
+
+When the workspace moves to Free, these tokens are put on hold (frozen):
+
+* the tokens from the plan, including the one-time bonus you got when you upgraded
+* compensation tokens
+
+Tokens you bought as a token pack stay spendable. You can keep using them on the Free plan.
+
+## Getting the tokens back, or losing them
+
+Each frozen amount has its own deadline of two months, counted from the moment that amount was frozen. If the workspace subscribes to a paid plan again within those two months, the amount is restored to your balance. If the two months pass first, that amount expires and is gone.
+
+Compensation and bonus tokens that are added to a workspace while it is on the Free plan are treated the same way, but only for a workspace that has been on a paid plan or a trial before. Each such grant is frozen when it is added and gets its own two months. A workspace that has never been on a paid plan is not affected: grants added to it stay spendable.
+
+## Pause mode
+
+A workspace that moved down to the Free plan and has no spendable tokens left is in pause mode. In pause mode, instances that use a premium node (a dedicated compute node reserved for your workspace) are paused. Instances that run on shared resources are not paused by this rule. A workspace that signed up on the Free plan is never in pause mode.
+
+Pause mode ends when the workspace subscribes to a paid plan again or when it has spendable tokens, for example after you buy a token pack. Paused instances do not start by themselves. Resume them yourself, in the same way you resume any suspended instance.
+
+Pausing an instance removes the running workload. The dedicated node itself stays allocated to your workspace until an operator removes it.
+
+> **Tip:** If you want to keep your premium-node instances running, subscribe to a paid plan again before the tokens run out, and within two months if you want the frozen tokens back.
+
 # AI Chat Usage Limits
 
 The built-in AI assistant (available in My Apps and the dashboard) has a weekly message limit that varies by plan:
