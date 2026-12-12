@@ -6,7 +6,8 @@ A fine-grained access token is a key that opens only the doors you choose. You d
 
 | What you need | Use this |
 |---|---|
-| A script, CI job or AI client that should do only a few specific things | **Fine-grained access token** (this page) |
+| A CI job that can present an identity from its CI provider (GitHub Actions, GitLab CI) and should have nothing to store or rotate | **Federated login (OIDC trust)**, see [Keyless CI access](#keyless-ci-access-with-a-federated-login) below |
+| A script, a one-off integration, or a CI job that cannot present an identity, that should do only a few specific things | **Fine-grained access token** (this page) |
 | Full access to your workspace for a trusted tool | **Personal access token (PAT)**, created in the same API Access page |
 | Calling a running service instance from outside OSC | **Service access token**, see [Service Access Tokens](./Developer-Guide:-Service-Access-Tokens) |
 | Settings and passwords for your own app | **Parameter Store**, see [Credentials and Secrets](./User-Guide:-Credentials-and-Secrets) |
@@ -67,7 +68,7 @@ The first call returns status `200` with a short JSON answer about the app. The 
 { "reason": "no_matching_statement", "code": "insufficient_scope" }
 ```
 
-Known limitation: reading the full details of an app (`GET /myapps/<app>`) and the app list with a fine-grained token is not supported yet and returns an error even when the policy allows it. Use the calls shown here, or a personal access token, until this is fixed.
+Reading the full details of an app (`GET /myapps/<app>`) and the app list is also covered by the `myapps:read` action in current code.
 
 7. Later, to also let the job deploy, open the token, click **Edit policy**, add `myapps:deploy` to the actions and click **Save**. The same token gets the new permission within about 30 seconds. Nothing has to be changed in your CI system.
 
@@ -119,14 +120,93 @@ For the whole picture, open **View access log** from the Access tokens section. 
 
 To keep a copy, use the export button in the access log. Choose **CSV** for spreadsheets or **NDJSON** (one JSON event per line) for full detail. Each file holds up to 500,000 events, and ranges longer than 31 days download in several parts. Every export is itself recorded in the log. Events are kept for 365 days.
 
+## Keyless CI access with a federated login
+
+The safest token is the one you never store. A CI job such as a GitHub Actions run can prove who it is by asking its CI provider for a signed identity token (a short-lived proof of "this is workflow X in repository Y, on branch Z"). OSC checks that proof against a **trust** you created, and hands back an access token that lasts at most one hour. There is nothing to copy into a secret store and nothing to rotate. In the console this is called a **federated login**, and the underlying standard is OpenID Connect (OIDC).
+
+Use a trust when your CI can present an identity (GitHub Actions, GitLab CI). Use a fine-grained access token, which lasts up to 90 days, for scripts, one-off integrations and CI that cannot present an identity.
+
+### Create a trust in the console
+
+Only workspace owners and admins can create trusts.
+
+1. Open **Connections**, then **Access tokens**. In the section **Federated login (OIDC)**, click **New federated login**.
+2. Fill in **Name** and **What is it for?** (both are required).
+3. Under **Where does the job run?** choose **GitHub Actions**, **GitLab** or **Custom issuer**. For the first two the issuer and the audience are filled in for you.
+4. Enter the repository, then choose **What does this job run on?**: **Branch**, **Tag**, **Environment** or **Custom**. The form shows the subject line it will send. See "Choose the subject" below.
+5. Choose what the job may do: **Deployer**, **CI publisher** or **Viewer**. The **Full** template is not available for a trust. A raw policy can be pasted under **Advanced**.
+6. Click **Create federated login**.
+
+### Create a trust with the CLI
+
+```bash
+npx @osaas/cli@4.40.0 trust create \
+  --name ci-website \
+  --description "Publishes the website from main" \
+  --issuer https://token.actions.githubusercontent.com \
+  --audience https://app.osaas.io \
+  --subject "repo:acme/web:ref:refs/heads/main" \
+  --template deployer
+```
+
+Other commands: `osc trust list`, `osc trust get <id>`, `osc trust update <id> --status disabled`, and `osc trust delete <id>`. To change the policy, use `osc trust update <id> --template <name> --expected-version <n>` or `--policy <file>`.
+
+### What each field means
+
+| Field | Meaning |
+|---|---|
+| Name and description | Free text, 1 to 100 and 1 to 500 characters. Both are required. |
+| Issuer | The web address of the CI provider that signs the identity token. It must start with `https://`, and cannot be an IP address or contain a query or fragment. For GitHub Actions it is `https://token.actions.githubusercontent.com`; for GitLab, `https://gitlab.com`. |
+| Audience | Who the identity token is meant for. Use `https://app.osaas.io`. The job must ask for exactly this value. |
+| Subject | The exact identity of the job allowed in, written the way the provider writes it (see below). |
+| Policy | What the issued token may do, as a template (`deployer`, `ci-publisher`, `viewer`, `agent-runner`, `mcp-readonly` on the CLI) or a policy as described earlier on this page. The `full` template, and any statement granting `tokens:create` or `tokens:*`, are refused. |
+| Claim checks (optional, CLI `--claim key=value`) | Extra conditions on the identity token, up to 5, from `environment`, `workflow_ref`, `job_workflow_ref`, `repository_owner`, `repository` and `ref`. |
+| Max token lifetime (optional, CLI `--max-ttl-seconds`) | Between 60 and 3600 seconds. The default, and the longest allowed, is 3600. |
+
+### Choose the subject
+
+The subject must match what the job's identity token says. The token's `sub` claim is described in [GitHub's OIDC documentation](https://docs.github.com/en/actions/reference/security/oidc). GitHub writes it in one of two forms, and which one you get depends on the repository.
+
+| The job runs on | Name-based form (older repositories) | Numeric-id form (repositories created after 15 July 2026, and older ones that opted in) |
+|---|---|---|
+| A branch | `repo:acme/web:ref:refs/heads/main` | `repo:acme@1234/web@5678:ref:refs/heads/main` |
+| A tag | `repo:acme/web:ref:refs/tags/v1.0.0` | `repo:acme@1234/web@5678:ref:refs/tags/v1.0.0` |
+| An environment | `repo:acme/web:environment:production` | `repo:acme@1234/web@5678:environment:production` |
+
+Here `1234` is the owner id and `5678` is the repository id. Find yours with `gh api repos/acme/web --jq '.owner.id, .id'`. In the console, answer the question about numeric ids and the form builds the right line. GitHub's own page shows only the branch example for the numeric form; the tag and environment lines follow the same pattern.
+
+A job that sets `environment:` always has the environment form as its subject, even when it runs on a branch. Pick **Environment** in that case, and **Branch** or **Tag** only for jobs without `environment:`.
+
+A trust trusts exactly the subject you give it. A fork, or any other repository, has a different `sub` and is refused. OSC refuses a subject that is only `*`, that starts with `*`, or that has more than one `*`, because those would let in far too much. A subject with one `*` after a fixed start, such as a repository prefix, is accepted, so keep it as narrow as the job allows.
+
+### Use it from a workflow
+
+See [OSC CLI in CI Pipelines](./Developer-Guide:-OSC-CLI-in-CI-Pipelines) for a complete GitHub Actions workflow, the `curl` version of the exchange and `osc login --oidc`. If the exchange answers `unsupported_grant_type`, keyless login is not yet enabled on your platform.
+
+### When the exchange is refused
+
+OSC answers every problem with the identity token in the same way, on purpose: `400` with `invalid_grant` and the text "The identity token was not accepted". It never says which check failed. Go through this list:
+
+1. **Issuer:** the trust's issuer is exactly the provider's address, with no trailing slash.
+2. **Audience:** the job asked for the same audience the trust has.
+3. **Subject:** the subject matches the job's `sub` claim character for character. Check the name-based or numeric-id form, and branch versus environment.
+4. **Trust status:** the trust is **Active**, not disabled, and exactly one active trust matches the job. Two matching trusts are refused.
+5. **Fresh and unused:** the identity token is less than 10 minutes old and is exchanged only once. Request a new one for every attempt.
+
+Other answers: `invalid_request` means `subject_token` is missing or `subject_token_type` is wrong, `429` means slow down (see the `Retry-After` header), `503` means try again shortly, and `403` means the workspace is suspended.
+
+The issued token lives for at most one hour. Disabling or deleting a trust also revokes the tokens it issued.
+
 ## Using access tokens from the CLI, Terraform and AI tools
 
 | Tool | Status |
 |---|---|
 | Web console | Available, as described above |
 | MCP tools for AI clients | Released in osaas-ai v8.29.0: `create-access-token`, `list-access-tokens`, `get-access-token`, `replace-access-token-policy`, `update-access-token`, `delete-access-token`, `simulate-access-token` and `list-access-token-audit-events` |
-| `osc token` in the CLI | Not yet available |
+| `osc token` in the CLI | Available in `@osaas/cli` 4.40.0: `osc token list`, `describe`, `create`, `set-policy`, `update`, `disable`, `enable`, `delete`, `simulate` and `audit` |
+| `osc trust` in the CLI | Available in `@osaas/cli` 4.40.0, see the keyless CI section below |
 | Terraform resource `osc_access_token` | Not yet available |
+| Terraform resource for federated logins | `osc_oidc_trust` in the [Terraform provider](https://registry.terraform.io/providers/EyevinnOSC/osc/latest/docs), version 1.8.0 and later |
 
 When an AI client creates a token, the token value is never printed in the chat. You get a short-lived download link instead.
 
@@ -134,7 +214,7 @@ When an AI client creates a token, the token value is never printed in the chat.
 
 - Create a token for one real job and use **Check** to confirm it can do what you expect and nothing more.
 - Look at the **Activity** tab after the first run and tighten the policy if the token has more access than the job needs.
-- Replace long-lived personal access tokens in CI with fine-grained ones when you can.
+- Replace long-lived personal access tokens in CI with a federated login when your CI can present an identity, and with fine-grained tokens when it cannot.
 
 ## Glossary
 
@@ -143,5 +223,8 @@ When an AI client creates a token, the token value is never printed in the chat.
 - **Action:** a single operation such as `myapps:update`.
 - **Resource:** the thing an action applies to, such as `myapps/webshop`.
 - **Deny by default:** anything not allowed by a statement is refused.
+- **Trust (federated login):** a rule in your workspace saying that one specific CI job may exchange its identity for an OSC access token.
+- **Identity token:** a short-lived signed proof that a CI provider gives to a job, saying which repository and branch it runs on.
+- **Subject:** the part of the identity token that names the job; a trust matches on it.
 - **PAT (personal access token):** a token with full access to your workspace.
 - **JWT:** the signed text format the token is written in. You treat it as an opaque string.

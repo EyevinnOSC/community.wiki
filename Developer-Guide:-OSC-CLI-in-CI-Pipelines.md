@@ -1,6 +1,6 @@
 # OSC CLI in CI Pipelines
 
-This guide covers using the OSC CLI (`@osaas/cli`) inside automated CI/CD environments such as GitHub Actions. It documents the authentication model, environment selection, workspace scoping, and the full set of available subcommands. All facts were verified against `@osaas/cli` v4.33.1 on 2026-09-01.
+This guide covers using the OSC CLI (`@osaas/cli`) inside automated CI/CD environments such as GitHub Actions. It documents the authentication model, environment selection, workspace scoping, and the full set of available subcommands. The commands in the sections before "Keyless login with OIDC" were verified against `@osaas/cli` v4.33.1 on 2026-09-01. The keyless login section describes `@osaas/cli` v4.40.0.
 
 If you are new to the CLI and want a general introduction, start with the [OSC CLI user guide](User-Guide:-OSC-CLI). This guide is focused specifically on non-interactive use in pipelines.
 
@@ -38,6 +38,69 @@ env:
 ```
 
 No interactive login is required. Exporting this variable is the only setup step needed before running any `osc` command in a pipeline.
+
+### Keyless login with OIDC (no stored token)
+
+If your pipeline runs on GitHub Actions, you do not need to store a token at all. The job asks GitHub for a short-lived identity token, exchanges it with OSC for an access token that lasts at most one hour, and uses that. Nothing needs rotating. This requires a trust in your workspace that names your repository and branch. See [Access Tokens](./User-Guide:-Access-Tokens) for how to choose the subject, which has two forms depending on when the repository was created.
+
+Create the trust once (workspace owners and admins only). `--subject` below is the name-based form; for a repository using numeric ids, see the table in the Access Tokens guide:
+
+```bash
+npx @osaas/cli@4.40.0 trust create \
+  --name ci-website \
+  --description "Publishes the website from main" \
+  --issuer https://token.actions.githubusercontent.com \
+  --audience https://app.osaas.io \
+  --subject "repo:acme/web:ref:refs/heads/main" \
+  --template deployer
+```
+
+The workflow. The job needs `permissions: id-token: write`, which is what makes GitHub give it the means to request an identity token ([GitHub's OIDC documentation](https://docs.github.com/en/actions/reference/security/oidc)):
+
+```yaml
+name: Publish website
+on:
+  push:
+    branches: [main]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log in to OSC with the job identity
+        run: |
+          IDENTITY_TOKEN=$(curl -sS -G \
+            --data-urlencode "audience=https://app.osaas.io" \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -r .value)
+          echo "::add-mask::$IDENTITY_TOKEN"
+          ACCESS_TOKEN=$(curl -sS -X POST https://app.osaas.io/api/connect/token \
+            --data-urlencode "grant_type=urn:ietf:params:oauth:grant-type:token-exchange" \
+            --data-urlencode "subject_token=$IDENTITY_TOKEN" \
+            --data-urlencode "subject_token_type=urn:ietf:params:oauth:token-type:jwt" \
+            | jq -r .access_token)
+          echo "::add-mask::$ACCESS_TOKEN"
+          echo "OSC_ACCESS_TOKEN=$ACCESS_TOKEN" >> "$GITHUB_ENV"
+      - name: Publish
+        run: npx @osaas/cli@4.40.0 web publish my-site ./dist
+```
+
+The exchange is a form-encoded POST (a JSON body is rejected) and answers with `access_token`, `token_type` `Bearer` and `expires_in` (at most 3600). The `::add-mask::` lines keep both tokens out of the job log, as described in [GitHub's workflow commands documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#masking-a-value-in-a-log). The `deployer` template covers `osc web publish` (it creates the page, uploads the files and publishes).
+
+The CLI can do both steps for you. In GitHub Actions, `osc login --oidc` reads the runner's token variables, requests the identity token for the audience `https://app.osaas.io` and prints the access token alone on stdout:
+
+```yaml
+      - name: Log in to OSC
+        run: |
+          ACCESS_TOKEN=$(npx @osaas/cli@4.40.0 login --oidc)
+          echo "::add-mask::$ACCESS_TOKEN"
+          echo "OSC_ACCESS_TOKEN=$ACCESS_TOKEN" >> "$GITHUB_ENV"
+```
+
+Options: `--audience <value>` to request a different audience, `--token-file <file|->` or `--token-env <VAR>` to read an identity token from another CI provider, and `--save` to also store the access token in `~/.osc`. If the exchange answers `unsupported_grant_type`, keyless login is not yet enabled on your platform. If it answers `invalid_grant`, follow the checklist in [Access Tokens](./User-Guide:-Access-Tokens).
 
 ### Admin API Key (`OSC_API_KEY`)
 
