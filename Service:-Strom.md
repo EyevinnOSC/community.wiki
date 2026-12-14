@@ -1,6 +1,8 @@
 # Strom
 
-[Strom](https://app.osaas.io/dashboard/service/eyevinn-strom) (serviceId `eyevinn-strom`) is an open source GStreamer-based GUI and flow engine with a visual, web-based editor for building and managing streaming media pipelines. In Eyevinn Open Source Cloud (OSC) it is a long-running service instance with up to 10 GiB of storage per instance. License: Apache-2.0.
+The Strom block (`eyevinn-strom`) on Liivo Cloud runs [Strom](https://github.com/Eyevinn/strom), an open source GStreamer-based GUI and flow engine with a visual, web-based editor for building and managing streaming media pipelines. It is a long-running instance with up to 10 GiB of storage and an NVIDIA GPU on the node it runs on. License: Apache-2.0.
+
+> **Set authentication on every instance.** Strom has no login of its own unless you configure one. If you leave `ApiKey` and `AdminUser` empty, anyone who knows the instance URL has full access to it.
 
 ## What it can do
 * Wire together sources, filters, encoders, muxers and outputs in a visual editor without writing GStreamer command lines.
@@ -10,22 +12,24 @@
 * Store flows in a local JSON file (default) or in PostgreSQL for persistent storage shared across instances.
 
 ## Creating an instance
-Strom has no required dependencies. PostgreSQL is optional: by default Strom stores flows in a local JSON file; for production use or to share flows across instances, connect a PostgreSQL database.
+Strom has no required dependencies, but each instance should have authentication (see below). PostgreSQL is optional: by default Strom stores flows in a local JSON file; for production use or to share flows across instances, connect a PostgreSQL database.
 
 1. Optional: create a PostgreSQL instance (`birme-osc-postgresql`, see [PostgreSQL](https://docs.osaas.io/osaas.wiki/Service%3A-PostgreSQL.html)) with `create-service-instance`, giving a name and `PostgresPassword`, and wait until it runs. Read the IP and port with `describe-service-instance`. The URI is `postgresql://postgres:<password>@<IP>:<PORT>/strom`. Because it embeds the password, store it as a service secret with `create-service-secret` (`serviceId: "eyevinn-strom"`, for example name `dburl`).
 2. Create the Strom instance with `create-service-instance` using `serviceId: "eyevinn-strom"`. The instance name must be alphanumeric (underscores allowed) and at most 20 characters.
 
-Minimal (JSON file storage):
+Store a long random string (for example from `openssl rand -hex 32`) as a service secret, for example `stromkey`. A minimal instance with API key authentication and JSON file storage:
 
 ```json
-{ "name": "mystrom" }
+{ "name": "mystrom", "ApiKey": "{{secrets.stromkey}}" }
 ```
 
 With PostgreSQL:
 
 ```json
-{ "name": "mystrom", "DatabaseUrl": "{{secrets.dburl}}" }
+{ "name": "mystrom", "ApiKey": "{{secrets.stromkey}}", "DatabaseUrl": "{{secrets.dburl}}" }
 ```
+
+For a login to the web editor, set `AdminUser` and `AdminPasswordHash` as well. Create the hash with `docker run --rm -it eyevinntechnology/strom:latest /app/strom hash-password`, which gives a bcrypt hash starting with `$2b$`, and store it as a service secret.
 
 3. Verify with `wait-for-service-ready` or `get-instance-status`, then read the URL with `describe-service-instance`.
 
@@ -45,8 +49,11 @@ osc create eyevinn-strom mystrom \
 | Option | Required | Type | Meaning |
 |---|---|---|---|
 | name | Yes | string | Name of the instance. Letters, digits and underscore only; on OSC at most 20 characters. |
-| DatabaseUrl | No | string | PostgreSQL connection URL for storing flows and blocks, for example `postgresql://user:pass@host:5432/strom`. When set, Strom uses PostgreSQL instead of JSON file storage, runs schema migrations on startup, and several isolated instances can share one PostgreSQL server. Contains a password, so store as a secret and pass as `{{secrets.NAME}}`. |
-| IceServers | No | string | ICE server (STUN/TURN) configuration for WebRTC connections used by WHIP/WHEP blocks. Needed for WebRTC connectivity especially when clients are behind NAT or firewalls. |
+| DatabaseUrl | No | string, sensitive | PostgreSQL connection URL for storing flows and blocks, for example `postgresql://user:pass@host:5432/strom`. When set, Strom uses PostgreSQL instead of JSON file storage, runs schema migrations on startup, and several isolated instances can share one PostgreSQL server. Contains a password, so store as a secret and pass as `{{secrets.NAME}}`. |
+| IceServers | No | string, sensitive | Comma-separated STUN and TURN servers for WebRTC connections used by WHIP and WHEP blocks, for example `stun:stun.example.com:3478,turn:user:password@turn.example.com:3478`. Needed especially when clients are behind NAT or firewalls. Without it Strom uses a public STUN server. |
+| ApiKey | No | string, sensitive | Secret token that API clients send as `Authorization: Bearer <key>`. Use a long random string. |
+| AdminUser | No | string | Username for the web login. Set together with `AdminPasswordHash`. |
+| AdminPasswordHash | No | string, sensitive | bcrypt hash of the password for `AdminUser`. |
 
 A `{{secrets.NAME}}` reference must be the whole field value. Overwriting a secret does not restart a running instance.
 
@@ -70,19 +77,24 @@ Open the instance URL. The visual editor shows a canvas where you:
 
 For a simple test pipeline, add a `videotestsrc` source and connect it to an `autovideosink` output, then click Start.
 
-Strom exposes a REST API for managing pipelines:
+Strom exposes a REST API for managing pipelines. Send the API key on every call; a call without a valid key gets `401`:
 
 ```bash
 # List all flows
-curl https://<your-instance-url>/api/flows
+curl -H "Authorization: Bearer $KEY" https://<your-instance-url>/api/flows
 
 # Start a flow by ID
-curl -X POST https://<your-instance-url>/api/flows/<flow-id>/start
+curl -X POST -H "Authorization: Bearer $KEY" https://<your-instance-url>/api/flows/<flow-id>/start
 ```
+
+The interactive API documentation is at `/swagger-ui/` on the instance URL and needs the key as well.
 
 ## Limitations
 * Storage is limited to 10 GiB per instance.
 * With the default JSON file storage, flows are not shared across instances; use PostgreSQL for that.
+* Without `ApiKey` or `AdminUser` the instance is open to anyone who knows its URL.
+* Every instance is placed on a GPU node and uses one GPU. The start log shows an NVIDIA L4 with the driver loaded; hardware encoding and decoding in your own flows has not been tested on Liivo Cloud.
+* Not tested on Liivo Cloud: the web login, PostgreSQL storage, TURN and ICE servers, WHIP and WHEP streaming, and running flows end to end.
 
 ## Resources
 * [Strom on GitHub](https://github.com/Eyevinn/strom)
