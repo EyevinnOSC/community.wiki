@@ -43,6 +43,8 @@ Wait until the instance is running, then open its URL. The Studio loads at `/`. 
 3. Mark an in and out point, save the clip, and add it to a playlist.
 4. Start the replay and use preview, take, pause and resume to play clips out through Strom.
 
+For every screen and control, see the **[Open Replay Studio User Guide](https://github.com/EyevinnOSC/community/wiki/User-Guide:-Open-Replay-Studio)**.
+
 ## Configuration
 
 | Option | Required | Sensitive | Meaning |
@@ -57,7 +59,8 @@ Wait until the instance is running, then open its URL. The Studio loads at `/`. 
 
 ## Limitations
 
-* **Replays are untested on Liivo Cloud.** The block has been verified only to start, connect to CouchDB, create its database and serve the Studio page. Playback against a real Strom, reading a TAMS store and the Studio behind the sign-in have not been tested here.
+* **Early product.** On 2026-12-13 a Liivo Cloud instance read its TAMS store, opened after Liivo Cloud sign-in, and played clips and a playlist on PRV. Sending a replay to an SRT output, and running from a store that is still recording live, have not been tested yet.
+* Sign in to Liivo Cloud in the browser before you open the instance URL. Without a sign-in the Studio shows a blank page and does not ask you to sign in.
 * A wrong `DatabaseUrl` or database password stops the block from starting. Check the logs.
 * There is no `API_KEY` option. Access is controlled by the Liivo Cloud sign-in in front of the instance.
 * `StromUrl` is required by the catalog even if you only want to try the Studio. The replay routes answer 503 until it points at a working Strom.
