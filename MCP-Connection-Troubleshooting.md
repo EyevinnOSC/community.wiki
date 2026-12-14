@@ -144,13 +144,13 @@ When you use the OSC MCP tools inside a Claude Code session that spawns subagent
 
 ### Giving a subagent OSC MCP access
 
-Use the `get-mcp-config` MCP tool in your parent session to retrieve a ready-to-paste `.claude/settings.json` block containing your current authentication token and the correct MCP endpoint:
+Use the `get-mcp-config` MCP tool in your parent session to get a `.claude/settings.json` template with the correct MCP endpoint. The tool never returns your own token. The `Authorization` header holds the placeholder `Bearer <OSC_PAT>`, and you replace it with a dedicated token that you create for the subagent:
 
 ```
 Ask your AI assistant: "Use get-mcp-config to get the settings block for subagents"
 ```
 
-The tool returns a JSON snippet like:
+The tool returns a JSON snippet like this:
 
 ```json
 {
@@ -159,19 +159,25 @@ The tool returns a JSON snippet like:
       "type": "http",
       "url": "https://mcp.osaas.io/mcp",
       "headers": {
-        "Authorization": "Bearer <your-token>"
+        "Authorization": "Bearer <OSC_PAT>"
       }
     }
   }
 }
 ```
 
+Used as it is, the placeholder does not authenticate. Create a dedicated token for the subagent first. Ask your AI assistant to run `create-personal-access-token` (or `create-access-token` if your session uses a fine-grained token that holds `tokens:create`), or follow the "create a personal access token" steps earlier on this page. The tool returns a one-time download link for the token. Download the token from that link and substitute it for `<OSC_PAT>` in the file with a command that does not print it, for example:
+
+```sh
+TOKEN=$(curl -fsS "<download-link>") && sed -i.bak "s|<OSC_PAT>|$TOKEN|" .claude/settings.json && rm .claude/settings.json.bak && unset TOKEN
+```
+
 You can then give the subagent OSC access in one of two ways:
 
-1. **Write the file before spawning**: Save the JSON to `.claude/settings.json` in the subagent's working directory, then spawn the subagent.
-2. **Include in the agent prompt**: Paste the JSON into the agent prompt and instruct the subagent to write it to `.claude/settings.json` as its first step.
+1. **Write the file before spawning**: Save the JSON to `.claude/settings.json` in the subagent's working directory, substitute the token as shown above, then spawn the subagent.
+2. **Include in the agent prompt**: Put the placeholder block, or the one-time download link of the dedicated token, in the agent prompt and instruct the subagent to write the file and substitute the token as its first steps. Never paste a token itself into a prompt or chat.
 
-> The `Authorization` header contains your personal access token. Treat the resulting `.claude/settings.json` file as a secret — do not commit it to version control.
+> Once the token is substituted, the `Authorization` header holds a personal access token. Treat the resulting `.claude/settings.json` file as a secret and do not commit it to version control.
 
 ### Scoped tool sets for subagents
 
@@ -192,7 +198,7 @@ get-mcp-config
   surface: "operator"
 ```
 
-This returns the same JSON structure as above but with the URL set to `https://mcp.osaas.io/mcp/operator`. Use the resulting snippet the same way — write it to `.claude/settings.json` before spawning the subagent.
+This returns the same JSON structure as above but with the URL set to `https://mcp.osaas.io/mcp/operator`. Use the resulting snippet the same way: write it to `.claude/settings.json`, substitute a dedicated token for `<OSC_PAT>`, and then spawn the subagent.
 
 ## Calling the OSC Chat API Directly (Developers)
 

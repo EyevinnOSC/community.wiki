@@ -208,13 +208,17 @@ When you have active instances of a service, an **"Manage with AI Agent"** chip 
 
 When Claude Code spawns a subagent using the `Agent` tool, the subagent does **not** inherit the parent session's MCP connections. If your subagent needs to call OSC tools, you must pass the MCP configuration to it explicitly.
 
-The `get-mcp-config` OSC tool returns a ready-to-paste `.claude/settings.json` block with your credentials pre-filled:
+The `get-mcp-config` OSC tool returns a `.claude/settings.json` template. It never returns your own token: the `Authorization` header holds the placeholder `Bearer <OSC_PAT>`, and you replace it with a dedicated token that you create for the subagent.
 
 1. Ask Claude Code: **"Give me the OSC MCP config for a subagent"** (or call `get-mcp-config` directly)
-2. Claude returns a JSON snippet with your token embedded
-3. Write the snippet to `.claude/settings.json` in the subagent's working directory before spawning it, or paste the block directly into the subagent's prompt so it can write the file itself
+2. Claude returns a JSON snippet with the placeholder `Bearer <OSC_PAT>`
+3. Ask Claude to create a dedicated token for the subagent with `create-personal-access-token` (or `create-access-token` if your session uses a fine-grained token that holds `tokens:create`). It returns a one-time download link
+4. Download the token from that link and substitute it for `<OSC_PAT>` in the file with a command that does not print it, for example `TOKEN=$(curl -fsS "<download-link>") && sed -i.bak "s|<OSC_PAT>|$TOKEN|" .claude/settings.json && rm .claude/settings.json.bak && unset TOKEN`
+5. Write the snippet to `.claude/settings.json` in the subagent's working directory before spawning it, or put the placeholder block and the one-time download link in the subagent's prompt so it can write the file and substitute the token itself. Never paste a token into a prompt or chat
 
-The returned configuration looks like this:
+(Plain English: the block you get back is a template. The real token is something you create separately and put into the file yourself.)
+
+The returned template looks like this:
 
 ```json
 {
@@ -223,7 +227,7 @@ The returned configuration looks like this:
       "type": "http",
       "url": "https://mcp.osaas.io/mcp",
       "headers": {
-        "Authorization": "Bearer <your-token>"
+        "Authorization": "Bearer <OSC_PAT>"
       }
     }
   }
