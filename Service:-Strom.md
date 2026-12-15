@@ -54,6 +54,8 @@ osc create eyevinn-strom mystrom \
 | ApiKey | Yes | string, sensitive | Secret token that API clients send as `Authorization: Bearer <key>`. Use a long random string, stored as a service secret. |
 | AdminUser | No | string | Username for the web login, in addition to `ApiKey`. Set together with `AdminPasswordHash`. |
 | AdminPasswordHash | No | string, sensitive | bcrypt hash of the password for `AdminUser`. |
+| SrtRelayPublic | No | string | Public SRT address of an SRT relay as `host:port` over UDP, for example `srt.example.com:9000`. Strom cannot take inbound UDP, so SRT blocks reach the outside through this relay. Leave empty to run without a relay. |
+| SrtRelayInternal | No | string | Address, as `host:port`, that Strom itself uses to reach the relay when they share a network. Never shown to clients. Needs `SrtRelayPublic`. Leave empty to use the public address. |
 
 A `{{secrets.NAME}}` reference must be the whole field value. Overwriting a secret does not restart a running instance.
 
@@ -89,12 +91,22 @@ curl -X POST -H "Authorization: Bearer $KEY" https://<your-instance-url>/api/flo
 
 The interactive API documentation is at `/swagger-ui/` on the instance URL and needs the key as well.
 
+## SRT relay
+
+Strom on Liivo Cloud cannot take inbound UDP, so an SRT block cannot be dialed directly. Instead the block uses an SRT relay, for example an SRT Splice block, that the internet can reach. Strom dials the relay, the outside party dials the relay too, and the relay pairs them by a stream id.
+
+1. Run a relay and note the host and UDP port the internet reaches it on.
+2. Set `SrtRelayPublic` on the Strom instance to that address, for example `srt.example.com:9000`. Set `SrtRelayInternal` only when Strom and the relay share a network, so that Strom's own traffic does not go out and back in.
+3. In a flow, give the SRT block the address `srt+relay://<stream-id>`. The outside party dials `srt://<SrtRelayPublic>?streamid=<stream-id>`. The block's properties panel and the Links page show the address to share.
+
+The stream id is the only thing that pairs the two sides, so use a passphrase on the block. Give `SrtRelayPublic` and `SrtRelayInternal` as IPv4 addresses or names that resolve to IPv4 (the relay is IPv4-only today). A relay pairs one sender with one receiver per stream id.
+
 ## Limitations
 * Storage is limited to 10 GiB per instance.
 * With the default JSON file storage, flows are not shared across instances; use PostgreSQL for that.
 * The instance is protected by Strom's own authentication only, so keep the `ApiKey` secret and rotate it if it leaks.
 * Every instance is placed on a GPU node and uses one GPU. The start log shows an NVIDIA L4 with the driver loaded; hardware encoding and decoding in your own flows has not been tested on Liivo Cloud.
-* Not tested on Liivo Cloud: the web login, PostgreSQL storage, TURN and ICE servers, WHIP and WHEP streaming, and running flows end to end.
+* Not tested on Liivo Cloud: the web login, PostgreSQL storage, TURN and ICE servers, WHIP and WHEP streaming, SRT relays, and running flows end to end.
 
 ## Resources
 * [Strom on GitHub](https://github.com/Eyevinn/strom)
