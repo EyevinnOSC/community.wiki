@@ -2,7 +2,7 @@
 
 The Strom block (`eyevinn-strom`) on Liivo Cloud runs [Strom](https://github.com/Eyevinn/strom), an open source GStreamer-based GUI and flow engine with a visual, web-based editor for building and managing streaming media pipelines. It is a long-running instance with up to 10 GiB of storage and an NVIDIA GPU on the node it runs on. License: Apache-2.0.
 
-> **Set authentication on every instance.** Strom has no login of its own unless you configure one. If you leave `ApiKey` and `AdminUser` empty, anyone who knows the instance URL has full access to it.
+> **Every instance needs an `ApiKey`.** The option is required, because the instance is reachable without the Liivo Cloud sign-in and Strom has no login of its own unless you configure one. Anyone who knows the instance URL and does not have the key is turned away.
 
 ## What it can do
 * Wire together sources, filters, encoders, muxers and outputs in a visual editor without writing GStreamer command lines.
@@ -29,7 +29,7 @@ With PostgreSQL:
 { "name": "mystrom", "ApiKey": "{{secrets.stromkey}}", "DatabaseUrl": "{{secrets.dburl}}" }
 ```
 
-For a login to the web editor, set `AdminUser` and `AdminPasswordHash` as well. Create the hash with `docker run --rm -it eyevinntechnology/strom:latest /app/strom hash-password`, which gives a bcrypt hash starting with `$2b$`, and store it as a service secret.
+For a login to the web editor in addition to the API key, set `AdminUser` and `AdminPasswordHash` as well. Create the hash with `docker run --rm -it eyevinntechnology/strom:latest /app/strom hash-password`, which gives a bcrypt hash starting with `$2b$`, and store it as a service secret.
 
 3. Verify with `wait-for-service-ready` or `get-instance-status`, then read the URL with `describe-service-instance`.
 
@@ -51,8 +51,8 @@ osc create eyevinn-strom mystrom \
 | name | Yes | string | Name of the instance. Letters, digits and underscore only; on OSC at most 20 characters. |
 | DatabaseUrl | No | string, sensitive | PostgreSQL connection URL for storing flows and blocks, for example `postgresql://user:pass@host:5432/strom`. When set, Strom uses PostgreSQL instead of JSON file storage, runs schema migrations on startup, and several isolated instances can share one PostgreSQL server. Contains a password, so store as a secret and pass as `{{secrets.NAME}}`. |
 | IceServers | No | string, sensitive | Comma-separated STUN and TURN servers for WebRTC connections used by WHIP and WHEP blocks, for example `stun:stun.example.com:3478,turn:user:password@turn.example.com:3478`. Needed especially when clients are behind NAT or firewalls. Without it Strom uses a public STUN server. |
-| ApiKey | No | string, sensitive | Secret token that API clients send as `Authorization: Bearer <key>`. Use a long random string. |
-| AdminUser | No | string | Username for the web login. Set together with `AdminPasswordHash`. |
+| ApiKey | Yes | string, sensitive | Secret token that API clients send as `Authorization: Bearer <key>`. Use a long random string, stored as a service secret. |
+| AdminUser | No | string | Username for the web login, in addition to `ApiKey`. Set together with `AdminPasswordHash`. |
 | AdminPasswordHash | No | string, sensitive | bcrypt hash of the password for `AdminUser`. |
 
 A `{{secrets.NAME}}` reference must be the whole field value. Overwriting a secret does not restart a running instance.
@@ -92,7 +92,7 @@ The interactive API documentation is at `/swagger-ui/` on the instance URL and n
 ## Limitations
 * Storage is limited to 10 GiB per instance.
 * With the default JSON file storage, flows are not shared across instances; use PostgreSQL for that.
-* Without `ApiKey` or `AdminUser` the instance is open to anyone who knows its URL.
+* The instance is protected by Strom's own authentication only, so keep the `ApiKey` secret and rotate it if it leaks.
 * Every instance is placed on a GPU node and uses one GPU. The start log shows an NVIDIA L4 with the driver loaded; hardware encoding and decoding in your own flows has not been tested on Liivo Cloud.
 * Not tested on Liivo Cloud: the web login, PostgreSQL storage, TURN and ICE servers, WHIP and WHEP streaming, and running flows end to end.
 
