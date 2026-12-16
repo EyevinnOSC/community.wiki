@@ -56,6 +56,7 @@ osc create eyevinn-strom mystrom \
 | AdminPasswordHash | No | string, sensitive | bcrypt hash of the password for `AdminUser`. |
 | SrtRelayPublic | No | string | Public SRT address of an SRT relay as `host:port` over UDP, for example `srt.example.com:9000`. Strom cannot take inbound UDP, so SRT blocks reach the outside through this relay. Leave empty to run without a relay. |
 | SrtRelayInternal | No | string | Address, as `host:port`, that Strom itself uses to reach the relay when they share a network. Never shown to clients. Needs `SrtRelayPublic`. Leave empty to use the public address. |
+| IceTransportPolicy | No | string | `all` (Strom's default) or `relay`, applied to every WebRTC block that does not set its own (upstream `STROM_SERVER_ICE_TRANSPORT_POLICY`). A Strom block cannot accept inbound UDP, so WebRTC out of it only works through a TURN relay such as the uTURN block; with `all`, outputs can reconnect repeatedly. Set `relay` to force all media through the relay configured in `IceServers`. |
 
 A `{{secrets.NAME}}` reference must be the whole field value. Overwriting a secret does not restart a running instance.
 
