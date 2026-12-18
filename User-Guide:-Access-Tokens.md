@@ -36,6 +36,7 @@ A few facts worth knowing before you start:
 - A policy change applies within about 30 seconds. Requests in that window may still use the previous version.
 - The expiry date is fixed when you create the token (at most 90 days) and cannot be changed. To extend a token's life, create a new one.
 - Each workspace can have up to 100 fine-grained tokens, and a policy can hold up to 64 statements and 8 KB.
+- Tokens that OSC mints for your agent tasks count toward the 100 tokens. They are named `agent-task <taskId>`, and OSC renews them in their last 14 days. See [My Agent Tasks](Feature:-My-Agent-Tasks).
 - Managing tokens, billing changes and workspace members are not part of any template. You can only grant them by writing them into a statement yourself.
 
 ## Quickstart: a CI token that can only manage one app

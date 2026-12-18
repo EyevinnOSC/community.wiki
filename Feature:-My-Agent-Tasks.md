@@ -321,8 +321,55 @@ Set scheduleType to manual.
 
 Each task can carry an `oscAccessToken` that lets the running agent call OSC APIs and MCP tools on your behalf — for example to create service instances, read or write parameter store secrets, or restart a My App.
 
-- **"Managed (auto)"** means OSC mints and stores this token for you automatically, with a 90-day lifetime. It is a full workspace-scoped Personal Access Token (PAT) with the same scope as your own session PAT — not a narrower or task-limited capability token.
+- **"Managed (auto)"** means OSC mints and stores this token for you, with a 90-day lifetime. What it is depends on the token you create the task with:
+  - **Fine-grained token:** the task gets its own fine-grained token, minted from your token and bounded by its policy. It is never a full workspace PAT. OSC renews it for you (see below).
+  - **Classic personal access token (PAT) or a signed-in session:** the task keeps the non-expiring, full workspace PAT it has always had.
+  - **A token you supply as `oscAccessToken`:** OSC stores it as given and you renew it yourself.
 - **Omitting `oscAccessToken`** is also supported: the agent then starts with no OSC token and no MCP/OSC API access at all. Choose this for tasks that only need to work within their Git repository checkout (for example, reading and committing code) and never call an OSC or MCP tool.
+
+### Creating and managing tasks with a fine-grained token
+
+A fine-grained token can create and manage agent tasks when its policy allows it. Each route needs one action:
+
+| Route | Action | Resource |
+|---|---|---|
+| Create a task, import a task | `myagents:update` | `myagents/*` |
+| Save the agent setup (runner credential) | `myagents:update` | `myagents/setup` |
+| Read the setup | `myagents:read` | `myagents/setup` |
+| Delete the setup | `myagents:delete` | `myagents/setup` |
+| List tasks | `myagents:read` | `myagents/*` |
+| Read, list runs, read run logs | `myagents:read` | `myagents/<taskId>` |
+| Update a task | `myagents:update` | `myagents/<taskId>` |
+| Delete a task | `myagents:delete` | `myagents/<taskId>` |
+| Run a task, cancel a run | `myagents:invoke` | `myagents/<taskId>` |
+| Request a GitHub token for a task, renew the task token | `myagents:token` | `myagents/<taskId>` |
+
+Creating a task without `oscAccessToken` also needs `tokens:create` on `tokens/new`, because OSC mints the task token from your token. The task token cannot be broader than your token: a request that exceeds your policy is refused with 403 `insufficient_scope`.
+
+By default the task token uses the `agent-runner` template. To give a task a different policy, for example one that may update an app, send the optional `tokenPolicy` field when you create the task. It must be within your own policy.
+
+### The task token and its renewal
+
+- A platform-minted task token lives 90 days. OSC renews it in its last 14 days without anyone being signed in. This also applies to a manual task and a disabled task. Renewal continues until you delete the task, or the token is revoked or disabled.
+- The renewed token has exactly the policy of the one it replaces. If the token has been revoked or disabled, OSC does not renew it.
+- Platform-minted task tokens count toward the 100 tokens per workspace described in [Access Tokens](User-Guide:-Access-Tokens).
+- Deleting a task deletes its token.
+- `POST /myagents/tasks/{taskId}/renew-token` called with a fine-grained token on a task whose token you supplied yourself answers 403 `insufficient_scope`. The reason says to renew it with a classic personal access token (for example from the MCP tool `create-personal-access-token`) or a signed-in session.
+- If creating a task times out, a token named `agent-task <taskId>` can remain in your token list without a task. You can delete it from the token list.
+
+### What a fine-grained token cannot do
+
+A few operations still need a classic PAT or an OAuth session, and answer 403 `insufficient_scope` to a fine-grained token:
+
+- Stage and production provisioning and release for My Apps.
+- Backup verification.
+- Scheduled My Jobs, backup schedules and the Agentic SDLC routes. These are tracked in [osaas-deploy-manager#2664](https://github.com/Eyevinn/osaas-deploy-manager/issues/2664).
+
+Creating a CDN site with a service-instance origin works with a fine-grained token since osaas-deploy-manager#2504 was fixed.
+
+### Tokens in the console and over MCP
+
+The MCP tool `create-personal-access-token` creates a classic named token of 1 to 90 days through `POST /api/user/tokens`. The Liivo console form at **Connections > Tokens > New** creates fine-grained tokens only. The MCP tool gate for the agent task tools (`create-agent-task`, `setup-agent`, `update-agent-task` and others) uses the same actions as the routes in the table above.
 
 ### Managing tasks
 
