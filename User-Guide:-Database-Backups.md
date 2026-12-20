@@ -200,6 +200,8 @@ The `list-backup-schedules` tool returns `lastAttemptAt` (when the schedule last
 
 #### Credential status and automatic renewal
 
+This section applies to schedules enabled with a personal access token or a signed-in session. A schedule enabled with a fine-grained token stores no credential, and the platform uses its own for each run. Enabling needs `backups:update` on the instance (see [Scheduled work with a fine-grained token](User-Guide:-Access-Tokens#scheduled-work-with-a-fine-grained-token)). Verifying a backup still needs a classic personal access token or a signed-in session.
+
 Scheduled backups authenticate using a Personal Access Token (PAT) stored securely by the platform. The `list-backup-schedules` tool also returns two fields that reflect the health of this credential:
 
 | Field | Values | Meaning |

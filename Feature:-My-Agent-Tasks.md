@@ -363,7 +363,32 @@ A few operations still need a classic PAT or an OAuth session, and answer 403 `i
 
 - Stage and production provisioning and release for My Apps.
 - Backup verification.
-- Scheduled My Jobs, backup schedules and the Agentic SDLC routes. These are tracked in [osaas-deploy-manager#2664](https://github.com/Eyevinn/osaas-deploy-manager/issues/2664).
+
+Scheduled My Jobs, backup schedules and the Agentic SDLC security audit and auto-deploy routes accept a fine-grained token. See [Scheduled work with a fine-grained token](User-Guide:-Access-Tokens#scheduled-work-with-a-fine-grained-token) for the grants each one needs and for what OSC stores.
+
+### Agentic SDLC and task import with a fine-grained token
+
+These two routes accept a fine-grained token when it holds the grants below:
+
+| Route | Action | Resource | Also needs |
+|---|---|---|---|
+| `PATCH /myapps/{appId}/agentic-sdlc/security-audit` with `enabled: true` | `myapps:update` | `myapps/<appId>` | `tokens:create` on `tokens/new` |
+| `PATCH /myapps/{appId}/agentic-sdlc/auto-deploy` with `enabled: true` | `myapps:update` | `myapps/<appId>` | `tokens:create` on `tokens/new` |
+
+For the security audit and the auto-deploy task, OSC mints a task token from your token, bounded by your policy and limited to the one app. The audit task gets `myapps:read` and `myapps:update` on that app. The auto-deploy task also gets `myapps:restart`. A token without `tokens:create` gets 403 `insufficient_scope` that names the missing action, and nothing is created. A 403 `tenant_suspended`, a 409 or a 429 from the token service is passed through with its reason, and a token service that does not answer within 5 seconds gives 503 and stores nothing. OSC renews these task tokens the same way as the ones above.
+
+`POST /myapps/{appId}/agentic-sdlc/enable` and `POST /myagents/tasks/import` answer as before for a fine-grained token, with the same status codes and body. They differ only in what is stored:
+
+- **Your token holds `tokens:create`.** Each task gets its own platform-renewed task token.
+- **Your token does not hold `tokens:create`, or the token service refuses.** The task stores your own fine-grained token. It expires when your token expires and nothing renews it.
+- **A transient failure at enable** (a 409, a 429, a timeout or a 5xx from the token service): the task stores your token for now and OSC retries the mint on each scheduler tick while your token is still valid. A 403 is not retried, and neither is a token that has expired. The retry applies to enable only. A transient failure on `POST /myagents/tasks/import` leaves your own token on the imported task until it expires.
+- **You send `oscAccessToken` in the request.** OSC stores it as given and mints nothing.
+
+If the task is left with your own expiring token, give it a new one with `PATCH /myapps/{appId}/agentic-sdlc/settings` and a new `oscAccessToken`, or disable the Agentic SDLC and enable it again. Enabling a second time without disabling first answers 409.
+
+For the Agentic SDLC triage, implementation and fix runs, a workspace whose agent setup was saved with a fine-grained token and that has no stored agent PAT runs them anyway. The run credential is the init task's token, or the `oscAccessToken` in the SDLC settings while it has not expired. If neither is usable the run is skipped and the log names `PATCH .../agentic-sdlc/settings`.
+
+Stage and production provisioning and release still refuse a fine-grained token, as listed above. Use a classic personal access token or a signed-in session for them.
 
 Creating a CDN site with a service-instance origin works with a fine-grained token since osaas-deploy-manager#2504 was fixed.
 

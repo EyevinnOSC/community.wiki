@@ -153,6 +153,8 @@ Disabling removes both the bootstrap task and the scheduled task. The `CLAUDE.md
 
 The **Auto-Deploy** add-on automatically redeploys your My App whenever a pull request is merged to the main branch. It creates a manual-trigger agent task that calls the `restart-my-app` MCP tool on your behalf.
 
+A fine-grained token with `myapps:update` on the app and `tokens:create` can enable the security audit and auto-deploy. See [Agentic SDLC and task import with a fine-grained token](Feature:-My-Agent-Tasks#agentic-sdlc-and-task-import-with-a-fine-grained-token).
+
 Auto-Deploy requires:
 - Agentic SDLC already enabled for the app
 - A paid plan (Personal, Professional, or Business)

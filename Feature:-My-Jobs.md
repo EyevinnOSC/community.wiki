@@ -18,6 +18,8 @@ My Jobs is a feature in OSC that lets you create and schedule background Python 
 - A Personal Access Token (PAT) for authentication — create one on the [API Access](https://app.osaas.io/dashboard/profile/api) page (see [Finding Your API Token](https://docs.osaas.io/osaas.wiki/MCP-Connection-Troubleshooting.html#finding-your-api-token))
 - A Python job in a Git repository (public or OSC Gitea)
 
+A fine-grained access token also works when its policy allows `myjobs:create`. See [Scheduled work with a fine-grained token](User-Guide:-Access-Tokens#scheduled-work-with-a-fine-grained-token) for the grants and for what OSC stores.
+
 ## Using the Web Console
 
 My Jobs is accessible from the top-level **Jobs** tab in the My Apps section:

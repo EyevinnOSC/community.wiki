@@ -113,6 +113,31 @@ A fine-grained token that tries something its policy does not allow gets status 
 
 The `insufficient_scope` answer only exists for fine-grained tokens. Personal access tokens never receive it and behave as they always have.
 
+## Scheduled work with a fine-grained token
+
+A fine-grained token can set up scheduled My Jobs, scheduled backups and the Agentic SDLC security audit and auto-deploy. Each route needs the action below, plus `tokens:create` on `tokens/new` where the last column says so.
+
+| What you set up | Route | Action and resource | `tokens:create` needed |
+|---|---|---|---|
+| Create a My Job | `POST /myjobs` | `myjobs:create` on `myjobs/*` | Only for a job with `configService` |
+| Enable scheduled database backups | `PUT /mybackups/{serviceId}/{instanceName}/policy` with `enabled: true` | `backups:update` on `backups/<serviceId>/<instanceName>` | No |
+| Enable scheduled storage backups | `PUT /mystoragebackups/{serviceId}/{instanceName}` with `schedule.enabled` | `backups:update` on `backups/<serviceId>/<instanceName>` | No |
+| Enable the SDLC security audit or auto-deploy | `PATCH /myapps/{appId}/agentic-sdlc/security-audit` or `.../auto-deploy` with `enabled: true` | `myapps:update` on `myapps/<appId>` | Yes |
+
+A token that lacks a grant gets 403 `insufficient_scope` and the `reason` names the missing action. Nothing is stored in that case.
+
+### What OSC stores for the schedule
+
+- **My Jobs.** A job created with a fine-grained token stores no workspace-wide credential. The scheduler tick, the webhook run and a manual run use a platform credential that is created for the moment and never saved. A job with `configService` also gets its own runner credential: a fine-grained token named `myjob <name>`, bounded by your policy, valid 90 days and renewed by OSC in its last 14 days. Deleting the job deletes it. A job without `configService` has no runner credential, and a manual run of it starts normally.
+- **Backup schedules.** OSC stores no credential at all. The policy is marked as enabled with a fine-grained token, and the scheduler uses a platform credential that is created for each run and never saved.
+- **SDLC security audit and auto-deploy.** Each task gets a platform-renewed fine-grained token, limited to the one app and bounded by your policy. See [Agentic SDLC and task import](Feature:-My-Agent-Tasks#agentic-sdlc-and-task-import-with-a-fine-grained-token).
+
+Tokens that OSC creates for a job or a task count toward the 100 tokens per workspace. If a create times out, a token named `myjob <name>` or `agent-task <taskId>` can remain in your token list without a job or task. You can delete it. A token service that does not answer within 5 seconds gives 503 and stores nothing.
+
+### Still refused
+
+Stage and production provisioning and release for My Apps, and backup verification, answer 403 `insufficient_scope` to a fine-grained token. Use a classic personal access token or a signed-in session for them. A CDN site with a service-instance origin works with a fine-grained token.
+
 ## Activity and the access log
 
 Each token has an **Activity** tab with three parts: **Policy history** (who changed the policy and when), **Usage** (requests per hour and action, for the last 24 hours or 7 days) and **Recent denies** (rejected requests, grouped by minute with a count). Usage figures can be about 5 minutes behind.
