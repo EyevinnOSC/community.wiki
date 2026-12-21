@@ -50,8 +50,6 @@ This guide is for **Open Replay v0.1.1**. Use it with **Strom v0.9.0 or later**.
 - Recordings in the TAMS store. Open Replay does not record anything itself. It plays back what is already in the store, so something (for example an Open Live production) has to be writing the camera sources there first.
 - Popups allowed for the Studio address, if you want to pop panels out into their own windows (see [Pop-out panels](#pop-out-panels)).
 
-> **Early product.** Open Replay is early software. On 2026-12-21 the screens shown in this guide were checked on a Liivo instance running v0.1.1: a replay with two cameras, clips at two speeds, a playlist played and exported as an MP4, and stopping the replay. The rest of the guide was updated from the code. Sending a replay to an SRT output, and running from a store that is still recording live, have not been tested yet. Check each step on your own instance before a live show.
-
 You do **not** need an Output to try the Studio. A replay can run with no output, and then the program is only shown on the replay page.
 
 ---
